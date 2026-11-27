@@ -11,6 +11,7 @@ Sources: Current Resume + Portfolio Case Studies
 * **Product Collaboration**: Engineering handoff, UI specifications, cross-functional collaboration, design critique.
 
 ## Tools & Software
-* **Design & Prototyping**: Figma, Adobe Creative Suite, Sketch, Spline 3D.
-* **AI & Workflows**: AI agents, agentic coding workflows, AI-assisted coded prototyping.
-* **Motion & Graphics**: Adobe Illustrator, Adobe InDesign, Adobe After Effects.
+* **Design & Prototyping**: Figma, FigJam, Adobe Illustrator, Photoshop, InDesign, Sketch, Spline 3D, Blender.
+* **Development**: HTML/CSS, React, Vite, Three.js, Git/GitHub, design-to-code and front-end prototyping, Vercel.
+* **AI & Workflows**: Claude Code, ChatGPT, Gemini, Higgsfield, ElevenLabs; AI agents, agentic coding workflows, AI-assisted coded prototyping, image and video generation, conversational AI.
+* **Motion & Media**: Adobe After Effects, Premiere Pro.

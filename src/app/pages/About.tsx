@@ -15,15 +15,15 @@ import breweryImage from '../../assets/brewery_hopping.jpg';
 
 const experience = [
   {
-    role: "Media Production Design Intern",
-    company: "Ira A. Fulton Schools of Engineering at ASU",
-    period: "Jan 2026 — Present",
+    role: "Design & Media Production Assistant",
+    company: "ASU Southwest Advanced Prototyping (SWAP) Hub",
+    period: "Aug 2025 — Present",
     image: image_96d9f4d876a0debf676876e6df51ce08332049bb,
   },
   {
-    role: "Student Assistant IV - Design & Media Production",
+    role: "Media Production Design Assistant Intern",
     company: "Ira A. Fulton Schools of Engineering at ASU",
-    period: "Sep 2025 — Jan 2026",
+    period: "Jan 2026 — May 2026",
     image: image_96d9f4d876a0debf676876e6df51ce08332049bb,
   },
   {
@@ -360,7 +360,7 @@ export function About() {
                     <img 
                         src={hobby.image} 
                         alt={hobby.title} 
-                        className={`w-full h-full object-cover grayscale opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 ${hobby.title === "Traveling" ? "object-[center_30%]" : ""} ${hobby.title === "Brewery Hopping" ? "object-[center_30%]" : ""}`}
+                        className={`w-full h-full object-cover grayscale opacity-60 group-hover:opacity-100 group-hover:scale-105 transition duration-500 ${hobby.title === "Traveling" ? "object-[center_30%]" : ""} ${hobby.title === "Brewery Hopping" ? "object-[center_30%]" : ""}`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                         <span className="text-white font-medium text-lg">{hobby.title}</span>

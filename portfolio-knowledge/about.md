@@ -3,7 +3,7 @@
 Sources: Current Resume + src/app/pages/About.tsx
 
 ## Background
-Saha Rajan is a UX Designer and HCI graduate student (Arizona State University) experienced in B2B SaaS, web tools, and educational experiences. 
+Saha Rajan is a multidisciplinary designer (product, UX, brand, media, and AI) and a Master of Science in User Experience student at Arizona State University, with experience across healthcare, SaaS, workforce technology, and emerging tech. He works end-to-end from research and interaction design to visual identity, motion, and AI-assisted production.
 
 Saha is also a **graphic designer**. Beyond product and UX work, the portfolio's Studio shows brand identity, illustration and key art, print and information design, merchandise, wayfinding, motion design, 3D, and film — much of it produced for real projects at ASU SWAP Hub (e.g. the full Future Fab Heroes brand system). When describing what Saha does, present both sides: product / UX / UI design and graphic / visual design.
 
