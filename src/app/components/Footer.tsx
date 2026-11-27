@@ -11,7 +11,7 @@ export function Footer() {
   const [arrowPosition, setArrowPosition] = useState({ x: 0, y: 0 });
   
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   const handleLinkedInMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -54,7 +54,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-black border-t border-[#333] mt-8 md:mt-12 overflow-hidden">
+    <footer className="relative bg-black border-t border-[#333] overflow-hidden">
       {/* Content Container */}
       <div className="relative z-10 max-w-[1200px] mx-auto px-8 md:px-16 lg:px-24 py-8 md:py-16">
         <div className="flex justify-between items-center w-full">
@@ -65,7 +65,7 @@ export function Footer() {
                 href="https://www.linkedin.com/in/saharajan/" onClick={() => trackEvent("outbound_click", { link_name: "linkedin_footer" })} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="px-3 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-[#282834] transition-all duration-300 overflow-hidden"
+                className="px-3 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-[#282834] transition duration-300 overflow-hidden"
                 onMouseEnter={() => setHideCursor(true)}
                 onMouseLeave={() => {
                   setHideCursor(false);
@@ -91,7 +91,7 @@ export function Footer() {
               <span>.</span>
               <a 
                 href="mailto:trajan2@asu.edu" onClick={() => trackEvent("outbound_click", { link_name: "email_footer" })} 
-                className="px-3 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-[#282834] transition-all duration-300 relative z-50 overflow-hidden"
+                className="px-3 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-[#282834] transition duration-300 relative z-50 overflow-hidden"
                 onMouseEnter={() => setHideCursor(true)}
                 onMouseLeave={() => {
                   setHideCursor(false);
@@ -118,7 +118,7 @@ export function Footer() {
           <button 
             onClick={scrollToTop}
             data-cursor-hide="true"
-            className="px-3 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-[#282834] transition-all duration-300 overflow-hidden"
+            className="px-3 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-[#282834] transition duration-300 overflow-hidden"
             aria-label="Back to top"
             onMouseEnter={() => setHideCursor(true)}
             onMouseLeave={() => {

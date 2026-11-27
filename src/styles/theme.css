@@ -1,10 +1,5 @@
 @custom-variant dark (&:is(.dark *));
 
-/* Hide default cursor globally */
-* {
-  cursor: none !important;
-}
-
 :root {
   --font-size: 16px;
   --background: #ffffff;
@@ -127,14 +122,57 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    cursor: none !important;
   }
 
   body {
     @apply bg-background text-foreground;
     font-family: 'IBM Plex Mono', 'Courier New', Courier, monospace;
-    cursor: none !important;
     background-color: #000000 !important; /* Force black background to prevent white flash */
+  }
+
+  html.custom-cursor-enabled,
+  html.custom-cursor-enabled * {
+    cursor: none !important;
+  }
+
+  /* Overlays that hold an iframe (the custom cursor can't follow the pointer inside it) */
+  html.custom-cursor-enabled [data-native-cursor],
+  html.custom-cursor-enabled [data-native-cursor] * {
+    cursor: auto !important;
+  }
+
+  html.custom-cursor-enabled [data-native-cursor] button {
+    cursor: pointer !important;
+  }
+
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select,
+  label {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 4px;
   }
 
   /**
@@ -208,5 +246,16 @@
   }
   video:not([controls])::-webkit-media-controls-start-playback-button {
     display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

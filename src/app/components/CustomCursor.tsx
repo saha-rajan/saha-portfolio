@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { motion, useMotionValue, useSpring, AnimatePresence } from "motion/react";
+import { motion, useMotionValue, useSpring, AnimatePresence, useReducedMotion } from "motion/react";
 import { useCursor } from "../contexts/CursorContext";
 
 // Stiffer, lighter spring: same near-critical damping (no overshoot) but it
@@ -50,6 +50,8 @@ export function CustomCursor() {
   // One state object instead of two, so a hover change is a single render.
   const [headingHover, setHeadingHover] = useState<HeadingHover>(NO_HOVER);
   const [isMobile, setIsMobile] = useState(isTouchOrSmall);
+  const shouldReduceMotion = useReducedMotion();
+  const isCursorDisabled = isMobile || shouldReduceMotion === true;
   const location = useLocation();
   const { hideCursor, setHideCursor, isTextCursor, cursorText, cursorProgress, cursorTimeLeft, cursorMode, setCursorMode, setCursorText } = useCursor();
 
@@ -103,7 +105,13 @@ export function CustomCursor() {
   }, []);
 
   useEffect(() => {
-    if (isMobile) return;
+    const root = document.documentElement;
+    root.classList.toggle("custom-cursor-enabled", !isCursorDisabled);
+    return () => root.classList.remove("custom-cursor-enabled");
+  }, [isCursorDisabled]);
+
+  useEffect(() => {
+    if (isCursorDisabled) return;
 
     let currentTextRects: TextRects | null = null;
     let currentEligibleElement: HTMLElement | null = null;
@@ -212,10 +220,10 @@ export function CustomCursor() {
       window.removeEventListener("mousemove", updateMousePosition);
       window.removeEventListener("scroll", handleScroll);
     };
-  }, [isMobile, mouseX, mouseY, textX, textY]);
+  }, [isCursorDisabled, mouseX, mouseY, textX, textY]);
 
   useEffect(() => {
-    if (isMobile) return;
+    if (isCursorDisabled) return;
     const restoreCursor = (e: MouseEvent) => {
       const x = e.clientX || (window as any).mouseX || 0;
       const y = e.clientY || (window as any).mouseY || 0;
@@ -238,13 +246,13 @@ export function CustomCursor() {
       window.removeEventListener("mouseup", restoreCursor);
       document.documentElement.removeEventListener("mouseleave", handleLeave);
     };
-  }, [isMobile, setHideCursor]);
+  }, [isCursorDisabled, setHideCursor]);
 
   const showTextCursor = cursorText.length > 0;
   const shouldShowHeadingCursor = headingHover.active;
   const headingHeight = headingHover.height;
 
-  if (isMobile) {
+  if (isCursorDisabled) {
     return null;
   }
 

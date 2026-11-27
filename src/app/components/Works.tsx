@@ -1,4 +1,5 @@
 import chemoVideo from '../../assets/Chemo thumbnail.mp4';
+import Grid from "../../imports/Grid";
 import { motion } from "motion/react";
 import { trackEvent } from "../utils/analytics";
 import { ArrowUpRight } from "lucide-react";
@@ -45,52 +46,7 @@ export function Works() {
     <section id="works" className="relative py-16 md:py-24 bg-black overflow-hidden">
       {/* 6-Column Grid Background - Center Aligned - Double Lines */}
       <div className="absolute inset-0 flex justify-center items-center pointer-events-none">
-        <div className="w-full max-w-[1200px] h-full flex justify-between px-8 md:px-16 lg:px-24">
-          {/* Desktop: 7 columns - double lines for middle, single for first/last */}
-          <div className="hidden lg:flex w-full h-full justify-between">
-            {[...Array(7)].map((_, i) => (
-              <div key={i} className="flex gap-[16px]">
-                {i === 0 || i === 6 ? (
-                  // First and last: single line
-                  <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                ) : (
-                  // Middle: double lines
-                  <>
-                    <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                    <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
-          
-          {/* Tablet: 4 columns - double lines for middle, single for first/last */}
-          <div className="hidden md:flex lg:hidden w-full h-full justify-between">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="flex gap-[16px]">
-                {i === 0 || i === 3 ? (
-                  // First and last: single line
-                  <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                ) : (
-                  // Middle: double lines
-                  <>
-                    <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                    <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
-          
-          {/* Mobile: 2 columns - all single lines */}
-          <div className="flex md:hidden w-full h-full justify-between">
-            {[...Array(2)].map((_, i) => (
-              <div key={i}>
-                <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-              </div>
-            ))}
-          </div>
-        </div>
+        <Grid />
       </div>
 
       {/* Content Container */}
@@ -148,7 +104,7 @@ export function Works() {
                       <a 
                         href="mailto:trajan2@asu.edu?subject=Request for TalentVault Case Study" 
                         onClick={(e) => { e.stopPropagation(); trackEvent("request_case_study", { project: "talentvault" }); }}
-                        className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-black/40 border border-[#1CB4F5]/40 text-[#1CB4F5] hover:bg-[#1CB4F5]/10 hover:border-[#1CB4F5] hover:shadow-[0_0_15px_rgba(28,180,245,0.2)] transition-all duration-300 group/link"
+                        className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-black/40 border border-[#1CB4F5]/40 text-[#1CB4F5] hover:bg-[#1CB4F5]/10 hover:border-[#1CB4F5] hover:shadow-[0_0_15px_rgba(28,180,245,0.2)] transition duration-300 group/link"
                         style={{ fontFamily: "'IBM Plex Mono', monospace" }}
                       >
                         <span className="text-[10px] sm:text-xs font-semibold tracking-wide">

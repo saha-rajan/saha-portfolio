@@ -95,7 +95,7 @@ export function LoadingScreen({ onLoadingComplete }: LoadingScreenProps) {
             e.stopPropagation();
             setCursorText("Click to Enter");
           }}
-          className="p-4 rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-black/40 transition-all border border-white/10 group flex items-center gap-3 pointer-events-auto cursor-pointer"
+          className="p-4 rounded-full bg-black/20 backdrop-blur-md text-white hover:bg-black/40 transition border border-white/10 group flex items-center gap-3 pointer-events-auto cursor-pointer"
         >
           {isMuted ? <VolumeX size={20} className="opacity-70 group-hover:opacity-100" /> : <Volume2 size={20} />}
           <span className="font-mono text-xs tracking-widest opacity-0 group-hover:opacity-100 transition-opacity hidden md:block">

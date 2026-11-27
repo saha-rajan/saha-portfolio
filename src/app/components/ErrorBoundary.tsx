@@ -63,7 +63,7 @@ export function RootErrorBoundary() {
                 </Link>
                 <button 
                   onClick={() => window.location.reload()}
-                  className="px-6 py-3 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 hover:border-white/30 transition-all"
+                  className="px-6 py-3 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 hover:border-white/30 transition"
                 >
                   Reload Page
                 </button>

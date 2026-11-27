@@ -1,21 +1,28 @@
 import { useEffect, useState, useRef, memo } from "react";
-import { motion, AnimatePresence, useMotionValue, useSpring } from "motion/react";
+import Grid from "../../imports/Grid";
+import { motion, AnimatePresence, useMotionValue, useSpring, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCursor } from "../contexts/CursorContext";
 import { useChakku } from "../contexts/ChakkuContext";
+import { PrototypeViewer, type PrototypeWork } from "./PrototypeViewer";
 
-// 720p re-encodes (AIsle's original is already smaller) plus a still poster for each card.
-// The poster shows straight away and stays if a browser won't autoplay (iOS Low Power Mode,
-// data saver) or the video is slow to load, so a card is never an empty box.
-import chemoVideo from '../../assets/optimized/Chemo thumbnail.mp4';
-import talentVaultVideo from '../../assets/optimized/talentVault_logo.mp4';
-import auraVideo from '../../assets/optimized/Aura thumbnail.mp4';
-import aisleVideo from '../../assets/AIsle.mp4';
-import chemoPoster from '../../assets/optimized/Chemo thumbnail.jpg';
-import talentVaultPoster from '../../assets/optimized/talentVault_logo.jpg';
-import auraPoster from '../../assets/optimized/Aura thumbnail.jpg';
-import aislePoster from '../../assets/optimized/AIsle.jpg';
+// Each card clip is a 1600x1200 (4:3) re-encode with the work scaled down and centred on its own
+// background, so the whole design shows inside the card instead of being cropped. The poster is a
+// still from the same clip: it shows straight away and stays if a browser won't autoplay
+// (iOS Low Power Mode, data saver) or the video is slow to load, so a card is never an empty box.
+import chemoVideo from '../../assets/optimized/card-chemobuddy.mp4';
+import chemoPoster from '../../assets/optimized/card-chemobuddy.jpg';
+import auraVideo from '../../assets/optimized/card-aura.mp4';
+import auraPoster from '../../assets/optimized/card-aura.jpg';
+import aisleVideo from '../../assets/optimized/card-aisle.mp4';
+import aislePoster from '../../assets/optimized/card-aisle.jpg';
+import relayVideo from '../../assets/optimized/card-relay.mp4';
+import relayPoster from '../../assets/optimized/card-relay.jpg';
+import asuTsmcVideo from '../../assets/optimized/card-asu-tsmc.mp4';
+import asuTsmcPoster from '../../assets/optimized/card-asu-tsmc.jpg';
+import talentVaultVideo from '../../assets/optimized/card-talentvault.mp4';
+import talentVaultPoster from '../../assets/optimized/card-talentvault.jpg';
 
 type Project = {
   id: string;
@@ -26,6 +33,11 @@ type Project = {
   webm?: string;
   poster?: string;
   image?: string;
+  // Work with no case study page: the card opens its live prototype in place
+  prototype?: PrototypeWork;
+  // Live work hosted elsewhere: the card opens this page in a new tab
+  href?: string;
+  subtitle?: string;
 };
 
 const projects: Project[] = [
@@ -35,7 +47,17 @@ const projects: Project[] = [
     category: "UX Case Study",
     video: chemoVideo,
     poster: chemoPoster,
-    size: "col-span-1 md:col-span-1 md:row-span-1",
+    size: "col-span-1",
+  },
+  {
+    id: "asu-tsmc",
+    title: "TSMC Foundations for Equipment Technician Program",
+    subtitle: "Website design for Arizona State University",
+    category: "Web Design",
+    video: asuTsmcVideo,
+    poster: asuTsmcPoster,
+    size: "col-span-1",
+    href: "https://asuengineeringonline.com/tsmc-foundations-equipment-technician-program",
   },
   {
     id: "aura",
@@ -43,15 +65,22 @@ const projects: Project[] = [
     category: "UX Case Study",
     video: auraVideo,
     poster: auraPoster,
-    size: "col-span-1 md:col-span-1 md:row-span-1",
+    size: "col-span-1",
   },
   {
-    id: "aisle",
-    title: "Aisle",
-    category: "Product Design",
-    video: aisleVideo,
-    poster: aislePoster,
-    size: "col-span-1 md:col-span-1 md:row-span-1",
+    id: "relay",
+    title: "Relay",
+    category: "Design Competition",
+    video: relayVideo,
+    poster: relayPoster,
+    size: "col-span-1",
+    prototype: {
+      title: "Relay",
+      context: "SVDS Design Competition 2026",
+      credit: "with Deepika Kakarla Prabhakar",
+      prototypeUrl: "https://relay-svds.netlify.app/",
+      youtubeId: "9QkFSEtmhQg",
+    },
   },
   {
     id: "talentvault",
@@ -59,21 +88,16 @@ const projects: Project[] = [
     category: "Coming Soon",
     video: talentVaultVideo,
     poster: talentVaultPoster,
-    size: "col-span-1 md:col-span-1 md:row-span-1",
+    size: "col-span-1",
   },
-];
-
-const greetings = [
-  "Hello",
-  "Hola",
-  "Bonjour",
-  "Ciao",
-  "こんにちは",
-  "안녕하세요",
-  "你好",
-  "Привет",
-  "नमस्ते",
-  "வணக்கம்"
+  {
+    id: "aisle",
+    title: "Aisle",
+    category: "Product Design",
+    video: aisleVideo,
+    poster: aislePoster,
+    size: "col-span-1",
+  },
 ];
 
 const chakkuPhrases = [
@@ -90,28 +114,20 @@ const chakkuPhrases = [
 // components so the tick re-renders only them, not the whole hero and video grid.
 function useRotatingIndex(length: number, interval = 2500) {
   const [index, setIndex] = useState(0);
+  const shouldReduceMotion = useReducedMotion();
   useEffect(() => {
+    if (shouldReduceMotion) return;
     const id = setInterval(() => setIndex((prev) => (prev + 1) % length), interval);
     return () => clearInterval(id);
-  }, [length, interval]);
+  }, [length, interval, shouldReduceMotion]);
   return index;
 }
 
-function GreetingRotator() {
-  const currentGreeting = useRotatingIndex(greetings.length);
+function HeroHeadline() {
   return (
-    <AnimatePresence mode="wait">
-      <motion.span
-        key={currentGreeting}
-        initial={{ y: 50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: -50, opacity: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className="block absolute top-0 left-0 whitespace-nowrap"
-      >
-        {greetings[currentGreeting]}
-      </motion.span>
-    </AnimatePresence>
+    <>
+      i'm <span className="text-[#A7A7A7]">thiruvenkata saha.</span>
+    </>
   );
 }
 
@@ -170,7 +186,7 @@ function MagneticPill({ setHideCursor }: { setHideCursor: (hide: boolean) => voi
 
   return (
     <div
-      className="relative inline-flex items-center px-5 sm:px-6 py-3 sm:py-4 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/20 hover:bg-white/10 hover:border-white/30 shadow-lg hover:shadow-xl transition-all duration-300 shrink-0 overflow-hidden"
+      className="relative inline-flex items-center px-5 sm:px-6 py-3 sm:py-4 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/20 hover:bg-white/10 hover:border-white/30 shadow-lg hover:shadow-xl transition duration-300 shrink-0 overflow-hidden"
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -183,7 +199,7 @@ function MagneticPill({ setHideCursor }: { setHideCursor: (hide: boolean) => voi
         <span className="text-[11px] sm:text-xs font-medium tracking-widest uppercase text-white/90 whitespace-nowrap mt-[1px]">
           meet chakku AI
         </span>
-        <ArrowUpRight size={15} className="text-white/60 group-hover:text-white/90 transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
+        <ArrowUpRight size={15} className="text-white/60 group-hover:text-white/90 transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition" />
       </motion.div>
     </div>
   );
@@ -197,6 +213,7 @@ function LazyVideo({ src, webm, poster, className }: { src: string; webm?: strin
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     // Set as properties too: React does not reliably write the `muted`
     // attribute, and iOS refuses to autoplay without it.
     video.muted = true;
@@ -204,7 +221,7 @@ function LazyVideo({ src, webm, poster, className }: { src: string; webm?: strin
 
     let inView = false;
     const sync = () => {
-      if (inView && document.visibilityState === "visible") {
+      if (!motionPreference.matches && inView && document.visibilityState === "visible") {
         video.play().catch(() => {});
       } else {
         video.pause();
@@ -226,9 +243,11 @@ function LazyVideo({ src, webm, poster, className }: { src: string; webm?: strin
     );
     observer.observe(video);
     document.addEventListener("visibilitychange", sync);
+    motionPreference.addEventListener("change", sync);
     return () => {
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
+      motionPreference.removeEventListener("change", sync);
     };
   }, []);
 
@@ -251,52 +270,7 @@ function LazyVideo({ src, webm, poster, className }: { src: string; webm?: strin
 const GridBackground = memo(function GridBackground() {
   return (
     <div className="absolute inset-0 flex justify-center items-center pointer-events-none">
-      <div className="w-full max-w-[1200px] h-full flex justify-between px-8 md:px-16 lg:px-24">
-        {/* Desktop: 7 columns - double lines for middle, single for first/last */}
-        <div className="hidden lg:flex w-full h-full justify-between">
-          {[...Array(7)].map((_, i) => (
-            <div key={i} className="flex gap-[16px]">
-              {i === 0 || i === 6 ? (
-                // First and last: single line
-                <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-              ) : (
-                // Middle: double lines
-                <>
-                  <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                  <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                </>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Tablet: 4 columns - double lines for middle, single for first/last */}
-        <div className="hidden md:flex lg:hidden w-full h-full justify-between">
-          {[...Array(4)].map((_, i) => (
-            <div key={i} className="flex gap-[16px]">
-              {i === 0 || i === 3 ? (
-                // First and last: single line
-                <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-              ) : (
-                // Middle: double lines
-                <>
-                  <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                  <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                </>
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Mobile: 2 columns - all single lines */}
-        <div className="flex md:hidden w-full h-full justify-between">
-          {[...Array(2)].map((_, i) => (
-            <div key={i}>
-              <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-            </div>
-          ))}
-        </div>
-      </div>
+      <Grid />
     </div>
   );
 });
@@ -310,14 +284,18 @@ type ProjectCardProps = {
 
 // Memoized so cursor-context updates (which re-render Hero) skip the video cards.
 const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, setCursorText }: ProjectCardProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const viewerTriggerRef = useRef<HTMLButtonElement>(null);
   const cardContent = (
     <motion.div
+      id={project.id}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1 + index * 0.1, duration: 0.6 }}
-      className={`relative group cursor-pointer overflow-hidden h-full w-full ${
+      className={`relative group cursor-pointer overflow-hidden aspect-[4/3] w-full ${
         index === 2 ? 'bg-gradient-to-b from-[#0A0A0A] to-black' : 'bg-[#111]'
-      } ${index === 0 ? 'md:rounded-tl-lg md:rounded-bl-lg' : index === 3 ? 'md:rounded-tr-lg md:rounded-br-lg' : ''}`}
+      }`}
     >
       {project.video ? (
         <LazyVideo
@@ -337,7 +315,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
       )}
 
       {project.id === 'talentvault' ? (
-        <div className={`absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 ${index === 3 ? 'md:rounded-tr-lg md:rounded-br-lg' : ''}`}>
+        <div className={`absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60`}>
           <div className="flex flex-col items-center justify-center max-w-[95%] sm:max-w-[85%] text-center">
             <div className="flex items-center justify-center px-4 pt-[6px] pb-[4px] mb-4 rounded-full border border-white/40 bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)]">
               <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-white font-semibold leading-none" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
@@ -352,7 +330,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
             <a
               href="mailto:trajan2@asu.edu?subject=Request for TalentVault Case Study"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-black/40 border border-[#1CB4F5]/40 text-[#1CB4F5] hover:bg-[#1CB4F5]/10 hover:border-[#1CB4F5] hover:shadow-[0_0_15px_rgba(28,180,245,0.2)] transition-all duration-300 group/link"
+              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-black/40 border border-[#1CB4F5]/40 text-[#1CB4F5] hover:bg-[#1CB4F5]/10 hover:border-[#1CB4F5] hover:shadow-[0_0_15px_rgba(28,180,245,0.2)] transition duration-300 group/link"
               style={{ fontFamily: "'IBM Plex Mono', monospace" }}
             >
               <span className="text-[10px] sm:text-xs font-semibold tracking-wide">
@@ -362,13 +340,30 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
             </a>
           </div>
         </div>
+      ) : project.href ? (
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 text-center">
+          <h3 className="text-xl font-medium mb-1 text-white max-w-md">{project.title}</h3>
+          {project.subtitle && <p className="text-[#E0E0E0] text-[11px] sm:text-xs md:text-sm leading-[1.7]">{project.subtitle}</p>}
+          <span className="inline-flex items-center gap-1.5 mt-4 text-[#1CB4F5] text-xs font-semibold tracking-wide" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+            Visit the live site
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </span>
+        </div>
+      ) : project.prototype ? (
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 text-center">
+          <h3 className="text-xl font-medium mb-1 text-white">{project.title}</h3>
+          <p className="text-[#E0E0E0] text-[11px] sm:text-xs md:text-sm leading-[1.7]">{project.prototype.context}</p>
+          <p className="text-[#A7A7A7] text-[11px] sm:text-xs leading-[1.7]">{project.prototype.credit}</p>
+        </div>
       ) : (
-        <div className={`absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 ${index === 0 ? 'md:rounded-tl-lg md:rounded-bl-lg' : index === 3 ? 'md:rounded-tr-lg md:rounded-br-lg' : ''}`}>
+        <div className={`absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60`}>
           <h3 className="text-xl font-medium mb-1 text-white text-center">{project.title}</h3>
           {index === 0 && (
             <motion.div
               className="flex items-center gap-2 mt-2 px-4 py-2 rounded-full bg-gradient-to-r from-yellow-500/20 via-yellow-400/20 to-yellow-500/20 border border-yellow-400/30"
-              animate={{
+              animate={shouldReduceMotion ? {
+                boxShadow: '0 0 10px rgba(250, 204, 21, 0.3)',
+              } : {
                 boxShadow: [
                   '0 0 10px rgba(250, 204, 21, 0.3)',
                   '0 0 20px rgba(250, 204, 21, 0.5)',
@@ -382,7 +377,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
               }}
             >
               <motion.div
-                animate={{
+                animate={shouldReduceMotion ? { rotate: 0, scale: 1 } : {
                   rotate: [0, 10, -10, 10, 0],
                   scale: [1, 1.1, 1]
                 }}
@@ -409,6 +404,64 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
     </motion.div>
   );
 
+  if (project.href) {
+    return (
+      <a
+        href={project.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.title}, ${project.subtitle ?? ''} (opens in a new tab)`}
+        className={`${project.size} block group`}
+        onMouseEnter={() => {
+          setCursorMode('project');
+          setCursorText('Visit\nWebsite');
+        }}
+        onMouseLeave={() => {
+          setCursorMode('default');
+          setCursorText('');
+        }}
+      >
+        {cardContent}
+      </a>
+    );
+  }
+
+  if (project.prototype) {
+    return (
+      <>
+        <button
+          ref={viewerTriggerRef}
+          type="button"
+          onClick={() => setViewerOpen(true)}
+          aria-label={`Open the ${project.title} prototype`}
+          className={`${project.size} block group text-left`}
+          onMouseEnter={() => {
+            setCursorMode('project');
+            setCursorText('Try the\nPrototype');
+          }}
+          onMouseLeave={() => {
+            setCursorMode('default');
+            setCursorText('');
+          }}
+        >
+          {cardContent}
+        </button>
+        <PrototypeViewer
+          work={project.prototype}
+          open={viewerOpen}
+          returnFocusRef={viewerTriggerRef}
+          onOpenChange={(open) => {
+            setViewerOpen(open);
+            if (open) {
+              setCursorMode('default');
+              setCursorText('');
+            }
+          }}
+        />
+      </>
+    );
+  }
+
   return project.id === 'talentvault' ? (
     <div className={`${project.size} block`} data-no-text-cursor="true">
       {cardContent}
@@ -416,7 +469,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
   ) : (
     <Link
       to={`/works/${project.id}`}
-      className={`${project.size} block`}
+      className={`${project.size} block group`}
       onMouseEnter={() => {
         setCursorMode('project');
         setCursorText('View\nProject');
@@ -436,7 +489,7 @@ export function Hero() {
   const { startSession, isSessionActive } = useChakku();
 
   return (
-    <section className="relative min-h-screen bg-black overflow-hidden pb-16">
+    <section className="relative min-h-screen bg-black overflow-hidden pb-8 md:pb-16">
       {/* 6-Column Grid Background - Center Aligned with Large Margins - Double Lines */}
       <GridBackground />
 
@@ -447,26 +500,31 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col mt-16 sm:mt-24 mb-10 sm:mb-16"
+          className="flex flex-col items-start text-left mt-16 sm:mt-24 mb-10 md:mb-12"
         >
           <h1
-            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tighter mb-6 sm:mb-10 md:mb-12 max-w-5xl font-normal"
+            className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15] tracking-tighter mb-4 font-normal"
             style={{ fontFamily: "'IBM Plex Mono', monospace" }}
           >
-            <div className="h-[1.2em] overflow-hidden relative mb-1 sm:mb-2 min-w-[300px] sm:min-w-[400px] md:min-w-[500px]">
-              <GreetingRotator />
-              {/* Invisible placeholder to maintain height/width */}
-              <span className="invisible whitespace-nowrap">안녕하세요</span>
-            </div>
-            <span className="inline-block mb-1 sm:mb-2">i'm</span> <br />
-            <span className="text-[#A7A7A7]">thiruvenkata saha.</span>
+            <HeroHeadline />
           </h1>
           <p
-            className="text-[#A7A7A7] text-sm sm:text-base md:text-xl max-w-[95%] lg:max-w-[90%] leading-relaxed text-left mb-8"
-            style={{ fontFamily: "'IBM Plex Mono', monospace", lineHeight: '1.7' }}
+            className="text-[#D9D9D9] text-base sm:text-lg md:text-xl text-left max-w-[60ch] mb-6"
+            style={{ fontFamily: "'IBM Plex Mono', monospace", lineHeight: '1.55' }}
           >
-            I’m a founding designer who loves the 0→1. I turn fuzzy ideas into products used by 100K+ users, experiment with AI from research to media production and occasionally wonder, “What if we tried it this way?”
+            Designing across healthcare, semiconductors, education &amp; AI{" "}<br className="hidden md:block" />from 0→1 ideas to experiences used by 50,000+ people.
           </p>
+          <ul className="flex flex-wrap gap-2 mb-12" aria-label="Skills">
+            {["0→1 products", "interaction", "graphics", "research", "motion", "3D", "AI"].map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-white/10 bg-[#141414]/60 backdrop-blur-md px-3 py-1 text-xs text-[#BDBDBD] whitespace-nowrap"
+                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
 
           {/* Say Hi Button */}
           {!isSessionActive && (
@@ -475,11 +533,11 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              className="group flex flex-col sm:flex-row items-start sm:items-center text-sm w-fit self-start mt-4 gap-3 sm:gap-4 cursor-pointer"
+              className="group flex flex-col sm:flex-row items-start sm:items-center text-sm w-fit self-start gap-3 sm:gap-4 cursor-pointer"
               style={{ fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.02em' }}
             >
               <MagneticPill setHideCursor={setHideCursor} />
-              <div className="relative h-[1.2em] w-[280px] overflow-hidden text-left flex items-center opacity-70 group-hover:opacity-100 transition-opacity duration-300 ml-4 sm:ml-0 mt-1 sm:mt-0">
+              <div className="relative h-[1.2em] w-[280px] overflow-hidden text-left flex items-center opacity-70 group-hover:opacity-100 transition-opacity duration-300">
                 <ChakkuPhraseRotator />
               </div>
             </motion.button>
@@ -487,7 +545,7 @@ export function Hero() {
         </motion.div>
 
         {/* Works Grid */}
-        <div id="works" className="grid grid-cols-2 md:grid-cols-4 gap-1 sm:gap-2 auto-rows-[200px] sm:auto-rows-[400px] w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
+        <div id="works" className="grid grid-cols-1 md:grid-cols-2 gap-1 md:gap-4 w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}

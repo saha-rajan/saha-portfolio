@@ -118,7 +118,8 @@ export function CaseStudyNav({
   const formattedTotal = totalSections.toString().padStart(2, "0");
   const indexDisplay = `${formattedIndex}/${formattedTotal}`;
 
-  const offsetY = globalNavVisible ? 98 : 0;
+  // The site header now stays pinned (compact, 73px tall once scrolled), so this bar sits right under it.
+  const offsetY = 73;
 
   return (
     <motion.div

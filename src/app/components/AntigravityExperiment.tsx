@@ -11,7 +11,7 @@ export function AntigravityExperiment({ onClose }: AntigravityExperimentProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [loadingText, setLoadingText] = useState("Loading MediaPipe Models...");
+  const [loadingText, setLoadingText] = useState("Loading MediaPipe Models…");
   const [error, setError] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const frameRef = useRef<number>();
@@ -30,7 +30,7 @@ export function AntigravityExperiment({ onClose }: AntigravityExperimentProps) {
     
     const loadScripts = async () => {
       try {
-        setLoadingText("Loading Hand Tracking Models (4MB)...");
+        setLoadingText("Loading Hand Tracking Models (4MB)…");
         // Dynamically load MediaPipe scripts
         const loadScript = (src: string) => {
           return new Promise((resolve, reject) => {
@@ -47,7 +47,7 @@ export function AntigravityExperiment({ onClose }: AntigravityExperimentProps) {
         await loadScript("https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js");
         await loadScript("https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js");
 
-        setLoadingText("Starting Camera...");
+        setLoadingText("Starting Camera…");
         await initializeEffect();
       } catch (err) {
         console.error("Failed to load MediaPipe:", err);

@@ -1,18 +1,18 @@
 import { motion } from "motion/react";
-import { Menu, X } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Menu, X, User, FileText, Mail } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Ellipse from "../../imports/Ellipse79";
 import { useCursor } from "../contexts/CursorContext";
+import { trackEvent } from "../utils/analytics";
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollY = useRef(0);
   const location = useLocation();
   const navigate = useNavigate();
   const { setHideCursor } = useCursor();
-  const [contactTextPosition, setContactTextPosition] = useState({ x: 0, y: 0 });
 
   const links = [
     { name: "Works", href: "/#works" },
@@ -29,19 +29,21 @@ export function Header() {
       const currentScrollY = window.scrollY;
       
       // Show header when scrolling up, hide when scrolling down
-      if (currentScrollY < lastScrollY || currentScrollY < 10) {
+      if (isOpen || currentScrollY < lastScrollY.current || currentScrollY < 10) {
         setIsVisible(true);
-      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsVisible(false);
       }
       
-      setLastScrollY(currentScrollY);
+      lastScrollY.current = currentScrollY;
       setIsScrolled(currentScrollY > 20);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+  }, [isOpen]);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.pathname]);
 
   // Helper to handle smooth scroll if on homepage, or navigation if not
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -55,7 +57,7 @@ export function Header() {
       if (location.pathname === '/') {
         const element = document.getElementById(id);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+          element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         }
       } else {
         // Navigate to homepage first, then scroll
@@ -63,7 +65,7 @@ export function Header() {
         setTimeout(() => {
           const element = document.getElementById(id);
           if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
+            element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
           }
         }, 100);
       }
@@ -72,117 +74,71 @@ export function Header() {
     }
   };
 
-  const handleContactHover = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    setHideCursor(true);
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    
-    // Calculate relative position within button bounds (-1 to 1)
-    const relativeX = ((x / rect.width) - 0.5) * 2;
-    const relativeY = ((y / rect.height) - 0.5) * 2;
-    
-    // Apply maximum 8px movement
-    const maxMovement = 8;
-    setContactTextPosition({
-      x: relativeX * maxMovement,
-      y: relativeY * maxMovement,
-    });
-  };
-
-  const handleContactLeave = () => {
-    setHideCursor(false);
-    setContactTextPosition({ x: 0, y: 0 });
-  };
+  const containerClass = `w-full px-4 md:px-6 flex items-center justify-between transition-[padding] duration-200 ${isScrolled ? "py-4" : "py-8"}`;
 
   return (
+    <>
     <motion.header
       initial={{ y: 0 }}
       animate={{ y: isVisible ? 0 : -100 }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 text-white transition-colors duration-300 ${
-        isOpen 
-          ? "" 
-          : isScrolled
-            ? "bg-[#0a0a0c]/80 backdrop-blur-md border-b border-white/5"
-            : "mix-blend-difference"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 text-white pointer-events-none"
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-8 flex items-center justify-between">
-        <Link to="/" className="w-[34px] h-[34px]">
-          <Ellipse />
-        </Link>
+      <div className={containerClass}>
+        {/* the logo lives in its own layer below so only it inverts against the page */}
+        <div className="w-[34px] h-[34px]" aria-hidden="true" />
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
-          {links.map((link) => (
-            <Link
-              key={link.name}
-              to={link.href}
-              onClick={(e) => handleNavClick(e, link.href)}
-              className="text-sm font-medium hover:text-gray-400 transition-colors"
-            >
-              {link.name}
-            </Link>
-          ))}
-        </nav>
 
-        <div className="hidden md:flex items-center gap-6">
-          <Link
-            to="/about"
-            className="text-sm font-medium hover:text-gray-400 transition-colors"
-          >
-            About
-          </Link>
-          <a
-            href="https://drive.google.com/file/d/11kv9tkJK-1R-dJ06FwXgLKR3rHmiDzli/view?usp=drive_link" onClick={() => trackEvent("download_resume", { link_name: "resume_header" })}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-medium hover:text-gray-400 transition-colors"
-          >
-            Resume
-          </a>
-          <Link
-            to="/contact"
-            onClick={() => trackEvent("navigation_click", { destination: "/contact" })}
-            className="relative px-6 py-2 border border-white rounded-full text-sm font-medium hover:bg-white hover:text-black transition-all duration-300 overflow-hidden"
-            onMouseMove={handleContactHover}
-            onMouseLeave={handleContactLeave}
-          >
-            <motion.span
-              className="relative z-10 inline-block"
-              animate={{
-                x: contactTextPosition.x,
-                y: contactTextPosition.y,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 300,
-                damping: 20,
-              }}
-            >
-              Contact
-            </motion.span>
-          </Link>
+        {/* About, Resume and Contact as small icons in translucent circles, each with a label on hover/focus */}
+        <div className="hidden md:flex items-center gap-3">
+          {[
+            { label: "About", icon: User, to: "/about", onClick: undefined },
+            { label: "Resume", icon: FileText, href: "/Thiruvenkata_Saha_Rajan_Resume.pdf", onClick: () => trackEvent("download_resume", { link_name: "resume_header" }) },
+            { label: "Contact", icon: Mail, to: "/contact", onClick: () => trackEvent("navigation_click", { destination: "/contact" }) },
+          ].map(({ label, icon: Icon, to, href, onClick }) => {
+            const className = "pointer-events-auto group/icon relative flex size-10 items-center justify-center rounded-full border border-white/10 bg-[#141414]/60 backdrop-blur-md text-white transition-colors duration-200 hover:bg-[#141414]/85 hover:border-white/20";
+            const inner = (
+              <>
+                <Icon size={17} strokeWidth={1.75} aria-hidden="true" />
+                <span className="pointer-events-none absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-black opacity-0 transition-opacity duration-150 group-hover/icon:opacity-100 group-focus-visible/icon:opacity-100">
+                  {label}
+                </span>
+              </>
+            );
+            const hover = { onMouseEnter: () => setHideCursor(true), onMouseLeave: () => setHideCursor(false) };
+            return href ? (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} onClick={onClick} className={className} {...hover}>
+                {inner}
+              </a>
+            ) : (
+              <Link key={label} to={to!} aria-label={label} onClick={onClick} className={className} {...hover}>
+                {inner}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden"
-          aria-label="Toggle menu"
+          className="md:hidden pointer-events-auto flex size-10 items-center justify-center rounded-full border border-white/10 bg-[#141414]/60 backdrop-blur-md"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
         >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
+          {isOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
         </button>
       </div>
 
       {/* Mobile Nav */}
       {isOpen && (
         <motion.nav
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
-          className="md:hidden bg-black border-t border-white/10"
+          className="md:hidden pointer-events-auto bg-black border-t border-white/10"
         >
           <div className="px-6 py-4 space-y-4">
             {links.map((link) => (
@@ -203,7 +159,7 @@ export function Header() {
               About
             </Link>
             <a
-              href="https://drive.google.com/file/d/11kv9tkJK-1R-dJ06FwXgLKR3rHmiDzli/view?usp=drive_link" onClick={() => trackEvent("download_resume", { link_name: "resume_header" })}
+              href="/Thiruvenkata_Saha_Rajan_Resume.pdf" onClick={() => { setIsOpen(false); trackEvent("download_resume", { link_name: "resume_header_mobile" }); }}
               target="_blank"
               rel="noopener noreferrer"
               className="block text-sm font-medium hover:text-gray-400 transition-colors"
@@ -221,5 +177,15 @@ export function Header() {
         </motion.nav>
       )}
     </motion.header>
+
+    {/* Logo layer: white on dark, flips dark over light content (difference blend) */}
+    <div className="fixed top-0 left-0 right-0 z-[51] pointer-events-none mix-blend-difference text-white">
+      <div className={containerClass}>
+        <Link to="/" className="pointer-events-auto w-[34px] h-[34px]" aria-label="Saha Rajan home">
+          <Ellipse />
+        </Link>
+      </div>
+    </div>
+    </>
   );
 }

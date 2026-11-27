@@ -16,6 +16,7 @@ import { StudioDetail } from "./pages/StudioDetail";
 import { AIsleCaseStudy } from "./pages/AIsleCaseStudy";
 import Grid from "../imports/Grid";
 import { isAnalyticsEnabled } from "./utils/analytics";
+import { MotionConfig } from "motion/react";
 
 // Google Analytics
 declare global {
@@ -86,9 +87,15 @@ function Layout() {
         </div>
       )}
 
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:text-black"
+      >
+        Skip to content
+      </a>
       <div className="relative z-10">
         {!isStudioPage && <Header />}
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <Outlet />
         </main>
         {!isStudioPage && <Footer />}
@@ -231,7 +238,9 @@ function App() {
 
   return (
     <CursorProvider>
-      <RouterProvider router={router} />
+      <MotionConfig reducedMotion="user">
+        <RouterProvider router={router} />
+      </MotionConfig>
     </CursorProvider>
   );
 }

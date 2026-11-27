@@ -35,7 +35,7 @@ export function NotFound() {
           </Link>
           <button 
             onClick={startSession}
-            className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 hover:border-white/30 transition-all"
+            className="flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 hover:border-white/30 transition"
           >
             Ask Chakku
           </button>

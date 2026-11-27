@@ -12,11 +12,11 @@ export function Contact() {
     const subject = "Message from Portfolio";
     const body = encodeURIComponent(message);
     
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${body}`;
   };
 
   return (
-    <div className="pt-[128px] pb-[0px] px-6 md:px-12 max-w-[1440px] mx-auto min-h-screen relative pr-[48px] pl-[48px]">
+    <div className="pt-[128px] pb-[0px] px-6 md:px-12 max-w-[1440px] mx-auto min-h-screen relative">
       <div className="max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -50,7 +50,8 @@ export function Contact() {
         >
           <div className="space-y-2">
             <Textarea 
-              placeholder="Message" 
+              placeholder="Message"
+              aria-label="Your message" 
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               className="min-h-[150px] bg-[#121217] border-none text-[#929292] text-lg rounded-lg resize-none focus-visible:ring-1 focus-visible:ring-white/20 p-4"
@@ -59,7 +60,7 @@ export function Contact() {
           
           <Button 
             onClick={handleSendEmail}
-            className="w-full h-14 bg-transparent border border-white text-white hover:bg-white hover:text-black rounded-lg text-lg font-medium transition-all duration-300"
+            className="w-full h-14 bg-transparent border border-white text-white hover:bg-white hover:text-black rounded-lg text-lg font-medium transition duration-300"
           >
             Send Email
           </Button>

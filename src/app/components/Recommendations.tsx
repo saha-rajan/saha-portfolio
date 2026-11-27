@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import Grid from "../../imports/Grid";
 import { Linkedin } from "lucide-react";
 import cameronImage from "../../assets/cameron_burridge.png";
 import tamaraImage from "../../assets/tamara_gligoric.png";
@@ -36,48 +37,7 @@ export function Recommendations() {
       
       {/* 6-Column Grid Background - Center Aligned - Double Lines */}
       <div className="absolute inset-0 flex justify-center items-center pointer-events-none">
-        <div className="w-full max-w-[1200px] h-full flex justify-between px-8 md:px-16 lg:px-24">
-          {/* Desktop: 7 columns - double lines for middle, single for first/last */}
-          <div className="hidden lg:flex w-full h-full justify-between">
-            {[...Array(7)].map((_, i) => (
-              <div key={i} className="flex gap-[16px]">
-                {i === 0 || i === 6 ? (
-                  <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                ) : (
-                  <>
-                    <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                    <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
-          
-          {/* Tablet: 4 columns - double lines for middle, single for first/last */}
-          <div className="hidden md:flex lg:hidden w-full h-full justify-between">
-            {[...Array(4)].map((_, i) => (
-              <div key={i} className="flex gap-[16px]">
-                {i === 0 || i === 3 ? (
-                  <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                ) : (
-                  <>
-                    <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                    <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
-          
-          {/* Mobile: 2 columns - all single lines */}
-          <div className="flex md:hidden w-full h-full justify-between">
-            {[...Array(2)].map((_, i) => (
-              <div key={i}>
-                <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-              </div>
-            ))}
-          </div>
-        </div>
+        <Grid />
       </div>
 
       {/* Content Container */}
@@ -86,10 +46,10 @@ export function Recommendations() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-10 md:mb-12"
         >
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4">RECOMMENDATIONS</h2>
-          <p className="text-[#A7A7A7] max-w-xl font-mono">Professional testimonials from colleagues and mentors.</p>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-4">RECOMMENDATIONS</h2>
+          <p className="text-[#A7A7A7] text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">Professional testimonials from colleagues and mentors.</p>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-4">
@@ -100,16 +60,16 @@ export function Recommendations() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="bg-[#0A0A0A] p-10 border border-white/5 relative group transition-all duration-500 rounded-lg max-w-5xl mx-auto w-full"
+              className="bg-[#0A0A0A] p-6 md:p-10 border border-white/5 relative group transition-colors duration-500 rounded-lg max-w-5xl mx-auto w-full"
             >
               {/* Card Header */}
               <div className="flex items-start sm:items-center justify-between gap-4 mb-6 sm:mb-8 w-full">
                 <div className="flex items-start sm:items-center gap-4 sm:gap-6">
                   <div className="w-14 h-14 sm:w-20 sm:h-20 shrink-0 rounded-lg bg-[#111] overflow-hidden border border-white/10">
-                    <img src={item.image} alt={item.name} className="w-full h-full object-cover transition-all duration-500" />
+                    <img src={item.image} alt={item.name} className="w-full h-full object-cover transition duration-500" />
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="text-white text-base sm:text-2xl font-bold tracking-tight mb-0.5 sm:mb-1" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+                    <h4 className="text-white text-base sm:text-xl font-bold tracking-tight mb-0.5 sm:mb-1" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
                       {item.name}
                     </h4>
                     <p className="text-[#D1D1D1] text-xs sm:text-sm font-medium mb-0.5" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{item.title}</p>
@@ -138,7 +98,7 @@ export function Recommendations() {
                 {item.content.map((paragraph, pIndex) => (
                   <p 
                     key={pIndex} 
-                    className="text-[#A7A7A7] text-sm sm:text-base md:text-xl leading-relaxed font-light"
+                    className="text-[#A7A7A7] text-sm sm:text-base md:text-lg leading-relaxed font-light"
                     style={{ fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '-0.01em' }}
                   >
                     {paragraph}

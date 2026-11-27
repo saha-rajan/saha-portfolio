@@ -1,48 +1,16 @@
+// Background column grid. Built as a CSS grid with the same container, columns and 16px gutters
+// that the page content uses, so content edges land exactly on the lines:
+// desktop 6 columns, tablet 3, mobile 1 (outer edges only). Every gutter shows as a pair of hairlines.
 export default function Grid() {
+  const line = "border-[#1D1D1D]";
   return (
-    <div className="w-full max-w-[1200px] h-full flex justify-between px-8 md:px-16 lg:px-24" data-name="Grid">
-      {/* Desktop: 7 columns - double lines for middle, single for first/last */}
-      <div className="hidden lg:flex w-full h-full justify-between">
-        {[...Array(7)].map((_, i) => (
-          <div key={i} className="flex gap-[16px]">
-            {i === 0 || i === 6 ? (
-              // First and last: single line
-              <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-            ) : (
-              // Middle: double lines
-              <>
-                <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-              </>
-            )}
-          </div>
-        ))}
-      </div>
-      
-      {/* Tablet: 4 columns - double lines for middle, single for first/last */}
-      <div className="hidden md:flex lg:hidden w-full h-full justify-between">
-        {[...Array(4)].map((_, i) => (
-          <div key={i} className="flex gap-[16px]">
-            {i === 0 || i === 3 ? (
-              // First and last: single line
-              <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-            ) : (
-              // Middle: double lines
-              <>
-                <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-                <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-              </>
-            )}
-          </div>
-        ))}
-      </div>
-      
-      {/* Mobile: 2 columns - all single lines */}
-      <div className="flex md:hidden w-full h-full justify-between">
-        {[...Array(2)].map((_, i) => (
-          <div key={i}>
-            <div className="h-full bg-[#1D1D1D]" style={{ width: '0.4px' }} />
-          </div>
+    <div className="w-full max-w-[1200px] h-full px-8 md:px-16 lg:px-24" data-name="Grid" aria-hidden="true">
+      <div className="grid h-full grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-x-4">
+        {[...Array(6)].map((_, i) => (
+          <div
+            key={i}
+            className={`h-full border-l-[0.5px] border-r-[0.5px] ${line} ${i >= 1 ? "hidden" : ""} ${i >= 1 && i < 3 ? "md:block" : ""} ${i >= 1 ? "lg:block" : ""}`}
+          />
         ))}
       </div>
     </div>
