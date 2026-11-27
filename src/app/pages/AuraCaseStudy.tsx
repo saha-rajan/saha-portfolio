@@ -263,10 +263,9 @@ function Experience02Showcase() {
         <div className="lg:col-span-6 order-2 lg:order-2 lg:-mt-9">
           <FadeInView delay={0.08} y={16}>
             <span
-              className="block mb-6 text-[10px] tracking-widest uppercase text-white/40"
-              style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+              className="case-tag block mb-6 text-white/40"
             >
-              02 / UNDERSTAND THE MOMENT
+              Understand the moment
             </span>
             <h3 className="text-3xl md:text-4xl font-light text-white leading-tight mb-12">
               Understand the moment, not the person.
@@ -275,19 +274,19 @@ function Experience02Showcase() {
             {/* Annotated Product Anatomy List */}
             <div className="flex flex-col gap-10">
               <div>
-                <p className="text-[11px] tracking-widest uppercase text-white font-mono mb-2">01 / CONFIDENCE</p>
+                <p className="case-tag text-white mb-2">Confidence</p>
                 <p className="text-[15px] leading-relaxed text-white/60">Communicating uncertainty rather than presenting inference as fact.</p>
               </div>
               <div>
-                <p className="text-[11px] tracking-widest uppercase text-white font-mono mb-2">02 / SIGNAL SOURCES</p>
+                <p className="case-tag text-white mb-2">Signal sources</p>
                 <p className="text-[15px] leading-relaxed text-white/60">Making the signals behind the state visible.</p>
               </div>
               <div>
-                <p className="text-[11px] tracking-widest uppercase text-white font-mono mb-2">03 / RECEPTIVITY</p>
+                <p className="case-tag text-white mb-2">Receptivity</p>
                 <p className="text-[15px] leading-relaxed text-white/60">Translating shared context into approachability.</p>
               </div>
               <div>
-                <p className="text-[11px] tracking-widest uppercase text-white font-mono mb-2">04 / USER-PROVIDED CONTEXT</p>
+                <p className="case-tag text-white mb-2">User-provided context</p>
                 <p className="text-[15px] leading-relaxed text-white/60">Keeping the person's own communication visible alongside inferred signals.</p>
               </div>
             </div>
@@ -420,8 +419,7 @@ function ImagePlaceholder({
           <div className="w-2 h-2 rounded-full bg-white/40" />
         </div>
         <p
-          className="text-[10px] tracking-widest uppercase leading-relaxed text-white/50"
-          style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+          className="case-tag leading-relaxed text-white/50"
         >
           {label}
         </p>
@@ -459,60 +457,60 @@ function FadeInView({
 // ─── Main Component ────────────────────────────────────────────────────────────
 const SCENARIOS = [
   {
-    title: "SCENARIO 01 / THE INTERRUPTED MOMENT",
+    title: "Scenario 1: The interrupted moment",
     panels: [
       {
-        label: "01 / APPROACH",
+        label: "Approach",
         src: auraScenario1Panel1,
         alt: "Priya approaches Jey to discuss the deadline",
       },
       {
-        label: "02 / INVISIBLE CONTEXT",
+        label: "Invisible context",
         src: auraScenario1Panel2,
         alt: "Jey is swamped with back-to-back meetings and hasn't eaten",
       },
       {
-        label: "03 / CONSEQUENCE",
+        label: "Consequence",
         src: auraScenario1Panel3,
         alt: "The interaction lands poorly and Priya walks away questioning the reaction",
       },
     ],
   },
   {
-    title: "SCENARIO 02 / THE MISSED CONNECTION",
+    title: "Scenario 2: The missed connection",
     panels: [
       {
-        label: "01 / HESITATION",
+        label: "Hesitation",
         src: auraScenario2Panel1,
         alt: "Hesitation before interrupting",
       },
       {
-        label: "02 / WITHDRAWAL",
+        label: "Withdrawal",
         src: auraScenario2Panel2,
         alt: "Deciding not to reach out",
       },
       {
-        label: "03 / EXCLUSION",
+        label: "Exclusion",
         src: auraScenario2Panel3,
         alt: "A missed opportunity for connection",
       },
     ],
   },
   {
-    title: "SCENARIO 03 / THE INVISIBLE BUILDUP",
+    title: "Scenario 3: The invisible buildup",
     panels: [
       {
-        label: "01 / ACCUMULATION",
+        label: "Accumulation",
         src: auraScenario3Panel1,
         alt: "Accumulating stress and workload",
       },
       {
-        label: "02 / BREAKING POINT",
+        label: "Breaking point",
         src: auraScenario3Panel2,
         alt: "Reaching a breaking point",
       },
       {
-        label: "03 / LATE RECOGNITION",
+        label: "Late recognition",
         src: auraScenario3Panel3,
         alt: "Late recognition by the team",
       },
@@ -771,7 +769,7 @@ export function AuraCaseStudy() {
   };
 
   return (
-    <div className="min-h-screen font-sans bg-black text-white selection:bg-white selection:text-black">
+    <div className="case-polish min-h-screen font-sans bg-black text-white selection:bg-white selection:text-black">
       {/* ── SCROLL TO TOP — matches ChemoBuddy placement ─────────────── */}
       <motion.button
         onClick={scrollToTop}
@@ -782,14 +780,14 @@ export function AuraCaseStudy() {
           setScrollTopArrowPosition({ x: 0, y: 0 });
         }}
         onMouseMove={handleScrollTopMouseMove}
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{
           opacity: showScrollTop ? 1 : 0,
           y: showScrollTop ? 0 : 20,
           pointerEvents: showScrollTop ? ("auto" as const) : ("none" as const),
         }}
         transition={{ duration: 0.3 }}
-        className="fixed bottom-28 right-6 md:right-12 lg:right-24 z-[10000] w-12 h-12 backdrop-blur-sm rounded-md flex items-center justify-center transition-all duration-300"
+        className="fixed bottom-28 right-6 md:right-12 lg:right-24 z-[10000] w-12 h-12 backdrop-blur-sm rounded-md flex items-center justify-center transition-colors duration-300"
         style={{
           background: `rgba(20, 20, 25, 0.8)`,
           color: "#FFFFFF",
@@ -874,9 +872,8 @@ export function AuraCaseStudy() {
               {["Figma Hackathon", "48 Hours", "Speculative Product Design"].map((tag) => (
                 <span
                   key={tag}
-                  className="inline-block rounded-full px-4 py-1.5 text-xs tracking-widest uppercase border border-white/15 text-[#A7A7A7]"
+                  className="case-tag inline-block rounded-full px-4 py-1.5 border border-white/15 text-[#A7A7A7]"
                   style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
                   }}
                 >
                   {tag}
@@ -890,7 +887,7 @@ export function AuraCaseStudy() {
             <Link
               to="/works/chemobuddy"
               data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition-all duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
+              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
               onMouseLeave={() => {
                 setHideCursor(false);
@@ -910,7 +907,7 @@ export function AuraCaseStudy() {
             <Link
               to="/works/aisle"
               data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition-all duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
+              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
               onMouseLeave={() => {
                 setHideCursor(false);
@@ -1119,9 +1116,8 @@ export function AuraCaseStudy() {
         <div className="max-w-[1190px] mx-auto">
           <FadeInView>
             <span
-              className="block mb-6 text-xs tracking-widest uppercase"
+              className="case-tag block mb-6"
               style={{
-                fontFamily: "'IBM Plex Mono', monospace",
                 color: AURA.accent,
               }}
             >
@@ -1168,9 +1164,8 @@ export function AuraCaseStudy() {
                   <FadeInView key={item.label} delay={i * 0.06}>
                     <div>
                       <h4
-                        className="text-xs mb-1 tracking-widest uppercase"
+                        className="case-tag mb-1"
                         style={{
-                          fontFamily: "'IBM Plex Mono', monospace",
                           color: AURA.meta,
                         }}
                       >
@@ -1200,9 +1195,8 @@ export function AuraCaseStudy() {
           {/* Eyebrow */}
           <FadeInView>
             <span
-              className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase"
+              className="case-tag block mb-6 md:mb-8"
               style={{
-                fontFamily: "'IBM Plex Mono', monospace",
                 color: AURA.accent,
               }}
             >
@@ -1253,8 +1247,7 @@ export function AuraCaseStudy() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: scenarioDirection * -16 }}
                       transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="text-[10px] md:text-[11px] tracking-widest uppercase text-white/50 col-start-1 row-start-1"
-                      style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                      className="case-tag text-white/50 col-start-1 row-start-1"
                     >
                       {currentScenario.title}
                     </motion.span>
@@ -1263,8 +1256,7 @@ export function AuraCaseStudy() {
 
                 <div className="flex items-center gap-3 md:gap-4 shrink-0 z-10 pl-2">
                   <span
-                    className="text-[10px] tracking-widest uppercase text-white/50"
-                    style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                    className="case-tag text-white/50"
                   >
                     0{scenarioIndex + 1} / 0{SCENARIOS.length}
                   </span>
@@ -1288,7 +1280,7 @@ export function AuraCaseStudy() {
                       onMouseMove={handlePrevArrowMouseMove}
                       disabled={scenarioIndex === 0}
                       aria-label="Previous scenario"
-                      className={`w-7 h-7 md:w-8 md:h-8 rounded-full border flex items-center justify-center transition-all duration-300 ease-out overflow-hidden ${
+                      className={`w-7 h-7 md:w-8 md:h-8 rounded-full border flex items-center justify-center transition duration-300 ease-out overflow-hidden ${
                         scenarioIndex === 0 
                           ? "border-white/10 opacity-30 cursor-not-allowed" 
                           : "border-white/10 opacity-60 hover:border-transparent hover:opacity-100 hover:scale-[1.05] active:scale-[0.97] cursor-pointer hover:bg-[#282834]"
@@ -1321,7 +1313,7 @@ export function AuraCaseStudy() {
                       onMouseMove={handleNextArrowMouseMove}
                       disabled={scenarioIndex === SCENARIOS.length - 1}
                       aria-label="Next scenario"
-                      className={`w-7 h-7 md:w-8 md:h-8 rounded-full border flex items-center justify-center transition-all duration-300 ease-out overflow-hidden ${
+                      className={`w-7 h-7 md:w-8 md:h-8 rounded-full border flex items-center justify-center transition duration-300 ease-out overflow-hidden ${
                         scenarioIndex === SCENARIOS.length - 1 
                           ? "border-white/10 opacity-30 cursor-not-allowed" 
                           : "border-white/10 opacity-60 hover:border-transparent hover:opacity-100 hover:scale-[1.05] active:scale-[0.97] cursor-pointer hover:bg-[#282834]"
@@ -1355,8 +1347,7 @@ export function AuraCaseStudy() {
                         {/* Bay Metadata Label */}
                         <div className="px-1">
                           <span
-                            className="text-[11px] tracking-widest uppercase text-white/60"
-                            style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                            className="case-tag text-white/60"
                           >
                             {item.label}
                           </span>
@@ -1382,10 +1373,9 @@ export function AuraCaseStudy() {
           <div className="pt-6 pb-8">
             <FadeInView y={16}>
               <span
-                className="block mb-4 text-[11px] tracking-widest uppercase text-[#FF6B50]"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                className="case-tag block mb-4 text-[#FF6B50]"
               >
-                WHAT WE'VE LOST
+                What we've lost
               </span>
             </FadeInView>
 
@@ -1411,8 +1401,7 @@ export function AuraCaseStudy() {
                     className="flex items-baseline gap-4 py-5 border-b border-white/10"
                   >
                     <span
-                      className="text-[10px] tracking-widest uppercase shrink-0 w-24 md:w-28 text-white/40"
-                      style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                      className="case-tag shrink-0 w-24 md:w-28 text-white/40"
                     >
                       {item.cue}
                     </span>
@@ -1472,13 +1461,12 @@ export function AuraCaseStudy() {
             <FadeInView>
               <div className="text-left">
                 <span
-                  className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase"
+                  className="case-tag block mb-6 md:mb-8"
                   style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
                     color: "#FF6B50",
                   }}
                 >
-                  INTRODUCING AURA
+                  Introducing aura
                 </span>
                 <h2
                   className="font-sans font-medium leading-none tracking-tight mb-8"
@@ -1518,9 +1506,8 @@ export function AuraCaseStudy() {
                 ].map((step, i) => (
                   <div key={step} className="flex items-center gap-3 md:gap-4">
                     <span
-                      className="text-[10px] tracking-widest uppercase"
+                      className="case-tag"
                       style={{
-                        fontFamily: "'IBM Plex Mono', monospace",
                         color: "rgba(255,255,255,0.4)",
                       }}
                     >
@@ -1542,10 +1529,9 @@ export function AuraCaseStudy() {
             <div className="lg:col-span-6 order-2 lg:order-1">
               <FadeInView y={16}>
                 <span
-                  className="block mb-6 text-[10px] tracking-widest uppercase text-white/40"
-                  style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                  className="case-tag block mb-6 text-white/40"
                 >
-                  01 / SENSE THE ROOM
+                  Sense the room
                 </span>
                 <h3 className="text-3xl md:text-4xl font-light text-white leading-tight mb-6">
                   Read the room before you approach.
@@ -1592,10 +1578,9 @@ export function AuraCaseStudy() {
             <div className="lg:col-span-5 order-2 lg:order-1">
               <FadeInView y={16}>
                 <span
-                  className="block mb-6 text-[10px] tracking-widest uppercase text-white/40"
-                  style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                  className="case-tag block mb-6 text-white/40"
                 >
-                  03 / DECIDE HOW TO APPROACH
+                  Decide how to approach
                 </span>
                 <h3 className="text-3xl md:text-[2.5rem] font-light text-white leading-tight mb-6">
                   Context becomes a gentler next move.
@@ -1648,10 +1633,9 @@ export function AuraCaseStudy() {
             <div className="lg:col-span-5 order-2 lg:order-2">
               <FadeInView delay={0.12} y={16}>
                 <span
-                  className="block mb-6 text-[10px] tracking-widest uppercase text-white/40"
-                  style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                  className="case-tag block mb-6 text-white/40"
                 >
-                  ETHICS & CONSENT
+                  Ethics & consent
                 </span>
                 <h3 className="text-3xl md:text-4xl font-light text-white leading-tight mb-6">
                   Presence only works when people stay in control.
@@ -1685,13 +1669,12 @@ export function AuraCaseStudy() {
           <div className="mb-16 md:mb-24 max-w-3xl mx-auto text-center">
             <FadeInView y={16}>
               <span
-                className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase"
+                className="case-tag block mb-6 md:mb-8"
                 style={{
-                  fontFamily: "'IBM Plex Mono', monospace",
                   color: "#FF6B50",
                 }}
               >
-                BEYOND THE MOMENT
+                Beyond the moment
               </span>
               <h2
                 className="font-sans font-medium leading-tight tracking-tight mb-8"
@@ -1714,8 +1697,7 @@ export function AuraCaseStudy() {
             <FadeInView y={16}>
               <div className="mb-10">
                 <span
-                  className="block mb-4 text-[10px] tracking-widest uppercase text-white/40"
-                  style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                  className="case-tag block mb-4 text-white/40"
                 >
                   01 / SETUP
                 </span>
@@ -1729,19 +1711,19 @@ export function AuraCaseStudy() {
               <FadeInView delay={0.1} y={24}>
                 <div className="flex flex-col items-center">
                   <img src={auraOnboardingStates} alt="Aura Onboarding States" className="w-full max-w-[320px] lg:max-w-[340px] h-auto drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center" />
-                  <span className="text-[10px] tracking-widest uppercase text-white/40 font-mono -mt-5 md:-mt-6">UNDERSTAND</span>
+                  <span className="case-tag text-white/40 -mt-5 md:-mt-6">Understand</span>
                 </div>
               </FadeInView>
               <FadeInView delay={0.2} y={24}>
                 <div className="flex flex-col items-center">
                   <img src={auraOnboardingAudience} alt="Aura Onboarding Audience" className="w-full max-w-[320px] lg:max-w-[340px] h-auto drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center" />
-                  <span className="text-[10px] tracking-widest uppercase text-white/40 font-mono -mt-5 md:-mt-6">CHOOSE</span>
+                  <span className="case-tag text-white/40 -mt-5 md:-mt-6">Choose</span>
                 </div>
               </FadeInView>
               <FadeInView delay={0.3} y={24}>
                 <div className="flex flex-col items-center">
                   <img src={auraOnboardingSignals} alt="Aura Onboarding Signals" className="w-full max-w-[320px] lg:max-w-[340px] h-auto drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center" />
-                  <span className="text-[10px] tracking-widest uppercase text-white/40 font-mono -mt-5 md:-mt-6">ENABLE</span>
+                  <span className="case-tag text-white/40 -mt-5 md:-mt-6">Enable</span>
                 </div>
               </FadeInView>
             </div>
@@ -1752,10 +1734,9 @@ export function AuraCaseStudy() {
             <div className="lg:col-span-4 lg:col-start-2 order-1 lg:order-1">
               <FadeInView y={16}>
                 <span
-                  className="block mb-6 text-[10px] tracking-widest uppercase text-white/40"
-                  style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                  className="case-tag block mb-6 text-white/40"
                 >
-                  02 / SELF-AWARENESS
+                  Self-awareness
                 </span>
                 <h3 className="text-3xl md:text-[2.5rem] font-light text-white leading-tight mb-6">
                   A mirror for your own workday.
@@ -1786,10 +1767,9 @@ export function AuraCaseStudy() {
             <div className="lg:col-span-4 lg:col-start-2 order-1 lg:order-1">
               <FadeInView y={16}>
                 <span
-                  className="block mb-6 text-[10px] tracking-widest uppercase text-white/40"
-                  style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                  className="case-tag block mb-6 text-white/40"
                 >
-                  03 / CONTROL
+                  Control
                 </span>
                 <h3 className="text-3xl md:text-4xl font-light text-white leading-tight mb-6">
                   Visibility stays in your hands.
@@ -1842,13 +1822,12 @@ export function AuraCaseStudy() {
           <div className="max-w-3xl mb-16 md:mb-24">
             <FadeInView y={16}>
               <span
-                className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase"
+                className="case-tag block mb-6 md:mb-8"
                 style={{
-                  fontFamily: "'IBM Plex Mono', monospace",
                   color: "#FF6B50",
                 }}
               >
-                CLOSING THOUGHT
+                Closing thought
               </span>
               <h2
                 className="font-sans font-medium leading-none tracking-tight mb-8 text-white"
@@ -1874,10 +1853,9 @@ export function AuraCaseStudy() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 py-12 md:py-16 border-t border-b border-white/10">
             <FadeInView delay={0.1} y={16}>
               <span
-                className="block mb-4 text-[10px] tracking-widest uppercase text-white/40"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                className="case-tag block mb-4 text-white/40"
               >
-                01 / CONTEXT
+                Context
               </span>
               <h3 className="text-lg md:text-xl font-normal text-white leading-snug mb-3">
                 Make invisible cues more legible.
@@ -1889,10 +1867,9 @@ export function AuraCaseStudy() {
 
             <FadeInView delay={0.2} y={16} className="md:border-l md:border-white/10 md:pl-8">
               <span
-                className="block mb-4 text-[10px] tracking-widest uppercase text-white/40"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                className="case-tag block mb-4 text-white/40"
               >
-                02 / UNCERTAINTY
+                Uncertainty
               </span>
               <h3 className="text-lg md:text-xl font-normal text-white leading-snug mb-3">
                 Show signals without pretending they are facts.
@@ -1904,10 +1881,9 @@ export function AuraCaseStudy() {
 
             <FadeInView delay={0.3} y={16} className="md:border-l md:border-white/10 md:pl-8">
               <span
-                className="block mb-4 text-[10px] tracking-widest uppercase text-white/40"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                className="case-tag block mb-4 text-white/40"
               >
-                03 / AGENCY
+                Agency
               </span>
               <h3 className="text-lg md:text-xl font-normal text-white leading-snug mb-3">
                 Keep the person represented in control.
@@ -1937,7 +1913,7 @@ export function AuraCaseStudy() {
                   Keep the person in control.
                 </h3>
                 <span
-                  className="inline-block text-[10px] md:text-[11px] tracking-widest uppercase text-white/35 font-mono text-center"
+                  className="case-tag inline-block text-white/35 text-center"
                 >
                   AURA / 48-HOUR SPECULATIVE PRODUCT DESIGN EXPLORATION
                 </span>
@@ -1961,7 +1937,7 @@ export function AuraCaseStudy() {
             <Link
               to="/works/chemobuddy"
               data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition-all duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
+              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
               onMouseLeave={() => {
                 setHideCursor(false);
@@ -1981,7 +1957,7 @@ export function AuraCaseStudy() {
             <Link
               to="/works/aisle"
               data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition-all duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
+              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
               onMouseLeave={() => {
                 setHideCursor(false);

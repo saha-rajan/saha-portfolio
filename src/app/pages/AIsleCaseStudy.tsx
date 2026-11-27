@@ -119,7 +119,7 @@ function ProblemVideoPlayer({ src }: { src: string }) {
           {isEnded && (
             <button
               onClick={handlePlay}
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-white/70 hover:text-white text-xs font-mono transition-all duration-300"
+              className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 hover:border-white/30 text-white/70 hover:text-white text-xs font-mono transition duration-300"
             >
               <Play size={12} className="fill-current text-white/90" />
               <span>Replay Video</span>
@@ -254,7 +254,7 @@ export function AIsleCaseStudy() {
   };
 
   return (
-    <div className="min-h-screen font-sans bg-black text-white selection:bg-white selection:text-black">
+    <div className="case-polish min-h-screen font-sans bg-black text-white selection:bg-white selection:text-black">
       <CaseStudyNav 
         metaText="AISLE"
         sections={AISLE_NAV_SECTIONS} 
@@ -275,14 +275,14 @@ export function AIsleCaseStudy() {
           setScrollTopArrowPosition({ x: 0, y: 0 });
         }}
         onMouseMove={handleScrollTopMouseMove}
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{
           opacity: showScrollTop ? 1 : 0,
           y: showScrollTop ? 0 : 20,
           pointerEvents: showScrollTop ? ("auto" as const) : ("none" as const),
         }}
         transition={{ duration: 0.3 }}
-        className="fixed bottom-28 right-6 md:right-12 lg:right-24 z-[10000] w-12 h-12 backdrop-blur-sm rounded-md flex items-center justify-center transition-all duration-300"
+        className="fixed bottom-28 right-6 md:right-12 lg:right-24 z-[10000] w-12 h-12 backdrop-blur-sm rounded-md flex items-center justify-center transition-colors duration-300"
         style={{ background: `rgba(20, 20, 25, 0.8)` }}
         aria-label="Scroll to top"
       >
@@ -322,8 +322,7 @@ export function AIsleCaseStudy() {
           >
             <motion.div variants={heroChild} className="mb-6">
               <span
-                className="text-[11px] tracking-widest text-white/50 uppercase"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                className="case-tag text-white/50"
               >
                 AIsle — AI knowledge management
               </span>
@@ -349,11 +348,11 @@ export function AIsleCaseStudy() {
 
             <motion.div variants={heroChild} className="flex flex-wrap gap-3 mt-10">
               {[
-                "PRODUCT DESIGN",
-                "2-PERSON TEAM",
-                "1 SEMESTER"
+                "Product design",
+                "2-person team",
+                "1 Semester"
               ].map((chip) => (
-                <div key={chip} className="px-4 py-1.5 rounded-full border border-white/15 text-[10px] tracking-widest text-white/50 uppercase" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+                <div key={chip} className="case-tag px-4 py-1.5 rounded-full border border-white/15 text-white/50" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
                   {chip}
                 </div>
               ))}
@@ -364,7 +363,7 @@ export function AIsleCaseStudy() {
             <Link
               to="/works/aura"
               data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition-all duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
+              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
               onMouseLeave={() => {
                 setHideCursor(false);
@@ -384,7 +383,7 @@ export function AIsleCaseStudy() {
             <Link
               to="/works/chemobuddy"
               data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition-all duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
+              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
               onMouseLeave={() => {
                 setHideCursor(false);
@@ -413,8 +412,7 @@ export function AIsleCaseStudy() {
         <div className="max-w-[1190px] mx-auto border-y border-white/10 py-12 md:py-16">
           <FadeInView>
             <span
-              className="block mb-8 text-[11px] tracking-widest uppercase text-[#7FAF9B]"
-              style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+              className="case-tag block mb-8 text-[#7FAF9B]"
             >
               Project at a Glance
             </span>
@@ -422,16 +420,15 @@ export function AIsleCaseStudy() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
             {[
-              { label: "ROLE", value: "Product Designer\nConcept & Product Strategy" },
-              { label: "TEAM", value: "Saha + Deepika\n2-person team" },
-              { label: "TIMELINE", value: "1 semester" },
-              { label: "PROJECT", value: "Academic project\nWeb-based prototype" }
+              { label: "Role", value: "Product Designer\nConcept & Product Strategy" },
+              { label: "Team", value: "Saha + Deepika\n2-person team" },
+              { label: "Timeline", value: "1 semester" },
+              { label: "Project", value: "Academic project\nWeb-based prototype" }
             ].map((item, i) => (
               <FadeInView key={item.label} delay={i * 0.05} className="col-span-1">
                 <div className="flex flex-col">
                   <h4
-                    className="text-[11px] mb-3 tracking-widest uppercase text-white/40"
-                    style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                    className="case-tag mb-3 text-white/40"
                   >
                     {item.label}
                   </h4>
@@ -453,10 +450,9 @@ export function AIsleCaseStudy() {
           <FadeInView>
             <div className="max-w-3xl mb-24">
               <span
-                className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase text-white/40"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                className="case-tag block mb-6 md:mb-8 text-white/40"
               >
-                THE PROBLEM
+                The problem
               </span>
               <h2
                 className="font-sans font-medium leading-none tracking-tight mb-8 text-white"
@@ -509,10 +505,9 @@ export function AIsleCaseStudy() {
           {/* 1. Research intro */}
           <FadeInView>
             <span
-              className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase text-white/40"
-              style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+              className="case-tag block mb-6 md:mb-8 text-white/40"
             >
-              RESEARCH
+              Research
             </span>
             <h2
               className="font-sans font-medium leading-none tracking-tight mb-4 text-white max-w-4xl"
@@ -520,7 +515,7 @@ export function AIsleCaseStudy() {
             >
               The problem wasn’t using multiple AI tools. It was maintaining continuity between them.
             </h2>
-            <p className="text-[12px] text-white/40 font-mono tracking-wide mb-16 md:mb-24 uppercase">
+            <p className="case-tag text-white/40 mb-16 md:mb-24">
               Research led by Deepika · Product synthesis and direction by Saha · Collaborative evaluation
             </p>
           </FadeInView>
@@ -528,7 +523,7 @@ export function AIsleCaseStudy() {
           {/* 2. Research approach */}
           <FadeInView y={20}>
             <div className="mb-16 md:mb-24">
-              <span className="block mb-6 text-[10px] tracking-widest uppercase text-[#7FAF9B] font-mono">
+              <span className="case-tag block mb-6 text-[#7FAF9B]">
                 How we investigated the workflow.
               </span>
               <div className="flex flex-wrap md:flex-nowrap items-center gap-3 md:gap-4 border-y border-white/10 py-6 md:py-8 overflow-x-auto">
@@ -548,27 +543,27 @@ export function AIsleCaseStudy() {
           {/* 3. Who we designed for */}
           <FadeInView y={20}>
             <div className="mb-16 md:mb-24">
-              <span className="block mb-6 text-[10px] tracking-widest uppercase text-[#7FAF9B] font-mono">
-                WORKFLOW PERSONAS
+              <span className="case-tag block mb-6 text-[#7FAF9B]">
+                Workflow personas
               </span>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 border-t border-white/10 py-8">
                 <div>
                   <h4 className="text-[15px] text-white font-medium mb-1">Marcus</h4>
-                  <span className="block text-[11px] font-mono text-[#7FAF9B] uppercase mb-4">UX Researcher</span>
+                  <span className="case-tag block text-[#7FAF9B] mb-4">UX Researcher</span>
                   <p className="text-[13px] text-white/60 leading-relaxed border-l border-white/10 pl-3">
                     Needs to trace insights generated by AI back to their source files and prompts.
                   </p>
                 </div>
                 <div>
                   <h4 className="text-[15px] text-white font-medium mb-1">Alex</h4>
-                  <span className="block text-[11px] font-mono text-[#7FAF9B] uppercase mb-4">Startup Founder</span>
+                  <span className="case-tag block text-[#7FAF9B] mb-4">Startup Founder</span>
                   <p className="text-[13px] text-white/60 leading-relaxed border-l border-white/10 pl-3">
                     Uses multiple AI agents for product decisions and requires continuity across conversations.
                   </p>
                 </div>
                 <div>
                   <h4 className="text-[15px] text-white font-medium mb-1">Priya</h4>
-                  <span className="block text-[11px] font-mono text-[#7FAF9B] uppercase mb-4">Graduate Researcher</span>
+                  <span className="case-tag block text-[#7FAF9B] mb-4">Graduate Researcher</span>
                   <p className="text-[13px] text-white/60 leading-relaxed border-l border-white/10 pl-3">
                     Struggles to retrieve previous reasoning from long, fragmented AI chat histories.
                   </p>
@@ -580,7 +575,7 @@ export function AIsleCaseStudy() {
           {/* 4. Questions & Evidence (Merged) */}
           <FadeInView y={20}>
             <div className="mb-12 md:mb-20">
-              <span className="block mb-6 text-[10px] tracking-widest uppercase text-[#7FAF9B] font-mono">
+              <span className="case-tag block mb-6 text-[#7FAF9B]">
                 Evidence mapping
               </span>
               <div className="flex flex-col gap-4 md:gap-6 border-t border-white/10 pt-8">
@@ -588,13 +583,13 @@ export function AIsleCaseStudy() {
                 {/* Evidence 1 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 bg-white/[0.01] border border-white/5 rounded-xl p-5 md:p-6 items-start">
                   <div>
-                    <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">Question</span>
+                    <span className="case-tag block text-white/30 mb-3">Question</span>
                     <p className="text-[14px] md:text-[15px] text-white/80 leading-relaxed font-medium">
                       "Walk us through a complex project using multiple AI tools."
                     </p>
                   </div>
                   <div className="md:border-l border-white/10 md:pl-8 pt-4 md:pt-0 border-t md:border-t-0 border-white/5">
-                    <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase mb-3">Observation · P1 (Startup Founder)</span>
+                    <span className="case-tag block text-[#7FAF9B] mb-3">Observation · P1 (Startup Founder)</span>
                     <p className="text-[13px] md:text-[14px] text-white/60 leading-relaxed">
                       Described relying on manual workarounds to mentally maintain the relationships between separate platforms.
                     </p>
@@ -604,13 +599,13 @@ export function AIsleCaseStudy() {
                 {/* Evidence 2 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 bg-white/[0.01] border border-white/5 rounded-xl p-5 md:p-6 items-start">
                   <div>
-                    <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">Question</span>
+                    <span className="case-tag block text-white/30 mb-3">Question</span>
                     <p className="text-[14px] md:text-[15px] text-white/80 leading-relaxed font-medium">
                       "How do you retrieve something discussed with AI weeks earlier?"
                     </p>
                   </div>
                   <div className="md:border-l border-white/10 md:pl-8 pt-4 md:pt-0 border-t md:border-t-0 border-white/5">
-                    <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase mb-3">Observation · P2 (Product Manager)</span>
+                    <span className="case-tag block text-[#7FAF9B] mb-3">Observation · P2 (Product Manager)</span>
                     <p className="text-[13px] md:text-[14px] text-white/60 leading-relaxed">
                       Noted that re-prompting became necessary when previous AI-generated reasoning became difficult to locate.
                     </p>
@@ -620,13 +615,13 @@ export function AIsleCaseStudy() {
                 {/* Evidence 3 */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 bg-white/[0.01] border border-white/5 rounded-xl p-5 md:p-6 items-start">
                   <div>
-                    <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">Question</span>
+                    <span className="case-tag block text-white/30 mb-3">Question</span>
                     <p className="text-[14px] md:text-[15px] text-white/80 leading-relaxed font-medium">
                       "How do you trace back and explain an AI-assisted decision?"
                     </p>
                   </div>
                   <div className="md:border-l border-white/10 md:pl-8 pt-4 md:pt-0 border-t md:border-t-0 border-white/5">
-                    <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase mb-3">Observation · P3 (Student)</span>
+                    <span className="case-tag block text-[#7FAF9B] mb-3">Observation · P3 (Student)</span>
                     <p className="text-[13px] md:text-[14px] text-white/60 leading-relaxed">
                       Expressed difficulty tracing AI-assisted work back to the original tool or conversation that contributed to it.
                     </p>
@@ -647,7 +642,7 @@ export function AIsleCaseStudy() {
                 >
                   <div className="flex flex-col">
                     <h3 className="text-white/90 font-serif text-xl tracking-tight">Research Synthesis: Affinity Mapping</h3>
-                    <p className="text-white/40 font-mono text-xs mt-2 uppercase tracking-widest">Consolidated recurring workflow tensions</p>
+                    <p className="case-tag text-white/40 mt-2">Consolidated recurring workflow tensions</p>
                   </div>
                   <div className={`w-10 h-10 rounded-full border border-white/10 flex items-center justify-center bg-black/20 transition-transform duration-500 ${isAffinityOpen ? 'rotate-180' : ''}`}>
                     <ArrowDown size={18} className="text-white/60" />
@@ -678,7 +673,7 @@ export function AIsleCaseStudy() {
                           <div className="flex flex-col px-10 pb-10">
                             {aisleAffinityData.map((row, idx) => (
                               <div key={idx} className="grid grid-cols-[140px_1fr_1fr_1fr_1fr] gap-6 items-start py-8 border-b border-white/5 last:border-0">
-                                <h5 className="text-white/40 font-mono text-[10px] tracking-widest uppercase mt-4 font-semibold">{row.category}</h5>
+                                <h5 className="case-tag text-white/40 mt-4 font-semibold">{row.category}</h5>
                                 
                                 <div className="flex flex-col gap-4">
                                   {row.raw_notes.map((note, nIdx) => (
@@ -721,10 +716,10 @@ export function AIsleCaseStudy() {
                 </AnimatePresence>
               </div>
               <div className="mt-8 flex flex-col items-center text-center">
-                <p className="text-[13px] font-mono text-white/50 max-w-md leading-relaxed uppercase">
+                <p className="case-tag text-white/50 max-w-md leading-relaxed">
                   Affinity mapping consolidated recurring workflow tensions into three themes.
                 </p>
-                <span className="block mt-6 text-[11px] font-mono text-[#7FAF9B] tracking-widest uppercase">
+                <span className="case-tag block mt-6 text-[#7FAF9B]">
                   SYNTHESIS → THREE RECURRING TENSIONS
                 </span>
               </div>
@@ -739,7 +734,7 @@ export function AIsleCaseStudy() {
               <FadeInView y={20}>
                 <div className="flex flex-col md:flex-row gap-6 md:gap-12 border-t border-white/10 pt-8">
                   <div className="w-full md:w-1/3">
-                    <span className="text-[13px] md:text-[14px] font-mono text-[#7FAF9B] uppercase block">01 / FRAGMENTATION</span>
+                    <span className="case-tag text-[#7FAF9B] block">Fragmentation</span>
                   </div>
                   <div className="w-full md:w-2/3">
                     <h3 className="text-2xl md:text-3xl font-medium text-white mb-4 leading-tight">
@@ -749,7 +744,7 @@ export function AIsleCaseStudy() {
                       AI conversations and project knowledge were distributed across separate platforms, leaving users to mentally maintain the relationships between them.
                     </p>
                     <div className="bg-[#7FAF9B]/10 border border-[#7FAF9B]/20 rounded p-3 inline-block">
-                      <span className="text-[11px] font-mono text-[#7FAF9B] tracking-widest">MULTIPLE TOOLS → MANUAL TRACKING → FRAGMENTED CONTEXT</span>
+                      <span className="text-[11px] font-mono text-[#7FAF9B] tracking-widest">Multiple tools → manual tracking → fragmented context</span>
                     </div>
                   </div>
                 </div>
@@ -759,7 +754,7 @@ export function AIsleCaseStudy() {
               <FadeInView y={20}>
                 <div className="flex flex-col md:flex-row gap-6 md:gap-12 border-t border-white/10 pt-8">
                   <div className="w-full md:w-1/3">
-                    <span className="text-[13px] md:text-[14px] font-mono text-[#7FAF9B] uppercase block">02 / RETRIEVAL</span>
+                    <span className="case-tag text-[#7FAF9B] block">Retrieval</span>
                   </div>
                   <div className="w-full md:w-2/3">
                     <h3 className="text-2xl md:text-3xl font-medium text-white mb-4 leading-tight">
@@ -769,7 +764,7 @@ export function AIsleCaseStudy() {
                       Participants described manual workarounds and re-prompting when previous AI-generated information became difficult to locate.
                     </p>
                     <div className="bg-[#7FAF9B]/10 border border-[#7FAF9B]/20 rounded p-3 inline-block">
-                      <span className="text-[11px] font-mono text-[#7FAF9B] tracking-widest">SEARCH → SCROLL → CHECK NOTES → RE-PROMPT</span>
+                      <span className="text-[11px] font-mono text-[#7FAF9B] tracking-widest">Search → scroll → check notes → re-prompt</span>
                     </div>
                   </div>
                 </div>
@@ -779,7 +774,7 @@ export function AIsleCaseStudy() {
               <FadeInView y={20}>
                 <div className="flex flex-col md:flex-row gap-6 md:gap-12 border-t border-white/10 pt-8">
                   <div className="w-full md:w-1/3">
-                    <span className="text-[13px] md:text-[14px] font-mono text-[#7FAF9B] uppercase block">03 / ACCOUNTABILITY</span>
+                    <span className="case-tag text-[#7FAF9B] block">Accountability</span>
                   </div>
                   <div className="w-full md:w-2/3">
                     <h3 className="text-2xl md:text-3xl font-medium text-white mb-4 leading-tight">
@@ -789,7 +784,7 @@ export function AIsleCaseStudy() {
                       Participants expressed difficulty tracing AI-assisted work back to the tool or conversation that contributed to it.
                     </p>
                     <div className="bg-[#7FAF9B]/10 border border-[#7FAF9B]/20 rounded p-3 inline-block">
-                      <span className="text-[11px] font-mono text-[#7FAF9B] tracking-widest">OUTPUT ≠ TRACEABLE PROCESS</span>
+                      <span className="text-[11px] font-mono text-[#7FAF9B] tracking-widest">Output ≠ traceable process</span>
                     </div>
                   </div>
                 </div>
@@ -805,8 +800,8 @@ export function AIsleCaseStudy() {
       ══════════════════════════════════════════════════════════════════ */}
       <section className="px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto pt-16 md:pt-24 pb-16 md:pb-24 text-center border-t border-white/10">
         <FadeInView>
-          <span className="block mb-8 text-[11px] tracking-widest uppercase text-[#7FAF9B] font-mono">
-            OPPORTUNITY
+          <span className="case-tag block mb-8 text-[#7FAF9B]">
+            Opportunity
           </span>
           <h2 className="font-sans font-medium leading-tight text-white mx-auto max-w-4xl mb-0" style={{ fontSize: "clamp(2rem, 3.5vw, 3.2rem)", letterSpacing: "-0.02em" }}>
             The problem wasn’t choosing the right AI.<br/>
@@ -823,9 +818,9 @@ export function AIsleCaseStudy() {
           <FadeInView>
             <div className="text-center mb-20">
               <span
-                className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase text-[#7FAF9B] font-mono"
+                className="case-tag block mb-6 md:mb-8 text-[#7FAF9B]"
               >
-                DESIGN PRINCIPLE
+                Design principle
               </span>
               <h2
                 className="font-sans font-medium leading-none tracking-tight mb-8 text-white mx-auto max-w-4xl"
@@ -842,7 +837,7 @@ export function AIsleCaseStudy() {
               
               {/* Left: Platform-centric */}
               <div className="flex-1 p-10 md:p-16 border-b lg:border-b-0 lg:border-r border-white/5 flex flex-col items-center">
-                <span className="text-[11px] tracking-widest uppercase font-mono text-white/40 mb-12">BEFORE / PLATFORM-CENTRIC</span>
+                <span className="case-tag text-white/40 mb-12">Before / platform-centric</span>
                 
                 <div className="flex justify-center gap-6 mb-12 w-full">
                   {["ChatGPT", "Claude", "Perplexity"].map((platform) => (
@@ -871,7 +866,7 @@ export function AIsleCaseStudy() {
 
               {/* Right: Project-centric */}
               <div className="flex-1 p-10 md:p-16 bg-[#7FAF9B]/5 flex flex-col items-center relative">
-                <span className="text-[11px] tracking-widest uppercase font-mono text-[#7FAF9B] mb-12">AFTER / PROJECT-CENTRIC</span>
+                <span className="case-tag text-[#7FAF9B] mb-12">After / project-centric</span>
                 
                 <div className="flex flex-col items-center mb-12 w-full">
                   <div className="flex justify-center gap-10 mb-8 w-full relative">
@@ -889,8 +884,8 @@ export function AIsleCaseStudy() {
                     </div>
                   </div>
                   
-                  <div className="px-8 py-3 rounded-xl border border-[#7FAF9B]/30 bg-[#7FAF9B]/10 text-[12px] font-mono text-[#7FAF9B] tracking-widest uppercase shadow-[0_0_20px_rgba(127,175,155,0.1)]">
-                    PROJECT
+                  <div className="case-tag px-8 py-3 rounded-xl border border-[#7FAF9B]/30 bg-[#7FAF9B]/10 text-[#7FAF9B] shadow-[0_0_20px_rgba(127,175,155,0.1)]">
+                    Project
                   </div>
                 </div>
 
@@ -912,10 +907,9 @@ export function AIsleCaseStudy() {
         <div className="max-w-[1190px] mx-auto">
           <FadeInView>
             <span
-              className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase text-white/40"
-              style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+              className="case-tag block mb-6 md:mb-8 text-white/40"
             >
-              KEY PRODUCT EXPERIENCES
+              Key product experiences
             </span>
             <h2
               className="font-sans font-medium leading-none tracking-tight mb-16 md:mb-20 text-white max-w-4xl"
@@ -930,8 +924,8 @@ export function AIsleCaseStudy() {
             <div className="mb-20 md:mb-28">
               {/* Headline & Intro */}
               <div className="max-w-3xl mb-16 md:mb-20">
-                <span className="block mb-4 text-[10px] tracking-widest uppercase text-[#7FAF9B] font-mono">
-                  01 / ORGANIZE
+                <span className="case-tag block mb-4 text-[#7FAF9B]">
+                  Organize
                 </span>
                 <h3 className="text-3xl md:text-4xl font-medium text-white mb-6">
                   The project became the primary unit of organization.
@@ -943,18 +937,18 @@ export function AIsleCaseStudy() {
 
               {/* Problem Block */}
               <div className="mb-12 border-l-2 border-white/10 pl-6 md:pl-8 py-2">
-                <span className="block text-[10px] font-mono text-white/40 uppercase tracking-widest mb-3">PROBLEM</span>
+                <span className="case-tag block text-white/40 mb-3">Problem</span>
                 <p className="text-[15px] md:text-[16px] text-white/80 leading-relaxed mb-4 max-w-2xl">
                   AI conversations lived inside separate platforms, while users mentally organized the work around projects.
                 </p>
-                <span className="block text-[11px] font-mono text-[#FF6B50]/70 uppercase tracking-widest">
+                <span className="case-tag block text-[#FF6B50]/70">
                   PLATFORM-CENTRIC HISTORY → MANUAL CONNECTIONS → FRAGMENTED PROJECT CONTEXT
                 </span>
               </div>
 
               {/* Design Decision Block */}
               <div className="mb-16 md:mb-20 border-l-2 border-[#7FAF9B]/40 pl-6 md:pl-8 py-2">
-                <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase tracking-widest mb-3">DESIGN DECISION</span>
+                <span className="case-tag block text-[#7FAF9B] mb-3">Design decision</span>
                 <h4 className="text-[18px] md:text-[20px] font-medium text-white mb-3">
                   Make the project the container. Make the AI agent metadata.
                 </h4>
@@ -971,19 +965,19 @@ export function AIsleCaseStudy() {
               {/* What the Dashboard Does */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 border-t border-white/10 py-12 md:py-16">
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">01 / PROJECT FIRST</span>
+                  <span className="case-tag block text-white/30 mb-3">Project first</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Projects become the primary organizing object.<br/><br/>Conversations group by the project they contribute to rather than the AI platform that handled them.
                   </p>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">02 / AGENTS AS METADATA</span>
+                  <span className="case-tag block text-white/30 mb-3">Agents as metadata</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Agents identify who contributed without fragmenting the project.<br/><br/>ChatGPT, Claude, Perplexity and other agents remain labels — not containers.
                   </p>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">03 / CONTINUITY</span>
+                  <span className="case-tag block text-white/30 mb-3">Continuity</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Project state keeps work connected across sessions.<br/><br/>Conversation counts, progress and Resume actions preserve the state of ongoing work.
                   </p>
@@ -992,8 +986,8 @@ export function AIsleCaseStudy() {
 
               {/* Design Logic */}
               <div className="py-12 border-y border-white/5 mb-16 md:mb-24 flex flex-col md:flex-row gap-6 md:gap-12 items-start md:items-center">
-                <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase tracking-widest">
-                  DESIGN LOGIC
+                <span className="case-tag block text-[#7FAF9B]">
+                  Design logic
                 </span>
                 <p className="text-[16px] md:text-[18px] font-medium text-white/90 leading-snug">
                   One project.<br/>
@@ -1018,8 +1012,8 @@ export function AIsleCaseStudy() {
             <div className="mb-20 md:mb-28">
               {/* Headline & Intro */}
               <div className="max-w-3xl mb-16 md:mb-20">
-                <span className="block mb-4 text-[10px] tracking-widest uppercase text-[#7FAF9B] font-mono">
-                  02 / RETRIEVE
+                <span className="case-tag block mb-4 text-[#7FAF9B]">
+                  Retrieve
                 </span>
                 <h3 className="text-3xl md:text-4xl font-medium text-white mb-6">
                   Search across the work, not the tool.
@@ -1031,18 +1025,18 @@ export function AIsleCaseStudy() {
 
               {/* Problem Block */}
               <div className="mb-12 border-l-2 border-white/10 pl-6 md:pl-8 py-2">
-                <span className="block text-[10px] font-mono text-white/40 uppercase tracking-widest mb-3">PROBLEM</span>
+                <span className="case-tag block text-white/40 mb-3">Problem</span>
                 <p className="text-[15px] md:text-[16px] text-white/80 leading-relaxed mb-4 max-w-2xl">
                   Previous reasoning was buried across separate conversations and platforms, forcing users to remember where something was discussed or reconstruct it through re-prompting.
                 </p>
-                <span className="block text-[11px] font-mono text-[#FF6B50]/70 uppercase tracking-widest">
+                <span className="case-tag block text-[#FF6B50]/70">
                   SEARCH → SCROLL → CHECK NOTES → RE-PROMPT
                 </span>
               </div>
 
               {/* Design Decision Block */}
               <div className="mb-12 md:mb-16 border-l-2 border-[#7FAF9B]/40 pl-6 md:pl-8 py-2">
-                <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase tracking-widest mb-3">DESIGN DECISION</span>
+                <span className="case-tag block text-[#7FAF9B] mb-3">Design decision</span>
                 <h4 className="text-[18px] md:text-[20px] font-medium text-white mb-3">
                   Search across conversations. Preserve where every result came from.
                 </h4>
@@ -1059,19 +1053,19 @@ export function AIsleCaseStudy() {
               {/* What the Dashboard Does */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 border-t border-white/10 py-12 md:py-16">
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">01 / ASK</span>
+                  <span className="case-tag block text-white/30 mb-3">Ask</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Search by intent, not location.<br/><br/>Describe what you are trying to recover instead of remembering which tool or conversation contained it.
                   </p>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">02 / SEARCH ACROSS AGENTS</span>
+                  <span className="case-tag block text-white/30 mb-3">Search across agents</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     One query across connected histories.<br/><br/>Agent filters narrow the search without forcing users back into separate platform histories.
                   </p>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">03 / RETURN TO SOURCE</span>
+                  <span className="case-tag block text-white/30 mb-3">Return to source</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Retrieval should preserve provenance.<br/><br/>Each result reconnects users to the original conversation and contributing agent.
                   </p>
@@ -1080,8 +1074,8 @@ export function AIsleCaseStudy() {
 
               {/* Design Logic */}
               <div className="py-12 border-y border-white/5 mb-16 md:mb-24 flex flex-col md:flex-row gap-6 md:gap-12 items-start md:items-center">
-                <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase tracking-widest">
-                  DESIGN LOGIC
+                <span className="case-tag block text-[#7FAF9B]">
+                  Design logic
                 </span>
                 <p className="text-[16px] md:text-[18px] font-medium text-white/90 leading-snug">
                   One query.<br/>
@@ -1106,8 +1100,8 @@ export function AIsleCaseStudy() {
             <div className="mb-20 md:mb-28">
               {/* Headline & Intro */}
               <div className="max-w-3xl mb-16 md:mb-20">
-                <span className="block mb-4 text-[10px] tracking-widest uppercase text-[#7FAF9B] font-mono">
-                  03 / RESUME
+                <span className="case-tag block mb-4 text-[#7FAF9B]">
+                  Resume
                 </span>
                 <h3 className="text-3xl md:text-4xl font-medium text-white mb-6">
                   Returning to work shouldn’t mean rebuilding the context.
@@ -1119,18 +1113,18 @@ export function AIsleCaseStudy() {
 
               {/* Problem Block */}
               <div className="mb-12 border-l-2 border-white/10 pl-6 md:pl-8 py-2">
-                <span className="block text-[10px] font-mono text-white/40 uppercase tracking-widest mb-3">PROBLEM</span>
+                <span className="case-tag block text-white/40 mb-3">Problem</span>
                 <p className="text-[15px] md:text-[16px] text-white/80 leading-relaxed mb-4 max-w-2xl">
                   After time away from a project, users had to reconstruct what happened, which conversations mattered and where the work had stopped.
                 </p>
-                <span className="block text-[11px] font-mono text-[#FF6B50]/70 uppercase tracking-widest">
+                <span className="case-tag block text-[#FF6B50]/70">
                   LEAVE PROJECT → TIME PASSES → RECALL → REBUILD CONTEXT
                 </span>
               </div>
 
               {/* Design Decision Block */}
               <div className="mb-12 md:mb-16 border-l-2 border-[#7FAF9B]/40 pl-6 md:pl-8 py-2">
-                <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase tracking-widest mb-3">DESIGN DECISION</span>
+                <span className="case-tag block text-[#7FAF9B] mb-3">Design decision</span>
                 <h4 className="text-[18px] md:text-[20px] font-medium text-white mb-3">
                   Restore the working context, not just the conversation history.
                 </h4>
@@ -1147,25 +1141,25 @@ export function AIsleCaseStudy() {
               {/* What the Dashboard Does */}
               <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-12 border-t border-white/10 py-12 md:py-16">
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">01 / PROJECT STATE</span>
+                  <span className="case-tag block text-white/30 mb-3">Project state</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Know where the work stopped.<br/><br/>Last-active information and progress establish the current state of the project.
                   </p>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">02 / ACTIVE CONVERSATIONS</span>
+                  <span className="case-tag block text-white/30 mb-3">Active conversations</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Bring the relevant conversations forward.<br/><br/>Conversations remain attached to the project rather than requiring users to relocate them across individual AI platforms.
                   </p>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">03 / DECISION CHAIN</span>
+                  <span className="case-tag block text-white/30 mb-3">Decision chain</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Reconnect the sequence of previous work.<br/><br/>Past work is presented as a connected progression rather than isolated conversation histories.
                   </p>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">04 / WORKING MEMORY</span>
+                  <span className="case-tag block text-white/30 mb-3">Working memory</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Preserve what supports re-entry.<br/><br/>Notes, highlighted insights and recent activity provide additional context for continuing the project.
                   </p>
@@ -1174,8 +1168,8 @@ export function AIsleCaseStudy() {
 
               {/* Design Logic */}
               <div className="py-12 border-y border-white/5 mb-16 md:mb-24 flex flex-col md:flex-row gap-6 md:gap-12 items-start md:items-center">
-                <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase tracking-widest">
-                  DESIGN LOGIC
+                <span className="case-tag block text-[#7FAF9B]">
+                  Design logic
                 </span>
                 <p className="text-[16px] md:text-[18px] font-medium text-white/90 leading-snug">
                   One project state.<br/>
@@ -1200,7 +1194,7 @@ export function AIsleCaseStudy() {
             <div>
               {/* Headline & Intro */}
               <div className="max-w-3xl mb-16 md:mb-20">
-                <span className="block mb-4 text-[10px] tracking-widest uppercase text-[#7FAF9B] font-mono">
+                <span className="case-tag block mb-4 text-[#7FAF9B]">
                   04 / TRACE
                 </span>
                 <h3 className="text-3xl md:text-4xl font-medium text-white mb-6">
@@ -1213,18 +1207,18 @@ export function AIsleCaseStudy() {
 
               {/* Problem Block */}
               <div className="mb-12 border-l-2 border-white/10 pl-6 md:pl-8 py-2">
-                <span className="block text-[10px] font-mono text-white/40 uppercase tracking-widest mb-3">PROBLEM</span>
+                <span className="case-tag block text-white/40 mb-3">Problem</span>
                 <p className="text-[15px] md:text-[16px] text-white/80 leading-relaxed mb-4 max-w-2xl">
                   As outputs moved through multiple AI conversations, the final work could remain visible while the source of individual contributions became harder to trace.
                 </p>
-                <span className="block text-[11px] font-mono text-[#FF6B50]/70 uppercase tracking-widest">
+                <span className="case-tag block text-[#FF6B50]/70">
                   MULTIPLE AGENTS → CONTRIBUTIONS → PROJECT OUTPUT → LOST PROVENANCE
                 </span>
               </div>
 
               {/* Design Decision Block */}
               <div className="mb-12 md:mb-16 border-l-2 border-[#7FAF9B]/40 pl-6 md:pl-8 py-2">
-                <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase tracking-widest mb-3">DESIGN DECISION</span>
+                <span className="case-tag block text-[#7FAF9B] mb-3">Design decision</span>
                 <h4 className="text-[18px] md:text-[20px] font-medium text-white mb-3">
                   Keep contribution history attached to the work.
                 </h4>
@@ -1241,19 +1235,19 @@ export function AIsleCaseStudy() {
               {/* What the Dashboard Does */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12 border-t border-white/10 py-12 md:py-16">
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">01 / CONTRIBUTION DISTRIBUTION</span>
+                  <span className="case-tag block text-white/30 mb-3">Contribution distribution</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     See participation across the project.<br/><br/>The interface surfaces which connected AI agents contributed to the selected project.
                   </p>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">02 / AUDIT RECORD</span>
+                  <span className="case-tag block text-white/30 mb-3">Audit record</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Reconnect outputs to their contribution history.<br/><br/>Contribution records retain the agent, topic and associated project output for later inspection.
                   </p>
                 </div>
                 <div>
-                  <span className="block text-[10px] font-mono text-white/30 uppercase mb-3">03 / REPORT</span>
+                  <span className="case-tag block text-white/30 mb-3">Report</span>
                   <p className="text-[14px] text-white/60 leading-relaxed">
                     Carry provenance beyond the interface.<br/><br/>Contribution records can be exported into a structured report. PDF, APA citation and CSV formats are prototype capabilities only.
                   </p>
@@ -1262,8 +1256,8 @@ export function AIsleCaseStudy() {
 
               {/* Design Logic */}
               <div className="py-12 border-y border-white/5 flex flex-col md:flex-row gap-6 md:gap-12 items-start md:items-center">
-                <span className="block text-[10px] font-mono text-[#7FAF9B] uppercase tracking-widest">
-                  DESIGN LOGIC
+                <span className="case-tag block text-[#7FAF9B]">
+                  Design logic
                 </span>
                 <p className="text-[16px] md:text-[18px] font-medium text-white/90 leading-snug">
                   One project output.<br/>
@@ -1284,10 +1278,9 @@ export function AIsleCaseStudy() {
           <FadeInView>
             <div className="max-w-3xl mb-20">
               <span
-                className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase text-[#FF6B50]/70"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                className="case-tag block mb-6 md:mb-8 text-[#FF6B50]/70"
               >
-                TESTING & ITERATION
+                Testing & iteration
               </span>
               <h2
                 className="font-sans font-medium leading-none tracking-tight text-white"
@@ -1328,19 +1321,19 @@ export function AIsleCaseStudy() {
               <FadeInView key={idx} y={20}>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start border border-white/10 rounded-2xl bg-white/[0.02] p-8 md:p-12">
                   <div className="md:col-span-12 mb-4">
-                    <span className="text-[11px] font-mono text-white/30 tracking-widest">TESTING INSIGHT {story.num}</span>
+                    <span className="text-[11px] font-mono text-white/30 tracking-widest">Testing insight {story.num}</span>
                   </div>
                   
                   <div className="md:col-span-4">
-                    <span className="block text-[10px] tracking-widest uppercase text-white/40 font-mono mb-2">Insight</span>
+                    <span className="case-tag block text-white/40 mb-2">Insight</span>
                     <p className="text-white/80">{story.insight}</p>
                   </div>
                   <div className="md:col-span-4">
-                    <span className="block text-[10px] tracking-widest uppercase text-[#FF6B50]/70 font-mono mb-2">Design Principle</span>
+                    <span className="case-tag block text-[#FF6B50]/70 mb-2">Design Principle</span>
                     <p className="text-white/80">{story.principle}</p>
                   </div>
                   <div className="md:col-span-4">
-                    <span className="block text-[10px] tracking-widest uppercase text-white/40 font-mono mb-2">Design Change</span>
+                    <span className="case-tag block text-white/40 mb-2">Design Change</span>
                     <p className="text-[#FF6B50]">{story.change}</p>
                   </div>
                 </div>
@@ -1358,10 +1351,9 @@ export function AIsleCaseStudy() {
           <FadeInView>
             <div className="max-w-3xl mb-20 md:mb-24">
               <span
-                className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase text-white/40"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                className="case-tag block mb-6 md:mb-8 text-white/40"
               >
-                OUTCOME
+                Outcome
               </span>
               <h2
                 className="font-sans font-medium leading-none tracking-tight mb-8 text-white"
@@ -1437,10 +1429,9 @@ export function AIsleCaseStudy() {
           <FadeInView>
             <div className="max-w-4xl mb-24">
               <span
-                className="block mb-6 md:mb-8 text-[11px] tracking-widest uppercase text-white/40"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                className="case-tag block mb-6 md:mb-8 text-white/40"
               >
-                REFLECTION
+                Reflection
               </span>
               <h2
                 className="font-sans font-medium leading-none tracking-tight text-white"
@@ -1474,7 +1465,7 @@ export function AIsleCaseStudy() {
 
           <FadeInView delay={0.4}>
             <div className="p-8 rounded-2xl border border-white/10 bg-white/[0.02]">
-              <span className="block mb-4 text-[10px] tracking-widest uppercase text-white/40 font-mono">
+              <span className="case-tag block mb-4 text-white/40">
                 Limitations & Future Direction
               </span>
               <div className="flex flex-wrap gap-3">
@@ -1501,7 +1492,7 @@ export function AIsleCaseStudy() {
             <Link
               to="/works/aura"
               data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition-all duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
+              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
               onMouseLeave={() => {
                 setHideCursor(false);
@@ -1521,7 +1512,7 @@ export function AIsleCaseStudy() {
             <Link
               to="/works/chemobuddy"
               data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition-all duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
+              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
               onMouseLeave={() => {
                 setHideCursor(false);

@@ -62,3 +62,88 @@
     @apply bg-[#121217] border border-white/10 rounded-xl p-8;
   }
 }
+
+/*
+  Polished case study system (opt in with `case-polish` on the page root; ChemoBuddy first).
+  Editorial rather than dashboard-like: sans headings with clear steps between levels,
+  quiet sentence-case labels instead of tracked capitals, hairlines instead of boxed cards,
+  and one accent colour.
+*/
+  /* the page title keeps the homepage's mono voice */
+  .case-polish .case-hero-title {
+    @apply font-['IBM_Plex_Mono'] font-semibold text-white tracking-tighter;
+    font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+    line-height: 1.1;
+  }
+
+  .case-polish .case-section-title {
+    @apply font-sans font-semibold text-white;
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+
+  .case-polish .case-subsection-title {
+    @apply font-sans font-semibold text-white;
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .case-polish .case-body-lg {
+    @apply font-sans;
+    font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+    line-height: 1.7;
+    max-width: 64ch;
+    text-wrap: pretty;
+  }
+
+  .case-polish .case-body {
+    @apply font-sans;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  /* chapter label above a section title: quiet, sentence case, no icon */
+  .case-polish .case-eyebrow {
+    @apply font-sans font-medium text-[#1CB4F5];
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .case-polish :has(> .case-eyebrow) > svg {
+    display: none;
+  }
+
+  /* small labels (were tracked mono capitals) */
+  .case-polish .case-meta,
+  .case-polish .case-label {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .case-polish .case-label {
+    font-size: 0.8125rem;
+  }
+  .case-polish .case-label {
+    color: #8c8c8c;
+  }
+
+  .case-polish .case-metric {
+    @apply font-['IBM_Plex_Mono'] font-medium text-white tracking-tight;
+    font-size: clamp(2rem, 3.5vw, 2.5rem);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* small labels on the other case studies (were tracked mono capitals); keeps each label's own colour */
+  .case-polish .case-tag {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }

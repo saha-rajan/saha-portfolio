@@ -46,7 +46,8 @@ import { UserResearchArtifact, AffinityMappingArtifact } from "../components/Res
 function AnimatedCounter({ value, decimals = 0 }: { value: number; decimals?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, { duration: 2000 });
+  // bounce: 0 so the number settles on its value instead of overshooting it
+  const springValue = useSpring(motionValue, { duration: 1600, bounce: 0 });
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [displayValue, setDisplayValue] = useState(0);
 
@@ -58,7 +59,7 @@ function AnimatedCounter({ value, decimals = 0 }: { value: number; decimals?: nu
 
   useEffect(() => {
     const unsubscribe = springValue.on("change", (latest) => {
-      setDisplayValue(latest);
+      setDisplayValue(Math.min(latest, value));
     });
     return unsubscribe;
   }, [springValue]);
@@ -144,17 +145,17 @@ const ResearchTableRow = ({ row }: { row: ResearchPaper }) => {
               <div className="p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="flex flex-col gap-6">
                   <div>
-                    <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">PAPER / STUDY</div>
+                    <div className="case-label mb-2">PAPER / STUDY</div>
                     <div className="text-white text-sm leading-relaxed">{row.paperTitle}</div>
                   </div>
                   <div>
-                    <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">AUTHORS / RESEARCHERS</div>
+                    <div className="case-label mb-2">AUTHORS / RESEARCHERS</div>
                     <div className="text-[#A7A7A7] text-sm leading-relaxed">{row.authors}</div>
                   </div>
                 </div>
                 <div className="md:col-span-2 flex flex-col gap-6">
                   <div>
-                    <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">FULL CONCLUSION</div>
+                    <div className="case-label mb-2">FULL CONCLUSION</div>
                     <div className="text-[#A7A7A7] text-sm leading-relaxed">{row.conclusion}</div>
                   </div>
                   {row.url && row.url !== '-' && (
@@ -1160,7 +1161,7 @@ export function ChemoBuddyCaseStudy() {
   };
 
   return (
-    <div className="bg-black min-h-screen text-[#A7A7A7] font-sans selection:bg-white selection:text-black">
+    <div className="case-polish bg-black min-h-screen text-[#A7A7A7] font-sans selection:bg-white selection:text-black">
       <audio 
         ref={audioRef} 
         src={chemoAudioFile} 
@@ -1177,9 +1178,9 @@ export function ChemoBuddyCaseStudy() {
       <AnimatePresence>
         {isAudioActive && (
           <motion.div 
-            className="fixed left-1/2 -translate-x-1/2 z-[20000] bg-[#121217]/90 backdrop-blur-md border border-white/10 rounded-full px-5 py-3 flex items-center gap-5 shadow-2xl transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            className="fixed left-1/2 -translate-x-1/2 z-[20000] bg-[#121217]/90 backdrop-blur-md border border-white/10 rounded-full px-5 py-3 flex items-center gap-5 shadow-2xl transition-[bottom] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
             style={{ bottom: isSessionActive ? '110px' : '48px' }}
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
           >
@@ -1198,7 +1199,7 @@ export function ChemoBuddyCaseStudy() {
               {/* Background Track */}
               <div className="absolute left-0 w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-[#1CB4F5] transition-all duration-100 ease-linear" 
+                  className="h-full bg-[#1CB4F5] transition-[width] duration-100 ease-linear" 
                   style={{ width: `${audioProgress}%` }} 
                 />
               </div>
@@ -1207,7 +1208,7 @@ export function ChemoBuddyCaseStudy() {
               {audioDuration > 0 && scrollTimestamps.map((ts, i) => (
                 <div
                   key={i}
-                  className="absolute w-1 h-1 rounded-full bg-white/40 pointer-events-none transition-all duration-300 group-hover:bg-white/80"
+                  className="absolute w-1 h-1 rounded-full bg-white/40 pointer-events-none transition duration-300 group-hover:bg-white/80"
                   style={{ 
                     left: `calc(${(ts.time / audioDuration) * 100}% - 2px)`,
                     top: '50%',
@@ -1243,14 +1244,14 @@ export function ChemoBuddyCaseStudy() {
           setScrollTopArrowPosition({ x: 0, y: 0 });
         }}
         onMouseMove={handleScrollTopMouseMove}
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ 
           opacity: showScrollTop ? 1 : 0,
           y: showScrollTop ? 0 : 20,
           pointerEvents: showScrollTop ? 'auto' : 'none'
         }}
         transition={{ duration: 0.3 }}
-        className="fixed bottom-28 right-6 md:right-12 lg:right-24 z-[10000] w-12 h-12 bg-white/10 backdrop-blur-sm rounded-md flex items-center justify-center text-white hover:bg-[#282834] hover:scale-110 transition-all duration-300"
+        className="fixed bottom-28 right-6 md:right-12 lg:right-24 z-[10000] w-12 h-12 bg-white/10 backdrop-blur-sm rounded-md flex items-center justify-center text-white hover:bg-[#282834] hover:scale-110 transition-[background-color,scale] duration-300"
         style={{ fontFamily: "'IBM Plex Mono', monospace" }}
         aria-label="Scroll to top"
       >
@@ -1272,21 +1273,19 @@ export function ChemoBuddyCaseStudy() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="font-sans font-bold mb-6 text-white tracking-tight"
-              style={{ fontSize: "clamp(3.5rem, 5vw, 5.1rem)", lineHeight: 1.1 }}
+              className="case-hero-title mb-5"
             >
               ChemoBuddy
             </motion.h1>
             
-            <motion.h2 
+            <motion.p 
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1, duration: 0.6, ease: "easeOut" }}
-              className="text-[#A7A7A7] text-lg md:text-xl max-w-[700px] mb-8"
-              style={{ lineHeight: 1.5 }}
+              className="case-body-lg max-w-[640px] mb-8"
             >
               Bridging the knowledge gap in cancer care through a personalized, AI-driven digital companion.
-            </motion.h2>
+            </motion.p>
             
             <motion.div 
               initial={{ opacity: 0, y: 12 }}
@@ -1307,7 +1306,7 @@ export function ChemoBuddyCaseStudy() {
               {!isAudioActive && (
                 <button
                   onClick={toggleAudio}
-                  className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition-all border border-white/20 text-white text-xs tracking-wide uppercase case-meta"
+                  className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition border border-white/20 text-white text-xs tracking-wide uppercase case-meta"
                 >
                   <Play size={14} />
                   <span>Listen to Case Study</span>
@@ -1321,7 +1320,7 @@ export function ChemoBuddyCaseStudy() {
             <Link 
               to="/works/aisle" 
               data-cursor-hide="true"
-              className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-[#282834] hover:border-transparent hover:text-white transition-all duration-300 opacity-70 hover:opacity-100 overflow-hidden"
+              className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-[#282834] hover:border-transparent hover:text-white transition duration-300 opacity-70 hover:opacity-100 overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
               onMouseLeave={() => {
                 setHideCursor(false);
@@ -1341,7 +1340,7 @@ export function ChemoBuddyCaseStudy() {
             <Link 
               to="/works/aura" 
               data-cursor-hide="true"
-              className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-[#282834] hover:border-transparent hover:text-white transition-all duration-300 opacity-70 hover:opacity-100 overflow-hidden"
+              className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-[#282834] hover:border-transparent hover:text-white transition duration-300 opacity-70 hover:opacity-100 overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
               onMouseLeave={() => {
                 setHideCursor(false);
@@ -1395,7 +1394,7 @@ export function ChemoBuddyCaseStudy() {
           {/* 02 — PROJECT AT A GLANCE */}
           <motion.div 
             id="overview"
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -1450,7 +1449,7 @@ export function ChemoBuddyCaseStudy() {
               >
                 {/* Outcomes Group */}
                 <div className="flex-1">
-                  <div className="case-meta text-[9px] text-[#8A8A8A] uppercase tracking-widest mb-4">OUTCOMES</div>
+                  <div className="case-meta text-[9px] text-[#8A8A8A] uppercase tracking-widest mb-4">Outcomes</div>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-4">
                     {/* Metric 01: 94% */}
                     <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-4 overflow-hidden">
@@ -1519,7 +1518,7 @@ export function ChemoBuddyCaseStudy() {
 
                 {/* Timeline Group */}
                 <div className="md:min-w-[200px]">
-                  <div className="case-meta text-[9px] text-[#8A8A8A] uppercase tracking-widest mb-4">TIMELINE</div>
+                  <div className="case-meta text-[9px] text-[#8A8A8A] uppercase tracking-widest mb-4">Timeline</div>
                   <div className="grid grid-cols-1">
                     {/* Metric 04: 10 Wks */}
                     <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-4 overflow-hidden">
@@ -1553,10 +1552,10 @@ export function ChemoBuddyCaseStudy() {
             {/* 03 — THE PROBLEM */}
             <motion.section
               id="context"
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+              transition={{ duration: 0.5 }}
               className="case-content-container scroll-mt-[140px]"
             >
               <div className="flex items-center gap-3 mb-6">
@@ -1595,7 +1594,7 @@ export function ChemoBuddyCaseStudy() {
                   }}
                   className="lg:col-span-7 flex flex-col gap-4"
                 >
-                  <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="case-card-base p-6 flex gap-6 items-start">
+                  <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="border-t border-white/10 pt-6 flex gap-6 items-start">
                     <div className="flex flex-col items-center gap-2 mt-1">
                       <span className="case-meta text-[#1CB4F5] text-xs">01</span>
                       <FileText size={20} className="text-[#1CB4F5]" />
@@ -1608,7 +1607,7 @@ export function ChemoBuddyCaseStudy() {
                     </div>
                   </motion.div>
                   
-                  <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="case-card-base p-6 flex gap-6 items-start">
+                  <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="border-t border-white/10 pt-6 flex gap-6 items-start">
                     <div className="flex flex-col items-center gap-2 mt-1">
                       <span className="case-meta text-[#1CB4F5] text-xs">02</span>
                       <Clock size={20} className="text-[#1CB4F5]" />
@@ -1621,7 +1620,7 @@ export function ChemoBuddyCaseStudy() {
                     </div>
                   </motion.div>
                   
-                  <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="case-card-base p-6 flex gap-6 items-start">
+                  <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="border-t border-white/10 pt-6 flex gap-6 items-start">
                     <div className="flex flex-col items-center gap-2 mt-1">
                       <span className="case-meta text-[#1CB4F5] text-xs">03</span>
                       <Activity size={20} className="text-[#1CB4F5]" />
@@ -1640,10 +1639,10 @@ export function ChemoBuddyCaseStudy() {
             {/* 04 — SOLUTION PREVIEW */}
             <motion.section
               id="solution"
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+              transition={{ duration: 0.5 }}
               className="case-content-container pb-12 scroll-mt-[140px]"
             >
               <div className="flex items-center gap-3 mb-6">
@@ -1660,7 +1659,7 @@ export function ChemoBuddyCaseStudy() {
                 <motion.div 
                   id="command-center"
                   className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7 }}
@@ -1671,7 +1670,6 @@ export function ChemoBuddyCaseStudy() {
                     </div>
                   </div>
                   <div className="order-1 lg:order-2 col-span-1 lg:col-span-5">
-                    <span className="case-meta block mb-4">01 — Command Center</span>
                     <h3 className="case-subsection-title mb-4">Command Center Dashboard</h3>
                     <p className="case-body-lg">
                       A centralized, calm hub designed to reduce cognitive burden. It prioritizes relevant daily actions, upcoming schedules, and immediate symptom-logging access without overwhelming the patient with non-essential data.
@@ -1683,13 +1681,12 @@ export function ChemoBuddyCaseStudy() {
                 <motion.div 
                   id="ai-companion"
                   className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7 }}
                 >
                   <div className="col-span-1 lg:col-span-5">
-                    <span className="case-meta block mb-4">02 — Support</span>
                     <h3 className="case-subsection-title mb-4">AI Educational Companion</h3>
                     <p className="case-body-lg">
                       An intelligent, empathetic chat interface providing personalized, clinically-bounded education. It proactively surfaces relevant resources and answers late-night questions, effectively bridging the 24/7 knowledge gap.
@@ -1706,7 +1703,7 @@ export function ChemoBuddyCaseStudy() {
                 <motion.div 
                   id="symptom-tracker"
                   className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7 }}
@@ -1717,7 +1714,6 @@ export function ChemoBuddyCaseStudy() {
                     </div>
                   </div>
                   <div className="order-1 lg:order-2 col-span-1 lg:col-span-5">
-                    <span className="case-meta block mb-4">03 — Tracking</span>
                     <h3 className="case-subsection-title mb-4">3D Symptom Tracker</h3>
                     <p className="case-body-lg">
                       An intuitive anatomical interface allowing patients to precisely log where they feel pain or discomfort. It bypasses complex medical terminology and provides clear visual communication of symptom history to their care team.
@@ -1732,16 +1728,16 @@ export function ChemoBuddyCaseStudy() {
 {/* Section: Research */}
 <motion.section
   id="research"
-  initial={{ opacity: 0, y: 40 }}
+  initial={{ opacity: 0, y: 12 }}
   whileInView={{ opacity: 1, y: 0 }}
   viewport={{ once: true }}
-  transition={{ duration: 0.7, delay: 0.1 }}
+  transition={{ duration: 0.5 }}
   className="case-content-container scroll-mt-[140px]"
 >
   {/* RESEARCH OPENING */}
   <div className="flex items-center gap-3 mb-6">
     <Lightbulb className="text-[#1CB4F5]" size={20} />
-    <span className="case-eyebrow">RESEARCH</span>
+    <span className="case-eyebrow">Research</span>
   </div>
 
   <h2 className="case-section-title mb-8">
@@ -1867,7 +1863,7 @@ export function ChemoBuddyCaseStudy() {
     {/* INSIGHT 01 */}
     <div id="insight-1" className="mb-20">
       <div className="mb-12">
-        <div className="case-meta text-[#1CB4F5] mb-4">01 / INSIGHT</div>
+        <div className="case-meta text-[#1CB4F5] mb-4">Insight 1</div>
         <h4 className="case-subsection-title mb-6">
           Cognitive overload demands directive, bite-sized guidance.
         </h4>
@@ -1877,15 +1873,15 @@ export function ChemoBuddyCaseStudy() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
-            <div className="case-meta text-[#5A5A5A] mb-3">EVIDENCE</div>
+            <div className="case-label mb-3">Evidence</div>
             <ul className="space-y-3 border-l border-white/10 pl-6">
               <li className="case-body">Dr. Umar's clinical insight: "Patients stop listening after five minutes."</li>
               <li className="case-body">Patients crave clear, actionable guidance: "Do this next" beats presenting multiple options.</li>
               <li className="case-body">Videos and infographics help fatigued patients retain information more effectively than text alone.</li>
             </ul>
           </div>
-          <div className="bg-[#121217] p-6 rounded-xl border border-white/5 h-fit">
-            <div className="case-meta text-[#1CB4F5] mb-3">WHAT THIS MEANS FOR THE PRODUCT</div>
+          <div className="border-l-2 border-[#1CB4F5] pl-6 h-fit">
+            <div className="case-meta text-[#1CB4F5] mb-3">What this means for the product</div>
             <p className="case-body text-white">
               Deliver personalized, progressive, and multimodal education modules tailored to the user's specific treatment protocol rather than a static library of articles.
             </p>
@@ -1894,7 +1890,7 @@ export function ChemoBuddyCaseStudy() {
       </div>
       
       <div className="w-full">
-        <div className="case-meta text-[#5A5A5A] mb-4 text-[10px]">SUPPORTING ARTIFACT / FINDINGS</div>
+        <div className="case-label mb-4">Supporting artifact / findings</div>
         <UserResearchArtifact />
       </div>
     </div>
@@ -1902,7 +1898,7 @@ export function ChemoBuddyCaseStudy() {
     {/* INSIGHT 02 */}
     <div id="insight-2" className="mb-20">
       <div className="mb-12">
-        <div className="case-meta text-[#1CB4F5] mb-4">02 / INSIGHT</div>
+        <div className="case-meta text-[#1CB4F5] mb-4">Insight 2</div>
         <h4 className="case-subsection-title mb-6">
           The persistent anxiety of "Is this normal?"
         </h4>
@@ -1912,14 +1908,14 @@ export function ChemoBuddyCaseStudy() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
-            <div className="case-meta text-[#5A5A5A] mb-3">EVIDENCE</div>
+            <div className="case-label mb-3">Evidence</div>
             <ul className="space-y-3 border-l border-white/10 pl-6">
               <li className="case-body">Thematic cluster: High anxiety surrounding the inability to interpret physical changes during treatment cycles.</li>
               <li className="case-body">Literature review highlighted the need for better symptom management and patient-reported outcome tracking.</li>
             </ul>
           </div>
-          <div className="bg-[#121217] p-6 rounded-xl border border-white/5 h-fit">
-            <div className="case-meta text-[#1CB4F5] mb-3">WHAT THIS MEANS FOR THE PRODUCT</div>
+          <div className="border-l-2 border-[#1CB4F5] pl-6 h-fit">
+            <div className="case-meta text-[#1CB4F5] mb-3">What this means for the product</div>
             <p className="case-body text-white">
               Implement a visual symptom tracker that provides instant, clear guidance on expected side effects and appropriate next steps.
             </p>
@@ -1928,7 +1924,7 @@ export function ChemoBuddyCaseStudy() {
       </div>
 
       <div className="w-full">
-        <div className="case-meta text-[#5A5A5A] mb-4 text-[10px]">SUPPORTING ARTIFACT / AFFINITY MAPPING</div>
+        <div className="case-label mb-4">Supporting artifact / affinity mapping</div>
         <AffinityMappingArtifact />
       </div>
     </div>
@@ -1936,7 +1932,7 @@ export function ChemoBuddyCaseStudy() {
     {/* INSIGHT 03 */}
     <div id="insight-3" className="mb-20">
       <div className="mb-12">
-        <div className="case-meta text-[#1CB4F5] mb-4">03 / INSIGHT</div>
+        <div className="case-meta text-[#1CB4F5] mb-4">Insight 3</div>
         <h4 className="case-subsection-title mb-6">
           The caregiver's invisible workload is unsupported.
         </h4>
@@ -1946,15 +1942,15 @@ export function ChemoBuddyCaseStudy() {
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <div>
-            <div className="case-meta text-[#5A5A5A] mb-3">EVIDENCE</div>
+            <div className="case-label mb-3">Evidence</div>
             <ul className="space-y-3 border-l border-white/10 pl-6">
               <li className="case-body">Competitive Analysis Gap: There was a clear lack of empathy-driven interfaces and caregiver inclusion in existing solutions.</li>
               <li className="case-body">Role-play synthesis: Family members require dedicated dashboards with digestible summaries like "today's focus" and "symptoms to monitor."</li>
               <li className="case-body">Thematic cluster: The caregiver's invisible workload.</li>
             </ul>
           </div>
-          <div className="bg-[#121217] p-6 rounded-xl border border-white/5 h-fit">
-            <div className="case-meta text-[#1CB4F5] mb-3">WHAT THIS MEANS FOR THE PRODUCT</div>
+          <div className="border-l-2 border-[#1CB4F5] pl-6 h-fit">
+            <div className="case-meta text-[#1CB4F5] mb-3">What this means for the product</div>
             <p className="case-body text-white">
               Create dedicated caregiver access providing digestible summaries, progress reports, and shared tracking without compromising patient autonomy.
             </p>
@@ -1977,14 +1973,14 @@ export function ChemoBuddyCaseStudy() {
       className="absolute left-0 top-0 w-1 bg-[#FF4E4E]"
     />
     
-    <span className="case-meta text-[#FF4E4E] mb-4 block">CRITICAL PRODUCT CONSTRAINT</span>
+    <span className="case-meta text-[#FF4E4E] mb-4 block">Critical product constraint</span>
     <h4 className="case-subsection-title mb-6">AI Requires Clear Clinical Boundaries</h4>
     <p className="case-body-lg mb-8 max-w-3xl">
       Conversational AI and chatbots prove most effective as educational support tools. Clinical oversight remains essential for patient safety, trust, and ethical responsibility.
     </p>
 
     <div className="bg-black/40 p-5 rounded-xl border border-white/5 inline-block">
-      <div className="case-meta text-[#A7A7A7] mb-2 text-[10px]">DESIGN PRINCIPLE</div>
+      <div className="case-meta text-[#A7A7A7] mb-2 text-[10px]">Design principle</div>
       <p className="case-body text-white font-medium">
         Position AI strictly for empathetic education and navigation support—never as a diagnostic instrument or unrestricted medical decision-maker.
       </p>
@@ -2010,7 +2006,7 @@ export function ChemoBuddyCaseStudy() {
           </div>
         </div>
         <div className="mb-6">
-          <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">SYNTHESIZED NEED</div>
+          <div className="case-label mb-2">Synthesized need</div>
           <p className="case-body text-white italic">Overwhelmed by medical binders. Needs to know what to expect today.</p>
         </div>
         <div className="mt-auto pt-6 border-t border-white/5">
@@ -2032,7 +2028,7 @@ export function ChemoBuddyCaseStudy() {
           </div>
         </div>
         <div className="mb-6">
-          <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">SYNTHESIZED NEED</div>
+          <div className="case-label mb-2">Synthesized need</div>
           <p className="case-body text-white italic">Uncertain if severe fatigue is normal. Concerned about caregiver burden.</p>
         </div>
         <div className="mt-auto pt-6 border-t border-white/5">
@@ -2051,7 +2047,7 @@ export function ChemoBuddyCaseStudy() {
   <div className="mb-32 border border-white/10 rounded-xl bg-[#0a0a0c] overflow-hidden">
     <div className="flex items-center justify-between p-6 bg-[#121217] border-b border-white/10 shrink-0">
       <div>
-        <span className="case-meta text-white block mb-1">DEEP RESEARCH</span>
+        <span className="case-meta text-white block mb-1">Deep research</span>
         <span className="case-caption text-[#A7A7A7]">Methodology, source review & supporting artifacts</span>
       </div>
     </div>
@@ -2068,7 +2064,7 @@ export function ChemoBuddyCaseStudy() {
             <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand table <ArrowUpRight size={10} /></div>
             <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
               <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">LITERATURE REVIEW</span>
+                <span className="case-meta text-[11px] text-white block mb-0.5">Literature review</span>
                 <span className="case-meta text-[#5A5A5A] text-[10px]">{literatureReviewData.length} STUDIES</span>
               </div>
             </div>
@@ -2091,7 +2087,7 @@ export function ChemoBuddyCaseStudy() {
             <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand table <ArrowUpRight size={10} /></div>
             <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
               <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">COMPETITIVE ANALYSIS</span>
+                <span className="case-meta text-[11px] text-white block mb-0.5">Competitive analysis</span>
                 <span className="case-meta text-[#5A5A5A] text-[10px]">{`${competitiveAnalysisData.length} PRODUCTS / APPLICATIONS`}</span>
               </div>
             </div>
@@ -2114,8 +2110,8 @@ export function ChemoBuddyCaseStudy() {
             <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand details <ArrowUpRight size={10} /></div>
             <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
               <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">ROLE-PLAY SCENARIOS</span>
-                <span className="case-meta text-[#5A5A5A] text-[10px]">3 SCENARIOS</span>
+                <span className="case-meta text-[11px] text-white block mb-0.5">Role-play scenarios</span>
+                <span className="case-meta text-[#5A5A5A] text-[10px]">3 Scenarios</span>
               </div>
             </div>
             <motion.div 
@@ -2137,8 +2133,8 @@ export function ChemoBuddyCaseStudy() {
             <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand details <ArrowUpRight size={10} /></div>
             <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
               <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">AFFINITY MAPPING & SYNTHESIS</span>
-                <span className="case-meta text-[#5A5A5A] text-[10px]">5 THEMES</span>
+                <span className="case-meta text-[11px] text-white block mb-0.5">Affinity mapping & synthesis</span>
+                <span className="case-meta text-[#5A5A5A] text-[10px]">5 Themes</span>
               </div>
             </div>
             <motion.div 
@@ -2160,8 +2156,8 @@ export function ChemoBuddyCaseStudy() {
             <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand details <ArrowUpRight size={10} /></div>
             <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
               <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">BRAINSTORMING & CONCEPT GENERATION</span>
-                <span className="case-meta text-[#5A5A5A] text-[10px]">19 IDEAS</span>
+                <span className="case-meta text-[11px] text-white block mb-0.5">Brainstorming & concept generation</span>
+                <span className="case-meta text-[#5A5A5A] text-[10px]">19 Ideas</span>
               </div>
             </div>
             <motion.div 
@@ -2183,8 +2179,8 @@ export function ChemoBuddyCaseStudy() {
             <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand details <ArrowUpRight size={10} /></div>
             <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
               <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">RESEARCH TIMELINE</span>
-                <span className="case-meta text-[#5A5A5A] text-[10px]">10 WEEKS</span>
+                <span className="case-meta text-[11px] text-white block mb-0.5">Research timeline</span>
+                <span className="case-meta text-[#5A5A5A] text-[10px]">10 Weeks</span>
               </div>
             </div>
             <motion.div 
@@ -2206,15 +2202,15 @@ export function ChemoBuddyCaseStudy() {
 {/* Section: Design Process */}
 <motion.section
   id="design"
-  initial={{ opacity: 0, y: 40 }}
+  initial={{ opacity: 0, y: 12 }}
   whileInView={{ opacity: 1, y: 0 }}
   viewport={{ once: true }}
-  transition={{ duration: 0.7, delay: 0.1 }}
+  transition={{ duration: 0.5 }}
   className="case-content-container scroll-mt-[140px]"
 >
   <div className="flex items-center gap-3 mb-6">
     <Sparkles className="text-[#1CB4F5]" size={20} />
-    <span className="case-eyebrow">DESIGN PROCESS</span>
+    <span className="case-eyebrow">Design process</span>
   </div>
 
   <h2 className="case-section-title mb-6">
@@ -2225,111 +2221,88 @@ export function ChemoBuddyCaseStudy() {
     The three major research insights naturally evolved into actionable design directions.
   </p>
 
-  {/* Visual Bridge */}
-  <motion.div 
-    initial="hidden"
-    whileInView="visible"
+  {/* Research -> principle -> direction, read across each row */}
+  <motion.div
+    initial={{ opacity: 0, y: 12 }}
+    whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: "-100px" }}
-    className="mb-24 flex flex-col gap-10"
+    transition={{ duration: 0.5 }}
+    className="mb-24"
   >
-    {/* Row 1 */}
-    <div className="grid grid-cols-1 md:grid-cols-[1fr_40px_1fr_40px_1fr] items-center gap-4">
-      <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }} className="bg-[#121217] border border-white/10 p-6 rounded-lg">
-        <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">RESEARCH INSIGHT 01</div>
-        <div className="text-white font-bold font-sans">Cognitive overload</div>
-      </motion.div>
-      
-      <motion.div 
-        variants={{ hidden: { width: 0, opacity: 0 }, visible: { width: "100%", opacity: 1, transition: { duration: 0.5, delay: 0.1 } } }}
-        className="hidden md:block h-[1px] bg-[#1CB4F5] mx-auto w-full origin-left"
-      />
-      
-      <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.3 } } }} className="bg-[#121217] border border-white/10 p-6 rounded-lg opacity-60">
-        <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">DESIGN PRINCIPLE</div>
-        <div className="text-white font-bold font-sans text-sm">Actionable, bite-sized guidance</div>
-      </motion.div>
-      
-      <motion.div 
-        variants={{ hidden: { width: 0, opacity: 0 }, visible: { width: "100%", opacity: 1, transition: { duration: 0.5, delay: 0.4 } } }}
-        className="hidden md:block h-[1px] bg-[#1CB4F5] mx-auto w-full origin-left"
-      />
-      
-      <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.6 } } }} className="bg-[#121217] border border-[#1CB4F5]/30 p-6 rounded-lg relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-1 h-full bg-[#1CB4F5]" />
-        <div className="case-meta text-[#1CB4F5] text-[10px] mb-2">PRODUCT DIRECTION</div>
-        <div className="text-white font-bold font-sans">Multimodal Education</div>
-      </motion.div>
+    <div role="table" aria-label="How research insights became product directions">
+      <div role="row" className="hidden md:grid grid-cols-3 gap-x-10 pb-4 border-b border-white/20">
+        <span role="columnheader" className="case-label pl-8">Research insight</span>
+        <span role="columnheader" className="case-label">Design principle</span>
+        <span role="columnheader" className="case-label pl-[30px] !text-[#1CB4F5]">Product direction</span>
+      </div>
+      <div role="row" className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-3 py-7 border-b border-white/10">
+        <div role="cell" className="flex gap-4">
+          <span className="font-['IBM_Plex_Mono'] text-sm text-[#5A5A5A] pt-0.5 w-4 shrink-0">1</span>
+          <div>
+            <span className="case-label block mb-1 md:hidden">Research insight</span>
+            <p className="text-white font-semibold text-lg leading-snug">Cognitive overload</p>
+          </div>
+        </div>
+        <div role="cell" className="pl-8 md:pl-0">
+          <span className="case-label block mb-1 md:hidden">Design principle</span>
+          <p className="text-[#B4B4B4] text-lg leading-snug">Actionable, bite-sized guidance</p>
+        </div>
+        <div role="cell" className="pl-8 md:pl-0 flex items-start gap-3">
+          <ArrowRight size={18} aria-hidden="true" className="hidden md:block text-[#1CB4F5] mt-1 shrink-0" />
+          <div>
+            <span className="case-label block mb-1 md:hidden">Product direction</span>
+            <p className="text-white font-semibold text-lg leading-snug">Multimodal Education</p>
+          </div>
+        </div>
+      </div>
+      <div role="row" className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-3 py-7 border-b border-white/10">
+        <div role="cell" className="flex gap-4">
+          <span className="font-['IBM_Plex_Mono'] text-sm text-[#5A5A5A] pt-0.5 w-4 shrink-0">2</span>
+          <div>
+            <span className="case-label block mb-1 md:hidden">Research insight</span>
+            <p className="text-white font-semibold text-lg leading-snug">"Is this normal?"</p>
+          </div>
+        </div>
+        <div role="cell" className="pl-8 md:pl-0">
+          <span className="case-label block mb-1 md:hidden">Design principle</span>
+          <p className="text-[#B4B4B4] text-lg leading-snug">Instant symptom clarity</p>
+        </div>
+        <div role="cell" className="pl-8 md:pl-0 flex items-start gap-3">
+          <ArrowRight size={18} aria-hidden="true" className="hidden md:block text-[#1CB4F5] mt-1 shrink-0" />
+          <div>
+            <span className="case-label block mb-1 md:hidden">Product direction</span>
+            <p className="text-white font-semibold text-lg leading-snug">Visual Symptom Tracking</p>
+          </div>
+        </div>
+      </div>
+      <div role="row" className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-3 py-7 border-b border-white/10">
+        <div role="cell" className="flex gap-4">
+          <span className="font-['IBM_Plex_Mono'] text-sm text-[#5A5A5A] pt-0.5 w-4 shrink-0">3</span>
+          <div>
+            <span className="case-label block mb-1 md:hidden">Research insight</span>
+            <p className="text-white font-semibold text-lg leading-snug">Caregiver workload</p>
+          </div>
+        </div>
+        <div role="cell" className="pl-8 md:pl-0">
+          <span className="case-label block mb-1 md:hidden">Design principle</span>
+          <p className="text-[#B4B4B4] text-lg leading-snug">Digestible shared progress</p>
+        </div>
+        <div role="cell" className="pl-8 md:pl-0 flex items-start gap-3">
+          <ArrowRight size={18} aria-hidden="true" className="hidden md:block text-[#1CB4F5] mt-1 shrink-0" />
+          <div>
+            <span className="case-label block mb-1 md:hidden">Product direction</span>
+            <p className="text-white font-semibold text-lg leading-snug">Controlled Caregiver Access</p>
+          </div>
+        </div>
+      </div>
     </div>
 
-    {/* Row 2 */}
-    <div className="grid grid-cols-1 md:grid-cols-[1fr_40px_1fr_40px_1fr] items-center gap-4">
-      <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.1 } } }} className="bg-[#121217] border border-white/10 p-6 rounded-lg">
-        <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">RESEARCH INSIGHT 02</div>
-        <div className="text-white font-bold font-sans">"Is this normal?"</div>
-      </motion.div>
-      
-      <motion.div 
-        variants={{ hidden: { width: 0, opacity: 0 }, visible: { width: "100%", opacity: 1, transition: { duration: 0.5, delay: 0.2 } } }}
-        className="hidden md:block h-[1px] bg-[#1CB4F5] mx-auto w-full origin-left"
-      />
-      
-      <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.4 } } }} className="bg-[#121217] border border-white/10 p-6 rounded-lg opacity-60">
-        <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">DESIGN PRINCIPLE</div>
-        <div className="text-white font-bold font-sans text-sm">Instant symptom clarity</div>
-      </motion.div>
-      
-      <motion.div 
-        variants={{ hidden: { width: 0, opacity: 0 }, visible: { width: "100%", opacity: 1, transition: { duration: 0.5, delay: 0.5 } } }}
-        className="hidden md:block h-[1px] bg-[#1CB4F5] mx-auto w-full origin-left"
-      />
-      
-      <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.7 } } }} className="bg-[#121217] border border-[#1CB4F5]/30 p-6 rounded-lg relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-1 h-full bg-[#1CB4F5]" />
-        <div className="case-meta text-[#1CB4F5] text-[10px] mb-2">PRODUCT DIRECTION</div>
-        <div className="text-white font-bold font-sans">Visual Symptom Tracking</div>
-      </motion.div>
-    </div>
-
-    {/* Row 3 */}
-    <div className="grid grid-cols-1 md:grid-cols-[1fr_40px_1fr_40px_1fr] items-center gap-4">
-      <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.2 } } }} className="bg-[#121217] border border-white/10 p-6 rounded-lg">
-        <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">RESEARCH INSIGHT 03</div>
-        <div className="text-white font-bold font-sans">Caregiver workload</div>
-      </motion.div>
-      
-      <motion.div 
-        variants={{ hidden: { width: 0, opacity: 0 }, visible: { width: "100%", opacity: 1, transition: { duration: 0.5, delay: 0.3 } } }}
-        className="hidden md:block h-[1px] bg-[#1CB4F5] mx-auto w-full origin-left"
-      />
-      
-      <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.5 } } }} className="bg-[#121217] border border-white/10 p-6 rounded-lg opacity-60">
-        <div className="case-meta text-[#5A5A5A] text-[10px] mb-2">DESIGN PRINCIPLE</div>
-        <div className="text-white font-bold font-sans text-sm">Digestible shared progress</div>
-      </motion.div>
-      
-      <motion.div 
-        variants={{ hidden: { width: 0, opacity: 0 }, visible: { width: "100%", opacity: 1, transition: { duration: 0.5, delay: 0.6 } } }}
-        className="hidden md:block h-[1px] bg-[#1CB4F5] mx-auto w-full origin-left"
-      />
-      
-      <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4, delay: 0.8 } } }} className="bg-[#121217] border border-[#1CB4F5]/30 p-6 rounded-lg relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-1 h-full bg-[#1CB4F5]" />
-        <div className="case-meta text-[#1CB4F5] text-[10px] mb-2">PRODUCT DIRECTION</div>
-        <div className="text-white font-bold font-sans">Controlled Caregiver Access</div>
-      </motion.div>
-    </div>
-
-    {/* Foundational Component - Visually grouped below the three columns */}
-    <div className="flex flex-col items-center mt-6">
-      <motion.div 
-        variants={{ hidden: { height: 0, opacity: 0 }, visible: { height: 24, opacity: 0.4, transition: { duration: 0.4, delay: 0.9 } } }}
-        className="w-[1px] bg-gradient-to-b from-[#1CB4F5] to-transparent mb-2"
-      />
-      <motion.div variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, delay: 1.0 } } }} className="bg-[#0a0a0c] border border-white/5 border-t-[#1CB4F5]/30 py-4 px-8 rounded-full flex flex-col items-center relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#1CB4F5]/50 to-transparent" />
-        <div className="case-meta text-[#5A5A5A] text-[10px] mb-1">FOUNDATIONAL EXPERIENCE</div>
-        <div className="text-white font-bold font-sans text-sm">Centralized Dashboard</div>
-      </motion.div>
+    {/* All three directions meet in one place */}
+    <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-x-10">
+      <div className="md:col-start-3 border-t-2 border-[#1CB4F5] pt-5 md:pl-[30px]">
+        <span className="case-label block mb-1">Foundational experience</span>
+        <p className="text-white font-semibold text-lg leading-snug">Centralized Dashboard</p>
+      </div>
     </div>
   </motion.div>
 
@@ -2353,11 +2326,11 @@ export function ChemoBuddyCaseStudy() {
     >
       <div className="absolute top-6 right-6 bg-black/60 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Explore early flow <ArrowUpRight size={12} /></div>
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors z-10 pointer-events-none rounded-xl" />
-      <div className="case-meta text-[#5A5A5A] text-[10px] mb-4">LOW-FIDELITY / ONBOARDING FLOW</div>
+      <div className="case-meta text-[#5A5A5A] text-[10px] mb-4">Low-fidelity / onboarding flow</div>
       <img 
         src={image_47e793bbbd9b6c47a009bc5cd565225ecbc3555b} 
         alt="User journey map showing the complete onboarding flow" 
-        className="w-full h-auto rounded-lg opacity-80 group-hover:opacity-100 group-hover:scale-[1.01] transition-all duration-300"
+        className="w-full h-auto rounded-lg opacity-80 group-hover:opacity-100 group-hover:scale-[1.01] transition duration-300"
       />
     </div>
   </div>
@@ -2375,19 +2348,19 @@ export function ChemoBuddyCaseStudy() {
                   <div className="space-y-6">
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="leading-relaxed text-[18px]">Create immediate safety and trust during a vulnerable moment.</p>
+                      <p className="case-body">Create immediate safety and trust during a vulnerable moment.</p>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">How:</p>
                       <ul className="list-none space-y-2">
-                        <li className="leading-relaxed text-[18px]">• Secure clinic code authentication via hospital API</li>
-                        <li className="leading-relaxed text-[18px]">• Automatic import of treatment schedules and medications</li>
-                        <li className="leading-relaxed text-[18px]">• Progressive feature introduction to prevent overwhelm</li>
+                        <li className="case-body">• Secure clinic code authentication via hospital API</li>
+                        <li className="case-body">• Automatic import of treatment schedules and medications</li>
+                        <li className="case-body">• Progressive feature introduction to prevent overwhelm</li>
                       </ul>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="leading-relaxed text-[18px]">Patients entering during diagnosis need empathy and calm reassurance, not complexity.</p>
+                      <p className="case-body">Patients entering during diagnosis need empathy and calm reassurance, not complexity.</p>
                     </div>
                   </div>
                 </div>
@@ -2396,7 +2369,7 @@ export function ChemoBuddyCaseStudy() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                   <motion.div 
                     className="w-full"
-                    initial={{ opacity: 0, y: 40 }}
+                    initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
@@ -2409,10 +2382,10 @@ export function ChemoBuddyCaseStudy() {
                   </motion.div>
                   <motion.div 
                     className="w-full"
-                    initial={{ opacity: 0, y: 40 }}
+                    initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.7, delay: 0.1 }}
+                    transition={{ duration: 0.5 }}
                   >
                     <img 
                       src={image_a31aa83ff5a2652f2e2e0df7dc93513326077d46} 
@@ -2425,7 +2398,7 @@ export function ChemoBuddyCaseStudy() {
                 {/* Existing placeholder below */}
                 <motion.div 
                   className="w-full"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: 0.2 }}
@@ -2448,25 +2421,25 @@ export function ChemoBuddyCaseStudy() {
                   <div className="space-y-6">
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="leading-relaxed text-[18px]">Deliver clarity on progress and daily actions at a glance.</p>
+                      <p className="case-body">Deliver clarity on progress and daily actions at a glance.</p>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">How:</p>
                       <ul className="list-none space-y-2">
-                        <li className="leading-relaxed text-[18px]">• Circular progress tracker for treatment cycles</li>
-                        <li className="leading-relaxed text-[18px]">• Daily check-in prompts and smart medication reminders</li>
-                        <li className="leading-relaxed text-[18px]">• Auto-synced appointments from clinic portal</li>
+                        <li className="case-body">• Circular progress tracker for treatment cycles</li>
+                        <li className="case-body">• Daily check-in prompts and smart medication reminders</li>
+                        <li className="case-body">• Auto-synced appointments from clinic portal</li>
                       </ul>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="leading-relaxed text-[18px]">This becomes the patient's home base—combining clinical precision with emotional support.</p>
+                      <p className="case-body">This becomes the patient's home base—combining clinical precision with emotional support.</p>
                     </div>
                   </div>
                 </div>
                 <motion.div 
                   className="w-full"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7 }}
@@ -2489,19 +2462,19 @@ export function ChemoBuddyCaseStudy() {
                   <div className="space-y-6">
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="leading-relaxed text-[18px]">Provide accessible education with emotional intelligence.</p>
+                      <p className="case-body">Provide accessible education with emotional intelligence.</p>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">How:</p>
                       <ul className="list-none space-y-2">
-                        <li className="leading-relaxed text-[18px]">• Multimodal responses (text, audio, video)</li>
-                        <li className="leading-relaxed text-[18px]">• Context-aware and emotionally adaptive</li>
-                        <li className="leading-relaxed text-[18px]">• Red flag detection with Mayo Clinic-validated content</li>
+                        <li className="case-body">• Multimodal responses (text, audio, video)</li>
+                        <li className="case-body">• Context-aware and emotionally adaptive</li>
+                        <li className="case-body">• Red flag detection with Mayo Clinic-validated content</li>
                       </ul>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="leading-relaxed text-[18px]">Reassurance matters as much as accuracy.</p>
+                      <p className="case-body">Reassurance matters as much as accuracy.</p>
                     </div>
                   </div>
                 </div>
@@ -2510,7 +2483,7 @@ export function ChemoBuddyCaseStudy() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
                   <motion.div 
                     className="w-full rounded-lg overflow-hidden"
-                    initial={{ opacity: 0, y: 40 }}
+                    initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
@@ -2523,10 +2496,10 @@ export function ChemoBuddyCaseStudy() {
                   </motion.div>
                   <motion.div 
                     className="w-full rounded-lg overflow-hidden"
-                    initial={{ opacity: 0, y: 40 }}
+                    initial={{ opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.7, delay: 0.1 }}
+                    transition={{ duration: 0.5 }}
                   >
                     <img 
                       src={image_307f0cf6112994805ecbfc5bb3e4e6418d34c654} 
@@ -2539,7 +2512,7 @@ export function ChemoBuddyCaseStudy() {
                 {/* Full width chatbot conversation interface */}
                 <motion.div 
                   className="w-full rounded-lg overflow-hidden"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7, delay: 0.2 }}
@@ -2562,25 +2535,25 @@ export function ChemoBuddyCaseStudy() {
                   <div className="space-y-6">
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="leading-relaxed text-[18px]">Deliver cancer education in formats that match patients' learning preferences and energy levels.</p>
+                      <p className="case-body">Deliver cancer education in formats that match patients' learning preferences and energy levels.</p>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">How:</p>
                       <ul className="list-none space-y-2">
-                        <li className="leading-relaxed text-[18px]">• Text articles, audio narration, and video explanations</li>
-                        <li className="leading-relaxed text-[18px]">• Bite-sized content designed for chemo brain</li>
-                        <li className="leading-relaxed text-[18px]">• Personalized library based on treatment type and stage</li>
+                        <li className="case-body">• Text articles, audio narration, and video explanations</li>
+                        <li className="case-body">• Bite-sized content designed for chemo brain</li>
+                        <li className="case-body">• Personalized library based on treatment type and stage</li>
                       </ul>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="leading-relaxed text-[18px]">Flexible formats reduce cognitive load and increase retention during treatment.</p>
+                      <p className="case-body">Flexible formats reduce cognitive load and increase retention during treatment.</p>
                     </div>
                   </div>
                 </div>
                 <motion.div 
                   className="w-full rounded-lg overflow-hidden"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7 }}
@@ -2603,25 +2576,25 @@ export function ChemoBuddyCaseStudy() {
                   <div className="space-y-6">
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="leading-relaxed text-[18px]">Help patients quickly log symptoms and understand what's normal vs. critical.</p>
+                      <p className="case-body">Help patients quickly log symptoms and understand what's normal vs. critical.</p>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">How:</p>
                       <ul className="list-none space-y-2">
-                        <li className="leading-relaxed text-[18px]">• Interactive body map with severity sliders</li>
-                        <li className="leading-relaxed text-[18px]">• AI pattern recognition and photo capture</li>
-                        <li className="leading-relaxed text-[18px]">• Historical graphs linked to treatment timeline</li>
+                        <li className="case-body">• Interactive body map with severity sliders</li>
+                        <li className="case-body">• AI pattern recognition and photo capture</li>
+                        <li className="case-body">• Historical graphs linked to treatment timeline</li>
                       </ul>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="leading-relaxed text-[18px]">Visual feedback reduces fear and empowers informed decisions.</p>
+                      <p className="case-body">Visual feedback reduces fear and empowers informed decisions.</p>
                     </div>
                   </div>
                 </div>
                 <motion.div 
                   className="w-full rounded-lg overflow-hidden"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7 }}
@@ -2636,10 +2609,10 @@ export function ChemoBuddyCaseStudy() {
                 {/* Symptom severity and recording screens */}
                 <motion.div 
                   className="w-full rounded-lg overflow-hidden mt-8"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.1 }}
+                  transition={{ duration: 0.5 }}
                 >
                   <img 
                     src={image_3222020273b0d24c0782bbea6801687e8ad2499a} 
@@ -2659,24 +2632,24 @@ export function ChemoBuddyCaseStudy() {
                   <div className="space-y-6">
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="leading-relaxed text-[18px]">Enable caregivers to help while preserving patient autonomy.</p>
+                      <p className="case-body">Enable caregivers to help while preserving patient autonomy.</p>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">How:</p>
                       <ul className="list-none space-y-2">
-                        <li className="leading-relaxed text-[18px]">• Secure invitation with role-based permissions</li>
-                        <li className="leading-relaxed text-[18px]">• Instant toggle controls with privacy alerts</li>
+                        <li className="case-body">• Secure invitation with role-based permissions</li>
+                        <li className="case-body">• Instant toggle controls with privacy alerts</li>
                       </ul>
                     </div>
                     <div>
                       <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="leading-relaxed text-[18px]">Transparent, consent-based sharing builds trust.</p>
+                      <p className="case-body">Transparent, consent-based sharing builds trust.</p>
                     </div>
                   </div>
                 </div>
                 <motion.div 
                   className="w-full rounded-lg overflow-hidden"
-                  initial={{ opacity: 0, y: 40 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.7 }}
@@ -2693,26 +2666,26 @@ export function ChemoBuddyCaseStudy() {
             {/* Section 06: User Testing */}
             <motion.section
               id="testing"
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+              transition={{ duration: 0.5 }}
               className="scroll-mt-[140px]"
             >
               <motion.div 
                 className="flex items-center gap-3 mb-6"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 <TestTube className="text-[#1CB4F5]" size={24} />
-                <span className="text-sm font-normal tracking-widest text-[#1CB4F5]">USER TESTING</span>
+                <span className="case-eyebrow">User testing</span>
               </motion.div>
 
               <motion.h2 
-                className="text-3xl md:text-4xl font-bold mb-12 bg-gradient-to-r from-white to-[#A7A7A7] bg-clip-text text-transparent"
-                initial={{ opacity: 0, y: 20 }}
+                className="case-section-title mb-12"
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 }}
@@ -2721,8 +2694,8 @@ export function ChemoBuddyCaseStudy() {
               </motion.h2>
 
               <motion.p 
-                className="leading-relaxed text-[18px] mb-8"
-                initial={{ opacity: 0, y: 20 }}
+                className="case-body mb-8"
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.4 }}
@@ -2732,10 +2705,10 @@ export function ChemoBuddyCaseStudy() {
 
               <h3 className="text-white font-bold text-[24px] mb-6">Test Scenarios</h3>
               <ul className="list-none space-y-2 mb-16 ml-6">
-                <li className="leading-relaxed text-[18px]">• Complete onboarding and verify sync</li>
-                <li className="leading-relaxed text-[18px]">• Ask chatbot about side effects</li>
-                <li className="leading-relaxed text-[18px]">• Log a symptom and confirm submission</li>
-                <li className="leading-relaxed text-[18px]">• Find educational content on fatigue</li>
+                <li className="case-body">• Complete onboarding and verify sync</li>
+                <li className="case-body">• Ask chatbot about side effects</li>
+                <li className="case-body">• Log a symptom and confirm submission</li>
+                <li className="case-body">• Find educational content on fatigue</li>
               </ul>
 
               {/* Editorial Design Iterations Sequence */}
@@ -2743,10 +2716,9 @@ export function ChemoBuddyCaseStudy() {
                 {/* ITERATION 01 */}
                 <div id="iteration-1" className="flex flex-col">
                   {/* Header */}
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="font-mono text-[12px] tracking-widest uppercase text-white/50">01 / ITERATION</div>
-                    <div className="flex-grow h-px bg-white/10"></div>
-                    <h3 className="text-white font-bold text-[20px] md:text-[24px]">Reducing Cognitive Load</h3>
+                  <div className="mb-8 border-t border-white/10 pt-6">
+                    <p className="case-label mb-2">Iteration 1</p>
+                    <h3 className="case-subsection-title">Reducing Cognitive Load</h3>
                   </div>
 
                   <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start lg:items-center">
@@ -2754,14 +2726,14 @@ export function ChemoBuddyCaseStudy() {
                     <div className="w-full lg:w-[72%] grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 relative">
                       <motion.div
                         className="flex flex-col"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
                       >
-                        <p className="font-mono text-[12px] tracking-widest text-[#A7A7A7] uppercase mb-4 text-center md:text-left">BEFORE</p>
+                        <p className="case-label mb-3">Before</p>
                         <div className="w-full flex items-center justify-center">
-                          <img src={image_7b12ed23134ee9b99fea891ec6bc912b3be0ec87} alt="ChemoBuddy chat before testing" className="w-full h-auto max-h-[70vh] object-contain transition-transform duration-500 hover:scale-[1.03]" />
+                          <img src={image_7b12ed23134ee9b99fea891ec6bc912b3be0ec87} alt="ChemoBuddy chat before testing" className="w-full h-auto max-h-[76vh] object-contain" />
                         </div>
                       </motion.div>
 
@@ -2778,14 +2750,14 @@ export function ChemoBuddyCaseStudy() {
 
                       <motion.div
                         className="flex flex-col"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
                       >
-                        <p className="font-mono text-[12px] tracking-widest text-[#1CB4F5] uppercase mb-4 text-center md:text-left">AFTER</p>
+                        <p className="case-label text-[#1CB4F5] mb-3">After</p>
                         <div className="w-full flex items-center justify-center relative">
-                          <img src={image_ca40c914b63d117033bf40e44298bdf300d79d85} alt="ChemoBuddy chat after testing" className="w-full h-auto max-h-[70vh] object-contain transition-transform duration-500 hover:scale-[1.03]" />
+                          <img src={image_ca40c914b63d117033bf40e44298bdf300d79d85} alt="ChemoBuddy chat after testing" className="w-full h-auto max-h-[76vh] object-contain" />
                         </div>
                       </motion.div>
                     </div>
@@ -2793,13 +2765,13 @@ export function ChemoBuddyCaseStudy() {
                     {/* Annotation (25% width on desktop) */}
                     <motion.div 
                       className="w-full lg:w-[28%] flex flex-col pt-4 lg:pt-0"
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
                     >
                       <div className="border-l-2 border-[#1CB4F5]/30 pl-4 lg:pl-6">
-                        <p className="font-mono text-[10px] tracking-widest text-[#1CB4F5] uppercase mb-2">WHAT CHANGED</p>
+                        <p className="case-label text-[#1CB4F5] mb-2">What changed</p>
                         <h4 className="text-white font-bold text-[16px] mb-3">Clearer Chat Hierarchy</h4>
                         <p className="text-[#A7A7A7] text-[15px] leading-relaxed">
                           Simplified chat interface with increased whitespace and alternating message colors to improve visual rhythm and reduce cognitive load during symptom tracking conversations.
@@ -2812,10 +2784,9 @@ export function ChemoBuddyCaseStudy() {
                 {/* ITERATION 02 */}
                 <div id="iteration-2" className="flex flex-col">
                   {/* Header */}
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="font-mono text-[12px] tracking-widest uppercase text-white/50">02 / ITERATION</div>
-                    <div className="flex-grow h-px bg-white/10"></div>
-                    <h3 className="text-white font-bold text-[20px] md:text-[24px]">Making Sync Status Visible</h3>
+                  <div className="mb-8 border-t border-white/10 pt-6">
+                    <p className="case-label mb-2">Iteration 2</p>
+                    <h3 className="case-subsection-title">Making Sync Status Visible</h3>
                   </div>
 
                   <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start lg:items-center">
@@ -2823,14 +2794,14 @@ export function ChemoBuddyCaseStudy() {
                     <div className="w-full lg:w-[72%] grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 relative">
                       <motion.div
                         className="flex flex-col"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
                       >
-                        <p className="font-mono text-[12px] tracking-widest text-[#A7A7A7] uppercase mb-4 text-center md:text-left">BEFORE</p>
+                        <p className="case-label mb-3">Before</p>
                         <div className="w-full flex items-center justify-center">
-                          <img src={image_befeaba9aa8513d7ed7947c448c03dda01c18294} alt="Dashboard before testing" className="w-full h-auto max-h-[70vh] object-contain transition-transform duration-500 hover:scale-[1.03]" />
+                          <img src={image_befeaba9aa8513d7ed7947c448c03dda01c18294} alt="Dashboard before testing" className="w-full h-auto max-h-[76vh] object-contain" />
                         </div>
                       </motion.div>
 
@@ -2847,14 +2818,14 @@ export function ChemoBuddyCaseStudy() {
 
                       <motion.div
                         className="flex flex-col"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
                       >
-                        <p className="font-mono text-[12px] tracking-widest text-[#1CB4F5] uppercase mb-4 text-center md:text-left">AFTER</p>
+                        <p className="case-label text-[#1CB4F5] mb-3">After</p>
                         <div className="w-full flex items-center justify-center relative">
-                          <img src={image_f8f8935eeffa8c1764b65eb66b6d14d377527bf4} alt="Dashboard after testing" className="w-full h-auto max-h-[70vh] object-contain transition-transform duration-500 hover:scale-[1.03]" />
+                          <img src={image_f8f8935eeffa8c1764b65eb66b6d14d377527bf4} alt="Dashboard after testing" className="w-full h-auto max-h-[76vh] object-contain" />
                         </div>
                       </motion.div>
                     </div>
@@ -2862,13 +2833,13 @@ export function ChemoBuddyCaseStudy() {
                     {/* Annotation (25% width on desktop) */}
                     <motion.div 
                       className="w-full lg:w-[28%] flex flex-col pt-4 lg:pt-0"
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
                     >
                       <div className="border-l-2 border-[#1CB4F5]/30 pl-4 lg:pl-6">
-                        <p className="font-mono text-[10px] tracking-widest text-[#1CB4F5] uppercase mb-2">WHAT CHANGED</p>
+                        <p className="case-label text-[#1CB4F5] mb-2">What changed</p>
                         <h4 className="text-white font-bold text-[16px] mb-3">Immediate Sync Confirmation</h4>
                         <p className="text-[#A7A7A7] text-[15px] leading-relaxed">
                           Added animated sync confirmation with timestamp to provide immediate feedback and build user confidence in data reliability and cloud backup status.
@@ -2881,10 +2852,9 @@ export function ChemoBuddyCaseStudy() {
                 {/* ITERATION 03 */}
                 <div id="iteration-3" className="flex flex-col">
                   {/* Header */}
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="font-mono text-[12px] tracking-widest uppercase text-white/50">03 / ITERATION</div>
-                    <div className="flex-grow h-px bg-white/10"></div>
-                    <h3 className="text-white font-bold text-[20px] md:text-[24px]">Designing for Critical Moments</h3>
+                  <div className="mb-8 border-t border-white/10 pt-6">
+                    <p className="case-label mb-2">Iteration 3</p>
+                    <h3 className="case-subsection-title">Designing for Critical Moments</h3>
                   </div>
 
                   <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start lg:items-center">
@@ -2892,14 +2862,14 @@ export function ChemoBuddyCaseStudy() {
                     <div className="w-full lg:w-[72%] grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 relative">
                       <motion.div
                         className="flex flex-col"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
                       >
-                        <p className="font-mono text-[12px] tracking-widest text-[#A7A7A7] uppercase mb-4 text-center md:text-left">BEFORE</p>
+                        <p className="case-label mb-3">Before</p>
                         <div className="w-full flex items-center justify-center">
-                          <img src={image_b16062226f3bb2066b289a790fbad2e44621e2c7} alt="Emergency detection before testing" className="w-full h-auto max-h-[70vh] object-contain transition-transform duration-500 hover:scale-[1.03]" />
+                          <img src={image_b16062226f3bb2066b289a790fbad2e44621e2c7} alt="Emergency detection before testing" className="w-full h-auto max-h-[76vh] object-contain" />
                         </div>
                       </motion.div>
 
@@ -2916,27 +2886,27 @@ export function ChemoBuddyCaseStudy() {
 
                       <motion.div
                         className="flex flex-col"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
                       >
-                        <p className="font-mono text-[12px] tracking-widest text-[#1CB4F5] uppercase mb-4 text-center md:text-left">AFTER</p>
+                        <p className="case-label text-[#1CB4F5] mb-3">After</p>
                         <div className="w-full flex items-center justify-center relative">
-                          <img src={image_69e1d0b2ac815640f0c2d1fb4f31f0ed44315ef5} alt="Emergency detection after testing" className="w-full h-auto max-h-[70vh] object-contain transition-transform duration-500 hover:scale-[1.03]" />
+                          <img src={image_69e1d0b2ac815640f0c2d1fb4f31f0ed44315ef5} alt="Emergency detection after testing" className="w-full h-auto max-h-[76vh] object-contain" />
                         </div>
                       </motion.div>
                     </div>
 
                     <motion.div 
                       className="w-full lg:w-[28%] flex flex-col pt-4 lg:pt-0"
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
                     >
                       <div className="border-l-2 border-[#1CB4F5]/30 pl-4 lg:pl-6">
-                        <p className="font-mono text-[10px] tracking-widest text-[#1CB4F5] uppercase mb-2">WHAT CHANGED</p>
+                        <p className="case-label text-[#1CB4F5] mb-2">What changed</p>
                         <h4 className="text-white font-bold text-[16px] mb-3">Clearer Emergency Actions</h4>
                         <p className="text-[#A7A7A7] text-[15px] leading-relaxed">
                           Designed and integrated an NLP-based emergency detection system with easily accessible alert buttons to support fast action in critical moments.
@@ -2949,10 +2919,9 @@ export function ChemoBuddyCaseStudy() {
                 {/* ITERATION 04 */}
                 <div className="flex flex-col">
                   {/* Header */}
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="font-mono text-[12px] tracking-widest uppercase text-white/50">04 / ITERATION</div>
-                    <div className="flex-grow h-px bg-white/10"></div>
-                    <h3 className="text-white font-bold text-[20px] md:text-[24px]">Supporting Different Ways to Learn</h3>
+                  <div className="mb-8 border-t border-white/10 pt-6">
+                    <p className="case-label mb-2">Iteration 4</p>
+                    <h3 className="case-subsection-title">Supporting Different Ways to Learn</h3>
                   </div>
 
                   <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start lg:items-center">
@@ -2960,14 +2929,14 @@ export function ChemoBuddyCaseStudy() {
                     <div className="w-full lg:w-[72%] grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 relative">
                       <motion.div
                         className="flex flex-col"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
                       >
-                        <p className="font-mono text-[12px] tracking-widest text-[#A7A7A7] uppercase mb-4 text-center md:text-left">BEFORE</p>
+                        <p className="case-label mb-3">Before</p>
                         <div className="w-full flex items-center justify-center">
-                          <img src={image_7185839779b789cbfbfd75fdfef3c494ccafb053} alt="Education assistant before testing" className="w-full h-auto max-h-[70vh] object-contain transition-transform duration-500 hover:scale-[1.03]" />
+                          <img src={image_7185839779b789cbfbfd75fdfef3c494ccafb053} alt="Education assistant before testing" className="w-full h-auto max-h-[76vh] object-contain" />
                         </div>
                       </motion.div>
 
@@ -2984,27 +2953,27 @@ export function ChemoBuddyCaseStudy() {
 
                       <motion.div
                         className="flex flex-col"
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 12 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
                       >
-                        <p className="font-mono text-[12px] tracking-widest text-[#1CB4F5] uppercase mb-4 text-center md:text-left">AFTER</p>
+                        <p className="case-label text-[#1CB4F5] mb-3">After</p>
                         <div className="w-full flex items-center justify-center relative">
-                          <img src={image_872548eb54e3a9a24e2d9fe1ba3961431a895775} alt="Education assistant after testing" className="w-full h-auto max-h-[70vh] object-contain transition-transform duration-500 hover:scale-[1.03]" />
+                          <img src={image_872548eb54e3a9a24e2d9fe1ba3961431a895775} alt="Education assistant after testing" className="w-full h-auto max-h-[76vh] object-contain" />
                         </div>
                       </motion.div>
                     </div>
 
                     <motion.div 
                       className="w-full lg:w-[28%] flex flex-col pt-4 lg:pt-0"
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
                     >
                       <div className="border-l-2 border-[#1CB4F5]/30 pl-4 lg:pl-6">
-                        <p className="font-mono text-[10px] tracking-widest text-[#1CB4F5] uppercase mb-2">WHAT CHANGED</p>
+                        <p className="case-label text-[#1CB4F5] mb-2">What changed</p>
                         <h4 className="text-white font-bold text-[16px] mb-3">Audio as an Alternative Format</h4>
                         <p className="text-[#A7A7A7] text-[15px] leading-relaxed">
                           Implemented audio summaries across sections to help users consume key insights faster and more effortlessly.
@@ -3020,7 +2989,7 @@ export function ChemoBuddyCaseStudy() {
               <div className="space-y-4 mb-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div 
-                    className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
+                    className="border-t border-white/10 pt-5"
                     onMouseEnter={() => setHideCursor(true)}
                     onMouseLeave={() => setHideCursor(false)}
                   >
@@ -3028,18 +2997,18 @@ export function ChemoBuddyCaseStudy() {
                     <p className="leading-relaxed text-[16px]">"The chat feels crowded"</p>
                   </div>
                   <div 
-                    className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
+                    className="border-t border-white/10 pt-5"
                     onMouseEnter={() => setHideCursor(true)}
                     onMouseLeave={() => setHideCursor(false)}
                   >
-                    <p className="text-[#6FFF00] font-bold text-[16px] mb-2">Design Response</p>
+                    <p className="text-[#1CB4F5] font-bold text-[16px] mb-2">Design Response</p>
                     <p className="leading-relaxed text-[16px]">Added whitespace and alternating message colors for rhythm</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div 
-                    className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
+                    className="border-t border-white/10 pt-5"
                     onMouseEnter={() => setHideCursor(true)}
                     onMouseLeave={() => setHideCursor(false)}
                   >
@@ -3047,18 +3016,18 @@ export function ChemoBuddyCaseStudy() {
                     <p className="leading-relaxed text-[16px]">"I'm unsure if my data synced"</p>
                   </div>
                   <div 
-                    className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
+                    className="border-t border-white/10 pt-5"
                     onMouseEnter={() => setHideCursor(true)}
                     onMouseLeave={() => setHideCursor(false)}
                   >
-                    <p className="text-[#6FFF00] font-bold text-[16px] mb-2">Design Response</p>
+                    <p className="text-[#1CB4F5] font-bold text-[16px] mb-2">Design Response</p>
                     <p className="leading-relaxed text-[16px]">Added animated "Synced 2 hours ago" confirmation</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div 
-                    className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
+                    className="border-t border-white/10 pt-5"
                     onMouseEnter={() => setHideCursor(true)}
                     onMouseLeave={() => setHideCursor(false)}
                   >
@@ -3066,18 +3035,18 @@ export function ChemoBuddyCaseStudy() {
                     <p className="leading-relaxed text-[16px]">"I need instant warnings for fever"</p>
                   </div>
                   <div 
-                    className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
+                    className="border-t border-white/10 pt-5"
                     onMouseEnter={() => setHideCursor(true)}
                     onMouseLeave={() => setHideCursor(false)}
                   >
-                    <p className="text-[#6FFF00] font-bold text-[16px] mb-2">Design Response</p>
+                    <p className="text-[#1CB4F5] font-bold text-[16px] mb-2">Design Response</p>
                     <p className="leading-relaxed text-[16px]">Integrated NLP emergency detection with alert buttons</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div 
-                    className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
+                    className="border-t border-white/10 pt-5"
                     onMouseEnter={() => setHideCursor(true)}
                     onMouseLeave={() => setHideCursor(false)}
                   >
@@ -3085,11 +3054,11 @@ export function ChemoBuddyCaseStudy() {
                     <p className="leading-relaxed text-[16px]">"I prefer listening to reading"</p>
                   </div>
                   <div 
-                    className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
+                    className="border-t border-white/10 pt-5"
                     onMouseEnter={() => setHideCursor(true)}
                     onMouseLeave={() => setHideCursor(false)}
                   >
-                    <p className="text-[#6FFF00] font-bold text-[16px] mb-2">Design Response</p>
+                    <p className="text-[#1CB4F5] font-bold text-[16px] mb-2">Design Response</p>
                     <p className="leading-relaxed text-[16px]">Added audio summaries across all sections</p>
                   </div>
                 </div>
@@ -3099,25 +3068,25 @@ export function ChemoBuddyCaseStudy() {
             {/* Section 07: Impact */}
             <motion.section
               id="impact"
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+              transition={{ duration: 0.5 }}
             >
               <motion.div 
                 className="flex items-center gap-3 mb-6"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 <TrendingUp className="text-[#1CB4F5]" size={24} />
-                <span className="text-sm font-normal tracking-widest text-[#1CB4F5]">IMPACT</span>
+                <span className="case-eyebrow">Impact</span>
               </motion.div>
 
               <motion.h2 
-                className="text-3xl md:text-4xl font-bold mb-12 bg-gradient-to-r from-white to-[#A7A7A7] bg-clip-text text-transparent"
-                initial={{ opacity: 0, y: 20 }}
+                className="case-section-title mb-12"
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 }}
@@ -3128,31 +3097,31 @@ export function ChemoBuddyCaseStudy() {
               <h3 className="text-white font-bold text-[24px] mb-6">Quantitative Wins</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
                 <motion.div 
-                  className="bg-[#121217] p-8 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all text-center cursor-pointer"
-                  initial={{ opacity: 0, y: 20 }}
+                  className="bg-[#121217] p-8 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-colors text-center cursor-pointer"
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
                   onMouseEnter={() => setHideCursor(true)}
                   onMouseLeave={() => setHideCursor(false)}
                 >
-                  <p className="text-[#6FFF00] text-5xl font-bold mb-3">
-                    <AnimatedCounter value={100} decimals={0} />%
+                  <p className="case-metric mb-3">
+                    <AnimatedCounter value={94} decimals={0} />%
                   </p>
                   <p className="text-white font-bold mb-2">Task Completion</p>
-                  <p className="text-sm leading-relaxed">Users successfully completed all test scenarios</p>
+                  <p className="text-sm leading-relaxed">Test scenarios completed successfully</p>
                 </motion.div>
 
                 <motion.div 
-                  className="bg-[#121217] p-8 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all text-center cursor-pointer"
-                  initial={{ opacity: 0, y: 20 }}
+                  className="bg-[#121217] p-8 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-colors text-center cursor-pointer"
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.1 }}
                   onMouseEnter={() => setHideCursor(true)}
                   onMouseLeave={() => setHideCursor(false)}
                 >
-                  <p className="text-[#6FFF00] text-5xl font-bold mb-3">
+                  <p className="case-metric mb-3">
                     <AnimatedCounter value={85} decimals={0} />%
                   </p>
                   <p className="text-white font-bold mb-2">Engagement Increase</p>
@@ -3162,8 +3131,8 @@ export function ChemoBuddyCaseStudy() {
 
               <h3 className="text-white font-bold text-[24px] mb-6">Qualitative Win</h3>
               <motion.div 
-                className="bg-gradient-to-br from-[#121217] to-[#0A0A0A] border border-[#6FFF00]/20 rounded-2xl p-8 md:p-12 mb-16"
-                initial={{ opacity: 0, y: 20 }}
+                className="bg-gradient-to-br from-[#121217] to-[#0A0A0A] border border-white/10 rounded-2xl p-8 md:p-12 mb-16"
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -3175,8 +3144,8 @@ export function ChemoBuddyCaseStudy() {
               </motion.div>
 
               <motion.p 
-                className="leading-relaxed text-[18px] mb-12"
-                initial={{ opacity: 0, y: 20 }}
+                className="case-body mb-12"
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -3189,25 +3158,25 @@ export function ChemoBuddyCaseStudy() {
             {/* Section 08: Key Learnings */}
             <motion.section
               id="learnings"
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+              transition={{ duration: 0.5 }}
             >
               <motion.div 
                 className="flex items-center gap-3 mb-6"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 <Lightbulb className="text-[#1CB4F5]" size={24} />
-                <span className="text-sm font-normal tracking-widest text-[#1CB4F5]">LEARNINGS</span>
+                <span className="case-eyebrow">Learnings</span>
               </motion.div>
 
               <motion.h2 
-                className="text-3xl md:text-4xl font-bold mb-12 bg-gradient-to-r from-white to-[#A7A7A7] bg-clip-text text-transparent"
-                initial={{ opacity: 0, y: 20 }}
+                className="case-section-title mb-12"
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 }}
@@ -3217,8 +3186,8 @@ export function ChemoBuddyCaseStudy() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
                 <motion.div 
-                  className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
-                  initial={{ opacity: 0, y: 20 }}
+                  className="border-t border-white/10 pt-5"
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5 }}
@@ -3232,8 +3201,8 @@ export function ChemoBuddyCaseStudy() {
                 </motion.div>
 
                 <motion.div 
-                  className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
-                  initial={{ opacity: 0, y: 20 }}
+                  className="border-t border-white/10 pt-5"
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.1 }}
@@ -3247,8 +3216,8 @@ export function ChemoBuddyCaseStudy() {
                 </motion.div>
 
                 <motion.div 
-                  className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
-                  initial={{ opacity: 0, y: 20 }}
+                  className="border-t border-white/10 pt-5"
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.2 }}
@@ -3262,8 +3231,8 @@ export function ChemoBuddyCaseStudy() {
                 </motion.div>
 
                 <motion.div 
-                  className="bg-[#121217] p-6 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-all cursor-pointer"
-                  initial={{ opacity: 0, y: 20 }}
+                  className="border-t border-white/10 pt-5"
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: 0.3 }}
@@ -3279,7 +3248,7 @@ export function ChemoBuddyCaseStudy() {
 
               <motion.div 
                 className="bg-gradient-to-br from-[#121217] to-[#0A0A0A] border border-white/5 rounded-2xl p-8 md:p-12 mb-12"
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -3293,25 +3262,25 @@ export function ChemoBuddyCaseStudy() {
 
             {/* Section 09: What's Next */}
             <motion.section
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: 0.1 }}
+              transition={{ duration: 0.5 }}
             >
               <motion.div 
                 className="flex items-center gap-3 mb-6"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.2 }}
               >
                 <Rocket className="text-[#1CB4F5]" size={24} />
-                <span className="text-sm font-normal tracking-widest text-[#1CB4F5]">WHAT'S NEXT</span>
+                <span className="case-eyebrow">What's next</span>
               </motion.div>
 
               <motion.h2 
-                className="text-3xl md:text-4xl font-bold mb-12 bg-gradient-to-r from-white to-[#A7A7A7] bg-clip-text text-transparent"
-                initial={{ opacity: 0, y: 20 }}
+                className="case-section-title mb-12"
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 }}
@@ -3322,21 +3291,21 @@ export function ChemoBuddyCaseStudy() {
               <div className="space-y-12 mb-16">
                 <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6">
                   <p className="text-white font-bold text-[18px]">Seamless Integration:</p>
-                  <p className="leading-relaxed text-[18px]">
+                  <p className="case-body">
                     Direct Mayo Clinic portal connection with single sign-on and cross-device QR sync for desktop/TV viewing.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6">
                   <p className="text-white font-bold text-[18px]">Platform Expansion:</p>
-                  <p className="leading-relaxed text-[18px]">
+                  <p className="case-body">
                     While mobile serves convenience, older patients benefit from larger screens for video education and caregiver communication.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6">
                   <p className="text-white font-bold text-[18px]">AR/VR Education:</p>
-                  <p className="leading-relaxed text-[18px]">
+                  <p className="case-body">
                     Long-term vision for immersive visualizations of chemotherapy processes to demystify treatment and reduce anxiety.
                   </p>
                 </div>
@@ -3344,8 +3313,8 @@ export function ChemoBuddyCaseStudy() {
 
               {/* Closing Statement */}
               <motion.div 
-                className="bg-gradient-to-br from-[#121217] to-[#0A0A0A] border border-[#6FFF00]/20 rounded-2xl p-8 md:p-12"
-                initial={{ opacity: 0, y: 20 }}
+                className="bg-gradient-to-br from-[#121217] to-[#0A0A0A] border border-white/10 rounded-2xl p-8 md:p-12"
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
@@ -3363,7 +3332,7 @@ export function ChemoBuddyCaseStudy() {
              <Link 
                to="/works/aisle" 
                data-cursor-hide="true"
-               className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#282834] hover:border-transparent transition-all duration-300 opacity-70 hover:opacity-100 overflow-hidden"
+               className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#282834] hover:border-transparent transition duration-300 opacity-70 hover:opacity-100 overflow-hidden"
                onMouseEnter={() => setHideCursor(true)}
                onMouseLeave={() => {
                  setHideCursor(false);
@@ -3383,7 +3352,7 @@ export function ChemoBuddyCaseStudy() {
              <Link 
                to="/works/aura" 
                data-cursor-hide="true"
-               className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#282834] hover:border-transparent transition-all duration-300 opacity-70 hover:opacity-100 overflow-hidden"
+               className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#282834] hover:border-transparent transition duration-300 opacity-70 hover:opacity-100 overflow-hidden"
                onMouseEnter={() => setHideCursor(true)}
                onMouseLeave={() => {
                  setHideCursor(false);
