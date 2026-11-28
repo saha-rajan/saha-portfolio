@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Menu, X, User, FileText, Mail } from "lucide-react";
+import { Menu, X, User, FileText, Mail, Gamepad2 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Ellipse from "../../imports/Ellipse79";
@@ -89,9 +89,10 @@ export function Header() {
         <div className="w-[34px] h-[34px]" aria-hidden="true" />
 
 
-        {/* About, Resume and Contact as small icons in translucent circles, each with a label on hover/focus */}
+        {/* Odu Raja game, About, Resume and Contact as small icons in translucent circles, each with a label on hover/focus */}
         <div className="hidden md:flex items-center gap-3">
           {[
+            { label: "Play Odu Raja", icon: Gamepad2, href: "https://odu-raja.onrender.com/", onClick: () => trackEvent("navigation_click", { destination: "odu_raja_game" }) },
             { label: "About", icon: User, to: "/about", onClick: undefined },
             { label: "Resume", icon: FileText, href: "/Thiruvenkata_Saha_Rajan_Resume.pdf", onClick: () => trackEvent("download_resume", { link_name: "resume_header" }) },
             { label: "Contact", icon: Mail, to: "/contact", onClick: () => trackEvent("navigation_click", { destination: "/contact" }) },
@@ -141,6 +142,16 @@ export function Header() {
           className="md:hidden pointer-events-auto bg-black border-t border-white/10"
         >
           <div className="px-6 py-4 space-y-4">
+            <a
+              href="https://odu-raja.onrender.com/"
+              onClick={() => { setIsOpen(false); trackEvent("navigation_click", { destination: "odu_raja_game" }); }}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-sm font-medium hover:text-gray-400 transition-colors"
+            >
+              <Gamepad2 size={16} strokeWidth={1.75} aria-hidden="true" />
+              Play Odu Raja
+            </a>
             {links.map((link) => (
               <Link
                 key={link.name}
