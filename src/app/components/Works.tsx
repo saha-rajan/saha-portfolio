@@ -92,7 +92,7 @@ export function Works() {
                   <div className="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60">
                     <div className="flex flex-col items-center justify-center max-w-[95%] sm:max-w-[85%] text-center">
                       <div className="flex items-center justify-center px-4 pt-[6px] pb-[4px] mb-4 rounded-full border border-white/40 bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)]">
-                        <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-white font-semibold leading-none" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+                        <span className="text-[10px] uppercase tracking-[0.2em] text-white font-semibold leading-none" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
                           Currently Under Wraps
                         </span>
                       </div>
@@ -104,7 +104,7 @@ export function Works() {
                       <a 
                         href="mailto:trajan2@asu.edu?subject=Request for TalentVault Case Study" 
                         onClick={(e) => { e.stopPropagation(); trackEvent("request_case_study", { project: "talentvault" }); }}
-                        className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-black/40 border border-[#1CB4F5]/40 text-[#1CB4F5] hover:bg-[#1CB4F5]/10 hover:border-[#1CB4F5] hover:shadow-[0_0_15px_rgba(28,180,245,0.2)] transition duration-300 group/link"
+                        className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 min-h-11 sm:min-h-0 rounded-full bg-black/40 border border-[#1CB4F5]/40 text-[#1CB4F5] hover:bg-[#1CB4F5]/10 hover:border-[#1CB4F5] hover:shadow-[0_0_15px_rgba(28,180,245,0.2)] transition duration-300 group/link"
                         style={{ fontFamily: "'IBM Plex Mono', monospace" }}
                       >
                         <span className="text-[10px] sm:text-xs font-semibold tracking-wide">
