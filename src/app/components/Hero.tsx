@@ -515,7 +515,7 @@ export function Hero() {
             Designing across healthcare, semiconductors, education &amp; AI{" "}<br className="hidden md:block" />from 0→1 ideas to experiences used by 50,000+ people.
           </p>
           <ul className="flex flex-wrap gap-2 mb-12" aria-label="Skills">
-            {["0→1 products", "interaction", "graphics", "research", "motion", "3D", "AI"].map((item) => (
+            {["0→1 products", "interaction", "graphics", "research", "motion", "3D", "game design", "AI"].map((item) => (
               <li
                 key={item}
                 className="rounded-full border border-white/10 bg-[#141414]/60 backdrop-blur-md px-3 py-1 text-xs text-[#BDBDBD] whitespace-nowrap"
