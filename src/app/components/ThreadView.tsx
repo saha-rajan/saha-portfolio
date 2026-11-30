@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { motionValue, type MotionValue } from "motion/react";
 import { ArrowUpRight, ChevronsDown } from "lucide-react";
+import { ThreadLanding } from "./ThreadLanding";
 
 // Normalized rect inside a card's media box (0–1 on each axis)
 export interface Rect { x: number; y: number; w: number; h: number }
@@ -280,13 +281,15 @@ interface ThreadViewProps<T extends ThreadItem> {
   introProgress?: MotionValue<number>;
   // 0 → 1 moves the preview's camera from the landing frame along the first few works of the thread
   previewDrift?: MotionValue<number>;
+  // The opening frame: a pin-board of these works (in this order) that you scroll through into the thread
+  landing?: { ids: number[]; renderThumb: (item: T, playing: boolean) => ReactNode };
 }
 
 const mono = { fontFamily: "'IBM Plex Mono', monospace" };
 const PREVIEW_ZOOM_OUT = 0.5;
 const PREVIEW_DRIFT_STOPS = 4; // how far along the thread the homepage preview travels
 
-export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia, onOpen, onGrid, logo, introProgress, previewDrift }: ThreadViewProps<T>) {
+export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia, onOpen, onGrid, logo, introProgress, previewDrift, landing: landingSpec }: ThreadViewProps<T>) {
   const preview = introProgress !== undefined;
   const stops = useMemo(() => {
     const out: Stop[] = [];
@@ -319,13 +322,17 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
   const panelRef = useRef<HTMLDivElement>(null);
   const hintBarRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
-  // Land on the first chapter card (the overview is one scroll up, and is where the loop wraps)
-  const landing = L.placed[0].sIn;
-  const cur = useRef(landing);
+  const landingRef = useRef<HTMLDivElement>(null);
+  const chapterRef = useRef<HTMLDivElement>(null);
+  const [landingOn, setLandingOn] = useState(true);
+  const landingOnRef = useRef(true);
+  // With a landing frame the page opens at the very start (the pin-board); without one, on the first chapter card
+  const startAt = (Lc: Layout) => (landingSpec && !preview ? 0 : Lc.placed[0].sIn);
+  const cur = useRef(startAt(L));
 
   useEffect(() => {
     if (preview) return;
-    window.scrollTo(0, Math.round(layoutRef.current.placed[0].sIn * layoutRef.current.unitPx));
+    window.scrollTo(0, Math.round(startAt(layoutRef.current) * layoutRef.current.unitPx));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const rendered = useRef(-1);
@@ -466,6 +473,25 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
       ov.style.visibility = vis < 0.05 ? "hidden" : "visible";
     }
 
+    // The landing pin-board: shown at the start and again at the end (so the loop wraps onto it), and
+    // it swells and fades as you scroll, as if flying through it into the thread
+    const land = landingRef.current;
+    if (land) {
+      const last = Lc.placed[Lc.placed.length - 1];
+      const vis = preview
+        ? smooth(clamp01((introProgress.get() - 0.55) / 0.45))
+        : Math.max(1 - smooth(clamp01(s / 0.6)), clamp01((s - last.sOut - OUTRO_MOVE * 0.75) / (OUTRO_MOVE * 0.25)));
+      land.style.opacity = String(vis);
+      land.style.transform = `scale(${1 + 0.18 * (1 - vis)})`;
+      land.style.visibility = vis < 0.02 ? "hidden" : "visible";
+      if (chapterRef.current) chapterRef.current.style.opacity = String(1 - vis);
+      const on = vis >= 0.02;
+      if (on !== landingOnRef.current) {
+        landingOnRef.current = on;
+        setLandingOn(on);
+      }
+    }
+
     const nextActive = nearestD < 0.45 && s > 0.3 && s < Lc.total - OUTRO_HOLD - 0.3 ? nearest : -1;
     if (nextActive !== activeRef.current) {
       activeRef.current = nextActive;
@@ -520,6 +546,16 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
   }, [L]);
 
   const goToStop = (i: number) => window.scrollTo({ top: L.placed[i].sIn * L.unitPx, behavior: "smooth" });
+
+  const landingPicks = (landingSpec?.ids ?? []).flatMap((id) => {
+    const i = stops.findIndex((st) => st.kind === "card" && st.item.id === id);
+    const st = stops[i];
+    if (!st || st.kind !== "card") return [];
+    return [{ key: id, number: st.number, title: st.item.title, stop: i, thumb: landingSpec!.renderThumb(st.item as T, landingOn && !preview) }];
+  });
+  const landingChapters = stops.flatMap((st, i) =>
+    st.kind === "section" ? [{ label: st.section.label, count: stops.filter((x) => x.kind === "card" && x.section.key === st.section.key).length, stop: i }] : []
+  );
 
   const activeStop = active >= 0 ? stops[active] : null;
   const activeCard = activeStop?.kind === "card" ? activeStop : null;
@@ -612,7 +648,7 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
         />
 
         {/* Chapter indicator */}
-        <div className="absolute top-[76px] md:top-[100px] left-1/2 -translate-x-1/2 z-40 pointer-events-none text-center" style={mono}>
+        <div ref={chapterRef} className="absolute top-[76px] md:top-[100px] left-1/2 -translate-x-1/2 z-40 pointer-events-none text-center" style={mono}>
           <p className="text-white/40 text-[10px] md:text-xs uppercase tracking-[0.25em] whitespace-nowrap">
             {activeStop ? (
               <>
@@ -669,8 +705,21 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
           )}
         </div>
 
-        {/* Start / end overlay — identical at both ends */}
-        <div ref={overlayRef} className="absolute inset-x-0 bottom-8 md:bottom-12 z-40 flex flex-col items-center gap-3 pointer-events-none text-center px-4" style={mono}>
+        {landingSpec && (
+          <ThreadLanding
+            ref={landingRef}
+            picks={landingPicks}
+            chapters={landingChapters}
+            total={cardCount}
+            mobile={L.mobile}
+            interactive={!preview}
+            onJump={goToStop}
+            onGrid={onGrid}
+          />
+        )}
+
+        {/* Start / end overlay — identical at both ends (only without a landing frame) */}
+        {!landingSpec && <div ref={overlayRef} className="absolute inset-x-0 bottom-8 md:bottom-12 z-40 flex flex-col items-center gap-3 pointer-events-none text-center px-4" style={mono}>
           <p className="text-white text-lg md:text-2xl font-light italic">{cardCount} works, one thread</p>
           <p className="text-white/45 text-[10px] md:text-xs uppercase tracking-[0.25em] flex items-center gap-2">
             Scroll to follow it <ChevronsDown size={14} className="animate-bounce" />
@@ -678,7 +727,7 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
           <button onClick={onGrid} className="pointer-events-auto mt-1 text-white/40 hover:text-white text-[10px] uppercase tracking-[0.2em] underline underline-offset-4 transition-colors">
             Or see everything as a grid
           </button>
-        </div>
+        </div>}
       </div>
     </div>
   );

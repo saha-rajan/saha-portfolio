@@ -499,6 +499,28 @@ function threadMedia(item: (typeof threadItems)[number], { playing, progress, si
   );
 }
 
+// The works pinned to the Studio's opening frame, in the order the thread meets them: a mix of all three
+// chapters (the first 7 are the ones shown on phones)
+const LANDING_IDS = [3, 21, 5, 20, 22, 12, 19, 16, 6, 1];
+
+// A single still (or a muted loop for films) for the landing pin-board. In the homepage preview, films
+// are dark placeholders so the homepage doesn't download them.
+function LandingThumb({ item, playing, preview }: { item: StudioItem; playing: boolean; preview?: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (playing) v.play().catch(() => {});
+    else v.pause();
+  }, [playing]);
+  if (item.isVideo) {
+    if (preview) return <div className="w-full bg-[#111]" style={{ aspectRatio: String(item.aspect) }} />;
+    return <video ref={ref} src={`${item.url}#t=0.1`} muted loop playsInline preload="metadata" className="block w-full h-auto pointer-events-none" style={{ aspectRatio: String(item.aspect) }} />;
+  }
+  const src = item.duo ? item.duo.icon : item.sheets ? item.sheets.thumbs[0] : item.url;
+  return <img src={src} alt="" draggable={false} decoding="async" className="block w-full h-auto select-none pointer-events-none" style={{ backgroundColor: item.backgroundColor }} />;
+}
+
 // The Studio's thread view, frozen between the whole canvas (0) and the page's landing frame (1).
 // The homepage shows this scaled down as a window into the Studio, and runs it to 1 while growing
 // the window to full screen, so the hand-off to the real page is seamless.
@@ -513,6 +535,7 @@ export function StudioThreadPreview({ introProgress, drift }: { introProgress: M
         onGrid={() => {}}
         logo={{ src: futureFabLogo, crop: LOGO_CROP }}
         renderMedia={(item, state) => threadMedia(item, state, true)}
+        landing={{ ids: LANDING_IDS, renderThumb: (item) => <LandingThumb item={item} playing={false} preview /> }}
         introProgress={introProgress}
         previewDrift={drift}
       />
@@ -574,6 +597,7 @@ export function StudioDetail() {
           onGrid={() => changeView("grid")}
           logo={{ src: futureFabLogo, crop: LOGO_CROP }}
           renderMedia={(item, state) => threadMedia(item, state)}
+          landing={{ ids: LANDING_IDS, renderThumb: (item, playing) => <LandingThumb item={item} playing={playing} /> }}
         />
       ) : (
         <StudioGrid onExpand={setExpandedId} animateIn={!arrivedFromPreview} />
