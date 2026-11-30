@@ -141,13 +141,13 @@ export function About() {
   }, [isVideoInView]);
 
   return (
-    <div className="pt-32 pb-24 px-6 md:px-12 max-w-[1440px] mx-auto">
+    <div className="max-w-[1200px] mx-auto px-8 md:px-16 lg:px-24 pt-24 sm:pt-32 pb-24">
       {/* Hero Section */}
-      <section className="mb-24">
+      <section className="mb-12 md:mb-16">
         <motion.h1 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-4xl md:text-6xl font-bold tracking-tighter mb-8 text-[20px]"
+          className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] leading-[1.15] tracking-tighter font-normal text-white mb-5"
         >
           ABOUT ME
         </motion.h1>
@@ -155,7 +155,8 @@ export function About() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="md:text-2xl text-[#A7A7A7] max-w-3xl leading-relaxed text-[16px]"
+          className="text-[#D9D9D9] text-base sm:text-lg md:text-xl max-w-[60ch]"
+          style={{ lineHeight: 1.55 }}
         >
           I am a multidisciplinary designer focusing on digital experiences. 
           My work sits at the intersection of design, technology, and storytelling.
@@ -181,13 +182,13 @@ export function About() {
       </motion.section>
 
       {/* Main Content Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-16 mb-32">
+      <div className="grid grid-cols-1 lg:grid-cols-6 gap-x-4 gap-y-12 mb-24 md:mb-32">
         {/* Left Column - Image Placeholder */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.2 }}
-          className="aspect-[3/4] bg-[#111] rounded-lg overflow-hidden relative"
+          className="lg:col-span-2 aspect-[3/4] bg-[#111] rounded-lg overflow-hidden relative"
         >
             <img 
               src={exampleImage} 
@@ -197,14 +198,14 @@ export function About() {
         </motion.div>
 
         {/* Right Column - Bio & Experience */}
-        <div className="space-y-16">
+        <div className="lg:col-start-4 lg:col-span-3 space-y-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            <h3 className="text-xl font-bold mb-6 text-white">BACKGROUND</h3>
+            <h3 className="text-lg font-bold mb-5 text-white">BACKGROUND</h3>
             <p className="text-[#A7A7A7] leading-relaxed mb-6">
               I started in architecture, designing spaces around how people move, feel and behave. Somewhere along the way, the spaces became screens.
             </p>
@@ -219,7 +220,7 @@ export function About() {
             viewport={{ once: true }}
             transition={{ delay: 0.4 }}
           >
-            <h3 className="text-xl font-bold mb-8 text-white">EXPERIENCE</h3>
+            <h3 className="text-lg font-bold mb-6 text-white">EXPERIENCE</h3>
             <div className="space-y-6">
               {experience.map((job, index) => (
                 <div key={index} className="flex items-center gap-4 group">
@@ -239,21 +240,22 @@ export function About() {
       </div>
 
       {/* Architecture to Product Transition Section */}
-      <section className="mb-32">
+      <section className="mb-24 md:mb-32">
         <motion.h3 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-xl font-bold mb-12 text-white"
+          className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white"
         >
           FROM ARCHITECTURE TO PRODUCT
         </motion.h3>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-6 gap-x-4 gap-y-10 items-center mb-16">
           <motion.div
-             initial={{ opacity: 0, x: -20 }}
-             whileInView={{ opacity: 1, x: 0 }}
+             initial={{ opacity: 0, y: 12 }}
+             whileInView={{ opacity: 1, y: 0 }}
              viewport={{ once: true }}
+             className="lg:col-span-3"
           >
             <p className="text-[#A7A7A7] text-lg leading-relaxed mb-6">
               Before I designed pixels, I designed spaces. My journey began in the world of architecture, where I learned that design isn't just about aesthetics—it's about how people inhabit and move through a space.
@@ -264,10 +266,10 @@ export function About() {
           </motion.div>
           
           <motion.div 
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="grid grid-cols-2 gap-4"
+            className="lg:col-span-3 grid grid-cols-2 gap-4"
           >
              <div className="aspect-[3/4] bg-[#111] rounded-lg overflow-hidden">
                <img 
@@ -286,7 +288,7 @@ export function About() {
           </motion.div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {architectureLessons.map((lesson, index) => (
              <motion.div
                key={index}
@@ -305,16 +307,16 @@ export function About() {
       </section>
 
       {/* Expertise Section */}
-      <section className="mb-32">
+      <section className="mb-24 md:mb-32">
         <motion.h3 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-xl font-bold mb-12 text-white"
+          className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white"
         >
           MY EXPERTISE
         </motion.h3>
-        <div className="flex flex-wrap justify-start gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {expertise.map((item, index) => (
             <motion.div
               key={index}
@@ -323,7 +325,7 @@ export function About() {
               whileHover={{ y: -5, backgroundColor: "#1A1A1A" }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] p-8 border border-[#333] bg-[#111] rounded-xl group cursor-default transition-colors flex flex-col items-start text-left"
+              className="w-full p-8 border border-[#333] bg-[#111] rounded-xl group cursor-default transition-colors flex flex-col items-start text-left"
             >
               <div className="mb-6 p-4 bg-black w-fit rounded-lg border border-[#222] group-hover:border-white/20 transition-colors">
                 <item.icon className="w-8 h-8 text-white" strokeWidth={1.5} />
@@ -337,12 +339,12 @@ export function About() {
 
       {/* Hobbies / Beyond Work Section */}
       <TooltipProvider>
-        <section className="mb-32">
+        <section className="mb-24 md:mb-32">
             <motion.h3 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-xl font-bold mb-12 text-white"
+            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white"
             >
             LIFE OUTSIDE WORK
             </motion.h3>
@@ -377,12 +379,12 @@ export function About() {
       </TooltipProvider>
 
       {/* Testimonials Section */}
-      {/* <section className="mb-32">
+      {/* <section className="mb-24 md:mb-32">
         <motion.h3 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-xl font-bold mb-12 text-white"
+          className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white"
         >
           WHAT THEY SAY
         </motion.h3>
