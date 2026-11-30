@@ -2,7 +2,7 @@
 // that the page content uses, so content edges land exactly on the lines:
 // desktop 6 columns, tablet 3, mobile 1 (outer edges only). Every gutter shows as a pair of hairlines.
 export default function Grid() {
-  const line = "border-[#1D1D1D]";
+  const line = "border-[#2C2C2C]";
   return (
     <div className="w-full max-w-[1200px] h-full px-8 md:px-16 lg:px-24" data-name="Grid" aria-hidden="true">
       <div className="grid h-full grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-x-4">
