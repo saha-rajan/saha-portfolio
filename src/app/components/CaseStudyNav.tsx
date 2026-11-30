@@ -55,11 +55,8 @@ export function CaseStudyNav({
           }
           lastScrollY = currentScrollY;
 
-          // Only show nav when reaching content (past hero)
-          const firstElement = document.getElementById(sections[0]?.id || "overview");
-          if (firstElement) {
-            setIsPastHero(currentScrollY > firstElement.offsetTop - window.innerHeight / 2);
-          }
+          // Show the bar as soon as the page scrolls, so the title never slides under the header
+          setIsPastHero(currentScrollY > 24);
 
           // Progress calculation
           const container = document.getElementById(contentId);
@@ -118,8 +115,10 @@ export function CaseStudyNav({
   const formattedTotal = totalSections.toString().padStart(2, "0");
   const indexDisplay = `${formattedIndex}/${formattedTotal}`;
 
-  // The site header now stays pinned (compact, 73px tall once scrolled), so this bar sits right under it.
-  const offsetY = 73;
+  // The bar sits flush at the top, the same height as the pinned site header (73px once scrolled).
+  // The logo and icon circles float over its ends and the section links sit centred between them,
+  // so the page never scrolls visibly behind the header and there is no second strip.
+  const offsetY = 0;
 
   return (
     <motion.div
@@ -129,14 +128,11 @@ export function CaseStudyNav({
         y: isPastHero ? offsetY : -100,
       }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
-      className={`fixed top-0 left-0 right-0 z-40 w-full bg-[#0a0a0c]/80 backdrop-blur-md border-b border-white/5 h-14 flex items-center justify-between px-6 md:px-12 pointer-events-auto ${
+      className={`fixed top-0 left-0 right-0 z-40 w-full bg-[#0a0a0c]/85 backdrop-blur-md border-b border-white/5 h-[73px] flex items-center justify-center px-20 md:px-56 pointer-events-auto ${
         !isPastHero ? "pointer-events-none" : ""
       }`}
     >
-      <div className={`flex items-center gap-12 w-full ${containerMaxWidth} mx-auto relative`}>
-        <span className="case-meta text-[10px] text-white/50 tracking-widest hidden md:block">
-          {metaText}
-        </span>
+      <div className="flex items-center justify-center w-full relative">
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
@@ -154,7 +150,7 @@ export function CaseStudyNav({
         </nav>
 
         {/* Mobile Nav Toggle */}
-        <div className="md:hidden flex items-center justify-between w-full relative">
+        <div className="md:hidden flex items-center justify-center w-full relative">
           <button
             onClick={() => setIsMobileOpen(!isMobileOpen)}
             className="flex items-center gap-2 text-sm text-[#A7A7A7]"
@@ -170,7 +166,7 @@ export function CaseStudyNav({
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="absolute top-10 left-0 w-48 bg-[#121217] border border-white/10 rounded-lg shadow-2xl py-2 flex flex-col z-50"
+                className="absolute top-10 left-1/2 -translate-x-1/2 w-48 bg-[#121217] border border-white/10 rounded-lg shadow-2xl py-2 flex flex-col z-50"
               >
                 {sections.map((section) => (
                   <button
