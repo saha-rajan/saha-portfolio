@@ -293,7 +293,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 1 + index * 0.1, duration: 0.6 }}
-      className={`relative group cursor-pointer overflow-hidden aspect-[4/3] w-full ${
+      className={`relative group cursor-pointer overflow-hidden rounded-xl aspect-[4/3] w-full ${
         index === 2 ? 'bg-gradient-to-b from-[#0A0A0A] to-black' : 'bg-[#111]'
       }`}
     >
@@ -545,7 +545,7 @@ export function Hero() {
         </motion.div>
 
         {/* Works Grid */}
-        <div id="works" className="grid grid-cols-1 md:grid-cols-2 gap-1 md:gap-4 w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
+        <div id="works" className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}
