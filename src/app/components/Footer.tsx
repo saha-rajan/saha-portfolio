@@ -65,7 +65,7 @@ export function Footer() {
                 href="https://www.linkedin.com/in/saharajan/" onClick={() => trackEvent("outbound_click", { link_name: "linkedin_footer" })} 
                 target="_blank" 
                 rel="noopener noreferrer" 
-                className="px-3 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-[#282834] transition duration-300 overflow-hidden"
+                className="px-3 sm:px-6 py-3 rounded-md min-h-11 hover:bg-[#282834] transition duration-300 overflow-hidden"
                 onMouseEnter={() => setHideCursor(true)}
                 onMouseLeave={() => {
                   setHideCursor(false);
@@ -91,7 +91,7 @@ export function Footer() {
               <span>.</span>
               <a 
                 href="mailto:trajan2@asu.edu" onClick={() => trackEvent("outbound_click", { link_name: "email_footer" })} 
-                className="px-3 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-[#282834] transition duration-300 relative z-50 overflow-hidden"
+                className="px-3 sm:px-6 py-3 rounded-md min-h-11 hover:bg-[#282834] transition duration-300 relative z-50 overflow-hidden"
                 onMouseEnter={() => setHideCursor(true)}
                 onMouseLeave={() => {
                   setHideCursor(false);
@@ -118,7 +118,7 @@ export function Footer() {
           <button 
             onClick={scrollToTop}
             data-cursor-hide="true"
-            className="px-3 sm:px-6 py-2 sm:py-3 rounded-md hover:bg-[#282834] transition duration-300 overflow-hidden"
+            className="px-3 sm:px-6 py-3 rounded-md min-h-11 min-w-11 flex items-center justify-center hover:bg-[#282834] transition duration-300 overflow-hidden"
             aria-label="Back to top"
             onMouseEnter={() => setHideCursor(true)}
             onMouseLeave={() => {
@@ -148,7 +148,7 @@ export function Footer() {
           </button>
         </div>
 
-        <div className="mt-12 sm:mt-24 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-[10px] sm:text-xs md:text-sm text-[#555]">
+        <div className="mt-12 sm:mt-24 flex flex-col md:flex-row justify-between items-start md:items-center gap-2 md:gap-4 text-[11px] sm:text-xs md:text-sm text-[#8C8C8C]">
           <p className="cursor-line-effect">© 2025 THIRUVENKATA SAHA. ALL RIGHTS RESERVED.</p>
           <p className="cursor-line-effect">DESIGNED & DEVELOPED WITH CARE BY SAHA.</p>
         </div>

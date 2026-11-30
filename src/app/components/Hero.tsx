@@ -290,9 +290,9 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
   const cardContent = (
     <motion.div
       id={project.id}
-      initial={{ opacity: 0, y: 20 }}
+      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1 + index * 0.1, duration: 0.6 }}
+      transition={{ delay: shouldReduceMotion ? 0 : 0.6 + index * 0.08, duration: shouldReduceMotion ? 0.2 : 0.6, ease: "easeOut" }}
       className={`relative group cursor-pointer overflow-hidden rounded-xl aspect-[4/3] w-full ${
         index === 2 ? 'bg-gradient-to-b from-[#0A0A0A] to-black' : 'bg-[#111]'
       }`}
@@ -318,7 +318,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
         <div className={`absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60`}>
           <div className="flex flex-col items-center justify-center max-w-[95%] sm:max-w-[85%] text-center">
             <div className="flex items-center justify-center px-4 pt-[6px] pb-[4px] mb-4 rounded-full border border-white/40 bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)]">
-              <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-white font-semibold leading-none" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-white font-semibold leading-none" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
                 Currently Under Wraps
               </span>
             </div>
@@ -330,7 +330,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
             <a
               href="mailto:trajan2@asu.edu?subject=Request for TalentVault Case Study"
               onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-black/40 border border-[#1CB4F5]/40 text-[#1CB4F5] hover:bg-[#1CB4F5]/10 hover:border-[#1CB4F5] hover:shadow-[0_0_15px_rgba(28,180,245,0.2)] transition duration-300 group/link"
+              className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 min-h-11 sm:min-h-0 rounded-full bg-black/40 border border-[#1CB4F5]/40 text-[#1CB4F5] hover:bg-[#1CB4F5]/10 hover:border-[#1CB4F5] hover:shadow-[0_0_15px_rgba(28,180,245,0.2)] transition duration-300 group/link"
               style={{ fontFamily: "'IBM Plex Mono', monospace" }}
             >
               <span className="text-[10px] sm:text-xs font-semibold tracking-wide">
@@ -341,7 +341,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
           </div>
         </div>
       ) : project.href ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 text-center">
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 [@media(hover:none)]:top-auto [@media(hover:none)]:pt-16 [@media(hover:none)]:pb-5 [@media(hover:none)]:backdrop-blur-none [@media(hover:none)]:bg-transparent [@media(hover:none)]:bg-gradient-to-t [@media(hover:none)]:from-black/95 [@media(hover:none)]:via-black/75 [@media(hover:none)]:to-transparent text-center">
           <h3 className="text-xl font-medium mb-1 text-white max-w-md">{project.title}</h3>
           {project.subtitle && <p className="text-[#E0E0E0] text-[11px] sm:text-xs md:text-sm leading-[1.7]">{project.subtitle}</p>}
           <span className="inline-flex items-center gap-1.5 mt-4 text-[#1CB4F5] text-xs font-semibold tracking-wide" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
@@ -350,13 +350,13 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
           </span>
         </div>
       ) : project.prototype ? (
-        <div className="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 text-center">
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-4 sm:p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 [@media(hover:none)]:top-auto [@media(hover:none)]:pt-16 [@media(hover:none)]:pb-5 [@media(hover:none)]:backdrop-blur-none [@media(hover:none)]:bg-transparent [@media(hover:none)]:bg-gradient-to-t [@media(hover:none)]:from-black/95 [@media(hover:none)]:via-black/75 [@media(hover:none)]:to-transparent text-center">
           <h3 className="text-xl font-medium mb-1 text-white">{project.title}</h3>
           <p className="text-[#E0E0E0] text-[11px] sm:text-xs md:text-sm leading-[1.7]">{project.prototype.context}</p>
           <p className="text-[#A7A7A7] text-[11px] sm:text-xs leading-[1.7]">{project.prototype.credit}</p>
         </div>
       ) : (
-        <div className={`absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60`}>
+        <div className={`absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 [@media(hover:none)]:top-auto [@media(hover:none)]:pt-16 [@media(hover:none)]:pb-5 [@media(hover:none)]:backdrop-blur-none [@media(hover:none)]:bg-transparent [@media(hover:none)]:bg-gradient-to-t [@media(hover:none)]:from-black/95 [@media(hover:none)]:via-black/75 [@media(hover:none)]:to-transparent`}>
           <h3 className="text-xl font-medium mb-1 text-white text-center">{project.title}</h3>
           {index === 0 && (
             <motion.div

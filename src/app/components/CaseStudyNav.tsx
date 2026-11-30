@@ -104,7 +104,7 @@ export function CaseStudyNav({
     setIsMobileOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      element.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
   };
 
@@ -135,7 +135,7 @@ export function CaseStudyNav({
       <div className="flex items-center justify-center w-full relative">
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-8" aria-label="Case study sections">
           {sections.map((section) => (
             <button
               key={section.id}
@@ -150,10 +150,12 @@ export function CaseStudyNav({
         </nav>
 
         {/* Mobile Nav Toggle */}
-        <div className="md:hidden flex items-center justify-center w-full relative">
+        <div className="lg:hidden flex items-center justify-center w-full relative">
           <button
             onClick={() => setIsMobileOpen(!isMobileOpen)}
-            className="flex items-center gap-2 text-sm text-[#A7A7A7]"
+            className="flex min-h-11 items-center gap-2 px-2 text-sm text-[#A7A7A7]"
+            aria-expanded={isMobileOpen}
+            aria-haspopup="true"
           >
             <span className="text-white transition-colors">{activeLabel}</span>
             <span className="opacity-50">· {indexDisplay}</span>
@@ -166,13 +168,13 @@ export function CaseStudyNav({
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="absolute top-10 left-1/2 -translate-x-1/2 w-48 bg-[#121217] border border-white/10 rounded-lg shadow-2xl py-2 flex flex-col z-50"
+                className="absolute top-12 left-1/2 -translate-x-1/2 w-56 bg-[#121217] border border-white/10 rounded-lg shadow-2xl py-2 flex flex-col z-50"
               >
                 {sections.map((section) => (
                   <button
                     key={section.id}
                     onClick={() => handleClick(section.id)}
-                    className={`text-left px-4 py-2 text-sm font-sans transition-colors ${
+                    className={`text-left px-4 py-3 text-sm font-sans transition-colors ${
                       activeSection === section.id
                         ? `${activeColorClass} ${activeBgClass}`
                         : "text-[#A7A7A7] hover:bg-white/[0.02] hover:text-white"

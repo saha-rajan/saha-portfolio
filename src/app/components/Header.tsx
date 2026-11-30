@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Menu, X, User, FileText, Mail, Gamepad2 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -22,6 +22,16 @@ export function Header() {
   ];
 
   const [isScrolled, setIsScrolled] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const mobileRow = "flex min-h-11 items-center rounded-xl px-3 text-[15px] text-white/90 transition-colors hover:bg-white/5 focus-visible:bg-white/5 focus-visible:outline-none";
+
+  // Escape closes the mobile menu
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setIsOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   // Handle scroll direction
   useEffect(() => {
@@ -131,60 +141,58 @@ export function Header() {
         </button>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile Nav: a dark translucent panel in the header's language, mono type, 44px rows */}
       {isOpen && (
         <motion.nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          initial={{ opacity: 0, y: -20 }}
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          className="md:hidden pointer-events-auto bg-black border-t border-white/10"
+          transition={{ duration: reduceMotion ? 0.12 : 0.2, ease: "easeOut" }}
+          className="md:hidden pointer-events-auto mx-4 -mt-1 rounded-2xl border border-white/10 bg-[#0d0d0d]/90 backdrop-blur-md p-2"
+          style={{ fontFamily: "'IBM Plex Mono', monospace" }}
         >
-          <div className="px-6 py-4 space-y-4">
-            <a
-              href="https://odu-raja.onrender.com/"
-              onClick={() => { setIsOpen(false); trackEvent("navigation_click", { destination: "odu_raja_game" }); }}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm font-medium hover:text-gray-400 transition-colors"
-            >
-              <Gamepad2 size={16} strokeWidth={1.75} aria-hidden="true" />
-              Play Odu Raja
-            </a>
+          <ul className="flex flex-col">
             {links.map((link) => (
-              <Link
-                key={link.name}
-                to={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="block text-sm font-medium hover:text-gray-400 transition-colors"
-              >
-                {link.name}
-              </Link>
+              <li key={link.name}>
+                <Link to={link.href} onClick={(e) => handleNavClick(e, link.href)} className={mobileRow}>
+                  {link.name}
+                </Link>
+              </li>
             ))}
-            <Link
-              to="/about"
-              onClick={() => setIsOpen(false)}
-              className="block text-sm font-medium hover:text-gray-400 transition-colors"
-            >
-              About
-            </Link>
-            <a
-              href="/Thiruvenkata_Saha_Rajan_Resume.pdf" onClick={() => { setIsOpen(false); trackEvent("download_resume", { link_name: "resume_header_mobile" }); }}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block text-sm font-medium hover:text-gray-400 transition-colors"
-            >
-              Resume
-            </a>
-            <Link
-              to="/contact"
-              onClick={() => setIsOpen(false)}
-              className="block text-sm font-medium hover:text-gray-400 transition-colors"
-            >
-              Contact
-            </Link>
-          </div>
+          </ul>
+          <div className="my-2 h-px bg-white/10" aria-hidden="true" />
+          <ul className="flex flex-col">
+            {[
+              { label: "About", icon: User, to: "/about", onClick: undefined },
+              { label: "Resume", icon: FileText, href: "/Thiruvenkata_Saha_Rajan_Resume.pdf", onClick: () => trackEvent("download_resume", { link_name: "resume_header_mobile" }) },
+              { label: "Contact", icon: Mail, to: "/contact", onClick: () => trackEvent("navigation_click", { destination: "/contact" }) },
+              { label: "Play Odu Raja", icon: Gamepad2, href: "https://odu-raja.onrender.com/", onClick: () => trackEvent("navigation_click", { destination: "odu_raja_game" }) },
+            ].map(({ label, icon: Icon, to, href, onClick }) => {
+              const inner = (
+                <>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#141414]/60" aria-hidden="true">
+                    <Icon size={15} strokeWidth={1.75} />
+                  </span>
+                  {label}
+                </>
+              );
+              const handle = () => { setIsOpen(false); onClick?.(); };
+              return (
+                <li key={label}>
+                  {href ? (
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} onClick={handle} className={`${mobileRow} gap-3`}>
+                      {inner}
+                    </a>
+                  ) : (
+                    <Link to={to!} onClick={handle} className={`${mobileRow} gap-3`}>
+                      {inner}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </motion.nav>
       )}
     </motion.header>
@@ -192,7 +200,7 @@ export function Header() {
     {/* Logo layer: white on dark, flips dark over light content (difference blend) */}
     <div className="fixed top-0 left-0 right-0 z-[51] pointer-events-none mix-blend-difference text-white">
       <div className={containerClass}>
-        <Link to="/" className="pointer-events-auto w-[34px] h-[34px]" aria-label="Saha Rajan home">
+        <Link to="/" className="pointer-events-auto relative block w-[34px] h-[34px] before:absolute before:-inset-[5px]" aria-label="Saha Rajan home">
           <Ellipse />
         </Link>
       </div>

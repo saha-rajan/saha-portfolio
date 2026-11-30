@@ -642,7 +642,7 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
               <p className="text-white/65 text-sm leading-relaxed">{activeCard.item.blurb}</p>
               <div className="flex flex-wrap gap-1.5" style={mono}>
                 {activeCard.item.meta.split("·").map((tag) => (
-                  <span key={tag} className="px-2 py-1 rounded-full border border-white/15 text-white/55 text-[9px] md:text-[10px] uppercase tracking-[0.12em]">
+                  <span key={tag} className="px-2 py-1 rounded-full border border-white/15 text-white/55 text-[10px] uppercase tracking-[0.12em]">
                     {tag.trim()}
                   </span>
                 ))}

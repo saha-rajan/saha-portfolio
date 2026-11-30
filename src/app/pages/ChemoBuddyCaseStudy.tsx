@@ -1306,7 +1306,7 @@ export function ChemoBuddyCaseStudy() {
               {!isAudioActive && (
                 <button
                   onClick={toggleAudio}
-                  className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 transition border border-white/20 text-white text-xs tracking-wide uppercase case-meta"
+                  className="flex items-center gap-2 px-4 py-1.5 min-h-11 sm:min-h-0 rounded-full bg-white/10 hover:bg-white/20 transition border border-white/20 text-white text-xs tracking-wide uppercase case-meta"
                 >
                   <Play size={14} />
                   <span>Listen to Case Study</span>
@@ -1449,7 +1449,7 @@ export function ChemoBuddyCaseStudy() {
               >
                 {/* Outcomes Group */}
                 <div className="flex-1">
-                  <div className="case-meta text-[9px] text-[#8A8A8A] uppercase tracking-widest mb-4">Outcomes</div>
+                  <div className="case-meta text-[11px] text-[#8A8A8A] uppercase tracking-widest mb-4">Outcomes</div>
                   <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-4">
                     {/* Metric 01: 94% */}
                     <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-4 overflow-hidden">
@@ -1518,7 +1518,7 @@ export function ChemoBuddyCaseStudy() {
 
                 {/* Timeline Group */}
                 <div className="md:min-w-[200px]">
-                  <div className="case-meta text-[9px] text-[#8A8A8A] uppercase tracking-widest mb-4">Timeline</div>
+                  <div className="case-meta text-[11px] text-[#8A8A8A] uppercase tracking-widest mb-4">Timeline</div>
                   <div className="grid grid-cols-1">
                     {/* Metric 04: 10 Wks */}
                     <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-4 overflow-hidden">
@@ -2012,7 +2012,7 @@ export function ChemoBuddyCaseStudy() {
         <div className="mt-auto pt-6 border-t border-white/5">
           <button 
             onClick={() => openImage(image_0a7341009409eb5c92a8468f00f59b855a2e96ec, "Persona Sarah")}
-            className="case-meta text-[#1CB4F5] hover:text-white transition-colors flex items-center gap-2 group"
+            className="case-meta text-[#1CB4F5] hover:text-white transition-colors flex items-center gap-2 group min-h-11"
           >
             View full profile <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
           </button>
@@ -2034,7 +2034,7 @@ export function ChemoBuddyCaseStudy() {
         <div className="mt-auto pt-6 border-t border-white/5">
           <button 
             onClick={() => openImage(image_6b94fbe06bc29faf769f47c274b9f57570099e4e, "Persona Rachel")}
-            className="case-meta text-[#1CB4F5] hover:text-white transition-colors flex items-center gap-2 group"
+            className="case-meta text-[#1CB4F5] hover:text-white transition-colors flex items-center gap-2 group min-h-11"
           >
             View full profile <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
           </button>

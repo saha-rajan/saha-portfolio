@@ -404,7 +404,7 @@ function ViewSwitch({ view, onChange }: { view: StudioView; onChange: (v: Studio
           role="radio"
           aria-checked={view === key}
           onClick={() => onChange(key)}
-          className={`relative flex items-center gap-1.5 px-3 md:px-4 py-1.5 md:py-2 rounded-full text-[11px] md:text-xs uppercase tracking-[0.15em] transition-colors ${
+          className={`relative flex items-center gap-1.5 px-3 md:px-4 py-1.5 md:py-2 min-h-10 md:min-h-0 rounded-full text-[11px] md:text-xs uppercase tracking-[0.15em] transition-colors ${
             view === key ? "text-black" : "text-white/60 hover:text-white"
           }`}
         >

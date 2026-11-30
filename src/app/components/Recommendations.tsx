@@ -75,7 +75,7 @@ export function Recommendations() {
                     <p className="text-[#D1D1D1] text-xs sm:text-sm font-medium mb-0.5" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{item.title}</p>
                     <p className="text-[#A3A3A3] text-[10px] sm:text-xs font-medium" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{item.org}</p>
                     {item.tagline && (
-                      <p className="text-[#7A7A7A] text-[8px] sm:text-[10px] uppercase tracking-[0.05em] mt-1" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{item.tagline}</p>
+                      <p className="text-[#7A7A7A] text-[10px] uppercase tracking-[0.05em] mt-1" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{item.tagline}</p>
                     )}
                   </div>
                 </div>

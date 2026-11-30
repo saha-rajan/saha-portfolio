@@ -341,7 +341,7 @@ function Experience02Showcase() {
                 <button
                   onClick={handlePrev}
                   aria-label="Previous colleague screen"
-                  className="text-white/40 hover:text-white transition-colors duration-200 p-1 flex items-center justify-center"
+                  className="text-white/40 hover:text-white transition-colors duration-200 p-3 -m-2 flex items-center justify-center"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                 </button>
@@ -349,7 +349,7 @@ function Experience02Showcase() {
                 <button
                   onClick={() => setIsPlaying(!isPlaying)}
                   aria-label={isPlaying ? "Pause autoplay" : "Play autoplay"}
-                  className="text-white/40 hover:text-white transition-colors duration-200 p-1 flex items-center justify-center"
+                  className="text-white/40 hover:text-white transition-colors duration-200 p-3 -m-2 flex items-center justify-center"
                 >
                   {isPlaying ? (
                     <Pause className="w-3.5 h-3.5" />
@@ -361,7 +361,7 @@ function Experience02Showcase() {
                 <button
                   onClick={handleNext}
                   aria-label="Next colleague screen"
-                  className="text-white/40 hover:text-white transition-colors duration-200 p-1 flex items-center justify-center"
+                  className="text-white/40 hover:text-white transition-colors duration-200 p-3 -m-2 flex items-center justify-center"
                 >
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
@@ -1280,7 +1280,7 @@ export function AuraCaseStudy() {
                       onMouseMove={handlePrevArrowMouseMove}
                       disabled={scenarioIndex === 0}
                       aria-label="Previous scenario"
-                      className={`w-7 h-7 md:w-8 md:h-8 rounded-full border flex items-center justify-center transition duration-300 ease-out overflow-hidden ${
+                      className={`w-10 h-10 md:w-8 md:h-8 rounded-full border flex items-center justify-center transition duration-300 ease-out overflow-hidden ${
                         scenarioIndex === 0 
                           ? "border-white/10 opacity-30 cursor-not-allowed" 
                           : "border-white/10 opacity-60 hover:border-transparent hover:opacity-100 hover:scale-[1.05] active:scale-[0.97] cursor-pointer hover:bg-[#282834]"
@@ -1313,7 +1313,7 @@ export function AuraCaseStudy() {
                       onMouseMove={handleNextArrowMouseMove}
                       disabled={scenarioIndex === SCENARIOS.length - 1}
                       aria-label="Next scenario"
-                      className={`w-7 h-7 md:w-8 md:h-8 rounded-full border flex items-center justify-center transition duration-300 ease-out overflow-hidden ${
+                      className={`w-10 h-10 md:w-8 md:h-8 rounded-full border flex items-center justify-center transition duration-300 ease-out overflow-hidden ${
                         scenarioIndex === SCENARIOS.length - 1 
                           ? "border-white/10 opacity-30 cursor-not-allowed" 
                           : "border-white/10 opacity-60 hover:border-transparent hover:opacity-100 hover:scale-[1.05] active:scale-[0.97] cursor-pointer hover:bg-[#282834]"
@@ -1405,7 +1405,7 @@ export function AuraCaseStudy() {
                     >
                       {item.cue}
                     </span>
-                    <span className="text-[16px] md:text-[17px] leading-snug text-white/90 font-light whitespace-normal md:whitespace-nowrap">
+                    <span className="text-[16px] md:text-[17px] leading-snug text-white/90 font-light whitespace-normal lg:whitespace-nowrap">
                       {item.observation}
                     </span>
                   </div>
