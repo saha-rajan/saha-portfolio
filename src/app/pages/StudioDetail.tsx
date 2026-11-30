@@ -500,8 +500,10 @@ function threadMedia(item: (typeof threadItems)[number], { playing, progress, si
 }
 
 // The works pinned to the Studio's opening frame, in the order the thread meets them: a mix of all three
-// chapters (the first 7 are the ones shown on phones)
-const LANDING_IDS = [3, 21, 5, 20, 22, 12, 19, 16, 6, 1];
+// chapters (the first 6 are the ones shown on phones)
+const LANDING_IDS = [3, 21, 5, 20, 22, 12, 19, 16, 6];
+// Shape of the still each one shows on the landing
+const landingAspect = (item: StudioItem) => (item.duo ? 1 : item.sheets ? item.sheets.aspect : item.aspect);
 
 // A single still (or a muted loop for films) for the landing pin-board. In the homepage preview, films
 // are dark placeholders so the homepage doesn't download them.
@@ -535,7 +537,7 @@ export function StudioThreadPreview({ introProgress, drift }: { introProgress: M
         onGrid={() => {}}
         logo={{ src: futureFabLogo, crop: LOGO_CROP }}
         renderMedia={(item, state) => threadMedia(item, state, true)}
-        landing={{ ids: LANDING_IDS, renderThumb: (item) => <LandingThumb item={item} playing={false} preview /> }}
+        landing={{ ids: LANDING_IDS, renderThumb: (item) => <LandingThumb item={item} playing={false} preview />, aspectOf: landingAspect }}
         introProgress={introProgress}
         previewDrift={drift}
       />
@@ -597,7 +599,7 @@ export function StudioDetail() {
           onGrid={() => changeView("grid")}
           logo={{ src: futureFabLogo, crop: LOGO_CROP }}
           renderMedia={(item, state) => threadMedia(item, state)}
-          landing={{ ids: LANDING_IDS, renderThumb: (item, playing) => <LandingThumb item={item} playing={playing} /> }}
+          landing={{ ids: LANDING_IDS, renderThumb: (item, playing) => <LandingThumb item={item} playing={playing} />, aspectOf: landingAspect }}
         />
       ) : (
         <StudioGrid onExpand={setExpandedId} animateIn={!arrivedFromPreview} />

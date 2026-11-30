@@ -6,33 +6,33 @@ import Grid from "../../imports/Grid";
 // The Studio's opening frame: a loose pin-board of works with one thread running through them,
 // beside a small index. Scrolling flies through it into the thread view.
 
-export interface LandingPick { key: number; number: number; title: string; stop: number; thumb: ReactNode }
+export interface LandingPick { key: number; number: number; title: string; stop: number; aspect: number; thumb: ReactNode }
 export interface LandingChapter { label: string; count: number; stop: number }
 
-// Where each pick sits: centre (x, y in % of the frame), width (vw), tilt (deg).
-// Desktop keeps the left third for the index; the works fill the rest and bleed off the edges.
+// Where each pick sits: centre (x, y in % of the frame), widest it may be (vw), tilt (deg). Every piece is
+// also capped by height (MAX_H) so it stays whole on screen. Desktop keeps the left third for the index and
+// zigzags the works down the right in three rows (left→right, right→left, left→right); phones zigzag two columns.
 type Slot = { x: number; y: number; w: number; r: number };
 const DESKTOP: Slot[] = [
-  { x: 50, y: 27, w: 19, r: -3 },
-  { x: 71, y: 21, w: 10, r: 5 },
-  { x: 88, y: 31, w: 13, r: -2 },
-  { x: 63, y: 51, w: 8, r: 3 },
-  { x: 81, y: 60, w: 15, r: -4 },
-  { x: 48, y: 72, w: 17, r: 2 },
-  { x: 97, y: 74, w: 9, r: 7 },
-  { x: 67, y: 86, w: 11, r: -6 },
-  { x: 86, y: 92, w: 13, r: 3 },
-  { x: 30, y: 93, w: 12, r: -3 },
+  { x: 51, y: 27, w: 15, r: -3 },
+  { x: 69, y: 23, w: 15, r: 4 },
+  { x: 87, y: 28, w: 15, r: -2 },
+  { x: 88, y: 55, w: 15, r: 3 },
+  { x: 70, y: 51, w: 15, r: -4 },
+  { x: 52, y: 56, w: 15, r: 2 },
+  { x: 51, y: 81, w: 15, r: -2 },
+  { x: 69, y: 78, w: 15, r: 5 },
+  { x: 87, y: 82, w: 15, r: -3 },
 ];
 const MOBILE: Slot[] = [
-  { x: 30, y: 54, w: 50, r: -3 },
-  { x: 79, y: 52, w: 30, r: 6 },
-  { x: 92, y: 71, w: 30, r: -4 },
-  { x: 55, y: 72, w: 22, r: 3 },
-  { x: 20, y: 77, w: 34, r: -2 },
-  { x: 50, y: 92, w: 42, r: 2 },
-  { x: 7, y: 96, w: 26, r: -7 },
+  { x: 27, y: 52, w: 42, r: -3 },
+  { x: 73, y: 58, w: 42, r: 4 },
+  { x: 27, y: 68, w: 42, r: 2 },
+  { x: 73, y: 74, w: 42, r: -4 },
+  { x: 27, y: 84, w: 42, r: -2 },
+  { x: 73, y: 89, w: 42, r: 3 },
 ];
+const MAX_H = { desktop: 21, mobile: 12.5 }; // vh
 
 // Smooth curve through the slot centres (Catmull-Rom as cubic Béziers), in the frame's 0–100 space
 function threadPath(pts: { x: number; y: number }[]) {
@@ -111,7 +111,7 @@ export const ThreadLanding = forwardRef<HTMLDivElement, Props>(function ThreadLa
             onBlur={() => setHover(-1)}
             aria-label={`${pad(p.number)} ${p.title}`}
             className="absolute block text-left outline-none"
-            style={{ left: `${s.x}%`, top: `${s.y}%`, width: `${s.w}vw`, zIndex: on ? 20 : 2 + i, x: "-50%", y: "-50%" }}
+            style={{ left: `${s.x}%`, top: `${s.y}%`, width: `min(${s.w}vw, ${(mobile ? MAX_H.mobile : MAX_H.desktop) * p.aspect}vh)`, zIndex: on ? 20 : 2 + i, x: "-50%", y: "-50%" }}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: "-30%", rotate: s.r * 3, scale: 0.9 }}
             animate={{ opacity: 1, y: "-50%", rotate: on ? 0 : s.r, scale: on ? 1.06 : 1 }}
             transition={{ type: "spring", stiffness: 160, damping: 18, delay: on || hover >= 0 ? 0 : 0.15 + i * 0.07 }}

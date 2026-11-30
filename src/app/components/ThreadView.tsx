@@ -282,7 +282,7 @@ interface ThreadViewProps<T extends ThreadItem> {
   // 0 → 1 moves the preview's camera from the landing frame along the first few works of the thread
   previewDrift?: MotionValue<number>;
   // The opening frame: a pin-board of these works (in this order) that you scroll through into the thread
-  landing?: { ids: number[]; renderThumb: (item: T, playing: boolean) => ReactNode };
+  landing?: { ids: number[]; renderThumb: (item: T, playing: boolean) => ReactNode; aspectOf: (item: T) => number };
 }
 
 const mono = { fontFamily: "'IBM Plex Mono', monospace" };
@@ -551,7 +551,7 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
     const i = stops.findIndex((st) => st.kind === "card" && st.item.id === id);
     const st = stops[i];
     if (!st || st.kind !== "card") return [];
-    return [{ key: id, number: st.number, title: st.item.title, stop: i, thumb: landingSpec!.renderThumb(st.item as T, landingOn && !preview) }];
+    return [{ key: id, number: st.number, title: st.item.title, stop: i, aspect: landingSpec!.aspectOf(st.item as T), thumb: landingSpec!.renderThumb(st.item as T, landingOn && !preview) }];
   });
   const landingChapters = stops.flatMap((st, i) =>
     st.kind === "section" ? [{ label: st.section.label, count: stops.filter((x) => x.kind === "card" && x.section.key === st.section.key).length, stop: i }] : []
