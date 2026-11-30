@@ -81,8 +81,9 @@ function buildLayout(stops: Stop[], vw: number, vh: number): Layout {
     const row = Math.floor(i / cols);
     const c = i % cols;
     const col = row % 2 === 0 ? c : cols - 1 - c; // serpentine: rows alternate direction
-    let w = S * 1.3;
-    let h = S * 0.62;
+    // Chapter stops are a compact text block beside a peek at that chapter's works (stacked on phones)
+    let w = mobile ? S * 1.25 : S * 1.9;
+    let h = mobile ? S * 1.35 : S * 0.8;
     if (stop.kind === "card") {
       const a = stop.item.aspect;
       w = S * Math.sqrt(a);
@@ -581,22 +582,79 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
         {L.placed.map((p, i) => {
           const stop = p.stop;
           if (stop.kind === "section") {
+            const works = stops.flatMap((st, j) => (st.kind === "card" && st.section.key === stop.section.key ? [{ st, j }] : []));
+            const peek = landingSpec ? works.slice(0, 4) : [];
+            const more = works.length - peek.length;
+            // the peek area in canvas px: right of the text on desktop, under it on phones
+            const areaW = L.mobile ? p.w : p.w * 0.56;
+            const areaH = L.mobile ? p.h * 0.46 : p.h;
             return (
               <div
                 key={`section-${stop.section.key}`}
                 ref={(el) => { stopRefs.current[i] = el; }}
-                className="absolute left-0 top-0 pointer-events-none"
-                style={{ width: p.w, ...mono }}
+                className={`absolute left-0 top-0 pointer-events-none flex ${L.mobile ? "flex-col" : "flex-row items-center"}`}
+                style={{ width: p.w, height: p.h, ...mono }}
               >
-                <div className="bg-black border border-[#ffaa00]/40 px-[6%] py-[5%]">
-                  <div className="text-[#ffaa00] tracking-[0.25em] uppercase" style={{ fontSize: L.S * 0.04 }}>
-                    Chapter {String(stop.number).padStart(2, "0")} / {String(sections.length).padStart(2, "0")}
-                  </div>
-                  <div className="text-white font-light italic leading-[1.05] mt-[3%]" style={{ fontSize: L.S * 0.13 }}>
+                {/* soft black backing so the thread passes behind the chapter, not through it */}
+                <div className="absolute inset-0 bg-black rounded-[40px] shadow-[0_0_80px_60px_#000]" />
+                <div className={`relative ${L.mobile ? "w-full" : "w-[38%] pr-[4%]"}`}>
+                  <p className="uppercase tracking-[0.2em] text-white/50 flex items-baseline gap-[0.8em] whitespace-nowrap" style={{ fontSize: L.S * (L.mobile ? 0.04 : 0.026) }}>
+                    <span><span className="text-[#ffaa00]">{String(stop.number).padStart(2, "0")}</span> / {String(sections.length).padStart(2, "0")}</span>
+                    <span className="text-white/25">·</span>
+                    <span>{works.length} works</span>
+                  </p>
+                  <h3 className="text-white font-light italic leading-[1.02] tracking-tight" style={{ fontSize: L.S * (L.mobile ? 0.12 : 0.092), marginTop: L.S * 0.03 }}>
                     {stop.section.label}
-                  </div>
-                  <p className="text-white/55 leading-relaxed mt-[4%]" style={{ fontSize: L.S * 0.04 }}>{stop.section.intro}</p>
+                  </h3>
+                  <p className="text-white/65 leading-relaxed" style={{ fontSize: L.S * (L.mobile ? 0.042 : 0.03), marginTop: L.S * 0.035 }}>
+                    {stop.section.intro}
+                  </p>
+                  <p
+                    className="border-l-2 border-[#ffaa00] text-white/45 leading-relaxed"
+                    style={{ fontSize: L.S * (L.mobile ? 0.034 : 0.024), marginTop: L.S * 0.035, paddingLeft: L.S * 0.025 }}
+                  >
+                    {works.slice(0, 3).map((x) => x.st.kind === "card" && x.st.item.title).join(", ")}
+                    {works.length > 3 ? `, and ${works.length - 3} more` : ""}
+                  </p>
                 </div>
+                {peek.length > 0 && (
+                  <div className="relative flex-1 w-full" style={{ height: areaH }}>
+                    {peek.map(({ st, j }, k) => {
+                      if (st.kind !== "card") return null;
+                      const n = peek.length;
+                      const cx = ((k + 0.5) / n) * 100;
+                      const cy = k % 2 === 0 ? 34 : 66; // zigzag
+                      const aspect = landingSpec!.aspectOf(st.item as T);
+                      const tw = Math.min((areaW / n) * 1.12, areaH * 0.56 * aspect);
+                      const tilt = (rand(st.item.id + 7) - 0.5) * 8;
+                      return (
+                        <button
+                          key={st.item.id}
+                          type="button"
+                          tabIndex={-1}
+                          onClick={() => goToStop(j)}
+                          className="absolute pointer-events-auto group"
+                          style={{ left: `${cx}%`, top: `${cy}%`, width: tw, transform: `translate(-50%, -50%) rotate(${tilt}deg)` }}
+                        >
+                          <div className="overflow-hidden rounded-[3px] bg-[#111] ring-1 ring-white/10 group-hover:ring-[#ffaa00] shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-[box-shadow]">
+                            {landingSpec!.renderThumb(st.item as T, active === i)}
+                          </div>
+                          <span
+                            className="absolute grid place-items-center rounded-full bg-black border border-[#ffaa00]/60 text-[#ffaa00]"
+                            style={{ width: L.S * 0.045, height: L.S * 0.045, fontSize: L.S * 0.018, top: -L.S * 0.015, left: -L.S * 0.015 }}
+                          >
+                            {String(st.number).padStart(2, "0")}
+                          </span>
+                        </button>
+                      );
+                    })}
+                    {more > 0 && (
+                      <span className="absolute right-0 bottom-0 uppercase tracking-[0.2em] text-white/40" style={{ fontSize: L.S * 0.022 }}>
+                        +{more} more on the thread
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
             );
           }
