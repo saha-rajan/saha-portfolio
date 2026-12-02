@@ -102,7 +102,7 @@ export function Works() {
                       </p>
 
                       <a 
-                        href="mailto:trajan2@asu.edu?subject=Request for TalentVault Case Study" 
+                        href="mailto:thiruvenkata.saha@gmail.com?subject=Request for TalentVault Case Study" 
                         onClick={(e) => { e.stopPropagation(); trackEvent("request_case_study", { project: "talentvault" }); }}
                         className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 min-h-11 sm:min-h-0 rounded-full bg-black/40 border border-[#1CB4F5]/40 text-[#1CB4F5] hover:bg-[#1CB4F5]/10 hover:border-[#1CB4F5] hover:shadow-[0_0_15px_rgba(28,180,245,0.2)] transition duration-300 group/link"
                         style={{ fontFamily: "'IBM Plex Mono', monospace" }}

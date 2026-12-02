@@ -90,7 +90,7 @@ export function Footer() {
             <div className="flex gap-1.5 sm:gap-3 items-center text-sm sm:text-base md:text-xl font-medium text-white">
               <span>.</span>
               <a 
-                href="mailto:trajan2@asu.edu" onClick={() => trackEvent("outbound_click", { link_name: "email_footer" })} 
+                href="mailto:thiruvenkata.saha@gmail.com" onClick={() => trackEvent("outbound_click", { link_name: "email_footer" })} 
                 className="px-3 sm:px-6 py-3 rounded-md min-h-11 hover:bg-[#282834] transition duration-300 relative z-50 overflow-hidden"
                 onMouseEnter={() => setHideCursor(true)}
                 onMouseLeave={() => {
