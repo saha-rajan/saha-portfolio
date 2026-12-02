@@ -8,7 +8,7 @@ export function Contact() {
   const [message, setMessage] = useState("");
 
   const handleSendEmail = () => {
-    const recipient = "trajan2@asu.edu";
+    const recipient = "thiruvenkata.saha@gmail.com";
     const subject = "Message from Portfolio";
     const body = encodeURIComponent(message);
     
