@@ -330,7 +330,7 @@ export function AIsleCaseStudy() {
 
             <motion.h1
               variants={heroChild}
-              className="font-sans font-medium mb-8 tracking-tight text-white"
+              className="font-display mb-8 text-white"
               style={{
                 fontSize: "clamp(2.5rem, 4.5vw, 4.2rem)",
                 lineHeight: 1.05,

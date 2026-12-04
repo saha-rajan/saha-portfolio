@@ -79,6 +79,9 @@
 }
 
 @theme inline {
+  --font-sans: var(--font-text);
+  --font-mono: var(--font-label);
+  --font-serif: var(--font-display);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -126,7 +129,8 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'IBM Plex Mono', 'Courier New', Courier, monospace;
+    font-family: var(--font-text);
+    -webkit-font-smoothing: antialiased;
     background-color: #000000 !important; /* Force black background to prevent white flash */
   }
 
@@ -258,4 +262,13 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* Display serif for page titles and top-level section titles (opt in with `font-display`).
+   Unlayered on purpose: it settles the tracking/weight utilities those headings already carry,
+   which were tuned for the old mono and are too tight and heavy for a serif. */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: -0.012em;
 }

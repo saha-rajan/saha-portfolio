@@ -836,7 +836,7 @@ export function AuraCaseStudy() {
             {/* Title */}
             <motion.h1
               variants={heroChild}
-              className="font-sans font-bold mb-6 tracking-tight text-white"
+              className="font-display mb-6 text-white"
               style={{
                 fontSize: "clamp(3.5rem, 5vw, 5.1rem)",
                 lineHeight: 1.1,
