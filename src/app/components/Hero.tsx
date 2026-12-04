@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { useCursor } from "../contexts/CursorContext";
 import { useChakku } from "../contexts/ChakkuContext";
 import { PrototypeViewer, type PrototypeWork } from "./PrototypeViewer";
+import { SkillPills } from "./SkillPills";
 
 // Each card clip is a 1600x1200 (4:3) re-encode with the work scaled down and centred on its own
 // background, so the whole design shows inside the card instead of being cropped. The poster is a
@@ -186,20 +187,19 @@ function MagneticPill({ setHideCursor }: { setHideCursor: (hide: boolean) => voi
 
   return (
     <div
-      className="relative inline-flex items-center px-5 sm:px-6 py-3 sm:py-4 rounded-2xl bg-white/5 backdrop-blur-xl border border-white/20 hover:bg-white/10 hover:border-white/30 shadow-lg hover:shadow-xl transition duration-300 shrink-0 overflow-hidden"
+      className="relative flex w-full items-center px-5 md:px-4 lg:px-3.5 lg:max-[1199px]:px-2 py-3 sm:py-3.5 lg:py-3 rounded-xl bg-white/5 backdrop-blur-xl border border-white/20 hover:bg-white/10 hover:border-white/30 shadow-lg hover:shadow-xl transition duration-300 overflow-hidden"
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
       <motion.div
-        className="flex items-center gap-3 relative z-10"
+        className="flex w-full items-center justify-center gap-3 lg:gap-2 lg:max-[1199px]:gap-1.5 relative z-10"
         style={{ x: springX, y: springY }}
       >
-        <span className="text-white/60 group-hover:text-white/80 transition-colors">✦</span>
-        <span className="text-[11px] sm:text-xs font-medium tracking-widest uppercase text-white/90 whitespace-nowrap mt-[1px]">
+        <span className="shrink-0 leading-none text-white/60 group-hover:text-white/80 transition-colors">✦</span>
+        <span className="text-[11px] sm:text-xs lg:text-[11px] lg:tracking-[0.06em] lg:max-[1199px]:tracking-[0.02em] lg:max-[1199px]:text-[10.5px] font-medium tracking-widest uppercase text-white/90 whitespace-nowrap mt-[1px]">
           meet chakku AI
         </span>
-        <ArrowUpRight size={15} className="text-white/60 group-hover:text-white/90 transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition" />
       </motion.div>
     </div>
   );
@@ -503,28 +503,18 @@ export function Hero() {
           className="flex flex-col items-start text-left mt-16 sm:mt-24 mb-10 md:mb-12"
         >
           <h1
-            className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.15] tracking-tighter mb-4 font-normal"
-            style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+            className="text-[2rem] sm:text-[2.625rem] lg:text-[3.25rem] font-bold leading-[1.15] tracking-tighter mb-4 font-display"
           >
             <HeroHeadline />
           </h1>
           <p
+            data-hero-intro
             className="text-[#D9D9D9] text-base sm:text-lg md:text-xl text-left max-w-[60ch] mb-6"
-            style={{ fontFamily: "'IBM Plex Mono', monospace", lineHeight: '1.55' }}
+            style={{ fontFamily: "var(--font-text)", lineHeight: '1.55' }}
           >
             Designing across healthcare, semiconductors, education &amp; AI{" "}<br className="hidden md:block" />from 0→1 ideas to experiences used by 50,000+ people.
           </p>
-          <ul className="flex flex-wrap gap-2 mb-12" aria-label="Skills">
-            {["0→1 products", "interaction", "graphics", "research", "motion", "3D", "game design", "AI"].map((item) => (
-              <li
-                key={item}
-                className="rounded-full border border-white/10 bg-[#141414]/60 backdrop-blur-md px-3 py-1 text-xs text-[#BDBDBD] whitespace-nowrap"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+          <SkillPills />
 
           {/* Say Hi Button */}
           {!isSessionActive && (
@@ -533,11 +523,15 @@ export function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              className="group flex flex-col sm:flex-row items-start sm:items-center text-sm w-fit self-start gap-3 sm:gap-4 cursor-pointer"
+              // Laid out on the same columns and 16px gutters as the background grid, so the pill's
+              // edges sit on the grid lines: full width on mobile, the first column on tablet and
+              // desktop. The phrase starts on the next column line. Desktop columns are narrow
+              // (125-155px), so there the label and its spacing tighten up to fit.
+              className="group grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-3 items-center w-full self-stretch text-sm text-left cursor-pointer"
               style={{ fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.02em' }}
             >
               <MagneticPill setHideCursor={setHideCursor} />
-              <div className="relative h-[1.2em] w-[280px] overflow-hidden text-left flex items-center opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+              <div className="relative h-[1.2em] md:col-span-2 lg:col-span-5 overflow-hidden text-left flex items-center opacity-70 group-hover:opacity-100 transition-opacity duration-300">
                 <ChakkuPhraseRotator />
               </div>
             </motion.button>
