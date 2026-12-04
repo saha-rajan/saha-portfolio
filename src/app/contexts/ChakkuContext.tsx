@@ -124,7 +124,7 @@ export function ChakkuProvider({ children }: { children: ReactNode }) {
               }
 
               // Validate against known routes
-              const validRoutes = ['/', '/about', '/contact', '/studio', '/studio?view=grid', '/works/chemobuddy', '/works/aisle', '/works/aura', '/works/arizona-yoga-studio', '/works/art-gallery', '/works/e-commerce'];
+              const validRoutes = ['/', '/about', '/contact', '/studio', '/studio?view=grid', '/works/chemobuddy', '/works/aisle', '/works/aura', '/works/art-gallery', '/works/e-commerce'];
               
               if (validRoutes.includes(targetPath)) {
                 navigate(targetPath);

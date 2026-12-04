@@ -18,7 +18,6 @@ Personal portfolio website for Thiruvenkata Saha Rajan (Founding Designer).
   - `ChemoBuddyCaseStudy.tsx` — Chemo Buddy UX Case Study.
   - `AuraCaseStudy.tsx` — Aura 3D / UX Case Study.
   - `AIsleCaseStudy.tsx` — AIsle Product Design Case Study.
-  - `ArizonaYogaCaseStudy.tsx` — Arizona Yoga Studio Study.
   - `StudioDetail.tsx` — Creative Studio canvas with Dr. Strange effect, interactive items, and posters.
   - `About.tsx` & `Contact.tsx`.
 - `src/app/components/` — Shared UI components:

@@ -1,10 +1,8 @@
 aura_gallery_05.png
 aura_gallery_11.png
-Arizona yoga.mp4
 aura_scenario1_panel2.jpg
 056f058b598dbb5ba9ed90f94b8880797dac30da.png
 9a41f841d18e2e15b19fa5b42310fca9fe85eb4d.png
-3334744517cfb0f8fa6a3697b568391d2ea42a22.png
 recharging_knot_v3.png
 aura_my_day_patterns.png
 aura_presence_controls.png
@@ -26,7 +24,6 @@ e16bb5934b0b8c4b4d6bf543f2e95291a282bfe9.png
 13fbe3cb33bdd866c42f89a0b63321c6153dd542.png
 emotion 3 aura.glb
 9eba4ef78c719ff307dfa84e927ac719277023fb.png
-01b9d998b474ecbc53d152e413a35c6edd701f13.png
 aura_action_state_context.png
 b1ee3d4faffebc7f8331658bfae67c7304407fbe.png
 b474af98e1d63545706e7c867b42b273c1082b34.png
@@ -71,7 +68,6 @@ aura_icon_open.png
 video5.mp4
 7d95ded4487e1315223c22f54aaa919d71cb18d5.png
 aura_scenario_03_panel_03.jpg
-d17e5d9158db8507662ad84fcb34bd83c9d7e945.png
 59d13c8214ad12598c9d2470478d8fa2004aad78.png
 aura_onboarding_signals.png
 2dc50afe23f1aed50f325dd58dc05e6e7b8e832f.png
@@ -120,7 +116,6 @@ ace2ee9ac19cb07f350613998cea2e538ed19b28.png
 da7b297ce73182028f4f1661a78bfc061d68c793.png
 7185839779b789cbfbfd75fdfef3c494ccafb053.png
 85f960d44b7c54823bcc93531dae6ad9e4882932.png
-c85cd79d8db605865c878c0bd8b508284ae400c1.png
 23cc25120b76c47d60a57ba62b2e267771164b93.png
 AIsle.mp4
 aura_state_inflow.png
@@ -169,7 +164,6 @@ radar_aura.gif
 432ee39c25ce5fee3096e93aef86b16da5a460c3.png
 9edae7bdf697fd739e6338ffc1d8c17dcb6943b9.png
 aura_onboarding_audience.png
-489c923093a55da107a0157f6c89d4a17dc16080.png
 2745671b0867568c6fa6904d8ca09dc73163df17.png
 recharging_knot_final.png
 1359c5d57ea418d545cb77a8af23298b569b64c5.png
@@ -200,7 +194,6 @@ aura_state_recharging.png
 aura_gallery_09.png
 d9d716885d3713e59390a871b546d6bc28a83b5e.png
 501181401c7d4347a40bbb1e648efa8a806d3225.png
-4517248f4041fa94796444689126f919f6230a28.png
 aura emotion 4.glb
 d7cd4901bed9632d30e81d9850f60137bc81d369.png
 1f1cc0939e19a34d75c2ddef2501cfc17729176e.png

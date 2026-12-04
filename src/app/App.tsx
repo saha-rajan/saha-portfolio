@@ -8,7 +8,6 @@ import { CursorProvider } from "./contexts/CursorContext";
 import { useCursor } from "./contexts/CursorContext";
 import { Home } from "./pages/Home";
 import { ChemoBuddyCaseStudy } from "./pages/ChemoBuddyCaseStudy";
-import { ArizonaYogaCaseStudy } from "./pages/ArizonaYogaCaseStudy";
 import { AuraCaseStudy } from "./pages/AuraCaseStudy";
 import { About } from "./pages/About";
 import { Contact } from "./pages/Contact";
@@ -57,7 +56,6 @@ function Layout() {
       "/contact": "Contact | Saha's Portfolio",
       "/studio": "Studio | Saha's Portfolio",
       "/works/chemobuddy": "Chemo Buddy Case Study | Saha's Portfolio",
-      "/works/arizona-yoga-studio": "Arizona Yoga Case Study | Saha's Portfolio",
       "/works/aura": "AURA Case Study | Saha's Portfolio",
       "/works/aisle": "AIsle Case Study | Saha's Portfolio",
     };
@@ -137,10 +135,6 @@ const router = createBrowserRouter([
         element: <ChemoBuddyCaseStudy />,
       },
       {
-        path: "/works/arizona-yoga-studio",
-        element: <ArizonaYogaCaseStudy />,
-      },
-      {
         path: "/works/aura",
         element: <AuraCaseStudy />,
       },
@@ -165,9 +159,14 @@ const router = createBrowserRouter([
         path: "/works/chemo-buddy",
         element: <Navigate to="/works/chemobuddy" replace />,
       },
+      // The Arizona Yoga case study was removed; old links land on the home page.
+      {
+        path: "/works/arizona-yoga-studio",
+        element: <Navigate to="/" replace />,
+      },
       {
         path: "/works/yoga",
-        element: <Navigate to="/works/arizona-yoga-studio" replace />,
+        element: <Navigate to="/" replace />,
       },
       {
         path: "/resume",

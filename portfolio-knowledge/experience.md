@@ -44,9 +44,5 @@ Sources: Current Resume + Portfolio Case Studies
   * *Context*: SVDS Design Competition 2026, made with Deepika Kakarla Prabhakar.
   * A collaborative short-story writing app prototype: one short story with friends, one turn each, always finished.
 
-* **Arizona Yoga Co.**
-  * *Context*: Second Semester Project.
-  * Conducted UX research and redesigned the booking experience for a responsive website.
-
 ## Portfolio Experiments
 * **The Studio**: A creative playground for storytelling, 3D models, and motion design outside formal case studies (features dual-context work like the FutureFab Heroes trailer).
