@@ -17,7 +17,6 @@ export function Header() {
   const links = [
     { name: "Works", href: "/#works" },
     { name: "Studio", href: "/#studio" },
-    { name: "Write", href: "/#write" },
     { name: "Recommendations", href: "/#recommendations" },
   ];
 
@@ -118,7 +117,7 @@ export function Header() {
             );
             const hover = { onMouseEnter: () => setHideCursor(true), onMouseLeave: () => setHideCursor(false) };
             return href ? (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} onClick={onClick} className={className} {...hover}>
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} onClick={onClick} className={className} {...hover} data-game-icon={label === "Play Odu Raja" ? "" : undefined}>
                 {inner}
               </a>
             ) : (
