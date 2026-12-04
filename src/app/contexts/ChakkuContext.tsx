@@ -11,6 +11,9 @@ import aisleMd from '../../../portfolio-knowledge/aisle.md?raw';
 import auraMd from '../../../portfolio-knowledge/aura.md?raw';
 import guardrailsMd from '../../../portfolio-knowledge/guardrails.md?raw';
 import studioMd from '../../../portfolio-knowledge/studio.md?raw';
+import relayMd from '../../../portfolio-knowledge/relay.md?raw';
+import asuTsmcMd from '../../../portfolio-knowledge/asu-tsmc.md?raw';
+import talentvaultMd from '../../../portfolio-knowledge/talentvault.md?raw';
 
 
 
@@ -195,6 +198,12 @@ export function ChakkuProvider({ children }: { children: ReactNode }) {
               resultData = { success: true, content: aisleMd };
             } else if (args.topic === 'aura') {
               resultData = { success: true, content: auraMd };
+            } else if (args.topic === 'relay') {
+              resultData = { success: true, content: relayMd };
+            } else if (args.topic === 'asu-tsmc') {
+              resultData = { success: true, content: asuTsmcMd };
+            } else if (args.topic === 'talentvault') {
+              resultData = { success: true, content: talentvaultMd };
             } else if (args.topic === 'studio') {
               resultData = { success: true, content: studioMd };
             } else if (args.topic === 'guardrails') {
