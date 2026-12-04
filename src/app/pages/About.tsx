@@ -147,7 +147,7 @@ export function About() {
         <motion.h1 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] leading-[1.15] tracking-tighter font-normal text-white mb-5"
+          className="text-[2rem] sm:text-[2.625rem] lg:text-[3.25rem] leading-[1.15] tracking-tighter font-display text-white mb-5"
         >
           ABOUT ME
         </motion.h1>
@@ -245,7 +245,7 @@ export function About() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white"
+          className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white font-display"
         >
           FROM ARCHITECTURE TO PRODUCT
         </motion.h3>
@@ -312,7 +312,7 @@ export function About() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white"
+          className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white font-display"
         >
           MY EXPERTISE
         </motion.h3>
@@ -344,7 +344,7 @@ export function About() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white"
+            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white font-display"
             >
             LIFE OUTSIDE WORK
             </motion.h3>
@@ -384,7 +384,7 @@ export function About() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white"
+          className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-10 md:mb-12 text-white font-display"
         >
           WHAT THEY SAY
         </motion.h3>

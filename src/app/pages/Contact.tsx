@@ -27,14 +27,13 @@ export function Contact() {
           className="lg:col-span-5 mb-12"
         >
           <h1
-            className="text-[1.75rem] sm:text-4xl lg:text-[2.75rem] leading-[1.15] tracking-tighter font-normal text-white mb-5"
-            style={mono}
+            className="text-[2rem] sm:text-[2.625rem] lg:text-[3.25rem] leading-[1.15] tracking-tighter font-display text-white mb-5"
           >
             Say hello!
           </h1>
           <p
             className="text-[#D9D9D9] text-base sm:text-lg md:text-xl max-w-[60ch]"
-            style={{ ...mono, lineHeight: 1.55 }}
+            style={{ fontFamily: "var(--font-text)", lineHeight: 1.55 }}
           >
             If you've scrolled this far, that's reason enough. I'm always open to feedback, ideas, or even a quick chat about design, films, or anything random.
           </p>
@@ -46,7 +45,7 @@ export function Contact() {
           transition={{ delay: 0.1 }}
           className="lg:col-span-4 lg:col-start-1 space-y-4"
         >
-          <label htmlFor="contact-message" className="block text-sm text-[#8C8C8C]" style={mono}>
+          <label htmlFor="contact-message" className="block text-sm text-[#8C8C8C]">
             Drop me a note, I read them all ↓
           </label>
           <Textarea

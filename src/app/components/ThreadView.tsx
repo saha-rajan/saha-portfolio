@@ -657,7 +657,7 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
               <p className="text-white/40 text-[10px] uppercase tracking-[0.2em]" style={mono}>
                 <span className="text-[#ffaa00]">{String(activeCard.number).padStart(2, "0")}</span> / {String(cardCount).padStart(2, "0")} · {activeCard.section.label}
               </p>
-              <h2 className="text-white text-xl md:text-2xl font-medium leading-tight" style={mono}>{activeCard.item.title}</h2>
+              <h2 className="text-white text-xl md:text-2xl leading-tight font-display">{activeCard.item.title}</h2>
               <p className="text-white/65 text-sm leading-relaxed">{activeCard.item.blurb}</p>
               <div className="flex flex-wrap gap-1.5" style={mono}>
                 {activeCard.item.meta.split("·").map((tag) => (

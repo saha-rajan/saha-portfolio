@@ -10,7 +10,6 @@ Use these exact IDs for `SCROLL_TO`:
 - `hero` (Top of the page, the main banner)
 - `works` (The selected works/projects grid, two large cards per row, in this order: ChemoBuddy, the ASU TSMC Foundations for Equipment Technician Program website, Aura, Relay, TalentVault, and AIsle. Relay and the ASU TSMC website have no case study pages: the Relay card opens its live prototype and video in place, and the ASU TSMC card opens the live ASU page in a new tab. Take people to `works` for either.)
 - `studio` (The homepage window into the Studio: graphic design, print, brand, 3D and film work)
-- `write` (The writing / articles section)
 - `cinematics` (The cinematics / video section)
 - `recommendations` (Professional recommendations, testimonials, feedback)
 

@@ -48,7 +48,7 @@ export function Recommendations() {
           viewport={{ once: true }}
           className="mb-10 md:mb-12"
         >
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-4">RECOMMENDATIONS</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-display">RECOMMENDATIONS</h2>
           <p className="text-[#A7A7A7] text-sm sm:text-base md:text-lg leading-relaxed max-w-xl">Professional testimonials from colleagues and mentors.</p>
         </motion.div>
 
@@ -69,11 +69,11 @@ export function Recommendations() {
                     <img src={item.image} alt={item.name} className="w-full h-full object-cover transition duration-500" />
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="text-white text-base sm:text-xl font-bold tracking-tight mb-0.5 sm:mb-1" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+                    <h4 className="text-white text-base sm:text-xl font-bold tracking-tight mb-0.5 sm:mb-1">
                       {item.name}
                     </h4>
-                    <p className="text-[#D1D1D1] text-xs sm:text-sm font-medium mb-0.5" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{item.title}</p>
-                    <p className="text-[#A3A3A3] text-[10px] sm:text-xs font-medium" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{item.org}</p>
+                    <p className="text-[#D1D1D1] text-xs sm:text-sm font-medium mb-0.5">{item.title}</p>
+                    <p className="text-[#A3A3A3] text-[10px] sm:text-xs font-medium">{item.org}</p>
                     {item.tagline && (
                       <p className="text-[#7A7A7A] text-[10px] uppercase tracking-[0.05em] mt-1" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{item.tagline}</p>
                     )}
@@ -98,8 +98,7 @@ export function Recommendations() {
                 {item.content.map((paragraph, pIndex) => (
                   <p 
                     key={pIndex} 
-                    className="text-[#A7A7A7] text-sm sm:text-base md:text-lg leading-relaxed font-light"
-                    style={{ fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '-0.01em' }}
+                    className="text-[#A7A7A7] text-sm sm:text-base md:text-lg leading-relaxed"
                   >
                     {paragraph}
                   </p>

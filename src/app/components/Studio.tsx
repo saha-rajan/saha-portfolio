@@ -48,7 +48,7 @@ export function Studio() {
       {/* Content Container */}
       <div className="relative z-10 max-w-[1200px] mx-auto px-8 md:px-16 lg:px-24">
         <div className="mb-10 md:mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-4">THE STUDIO</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter mb-4 font-display">THE STUDIO</h2>
           <p 
             className="text-[#A7A7A7] text-sm sm:text-base md:text-lg leading-relaxed max-w-xl"
             onMouseEnter={() => setIsTextCursor(true)}
