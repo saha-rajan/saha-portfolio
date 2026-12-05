@@ -287,7 +287,8 @@ interface ThreadViewProps<T extends ThreadItem> {
 
 const mono = { fontFamily: "'IBM Plex Mono', monospace" };
 const PREVIEW_ZOOM_OUT = 0.5;
-const PREVIEW_DRIFT_STOPS = 4; // how far along the thread the homepage preview travels
+const PREVIEW_DRIFT_STOPS = 4;
+const NEAR_RANGE = 2; // phones: works this many stops either side of the camera keep their media mounted // how far along the thread the homepage preview travels
 
 export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia, onOpen, onGrid, logo, introProgress, previewDrift, landing: landingSpec }: ThreadViewProps<T>) {
   const preview = introProgress !== undefined;
@@ -311,6 +312,10 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
 
   const [active, setActive] = useState(-1); // index into stops of the stop the camera is nearest
   const activeRef = useRef(-1);
+  // On phones only the works near the camera keep their media mounted: with every image, film and the
+  // 3D engine alive at once, mobile Safari runs out of memory and reloads the page
+  const [near, setNear] = useState(0);
+  const nearRef = useRef(0);
 
   const stopRefs = useRef<(HTMLDivElement | null)[]>([]);
   const veilRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -338,7 +343,13 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
   const rendered = useRef(-1);
 
   useEffect(() => {
-    const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
+    // Phones fire resize whenever the browser's toolbar slides in or out while scrolling. Rebuilding the
+    // layout then would jump the scroll position, so only a real change (rotation, window resize) counts.
+    const onResize = () =>
+      setViewport((prev) => {
+        const w = window.innerWidth, h = window.innerHeight;
+        return w !== prev.w || Math.abs(h - prev.h) > 160 ? { w, h } : prev;
+      });
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -492,6 +503,11 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
       }
     }
 
+    if (nearest !== nearRef.current) {
+      nearRef.current = nearest;
+      setNear(nearest);
+    }
+
     const nextActive = nearestD < 0.45 && s > 0.3 && s < Lc.total - OUTRO_HOLD - 0.3 ? nearest : -1;
     if (nextActive !== activeRef.current) {
       activeRef.current = nextActive;
@@ -551,7 +567,8 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
     const i = stops.findIndex((st) => st.kind === "card" && st.item.id === id);
     const st = stops[i];
     if (!st || st.kind !== "card") return [];
-    return [{ key: id, number: st.number, title: st.item.title, stop: i, aspect: landingSpec!.aspectOf(st.item as T), thumb: landingSpec!.renderThumb(st.item as T, landingOn && !preview) }];
+    return [{ key: id, number: st.number, title: st.item.title, stop: i, aspect: landingSpec!.aspectOf(st.item as T), // phones drop the pin-board's media once it has faded out (it remounts when the loop brings it back)
+      thumb: L.mobile && !landingOn && !preview ? null : landingSpec!.renderThumb(st.item as T, landingOn && !preview) }];
   });
   // Each chapter in the index jumps to its first work
   const landingChapters = sections.flatMap((section) => {
@@ -584,7 +601,9 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
           const stop = p.stop;
           if (stop.kind === "section") return null;
           const isActive = active === i;
-          const media = renderMedia(stop.item as T, { playing: isActive, progress: cardProgress[i], side: p.side });
+          const media = !L.mobile || Math.abs(i - near) <= NEAR_RANGE
+            ? renderMedia(stop.item as T, { playing: isActive, progress: cardProgress[i], side: p.side })
+            : null;
           return (
             <div
               key={stop.item.id}

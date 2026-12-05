@@ -1,4 +1,4 @@
-import { forwardRef, useState, type ReactNode } from "react";
+import { forwardRef, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import Grid from "../../imports/Grid";
@@ -24,6 +24,7 @@ const DESKTOP: Slot[] = [
   { x: 69, y: 78, w: 15, r: 5 },
   { x: 87, y: 82, w: 15, r: -3 },
 ];
+// phones: x, width and tilt per piece; the rows (y) come from phoneSlots
 const MOBILE: Slot[] = [
   { x: 27, y: 52, w: 42, r: -3 },
   { x: 73, y: 58, w: 42, r: 4 },
@@ -32,7 +33,22 @@ const MOBILE: Slot[] = [
   { x: 27, y: 84, w: 42, r: -2 },
   { x: 73, y: 89, w: 42, r: 3 },
 ];
-const MAX_H = { desktop: 21, mobile: 12.5 }; // vh
+const MAX_H = { desktop: 21 }; // vh (phones size theirs to the room under the index, see phoneSlots)
+
+// Phones: the works fill whatever height is left under the index, so they never sit on top of it. Two columns
+// zigzag down that space; a short screen gets two rows instead of three. Returns slots in % of the frame and
+// the tallest a piece may be, in px.
+function phoneSlots(frameH: number, top: number): { slots: Slot[]; maxH: number } {
+  const h = Math.max(0, frameH - top - 20);
+  const rows = h >= 300 ? 3 : 2;
+  const rowH = h / rows;
+  const slots = MOBILE.slice(0, rows * 2).map((m, i) => {
+    const row = Math.floor(i / 2), right = i % 2 === 1;
+    const y = top + rowH * (row + 0.5) + (right ? 0.14 : -0.14) * rowH;
+    return { ...m, y: (y / frameH) * 100 };
+  });
+  return { slots, maxH: rowH * 0.62 };
+}
 
 // Smooth curve through the slot centres (Catmull-Rom as cubic Béziers), in the frame's 0–100 space
 function threadPath(pts: { x: number; y: number }[]) {
@@ -66,13 +82,33 @@ export const ThreadLanding = forwardRef<HTMLDivElement, Props>(function ThreadLa
 ) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState(-1);
-  const slots = mobile ? MOBILE : DESKTOP;
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const indexRef = useRef<HTMLDivElement>(null);
+  const [phone, setPhone] = useState<{ slots: Slot[]; maxH: number } | null>(null);
+  useLayoutEffect(() => {
+    if (!mobile) return;
+    const measure = () => {
+      const root = rootRef.current, index = indexRef.current;
+      if (!root || !index || !root.clientHeight) return;
+      setPhone(phoneSlots(root.clientHeight, index.offsetTop + index.offsetHeight + 24));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (rootRef.current) ro.observe(rootRef.current);
+    if (indexRef.current) ro.observe(indexRef.current);
+    return () => ro.disconnect();
+  }, [mobile]);
+  const slots = mobile ? phone?.slots ?? [] : DESKTOP;
   const shown = picks.slice(0, slots.length);
   const d = threadPath(slots.slice(0, shown.length));
 
   return (
     <div
-      ref={ref}
+      ref={(el) => {
+        rootRef.current = el;
+        if (typeof ref === "function") ref(el);
+        else if (ref) ref.current = el;
+      }}
       className="absolute inset-0 z-40 bg-black overflow-hidden origin-center"
       style={{ ...mono, pointerEvents: interactive ? "auto" : "none" }}
     >
@@ -111,7 +147,7 @@ export const ThreadLanding = forwardRef<HTMLDivElement, Props>(function ThreadLa
             onBlur={() => setHover(-1)}
             aria-label={`${pad(p.number)} ${p.title}`}
             className="absolute block text-left outline-none"
-            style={{ left: `${s.x}%`, top: `${s.y}%`, width: `min(${s.w}vw, ${(mobile ? MAX_H.mobile : MAX_H.desktop) * p.aspect}vh)`, zIndex: on ? 20 : 2 + i, x: "-50%", y: "-50%" }}
+            style={{ left: `${s.x}%`, top: `${s.y}%`, width: mobile && phone ? `min(${s.w}vw, ${phone.maxH * p.aspect}px)` : `min(${s.w}vw, ${MAX_H.desktop * p.aspect}vh)`, zIndex: on ? 20 : 2 + i, x: "-50%", y: "-50%" }}
             initial={reduce ? { opacity: 0 } : { opacity: 0, y: "-30%", rotate: s.r * 3, scale: 0.9 }}
             animate={{ opacity: 1, y: "-50%", rotate: on ? 0 : s.r, scale: on ? 1.06 : 1 }}
             transition={{ type: "spring", stiffness: 160, damping: 18, delay: on || hover >= 0 ? 0 : 0.15 + i * 0.07 }}
@@ -136,6 +172,7 @@ export const ThreadLanding = forwardRef<HTMLDivElement, Props>(function ThreadLa
 
       {/* The index */}
       <motion.div
+        ref={indexRef}
         className={`absolute z-30 ${mobile ? "left-5 right-5 top-[88px]" : "left-[max(4vw,32px)] top-1/2 -translate-y-1/2 w-[min(34vw,440px)]"}`}
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
