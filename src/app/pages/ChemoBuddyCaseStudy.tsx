@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode, type PointerEvent as RPointerEvent } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ViewSwitch, type CaseView } from "../components/chemobuddy/ViewSwitch";
 import { ResearchView, RESEARCH_SECTIONS } from "../components/chemobuddy/ResearchView";
@@ -6,11 +6,7 @@ import {
   AnimatePresence,
   motion,
   useInView,
-  useMotionValue,
   useReducedMotion,
-  useSpring,
-  useTransform,
-  type MotionValue,
 } from "motion/react";
 import { ArrowLeft, ArrowRight, Heart, MoonStar, BookX, CircleHelp, Trophy } from "lucide-react";
 import { useCursor } from "../contexts/CursorContext";
@@ -111,7 +107,6 @@ const PREV_PROJECT = "/works/aisle";
 const NEXT_PROJECT = "/works/aura";
 
 
-const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 // Screen corners follow an iPhone at 375 points wide (about 40pt), so nothing peeks out
 const SCREEN_RADIUS = "10.6% / 4.9%";
@@ -138,14 +133,12 @@ function ScreenImg({ src, alt, sizes, eager = false, className = "" }: { src: Sc
 }
 
 // A phone-shaped frame around a Figma screen.
-// On a mouse it tilts gently toward the pointer; on touch it just sits there.
 // `children` replaces the single image (used for screens that swap in place)
 function Phone({
   src,
   alt = "",
   className = "",
   eager = false,
-  tilt = true,
   sizes = "(min-width: 768px) 340px, 72vw",
   children,
 }: {
@@ -153,42 +146,19 @@ function Phone({
   alt?: string;
   className?: string;
   eager?: boolean;
-  tilt?: boolean;
   sizes?: string;
   children?: ReactNode;
 }) {
-  const reduce = useReducedMotion();
-  const px = useMotionValue(0.5);
-  const py = useMotionValue(0.5);
-  const rx = useSpring(useTransform(py, [0, 1], [6, -6]), { stiffness: 180, damping: 18 });
-  const ry = useSpring(useTransform(px, [0, 1], [-8, 8]), { stiffness: 180, damping: 18 });
-  const live = tilt && !reduce;
-
-  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
-    if (!live || e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    px.set((e.clientX - r.left) / r.width);
-    py.set((e.clientY - r.top) / r.height);
-  };
-  const onLeave = () => {
-    px.set(0.5);
-    py.set(0.5);
-  };
-
   return (
-    <div className={`[perspective:1200px] ${className}`}>
-      <motion.div
-        onPointerMove={onMove}
-        onPointerLeave={onLeave}
-        whileHover={live ? { y: -8 } : undefined}
-        transition={{ type: "spring", stiffness: 260, damping: 20 }}
-        className="group/phone relative bg-[#101416] p-[2.2%] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_-20px_rgba(0,0,0,0.55)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_45px_80px_-24px_rgba(0,0,0,0.7)]"
-        style={{ borderRadius: FRAME_RADIUS, ...(live ? { rotateX: rx, rotateY: ry } : {}) }}
+    <div className={className}>
+      <div
+        className="relative bg-[#101416] p-[2.2%] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_-20px_rgba(0,0,0,0.55)]"
+        style={{ borderRadius: FRAME_RADIUS }}
       >
         <div className="relative overflow-hidden isolate bg-white" style={{ borderRadius: SCREEN_RADIUS }}>
           {children ?? (src && <ScreenImg src={src} alt={alt} sizes={sizes} eager={eager} />)}
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -299,9 +269,6 @@ function StagePhone({
   rotate,
   fromX,
   delay,
-  depth,
-  mx,
-  my,
   eager,
 }: {
   src: Screen;
@@ -311,16 +278,11 @@ function StagePhone({
   rotate: number;
   fromX: string;
   delay: number;
-  depth: number;
-  mx: MotionValue<number>;
-  my: MotionValue<number>;
   eager?: boolean;
 }) {
   const reduce = useReducedMotion();
-  const x = useTransform(mx, (v) => v * depth);
-  const y = useTransform(my, (v) => v * depth * 0.6);
   return (
-    <motion.div className={className} style={reduce ? undefined : { x, y }}>
+    <motion.div className={className}>
       <motion.div
         initial={reduce ? { opacity: 0 } : { opacity: 0, x: fromX, rotate: 0, scale: 0.9 }}
         whileInView={{ opacity: 1, x: 0, rotate, scale: 1 }}
@@ -363,22 +325,8 @@ function Wordmark() {
 }
 
 function HeroStage() {
-  const mxRaw = useMotionValue(0);
-  const myRaw = useMotionValue(0);
-  const mx = useSpring(mxRaw, { stiffness: 60, damping: 16 });
-  const my = useSpring(myRaw, { stiffness: 60, damping: 16 });
-  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || !finePointer()) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mxRaw.set(((e.clientX - r.left) / r.width - 0.5) * 2);
-    myRaw.set(((e.clientY - r.top) / r.height - 0.5) * 2);
-  };
-  const onLeave = () => {
-    mxRaw.set(0);
-    myRaw.set(0);
-  };
   return (
-    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]" style={plusTile} onPointerMove={onMove} onPointerLeave={onLeave}>
+    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]" style={plusTile}>
       <div className="grid md:grid-cols-[0.85fr_1.15fr] items-center gap-10 md:gap-4 px-7 pt-10 md:px-14 md:py-0">
         <div className="md:py-16">
           <Wordmark />
@@ -397,9 +345,6 @@ function HeroStage() {
             rotate={-7}
             fromX="45%"
             delay={0.35}
-            depth={-14}
-            mx={mx}
-            my={my}
           />
           <StagePhone
             src={scr(body3Lg, body3Sm)}
@@ -409,9 +354,6 @@ function HeroStage() {
             rotate={7}
             fromX="-45%"
             delay={0.45}
-            depth={18}
-            mx={mx}
-            my={my}
           />
           <StagePhone
             src={scr(dash50Lg, dash50Sm)}
@@ -422,9 +364,6 @@ function HeroStage() {
             rotate={0}
             fromX="0%"
             delay={0.15}
-            depth={8}
-            mx={mx}
-            my={my}
           />
         </div>
       </div>
