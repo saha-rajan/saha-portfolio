@@ -26,36 +26,36 @@ import iconOpen from "../../assets/aura_icon_open.png";
 import iconInvisible from "../../assets/aura_icon_invisible.png";
 import iconTransitioning from "../../assets/aura_icon_transitioning.png";
 
-// App screens, cut out of their device mockups at full export resolution (WebP).
-// Each comes in two sizes: the full export and a 480px copy for phones
+// App screens exported from the Figma file at 3x (1179px wide, pixel for pixel) as WebP,
+// each with a 780px copy for phones
 import radarLg from "../../assets/aura/aura-radar.webp";
-import radarSm from "../../assets/aura/aura-radar-480.webp";
+import radarSm from "../../assets/aura/aura-radar-780.webp";
 import laurenLg from "../../assets/aura/aura-lauren.webp";
-import laurenSm from "../../assets/aura/aura-lauren-480.webp";
+import laurenSm from "../../assets/aura/aura-lauren-780.webp";
 import priyaLg from "../../assets/aura/aura-priya.webp";
-import priyaSm from "../../assets/aura/aura-priya-480.webp";
+import priyaSm from "../../assets/aura/aura-priya-780.webp";
 import noteLg from "../../assets/aura/aura-note.webp";
-import noteSm from "../../assets/aura/aura-note-480.webp";
-import contextLg from "../../assets/aura/aura-context.webp";
-import contextSm from "../../assets/aura/aura-context-480.webp";
-import slackLg from "../../assets/aura/aura-slack.webp";
-import slackSm from "../../assets/aura/aura-slack-480.webp";
+import noteSm from "../../assets/aura/aura-note-780.webp";
+import walkoverLg from "../../assets/aura/aura-walkover.webp";
+import walkoverSm from "../../assets/aura/aura-walkover-780.webp";
+import spaceLg from "../../assets/aura/aura-space.webp";
+import spaceSm from "../../assets/aura/aura-space-780.webp";
 import walkLg from "../../assets/aura/aura-walk.webp";
-import walkSm from "../../assets/aura/aura-walk-480.webp";
+import walkSm from "../../assets/aura/aura-walk-780.webp";
 import timerLg from "../../assets/aura/aura-timer.webp";
-import timerSm from "../../assets/aura/aura-timer-480.webp";
+import timerSm from "../../assets/aura/aura-timer-780.webp";
 import choiceLg from "../../assets/aura/aura-choice.webp";
-import choiceSm from "../../assets/aura/aura-choice-480.webp";
+import choiceSm from "../../assets/aura/aura-choice-780.webp";
 import signalsLg from "../../assets/aura/aura-signals.webp";
-import signalsSm from "../../assets/aura/aura-signals-480.webp";
+import signalsSm from "../../assets/aura/aura-signals-780.webp";
 import presenceLg from "../../assets/aura/aura-presence.webp";
-import presenceSm from "../../assets/aura/aura-presence-480.webp";
+import presenceSm from "../../assets/aura/aura-presence-780.webp";
 import peopleLg from "../../assets/aura/aura-people.webp";
-import peopleSm from "../../assets/aura/aura-people-480.webp";
+import peopleSm from "../../assets/aura/aura-people-780.webp";
 import mydayLg from "../../assets/aura/aura-myday.webp";
-import mydaySm from "../../assets/aura/aura-myday-480.webp";
+import mydaySm from "../../assets/aura/aura-myday-780.webp";
 import patternsLg from "../../assets/aura/aura-patterns.webp";
-import patternsSm from "../../assets/aura/aura-patterns-480.webp";
+import patternsSm from "../../assets/aura/aura-patterns-780.webp";
 
 // Storyboards, one aspect for every panel
 import s11 from "../../assets/aura/aura-s1-1.webp";
@@ -82,8 +82,8 @@ const scrRadar: Screen = { lg: radarLg, sm: radarSm };
 const scrLauren: Screen = { lg: laurenLg, sm: laurenSm };
 const scrPriya: Screen = { lg: priyaLg, sm: priyaSm };
 const scrNote: Screen = { lg: noteLg, sm: noteSm };
-const scrContext: Screen = { lg: contextLg, sm: contextSm };
-const scrSlack: Screen = { lg: slackLg, sm: slackSm };
+const scrWalkover: Screen = { lg: walkoverLg, sm: walkoverSm };
+const scrSpace: Screen = { lg: spaceLg, sm: spaceSm };
 const scrWalk: Screen = { lg: walkLg, sm: walkSm };
 const scrTimer: Screen = { lg: timerLg, sm: timerSm };
 const scrChoice: Screen = { lg: choiceLg, sm: choiceSm };
@@ -204,10 +204,10 @@ function Hotspots({ spots }: { spots: Hotspot[] }) {
         </>
       )}
       {(spots.includes("live") || spots.includes("radar")) && (
-        <span className="aura-blink absolute w-[1.9%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3DBE8B]" style={{ left: "84.8%", top: "15.5%" }} />
+        <span className="aura-blink absolute w-[1.9%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3DBE8B]" style={{ left: "84.4%", top: "15.6%" }} />
       )}
       {spots.includes("sendShine") && (
-        <span className="absolute overflow-hidden rounded-[10px]" style={{ left: "4%", right: "4%", top: "77.6%", height: "5.6%" }}>
+        <span className="absolute overflow-hidden rounded-[10px]" style={{ left: "4.1%", right: "4.1%", top: "86.5%", height: "5.4%" }}>
           <span className="aura-shine absolute inset-y-0 -left-1/3 w-1/3" />
         </span>
       )}
@@ -242,12 +242,12 @@ function Phone({
         style={{ borderRadius: FRAME_RADIUS }}
       >
         <div className="relative overflow-hidden isolate bg-[#FDF8F4]" style={{ borderRadius: SCREEN_RADIUS }}>
-          {/* Phones always get the 480px copy to stay light; wide screens get the full export */}
+          {/* Phones always get the 780px copy to stay light; wide screens pick by pixel density */}
           <picture>
             <source media="(max-width: 767px)" srcSet={src.sm} />
             <img
               src={src.lg}
-              srcSet={`${src.sm} 480w, ${src.lg} 606w`}
+              srcSet={`${src.sm} 780w, ${src.lg} 1179w`}
               sizes={sizes}
               alt={alt}
               width={393}
@@ -452,17 +452,17 @@ function HeroStage() {
           sizes="250px"
           alt="Lauren's presence detail: stressed, 88% confidence, three meetings today"
           className="hidden md:block absolute w-[21%] left-[19%] top-[17%]"
-          rotate={-7}
+          rotate={0}
           fromX="60%"
           delay={0.35}
           floatDelay="-2s"
         />
         <StagePhone
-          src={scrContext}
+          src={scrWalkover}
           sizes="250px"
-          alt="Aura suggests a quick check-in, with Send a message and Walk over"
+          alt="Cameron is open: Aura suggests walking over any time"
           className="hidden md:block absolute w-[21%] right-[19%] top-[19%]"
-          rotate={7}
+          rotate={0}
           fromX="-60%"
           delay={0.45}
           floatDelay="-4s"
@@ -755,10 +755,10 @@ export function AuraCaseStudy() {
               body="Aura turns the moment into a kind next step: walk over now, give them space, or reach out another way."
             />
             <ShotRow cols={4}>
-              <Shot src={scrContext} index={0} spots={["sendShine"]} sizes="(min-width: 768px) 270px, 72vw" title="A gentle suggestion" caption="Almost free. A quick check-in works." alt="Aura suggests a quick check-in with Send a message and Walk over" />
-              <Shot src={scrSlack} index={1} sizes="(min-width: 768px) 270px, 72vw" title="Reach out another way" caption="A drafted message, sent where they already are." alt="Open Slack sheet with a message drafted for William" />
-              <Shot src={scrWalk} index={2} sizes="(min-width: 768px) 270px, 72vw" title="Walk over" caption="The way to their desk, and a heads-up first." alt="Walk to William I., 25 metres away, with a floor map and Start walking" />
-              <Shot src={scrTimer} index={3} sizes="(min-width: 768px) 270px, 72vw" title="On the way" caption="Simple directions while you walk." alt="Walking directions, 21 metres, continue straight past Meeting Room B" />
+              <Shot src={scrWalkover} index={0} spots={["sendShine"]} sizes="(min-width: 768px) 270px, 72vw" title="Walk over now" caption="Friendly and available. Walk over any time." alt="Cameron is open, and Aura suggests walking over any time" />
+              <Shot src={scrSpace} index={1} sizes="(min-width: 768px) 270px, 72vw" title="Give them space" caption="Running low. Come back later or send a message." alt="Jey is draining, and Aura suggests coming back later" />
+              <Shot src={scrWalk} index={2} sizes="(min-width: 768px) 270px, 72vw" title="Find their desk" caption="Where they sit, and how long the walk is." alt="Walk to Cameron: second floor, desk D104, 25 seconds away, with a floor map" />
+              <Shot src={scrTimer} index={3} sizes="(min-width: 768px) 270px, 72vw" title="On the way" caption="Simple directions while you walk." alt="Walking directions to Priya in the courtyard, downstairs and to the left" />
             </ShotRow>
           </div>
         </section>
