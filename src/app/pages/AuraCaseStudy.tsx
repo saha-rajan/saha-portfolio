@@ -1,451 +1,183 @@
-import { useEffect, useState, Suspense, lazy } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion, AnimatePresence } from "motion/react";
-import { ArrowLeft, ArrowRight, ChevronUp, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCursor } from "../contexts/CursorContext";
 import { CaseStudyNav } from "../components/CaseStudyNav";
-import { AuraStateObject } from "../components/AuraStateObject";
 
+// The 3D emotion objects only load on wide screens; phones get light stills instead
 const Aura3DEmotionObject = lazy(() => import("../components/Aura3DEmotionObject"));
 import emotionPinkUrl from "../../assets/aura_emotion_pink_v2.glb?url";
 import emotionGreenUrl from "../../assets/emotion 2aura.glb?url";
 import emotionOrangeUrl from "../../assets/emotion 3 aura.glb?url";
 import emotionPurpleUrl from "../../assets/aura emotion 4.glb?url";
-import auraStateStressed from "../../assets/aura_state_stressed.png";
-import auraStateInFlow from "../../assets/aura_state_inflow.png";
-import auraStateOpen from "../../assets/aura_state_open.png";
-import auraStateRecharging from "../../assets/recharging_knot_final.png";
-import radarAura from "../../assets/Convert to GIF project - August 11, 2026 at 19.06.17.gif";
-import radarStaticAura from "../../assets/aura_radar_static.png";
-import auraIconStressed from "../../assets/aura_icon_stressed.png";
-import auraIconRecharging from "../../assets/aura_icon_recharging.png";
-import auraIconInFlow from "../../assets/aura_icon_inflow.png";
-import auraIconDraining from "../../assets/aura_icon_draining.png";
-import auraIconOpen from "../../assets/aura_icon_open.png";
-import auraIconInvisible from "../../assets/aura_icon_invisible.png";
-import auraIconTransitioning from "../../assets/aura_icon_transitioning.png";
-import auraDetailLauren from "../../assets/aura_detail_lauren.png";
-import auraDetailAnnice from "../../assets/aura_detail_annice.png";
-import auraDetailCameron from "../../assets/aura_detail_cameron.png";
-import auraDetailPriya from "../../assets/aura_detail_priya.png";
-import auraDetailRakesh from "../../assets/aura_detail_rakesh.png";
-import auraDetailJey from "../../assets/aura_detail_jey.png";
-import auraScenario1Panel1 from "../../assets/aura_scenario1_panel1.jpg";
-import auraScenario1Panel2 from "../../assets/aura_scenario1_panel2.jpg";
-import auraScenario1Panel3 from "../../assets/aura_scenario1_panel3.jpg";
-import auraScenario2Panel1 from "../../assets/aura_scenario_02_panel_01.jpg";
-import auraScenario2Panel2 from "../../assets/aura_scenario_02_panel_02.jpg";
-import auraScenario2Panel3 from "../../assets/aura_scenario_02_panel_03.jpg";
-import auraScenario3Panel1 from "../../assets/aura_scenario_03_panel_01.jpg";
-import auraScenario3Panel2 from "../../assets/aura_scenario_03_panel_02.jpg";
-import auraScenario3Panel3 from "../../assets/aura_scenario_03_panel_03.jpg";
-import auraActionStateContext from "../../assets/aura_action_state_context.png";
-import auraActionStateResult from "../../assets/aura_action_state_result.png";
-import auraPrivacyContainer from "../../assets/Container.png";
-import auraOnboardingStates from "../../assets/aura_onboarding_states.png";
-import auraOnboardingAudience from "../../assets/aura_onboarding_audience.png";
-import auraOnboardingSignals from "../../assets/aura_onboarding_signals.png";
-import auraMyDayOverview from "../../assets/aura_my_day_overview.png";
-import auraMyDayPatterns from "../../assets/aura_my_day_patterns.png";
-import auraPresenceControls from "../../assets/aura_presence_controls.png";
-import auraPresenceSelectedPeople from "../../assets/aura_presence_selected_people.png";
+import stillStressed from "../../assets/aura/state-stressed.webp";
+import stillInFlow from "../../assets/aura/state-inflow.webp";
+import stillOpen from "../../assets/aura/state-open.webp";
+// The recharging model has no large still, so it simply shows nothing while loading
+const stillNone = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 
-// New Standardized Closing Gallery Assets
-import auraGallery01 from "../../assets/aura_gallery_01.png";
-import auraGallery02 from "../../assets/aura_gallery_02.png";
-import auraGallery03 from "../../assets/aura_gallery_03.png";
-import auraGallery04 from "../../assets/aura_gallery_04.png";
-import auraGallery05 from "../../assets/aura_gallery_05.png";
-import auraGallery06 from "../../assets/aura_gallery_06.png";
-import auraGallery07 from "../../assets/aura_gallery_07.png";
-import auraGallery08 from "../../assets/aura_gallery_08.png";
-import auraGallery09 from "../../assets/aura_gallery_09.png";
-import auraGallery10 from "../../assets/aura_gallery_10.png";
-import auraGallery11 from "../../assets/aura_gallery_11.png";
-import auraGallery12 from "../../assets/aura_gallery_12.png";
-import auraGallery13 from "../../assets/aura_gallery_13.png";
-import auraGallery14 from "../../assets/aura_gallery_14.png";
+// Presence state icons from the app
+import iconStressed from "../../assets/aura_icon_stressed.png";
+import iconRecharging from "../../assets/aura_icon_recharging.png";
+import iconInFlow from "../../assets/aura_icon_inflow.png";
+import iconDraining from "../../assets/aura_icon_draining.png";
+import iconOpen from "../../assets/aura_icon_open.png";
+import iconInvisible from "../../assets/aura_icon_invisible.png";
+import iconTransitioning from "../../assets/aura_icon_transitioning.png";
 
-// ─── Presence State Item Component ──────────────────────────────────────────────
-function PresenceStateItem({
-  label,
-  img,
-}: {
-  label: string;
-  img: string;
-}) {
-  const prefersReducedMotion = useReducedMotion();
+// App screens, cut out of their device mockups at full export resolution (WebP).
+// Each comes in two sizes: the full export and a 480px copy for phones
+import radarLg from "../../assets/aura/aura-radar.webp";
+import radarSm from "../../assets/aura/aura-radar-480.webp";
+import laurenLg from "../../assets/aura/aura-lauren.webp";
+import laurenSm from "../../assets/aura/aura-lauren-480.webp";
+import priyaLg from "../../assets/aura/aura-priya.webp";
+import priyaSm from "../../assets/aura/aura-priya-480.webp";
+import noteLg from "../../assets/aura/aura-note.webp";
+import noteSm from "../../assets/aura/aura-note-480.webp";
+import contextLg from "../../assets/aura/aura-context.webp";
+import contextSm from "../../assets/aura/aura-context-480.webp";
+import slackLg from "../../assets/aura/aura-slack.webp";
+import slackSm from "../../assets/aura/aura-slack-480.webp";
+import walkLg from "../../assets/aura/aura-walk.webp";
+import walkSm from "../../assets/aura/aura-walk-480.webp";
+import timerLg from "../../assets/aura/aura-timer.webp";
+import timerSm from "../../assets/aura/aura-timer-480.webp";
+import choiceLg from "../../assets/aura/aura-choice.webp";
+import choiceSm from "../../assets/aura/aura-choice-480.webp";
+import signalsLg from "../../assets/aura/aura-signals.webp";
+import signalsSm from "../../assets/aura/aura-signals-480.webp";
+import presenceLg from "../../assets/aura/aura-presence.webp";
+import presenceSm from "../../assets/aura/aura-presence-480.webp";
+import peopleLg from "../../assets/aura/aura-people.webp";
+import peopleSm from "../../assets/aura/aura-people-480.webp";
+import mydayLg from "../../assets/aura/aura-myday.webp";
+import mydaySm from "../../assets/aura/aura-myday-480.webp";
+import patternsLg from "../../assets/aura/aura-patterns.webp";
+import patternsSm from "../../assets/aura/aura-patterns-480.webp";
 
-  return (
-    <div className="flex items-center gap-2.5 shrink-0 cursor-default">
-      <motion.img
-        src={img}
-        alt={label}
-        className="w-8 h-8 md:w-[34px] md:h-[34px] object-contain block shrink-0"
-        initial={{ scale: 1 }}
-        whileHover={
-          !prefersReducedMotion
-            ? {
-                scale: 1.16,
-              }
-            : {}
-        }
-        transition={{
-          duration: 0.25,
-          ease: [0.25, 1, 0.5, 1],
-        }}
-      />
-      <span
-        className="text-[10px] md:text-[11px] tracking-wider uppercase text-white/60 whitespace-nowrap"
-        style={{ fontFamily: "'IBM Plex Mono', monospace" }}
-      >
-        {label}
-      </span>
-    </div>
-  );
-}
+// Storyboards, one aspect for every panel
+import s11 from "../../assets/aura/aura-s1-1.webp";
+import s11s from "../../assets/aura/aura-s1-1-360.webp";
+import s12 from "../../assets/aura/aura-s1-2.webp";
+import s12s from "../../assets/aura/aura-s1-2-360.webp";
+import s13 from "../../assets/aura/aura-s1-3.webp";
+import s13s from "../../assets/aura/aura-s1-3-360.webp";
+import s21 from "../../assets/aura/aura-s2-1.webp";
+import s21s from "../../assets/aura/aura-s2-1-360.webp";
+import s22 from "../../assets/aura/aura-s2-2.webp";
+import s22s from "../../assets/aura/aura-s2-2-360.webp";
+import s23 from "../../assets/aura/aura-s2-3.webp";
+import s23s from "../../assets/aura/aura-s2-3-360.webp";
+import s31 from "../../assets/aura/aura-s3-1.webp";
+import s31s from "../../assets/aura/aura-s3-1-360.webp";
+import s32 from "../../assets/aura/aura-s3-2.webp";
+import s32s from "../../assets/aura/aura-s3-2-360.webp";
+import s33 from "../../assets/aura/aura-s3-3.webp";
+import s33s from "../../assets/aura/aura-s3-3-360.webp";
 
-function VocabularyRail() {
-  const states = [
-    { label: "STRESSED", img: auraIconStressed },
-    { label: "RECHARGING", img: auraIconRecharging },
-    { label: "IN FLOW", img: auraIconInFlow },
-    { label: "DRAINING", img: auraIconDraining },
-    { label: "OPEN", img: auraIconOpen },
-    { label: "INVISIBLE", img: auraIconInvisible },
-    { label: "TRANSITIONING", img: auraIconTransitioning },
-  ];
+type Screen = { lg: string; sm: string };
+const scrRadar: Screen = { lg: radarLg, sm: radarSm };
+const scrLauren: Screen = { lg: laurenLg, sm: laurenSm };
+const scrPriya: Screen = { lg: priyaLg, sm: priyaSm };
+const scrNote: Screen = { lg: noteLg, sm: noteSm };
+const scrContext: Screen = { lg: contextLg, sm: contextSm };
+const scrSlack: Screen = { lg: slackLg, sm: slackSm };
+const scrWalk: Screen = { lg: walkLg, sm: walkSm };
+const scrTimer: Screen = { lg: timerLg, sm: timerSm };
+const scrChoice: Screen = { lg: choiceLg, sm: choiceSm };
+const scrSignals: Screen = { lg: signalsLg, sm: signalsSm };
+const scrPresence: Screen = { lg: presenceLg, sm: presenceSm };
+const scrPeople: Screen = { lg: peopleLg, sm: peopleSm };
+const scrMyDay: Screen = { lg: mydayLg, sm: mydaySm };
+const scrPatterns: Screen = { lg: patternsLg, sm: patternsSm };
 
-  return (
-    <div className="pt-6 border-t border-white/10 w-full max-w-xl">
-      <div 
-        className="grid gap-y-4 gap-x-3 sm:gap-x-4 md:gap-x-5 items-center justify-start"
-        style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}
-      >
-        {states.map((state) => (
-          <PresenceStateItem key={state.label} label={state.label} img={state.img} />
-        ))}
-      </div>
-    </div>
-  );
-}
+// Aura's own colours, taken from the app
+const CORAL = "#FF6B50";
+const CREAM = "#FBF5F0";
+const INK = "#26211E";
 
-// ─── Experience 02 Colleague Context Carousel ───────────────────────────────────
-const CONTEXT_SCREENS = [
+const STATES = [
+  { label: "Stressed", icon: iconStressed, color: "#F0645A" },
+  { label: "Recharging", icon: iconRecharging, color: "#3DBE8B" },
+  { label: "In flow", icon: iconInFlow, color: "#9B87F5" },
+  { label: "Draining", icon: iconDraining, color: "#F2A23A" },
+  { label: "Open", icon: iconOpen, color: "#FF8A5B" },
+  { label: "Invisible", icon: iconInvisible, color: "#9A9AA6" },
+  { label: "Transitioning", icon: iconTransitioning, color: "#C3A6F2" },
+];
+
+const SCENARIOS = [
   {
-    person: "LAUREN R.",
-    state: "STRESSED",
-    stateColor: "#FF6B50",
-    img: auraDetailLauren,
+    tab: "Interrupted",
+    title: "The interrupted moment",
+    panels: [
+      { label: "Approach", src: s11, sm: s11s, alt: "Priya walks over to ask Jey about a deadline" },
+      { label: "Invisible context", src: s12, sm: s12s, alt: "Jey has had back-to-back meetings and has not eaten" },
+      { label: "Consequence", src: s13, sm: s13s, alt: "The conversation lands badly and Priya walks away unsure why" },
+    ],
   },
   {
-    person: "ANNICE L.",
-    state: "IN FLOW",
-    stateColor: "#A78BFA",
-    img: auraDetailAnnice,
+    tab: "Missed",
+    title: "The missed connection",
+    panels: [
+      { label: "Hesitation", src: s21, sm: s21s, alt: "A new employee hesitates before interrupting a colleague" },
+      { label: "Withdrawal", src: s22, sm: s22s, alt: "They decide not to reach out" },
+      { label: "Exclusion", src: s23, sm: s23s, alt: "The team carries on without them" },
+    ],
   },
   {
-    person: "CAMERON R.",
-    state: "OPEN",
-    stateColor: "#F97316",
-    img: auraDetailCameron,
-  },
-  {
-    person: "PRIYA K.",
-    state: "RECHARGING",
-    stateColor: "#34D399",
-    img: auraDetailPriya,
-  },
-  {
-    person: "RAKESH K.",
-    state: "TRANSITIONING",
-    stateColor: "#C084FC",
-    img: auraDetailRakesh,
-  },
-  {
-    person: "JEY K.",
-    state: "DRAINING",
-    stateColor: "#F59E0B",
-    img: auraDetailJey,
+    tab: "Buildup",
+    title: "The invisible buildup",
+    panels: [
+      { label: "Accumulation", src: s31, sm: s31s, alt: "Stress and workload quietly pile up" },
+      { label: "Breaking point", src: s32, sm: s32s, alt: "Reaching a breaking point at the desk" },
+      { label: "Late recognition", src: s33, sm: s33s, alt: "The team notices only afterwards" },
+    ],
   },
 ];
 
-function Experience02Showcase() {
-  const prefersReducedMotion = useReducedMotion();
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [direction, setDirection] = useState<"next" | "prev">("next");
-  const [isHovered, setIsHovered] = useState(false);
-  const [isControlsFocused, setIsControlsFocused] = useState(false);
+const CUES = [
+  ["Headphones", "hide tone of voice"],
+  ["Screens", "hide body language"],
+  ["Hybrid work", "removes proximity"],
+  ["Calendars", "show busy, not how someone feels"],
+];
 
-  const shouldAutoplay = isPlaying && !isHovered && !isControlsFocused && !prefersReducedMotion;
+const NAV_SECTIONS = [
+  { id: "overview", label: "Overview" },
+  { id: "problem", label: "Problem" },
+  { id: "sense", label: "Sense" },
+  { id: "approach", label: "Approach" },
+  { id: "consent", label: "Consent" },
+  { id: "my-day", label: "My Day" },
+];
 
+const PREV_PROJECT = "/works/chemobuddy";
+const NEXT_PROJECT = "/works/relay";
+
+const pad = "px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto";
+
+
+function useWide() {
+  const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches);
   useEffect(() => {
-    if (!shouldAutoplay) return;
-
-    const timer = setInterval(() => {
-      setDirection("next");
-      setCurrentIndex((prev) => (prev + 1) % CONTEXT_SCREENS.length);
-    }, 3000);
-
-    return () => clearInterval(timer);
-  }, [shouldAutoplay]);
-
-  const handleNext = () => {
-    setDirection("next");
-    setCurrentIndex((prev) => (prev + 1) % CONTEXT_SCREENS.length);
-  };
-
-  const handlePrev = () => {
-    setDirection("prev");
-    setCurrentIndex((prev) => (prev - 1 + CONTEXT_SCREENS.length) % CONTEXT_SCREENS.length);
-  };
-
-  const currentScreen = CONTEXT_SCREENS[currentIndex];
-
-  return (
-    <div className="mb-16 md:mb-20">
-      {/* Primary Row: Phone Stage (Left) & Right Narrative Group vertically centered against Phone Stage ONLY */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* Left Column: Phone Stage ONLY */}
-        <div className="lg:col-span-6 order-1 lg:order-1">
-          <FadeInView y={16}>
-            <div className="flex flex-col items-center w-full max-w-[360px] md:max-w-[420px] lg:max-w-[440px] mx-auto lg:ml-auto lg:mr-0">
-              {/* Fixed Stage (Exact 584x1024 phone image ratio) */}
-              <div
-                className="relative w-full aspect-[584/1024] overflow-hidden rounded-[32px] md:rounded-[42px]"
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
-              >
-                <AnimatePresence mode="popLayout" custom={direction} initial={false}>
-                  <motion.div
-                    key={currentIndex}
-                    custom={direction}
-                    variants={{
-                      enter: (dir: "next" | "prev") => ({
-                        x: prefersReducedMotion ? 0 : dir === "next" ? 24 : -24,
-                        scale: prefersReducedMotion ? 1 : 0.985,
-                        opacity: 0,
-                      }),
-                      center: {
-                        x: 0,
-                        scale: 1,
-                        opacity: 1,
-                      },
-                      exit: (dir: "next" | "prev") => ({
-                        x: prefersReducedMotion ? 0 : dir === "next" ? -24 : 24,
-                        scale: prefersReducedMotion ? 1 : 0.985,
-                        opacity: 0,
-                      }),
-                    }}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.85,
-                      ease: [0.16, 1, 0.3, 1],
-                    }}
-                    className="absolute inset-0 w-full h-full"
-                  >
-                    <img
-                      src={currentScreen.img}
-                      alt={`${currentScreen.person} ${currentScreen.state}`}
-                      className="w-full h-full object-contain block transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-          </FadeInView>
-        </div>
-
-        {/* Right Column: 02 Narrative Group (optically shifted up to equalize top/bottom visual gap against phone stage) */}
-        <div className="lg:col-span-6 order-2 lg:order-2 lg:-mt-9">
-          <FadeInView delay={0.08} y={16}>
-            <span
-              className="case-tag block mb-6 text-white/40"
-            >
-              Understand the moment
-            </span>
-            <h3 className="text-3xl md:text-4xl font-light text-white leading-tight mb-12">
-              Understand the moment, not the person.
-            </h3>
-
-            {/* Annotated Product Anatomy List */}
-            <div className="flex flex-col gap-10">
-              <div>
-                <p className="case-tag text-white mb-2">Confidence</p>
-                <p className="text-[15px] leading-relaxed text-white/60">Communicating uncertainty rather than presenting inference as fact.</p>
-              </div>
-              <div>
-                <p className="case-tag text-white mb-2">Signal sources</p>
-                <p className="text-[15px] leading-relaxed text-white/60">Making the signals behind the state visible.</p>
-              </div>
-              <div>
-                <p className="case-tag text-white mb-2">Receptivity</p>
-                <p className="text-[15px] leading-relaxed text-white/60">Translating shared context into approachability.</p>
-              </div>
-              <div>
-                <p className="case-tag text-white mb-2">User-provided context</p>
-                <p className="text-[15px] leading-relaxed text-white/60">Keeping the person's own communication visible alongside inferred signals.</p>
-              </div>
-            </div>
-          </FadeInView>
-        </div>
-      </div>
-
-      {/* Secondary Row: Carousel Footer pulled up close to Phone Stage */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 -mt-16 md:-mt-20">
-        <div className="lg:col-span-6">
-          <div className="flex flex-col items-center w-full max-w-[360px] md:max-w-[420px] lg:max-w-[440px] mx-auto lg:ml-auto lg:mr-0">
-            <div
-              className="flex flex-col items-center justify-center text-center w-full"
-              onMouseEnter={() => setIsControlsFocused(true)}
-              onMouseLeave={() => setIsControlsFocused(false)}
-            >
-              {/* ROW 1: PERSON */}
-              <span
-                className="text-[11px] md:text-[12px] tracking-widest text-white/75 font-mono uppercase text-center block w-full"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
-              >
-                {currentScreen.person}
-              </span>
-
-              {/* ROW 2: PRESENCE STATE */}
-              <div
-                className="flex items-center justify-center gap-1.5 text-[9.5px] md:text-[10px] tracking-widest font-mono uppercase mt-1 w-full text-center"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
-              >
-                <span
-                  className="w-1.5 h-1.5 rounded-full inline-block shrink-0 transition-colors duration-300"
-                  style={{ backgroundColor: currentScreen.stateColor }}
-                />
-                <span
-                  className="transition-colors duration-300"
-                  style={{ color: currentScreen.stateColor }}
-                >
-                  {currentScreen.state}
-                </span>
-              </div>
-
-              {/* ROW 3: POSITION / INDEX */}
-              <span
-                className="text-[10px] md:text-[11px] tracking-widest text-white/40 font-mono mt-1.5 md:mt-2 text-center block w-full"
-                style={{ fontFamily: "'IBM Plex Mono', monospace" }}
-              >
-                0{currentIndex + 1} / 0{CONTEXT_SCREENS.length}
-              </span>
-
-              {/* ROW 4: CONTROLS */}
-              <div className="flex items-center justify-between w-[100px] md:w-[110px] mt-1.5 md:mt-2 mx-auto">
-                <button
-                  onClick={handlePrev}
-                  aria-label="Previous colleague screen"
-                  className="text-white/40 hover:text-white transition-colors duration-200 p-3 -m-2 flex items-center justify-center"
-                >
-                  <ChevronLeft className="w-3.5 h-3.5" />
-                </button>
-
-                <button
-                  onClick={() => setIsPlaying(!isPlaying)}
-                  aria-label={isPlaying ? "Pause autoplay" : "Play autoplay"}
-                  className="text-white/40 hover:text-white transition-colors duration-200 p-3 -m-2 flex items-center justify-center"
-                >
-                  {isPlaying ? (
-                    <Pause className="w-3.5 h-3.5" />
-                  ) : (
-                    <Play className="w-3.5 h-3.5 fill-current" />
-                  )}
-                </button>
-
-                <button
-                  onClick={handleNext}
-                  aria-label="Next colleague screen"
-                  className="text-white/40 hover:text-white transition-colors duration-200 p-3 -m-2 flex items-center justify-center"
-                >
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+    const mq = window.matchMedia("(min-width: 768px)");
+    const on = () => setWide(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return wide;
 }
 
-// ─── Aura Color Tokens ─────────────────────────────────────────────────────────
-// Dark portfolio shell canvas with warm Aura accents (#FF6B50)
-const AURA = {
-  bg: "#000000",
-  bgAlt: "#0d0d11",
-  text: "#ffffff",
-  textMuted: "rgba(255, 255, 255, 0.85)",
-  textSubtle: "#a7a7a7",
-  meta: "rgba(255, 255, 255, 0.5)",
-  border: "rgba(255, 255, 255, 0.1)",
-  borderLight: "rgba(255, 255, 255, 0.15)",
-  accent: "#ff6b50",
-};
-
-// ─── Image Placeholder Component ──────────────────────────────────────────────
-function ImagePlaceholder({
-  label,
-  className = "",
-  style = {},
-}: {
-  label: string;
-  className?: string;
-  style?: React.CSSProperties;
-}) {
-  return (
-    <div
-      className={`relative flex flex-col items-center justify-center ${className}`}
-      style={{
-        background: "rgba(255, 255, 255, 0.03)",
-        border: `1px solid rgba(255, 255, 255, 0.12)`,
-        ...style,
-      }}
-    >
-      {/* Crosshair lines */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
-        <div className="absolute top-1/2 left-0 right-0 h-px bg-white/40" />
-        <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/40" />
-      </div>
-      <div className="relative z-10 flex flex-col items-center gap-2 px-4 text-center">
-        <div
-          className="w-6 h-6 rounded-full flex items-center justify-center opacity-50 border border-white/40"
-        >
-          <div className="w-2 h-2 rounded-full bg-white/40" />
-        </div>
-        <p
-          className="case-tag leading-relaxed text-white/50"
-        >
-          {label}
-        </p>
-      </div>
-    </div>
-  );
-}
-
-// ─── Fade In on Scroll ─────────────────────────────────────────────────────────
-function FadeInView({
-  children,
-  delay = 0,
-  className = "",
-  y = 20,
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-  y?: number;
-}) {
-  const shouldReduceMotion = useReducedMotion();
+function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+  const reduce = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: shouldReduceMotion ? 0 : y }}
+      initial={{ opacity: 0, y: reduce ? 0 : 16 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.7, delay, ease: [0.25, 0.1, 0.25, 1] }}
       className={className}
     >
@@ -454,1529 +186,662 @@ function FadeInView({
   );
 }
 
-// ─── Main Component ────────────────────────────────────────────────────────────
-const SCENARIOS = [
-  {
-    title: "Scenario 1: The interrupted moment",
-    panels: [
-      {
-        label: "Approach",
-        src: auraScenario1Panel1,
-        alt: "Priya approaches Jey to discuss the deadline",
-      },
-      {
-        label: "Invisible context",
-        src: auraScenario1Panel2,
-        alt: "Jey is swamped with back-to-back meetings and hasn't eaten",
-      },
-      {
-        label: "Consequence",
-        src: auraScenario1Panel3,
-        alt: "The interaction lands poorly and Priya walks away questioning the reaction",
-      },
-    ],
-  },
-  {
-    title: "Scenario 2: The missed connection",
-    panels: [
-      {
-        label: "Hesitation",
-        src: auraScenario2Panel1,
-        alt: "Hesitation before interrupting",
-      },
-      {
-        label: "Withdrawal",
-        src: auraScenario2Panel2,
-        alt: "Deciding not to reach out",
-      },
-      {
-        label: "Exclusion",
-        src: auraScenario2Panel3,
-        alt: "A missed opportunity for connection",
-      },
-    ],
-  },
-  {
-    title: "Scenario 3: The invisible buildup",
-    panels: [
-      {
-        label: "Accumulation",
-        src: auraScenario3Panel1,
-        alt: "Accumulating stress and workload",
-      },
-      {
-        label: "Breaking point",
-        src: auraScenario3Panel2,
-        alt: "Reaching a breaking point",
-      },
-      {
-        label: "Late recognition",
-        src: auraScenario3Panel3,
-        alt: "Late recognition by the team",
-      },
-    ],
-  },
-];
-
-const AURA_NAV_SECTIONS = [
-  { id: "overview", label: "Overview" },
-  { id: "problem", label: "Problem" },
-  { id: "aura", label: "Aura" },
-  { id: "experience", label: "Experience" },
-  { id: "consent", label: "Consent" },
-  { id: "beyond", label: "Beyond" },
-];
-
-const auraGalleryImages = [
-  auraGallery01,
-  auraGallery02,
-  auraGallery03,
-  auraGallery04,
-  auraGallery05,
-  auraGallery06,
-  auraGallery07,
-  auraGallery08,
-  auraGallery09,
-  auraGallery10,
-  auraGallery11,
-  auraGallery12,
-  auraGallery13,
-  auraGallery14,
-];
-
-function AuraMarqueeReel() {
-  const shouldReduceMotion = useReducedMotion();
-
-  // Consistent editorial spacing
-  const trackGap = "gap-[clamp(32px,4vw,72px)]";
-
-  // Enforce uniform height with room for scale expansion without clipping
-  const itemClass = "flex-none shrink-0 py-4";
-  const imgClass = "h-[clamp(360px,58vh,720px)] w-auto block object-contain drop-shadow-2xl transition-transform duration-500 ease-out md:hover:scale-[1.02] relative md:hover:z-10 origin-center";
-
-  const renderItem = (src: string, index: number, keyPrefix: string) => (
-    <div key={`${keyPrefix}-${index}`} className={itemClass}>
-      <img src={src} alt={`Aura Gallery ${index + 1}`} className={imgClass} />
-    </div>
-  );
-
+// Small live details laid over a screen (positions are % of the captured screen)
+type Hotspot = "radar" | "live" | "sendShine";
+function Hotspots({ spots }: { spots: Hotspot[] }) {
   return (
-    <div className="relative w-full overflow-hidden py-16 md:py-24 marquee-container">
-      <style>{`
-        @keyframes aura-marquee {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-aura-marquee {
-          /* Slow motion: ~60s for 14 frames */
-          animation: aura-marquee 60s linear infinite;
-        }
-      `}</style>
-
-      {shouldReduceMotion ? (
-        <div className={`flex ${trackGap} overflow-x-auto scrollbar-none px-6 md:px-12 py-8`}>
-          {auraGalleryImages.map((src, idx) => renderItem(src, idx, "static"))}
-        </div>
-      ) : (
-        <div className="flex overflow-hidden select-none py-6">
-          <div
-            className={`flex shrink-0 items-center ${trackGap} py-6 pr-[clamp(32px,4vw,72px)] animate-aura-marquee`}
-          >
-            {/* Track A */}
-            {auraGalleryImages.map((src, idx) => renderItem(src, idx, "track1"))}
-            {/* Track B */}
-            {auraGalleryImages.map((src, idx) => renderItem(src, idx, "track2"))}
-          </div>
-        </div>
+    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      {spots.includes("radar") && (
+        <>
+          {/* a slow sweep and two soft pings from "You" */}
+          <span className="absolute w-[150%] aspect-square -translate-x-1/2 -translate-y-1/2" style={{ left: "51.25%", top: "47.8%" }}>
+            <span className="aura-sweep absolute inset-0 rounded-full" />
+          </span>
+          <span className="absolute w-[14.6%] aspect-square -translate-x-1/2 -translate-y-1/2" style={{ left: "51.25%", top: "47.8%" }}>
+            <span className="aura-ping absolute inset-0 rounded-full border-2 border-[#9B87F5]" />
+            <span className="aura-ping absolute inset-0 rounded-full border-2 border-[#9B87F5]" style={{ animationDelay: "1.2s" }} />
+          </span>
+        </>
+      )}
+      {(spots.includes("live") || spots.includes("radar")) && (
+        <span className="aura-blink absolute w-[1.9%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3DBE8B]" style={{ left: "84.8%", top: "15.5%" }} />
+      )}
+      {spots.includes("sendShine") && (
+        <span className="absolute overflow-hidden rounded-[10px]" style={{ left: "4%", right: "4%", top: "77.6%", height: "5.6%" }}>
+          <span className="aura-shine absolute inset-y-0 -left-1/3 w-1/3" />
+        </span>
       )}
     </div>
   );
 }
 
-export function AuraCaseStudy() {
+// A phone-shaped frame around a captured app screen. It stays still under the pointer.
+// Corners follow the iPhone the screens were designed on, so no bezel peeks out
+const SCREEN_RADIUS = "12.5% / 5.77%";
+const FRAME_RADIUS = "14.2% / 6.69%";
+
+function Phone({
+  src,
+  alt,
+  className = "",
+  eager = false,
+  spots = [],
+  sizes = "(min-width: 768px) 320px, 72vw",
+}: {
+  src: Screen;
+  alt: string;
+  className?: string;
+  eager?: boolean;
+  spots?: Hotspot[];
+  sizes?: string;
+}) {
+  return (
+    <div className={className}>
+      <div
+        className="relative bg-[#141214] p-[2.2%] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_-20px_rgba(0,0,0,0.55)]"
+        style={{ borderRadius: FRAME_RADIUS }}
+      >
+        <div className="relative overflow-hidden isolate bg-[#FDF8F4]" style={{ borderRadius: SCREEN_RADIUS }}>
+          {/* Phones always get the 480px copy to stay light; wide screens get the full export */}
+          <picture>
+            <source media="(max-width: 767px)" srcSet={src.sm} />
+            <img
+              src={src.lg}
+              srcSet={`${src.sm} 480w, ${src.lg} 606w`}
+              sizes={sizes}
+              alt={alt}
+              width={393}
+              height={852}
+              loading={eager ? "eager" : "lazy"}
+              decoding="async"
+              className="block w-full h-auto"
+            />
+          </picture>
+          {spots.length > 0 && <Hotspots spots={spots} />}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Shot({
+  src,
+  alt,
+  caption,
+  title,
+  index = 0,
+  spots,
+  sizes,
+}: {
+  src: Screen;
+  alt: string;
+  caption: string;
+  title: string;
+  index?: number;
+  spots?: Hotspot[];
+  sizes?: string;
+}) {
+  const reduce = useReducedMotion();
+  const lean = index % 2 === 0 ? -3 : 3;
+  return (
+    <motion.figure
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 48, rotate: lean, scale: 0.94 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ type: "spring", stiffness: 120, damping: 16, delay: index * 0.09 }}
+      className="snap-center shrink-0 w-[72vw] max-w-[300px] md:w-auto md:max-w-none"
+    >
+      <Phone src={src} alt={alt} spots={spots} sizes={sizes} />
+      <figcaption className="mt-5 pr-2">
+        <span className="block text-white text-[15px] font-medium">{title}</span>
+        <span className="block mt-1 text-white/55 text-[14px] leading-relaxed">{caption}</span>
+      </figcaption>
+    </motion.figure>
+  );
+}
+
+// Phones sit side by side on wide screens and swipe sideways on phones
+function ShotRow({ children, cols = 3 }: { children: ReactNode; cols?: 3 | 4 }) {
+  const grid = cols === 4 ? "md:grid-cols-4" : "md:grid-cols-3";
+  return (
+    <div className={`-mx-6 px-6 md:mx-0 md:px-0 flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 md:pb-0 md:overflow-visible md:grid ${grid} md:gap-8 lg:gap-12 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
+      {children}
+    </div>
+  );
+}
+
+function SectionHead({ tag, title, body }: { tag: string; title: string; body?: string }) {
+  return (
+    <FadeIn className="mb-12 md:mb-16">
+      <span className="case-tag block mb-5" style={{ color: CORAL }}>
+        {tag}
+      </span>
+      <h2 className="case-section-title">{title}</h2>
+      {body && <p className="case-body-lg text-white/60 mt-5">{body}</p>}
+    </FadeIn>
+  );
+}
+
+function ProjectArrow({ to, label, dir }: { to: string; label: string; dir: "prev" | "next" }) {
   const { setHideCursor } = useCursor();
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
-  const [scenarioIndex, setScenarioIndex] = useState(0);
-  const [scenarioDirection, setScenarioDirection] = useState(1);
-  const [prevArrowPosition, setPrevArrowPosition] = useState({ x: 0, y: 0 });
-  const [nextArrowPosition, setNextArrowPosition] = useState({ x: 0, y: 0 });
-  const [scrollTopArrowPosition, setScrollTopArrowPosition] = useState({ x: 0, y: 0 });
-  const [prevTopNavPosition, setPrevTopNavPosition] = useState({ x: 0, y: 0 });
-  const [nextTopNavPosition, setNextTopNavPosition] = useState({ x: 0, y: 0 });
-  const [prevBottomNavPosition, setPrevBottomNavPosition] = useState({ x: 0, y: 0 });
-  const [nextBottomNavPosition, setNextBottomNavPosition] = useState({ x: 0, y: 0 });
-  const currentScenario = SCENARIOS[scenarioIndex];
+  return (
+    <Link
+      to={to}
+      aria-label={label}
+      data-cursor-hide="true"
+      onMouseEnter={() => setHideCursor(true)}
+      onMouseLeave={() => setHideCursor(false)}
+      className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent"
+    >
+      {dir === "prev" ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
+    </Link>
+  );
+}
 
-  const handleNextScenario = () => {
-    if (scenarioIndex < SCENARIOS.length - 1) {
-      setScenarioDirection(1);
-      setScenarioIndex((prev) => prev + 1);
-    }
-  };
+// The soft, drifting colour field behind the stage: one glow per presence state
+function AuraField({ className = "" }: { className?: string }) {
+  return (
+    <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
+      <span className="aura-drift absolute w-[55%] aspect-square rounded-full blur-3xl opacity-60" style={{ left: "-8%", top: "-18%", background: "radial-gradient(circle, #FFB4A3, transparent 65%)" }} />
+      <span className="aura-drift absolute w-[50%] aspect-square rounded-full blur-3xl opacity-55" style={{ right: "-10%", top: "-10%", background: "radial-gradient(circle, #CFC4FF, transparent 65%)", animationDelay: "-6s" }} />
+      <span className="aura-drift absolute w-[45%] aspect-square rounded-full blur-3xl opacity-50" style={{ left: "20%", bottom: "-30%", background: "radial-gradient(circle, #BFEBD6, transparent 65%)", animationDelay: "-12s" }} />
+      <span className="aura-drift absolute w-[40%] aspect-square rounded-full blur-3xl opacity-50" style={{ right: "5%", bottom: "-25%", background: "radial-gradient(circle, #FFD9A8, transparent 65%)", animationDelay: "-3s" }} />
+    </div>
+  );
+}
 
-  const handlePrevScenario = () => {
-    if (scenarioIndex > 0) {
-      setScenarioDirection(-1);
-      setScenarioIndex((prev) => prev - 1);
-    }
-  };
+// One phone on the hero stage: fans out from the middle, then floats gently on its own
+function StagePhone({
+  src,
+  sizes,
+  alt,
+  className,
+  rotate,
+  fromX,
+  delay,
+  floatDelay,
+  eager,
+  spots,
+}: {
+  src: Screen;
+  sizes: string;
+  alt: string;
+  className: string;
+  rotate: number;
+  fromX: string;
+  delay: number;
+  floatDelay: string;
+  eager?: boolean;
+  spots?: Hotspot[];
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <div className={className}>
+      <motion.div
+        initial={reduce ? { opacity: 0 } : { opacity: 0, x: fromX, rotate: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, x: 0, rotate, scale: 1 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ type: "spring", stiffness: 90, damping: 14, delay }}
+      >
+        <div className="aura-float" style={{ animationDelay: floatDelay }}>
+          <Phone src={src} alt={alt} eager={eager} spots={spots} sizes={sizes} />
+        </div>
+      </motion.div>
+    </div>
+  );
+}
 
-  const handlePrevArrowMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (scenarioIndex === 0) return;
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setPrevArrowPosition({ x: clampedX, y: clampedY });
-  };
+// A presence object floating on the stage: a live 3D model on wide screens, a still on phones
+function StageObject({
+  model,
+  still,
+  label,
+  size,
+  scale,
+  className,
+  delay,
+  wide,
+}: {
+  model: string;
+  still: string;
+  label: string;
+  size: string;
+  scale: number;
+  className: string;
+  delay: number;
+  wide: boolean;
+}) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      className={`absolute z-20 ${className}`}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ type: "spring", stiffness: 140, damping: 14, delay }}
+    >
+      {wide ? (
+        <Suspense fallback={<img src={still} alt="" width={96} height={96} style={{ width: size, height: "auto" }} />}>
+          <Aura3DEmotionObject modelUrl={model} fallbackSrc={still} alt={`${label} presence object`} size={size} desiredScale={scale} />
+        </Suspense>
+      ) : (
+        <img src={still} alt="" width={96} height={96} loading="lazy" decoding="async" className="aura-float block h-auto drop-shadow-[0_12px_18px_rgba(120,60,40,0.18)]" style={{ width: size }} />
+      )}
+    </motion.div>
+  );
+}
 
-  const handleNextArrowMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (scenarioIndex === SCENARIOS.length - 1) return;
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setNextArrowPosition({ x: clampedX, y: clampedY });
-  };
+function HeroStage() {
+  const wide = useWide();
+  return (
+    <div
+      className="relative overflow-hidden rounded-[28px] md:rounded-[36px]"
+      style={{ backgroundColor: CREAM }}
+    >
+      <AuraField />
+      <div className="relative h-[520px] sm:h-[600px] md:h-[680px] lg:h-[740px]">
+        <StageObject wide={wide} model={emotionPinkUrl} still={stillStressed} label="Stressed" size="min(110px, 17vw)" scale={2.35} className="left-[3%] top-[6%] md:left-[7%] md:top-[10%]" delay={0.6} />
+        <StageObject wide={wide} model={emotionGreenUrl} still={stillInFlow} label="In flow" size="min(120px, 17vw)" scale={2.1} className="right-[3%] top-[30%] md:right-[8%] md:top-[9%]" delay={0.7} />
+        <StageObject wide={wide} model={emotionOrangeUrl} still={stillOpen} label="Open" size="min(104px, 16vw)" scale={1.75} className="left-[3%] bottom-[10%] md:left-[11%] md:bottom-[9%]" delay={0.8} />
+        {wide && (
+          <StageObject wide={wide} model={emotionPurpleUrl} still={stillNone} label="Recharging" size="min(92px, 18vw)" scale={1.75} className="right-[10%] bottom-[10%] md:right-[12%] md:bottom-[11%]" delay={0.9} />
+        )}
 
-  const handleScrollTopMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setScrollTopArrowPosition({ x: clampedX, y: clampedY });
-  };
+        <StagePhone
+          src={scrLauren}
+          sizes="250px"
+          alt="Lauren's presence detail: stressed, 88% confidence, three meetings today"
+          className="hidden md:block absolute w-[21%] left-[19%] top-[17%]"
+          rotate={-7}
+          fromX="60%"
+          delay={0.35}
+          floatDelay="-2s"
+        />
+        <StagePhone
+          src={scrContext}
+          sizes="250px"
+          alt="Aura suggests a quick check-in, with Send a message and Walk over"
+          className="hidden md:block absolute w-[21%] right-[19%] top-[19%]"
+          rotate={7}
+          fromX="-60%"
+          delay={0.45}
+          floatDelay="-4s"
+          spots={["sendShine"]}
+        />
+        <StagePhone
+          src={scrRadar}
+          sizes="(min-width: 768px) 290px, 58vw"
+          alt="Aura's Nearby radar, sensing eight colleagues and the states they share"
+          eager
+          className="absolute w-[58%] sm:w-[44%] md:w-[25%] left-1/2 -translate-x-1/2 top-[7%] md:top-[8%] z-10"
+          rotate={0}
+          fromX="0%"
+          delay={0.15}
+          floatDelay="0s"
+          spots={["radar"]}
+        />
+      </div>
+    </div>
+  );
+}
 
-  const handlePrevTopNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setPrevTopNavPosition({ x: clampedX, y: clampedY });
-  };
+function StateChip({ label, icon, color, index }: { label: string; icon: string; color: string; index: number }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.li
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.9 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.05 * index }}
+      whileHover={reduce ? undefined : { y: -4, rotate: index % 2 ? 2 : -2 }}
+      className="group/chip inline-flex items-center gap-2 rounded-full pl-1.5 pr-4 py-1.5 bg-white/[0.06] ring-1 ring-white/10 transition-colors duration-300 hover:bg-white/[0.1]"
+      style={{ ["--chip" as string]: color }}
+    >
+      <img src={icon} alt="" width={72} height={72} className="w-8 h-8 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/chip:scale-110 group-hover/chip:rotate-12 motion-reduce:transition-none" />
+      <span className="text-[14px] text-white/85">{label}</span>
+      <span className="w-1.5 h-1.5 rounded-full opacity-0 group-hover/chip:opacity-100 transition-opacity duration-300" style={{ backgroundColor: color }} aria-hidden="true" />
+    </motion.li>
+  );
+}
 
-  const handleNextTopNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setNextTopNavPosition({ x: clampedX, y: clampedY });
-  };
+function Storyboard() {
+  const reduce = useReducedMotion();
+  const [i, setI] = useState(0);
+  const s = SCENARIOS[i];
+  return (
+    <div>
+      <div role="tablist" aria-label="Scenarios" className="flex flex-wrap gap-2 mb-6">
+        {SCENARIOS.map((sc, n) => (
+          <button
+            key={sc.tab}
+            role="tab"
+            type="button"
+            aria-selected={n === i}
+            aria-controls="aura-storyboard"
+            onClick={() => setI(n)}
+            className={`relative min-h-10 px-4 rounded-full text-[14px] transition-colors duration-300 ${n === i ? "text-black" : "text-white/70 hover:text-white ring-1 ring-white/15 hover:ring-white/30"}`}
+          >
+            {n === i && (
+              <motion.span
+                layoutId="aura-tab"
+                className="absolute inset-0 rounded-full"
+                style={{ backgroundColor: CREAM }}
+                transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 30 }}
+              />
+            )}
+            <span className="relative md:hidden">{sc.tab}</span>
+            <span className="relative hidden md:inline">{sc.title}</span>
+          </button>
+        ))}
+      </div>
+      <div id="aura-storyboard" role="tabpanel" aria-label={s.title} className="grid">
+        <AnimatePresence mode="popLayout" initial={false}>
+          <motion.div
+            key={s.tab}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, x: -24 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="col-start-1 row-start-1 -mx-6 px-6 md:mx-0 md:px-0 flex md:grid md:grid-cols-3 gap-4 lg:gap-5 overflow-x-auto snap-x snap-mandatory md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {s.panels.map((p, n) => (
+              <figure key={p.label} className="group/panel snap-center shrink-0 w-[70vw] max-w-[300px] md:w-auto md:max-w-none">
+                <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
+                  <picture>
+                    <source media="(max-width: 767px)" srcSet={p.sm} />
+                    <img
+                      src={p.src}
+                      alt={p.alt}
+                      width={430}
+                      height={640}
+                      loading="lazy"
+                      decoding="async"
+                      className="block w-full h-auto transition-transform duration-700 ease-out group-hover/panel:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover/panel:scale-100"
+                    />
+                  </picture>
+                </div>
+                <figcaption className="mt-3 text-[14px] text-white/55">
+                  <span className="text-white/35 tabular-nums mr-2">0{n + 1}</span>
+                  {p.label}
+                </figcaption>
+              </figure>
+            ))}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
 
-  const handlePrevBottomNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setPrevBottomNavPosition({ x: clampedX, y: clampedY });
-  };
+// Keyframes for the idle loops; all of them stop for people who ask for less motion
+const AURA_CSS = `
+@media (prefers-reduced-motion: no-preference) {
+  .aura-float { animation: aura-float 6s ease-in-out infinite; }
+  .aura-drift { animation: aura-drift 18s ease-in-out infinite; }
+  .aura-ping { animation: aura-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  .aura-sweep { animation: aura-spin 7s linear infinite; }
+  .aura-blink { animation: aura-blink 1.6s ease-in-out infinite; }
+  .aura-shine { animation: aura-shine 3.8s ease-in-out infinite; }
+}
+@keyframes aura-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes aura-drift { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(6%, 4%) scale(1.08); } 66% { transform: translate(-4%, 6%) scale(0.95); } }
+@keyframes aura-ping { 0% { transform: scale(1); opacity: 0.6; } 80%, 100% { transform: scale(3); opacity: 0; } }
+@keyframes aura-spin { to { transform: rotate(360deg); } }
+@keyframes aura-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes aura-shine { 0%, 55% { transform: translateX(0) skewX(-20deg); } 100% { transform: translateX(480%) skewX(-20deg); } }
+.aura-sweep { background: conic-gradient(from 0deg, rgba(255, 107, 80, 0.16), rgba(255, 107, 80, 0) 55deg, transparent 360deg); mix-blend-mode: multiply; }
+.aura-shine { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); }
+@media (prefers-reduced-motion: reduce) { .aura-sweep, .aura-ping { display: none; } }
+`;
 
-  const handleNextBottomNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setNextBottomNavPosition({ x: clampedX, y: clampedY });
-  };
+export function AuraCaseStudy() {
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const isNearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 600;
-      if (window.scrollY > 300 && !isNearBottom) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  // ── Hero sequential animation variants ──
-  const heroParent = {
-    hidden: {},
-    visible: {
-      transition: { staggerChildren: shouldReduceMotion ? 0 : 0.22 },
-    },
-  };
+  const heroParent = { hidden: {}, visible: { transition: { staggerChildren: reduce ? 0 : 0.18 } } };
   const heroChild = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 18 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.9, ease: [0.25, 0.1, 0.25, 1] },
-    },
-  };
-  const heroVisual = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 1.1, ease: [0.25, 0.1, 0.25, 1] },
-    },
-  };
-  const heroObjects = {
-    hidden: { opacity: 0, scale: shouldReduceMotion ? 1 : 0.88 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 1.3, ease: [0.25, 0.1, 0.25, 1] },
-    },
+    hidden: { opacity: 0, y: reduce ? 0 : 16 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } },
   };
 
   return (
     <div className="case-polish min-h-screen font-sans bg-black text-white selection:bg-white selection:text-black">
-      {/* ── SCROLL TO TOP — matches ChemoBuddy placement ─────────────── */}
-      <motion.button
-        onClick={scrollToTop}
-        data-cursor-hide="true"
-        onMouseEnter={() => setHideCursor(true)}
-        onMouseLeave={() => {
-          setHideCursor(false);
-          setScrollTopArrowPosition({ x: 0, y: 0 });
-        }}
-        onMouseMove={handleScrollTopMouseMove}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{
-          opacity: showScrollTop ? 1 : 0,
-          y: showScrollTop ? 0 : 20,
-          pointerEvents: showScrollTop ? ("auto" as const) : ("none" as const),
-        }}
-        transition={{ duration: 0.3 }}
-        className="fixed bottom-28 right-6 md:right-12 lg:right-24 z-[10000] w-12 h-12 backdrop-blur-sm rounded-md flex items-center justify-center transition-colors duration-300"
-        style={{
-          background: `rgba(20, 20, 25, 0.8)`,
-          color: "#FFFFFF",
-        }}
-        aria-label="Scroll to top"
-      >
-        <motion.div
-          className="inline-block flex items-center justify-center"
-          animate={{ x: scrollTopArrowPosition.x, y: scrollTopArrowPosition.y }}
-          transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-        >
-          <ChevronUp size={20} />
-        </motion.div>
-      </motion.button>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          01 — HERO (Dark Portfolio Shell Chassis)
-          Chassis matches ChemoBuddy & Portfolio shell: bg-black background,
-          pt-24 md:pt-32, px-6 md:px-12, max-w-[1440px] mx-auto.
-      ══════════════════════════════════════════════════════════════════ */}
-      <section
-        id="hero"
-        className="pt-24 md:pt-32 pb-10 md:pb-12 px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto w-full"
-      >
-        {/* Top bar: flex layout matching ChemoBuddy hero */}
-        <div className="flex justify-between items-start gap-8">
-          {/* Left: identity + headline */}
-          <motion.div
-            className="flex-1 min-w-0 max-w-[760px]"
-            variants={heroParent}
-            initial="hidden"
-            animate="visible"
-          >
-            {/* Personal favorite marker — coral accent */}
-            <motion.div variants={heroChild} className="mb-4">
-              <span
-                className="text-[10px] tracking-widest text-[#FF6B50]"
-                style={{
-                  fontFamily: "'IBM Plex Mono', monospace",
-                }}
-              >
-                ♥ PERSONAL FAVORITE
-              </span>
-            </motion.div>
-
-            {/* Title */}
-            <motion.h1
-              variants={heroChild}
-              className="font-display mb-6 text-white"
-              style={{
-                fontSize: "clamp(3.5rem, 5vw, 5.1rem)",
-                lineHeight: 1.1,
-              }}
-            >
-              Aura
-            </motion.h1>
-
-            {/* Subtitle */}
-            <motion.h2
-              variants={heroChild}
-              className="text-lg md:text-xl max-w-[700px] mb-8 text-white/90"
-              style={{ lineHeight: 1.5 }}
-            >
-              Feel the room{" "}
-              <em className="text-white/70" style={{ fontStyle: "italic" }}>
-                before you approach.
-              </em>
-            </motion.h2>
-
-            {/* Description */}
-            <motion.p
-              variants={heroChild}
-              className="text-[15px] leading-relaxed max-w-[560px] mb-8 text-[#A7A7A7]"
-            >
-              A speculative workplace presence experience exploring how
-              technology might restore the social cues we lose behind screens,
-              headphones and busy calendars.
-            </motion.p>
-
-            {/* Metadata pills — dark portfolio style */}
-            <motion.div variants={heroChild} className="flex flex-wrap items-center gap-3">
-              {["Figma Hackathon", "48 Hours", "Speculative Product Design"].map((tag) => (
-                <span
-                  key={tag}
-                  className="case-tag inline-block rounded-full px-4 py-1.5 border border-white/15 text-[#A7A7A7]"
-                  style={{
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </motion.div>
-          </motion.div>
-
-          {/* Right: Prev/Next nav — dark portfolio style */}
-          <div className="hidden md:flex gap-3 shrink-0 pt-4">
-            <Link
-              to="/works/chemobuddy"
-              data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
-              onMouseEnter={() => setHideCursor(true)}
-              onMouseLeave={() => {
-                setHideCursor(false);
-                setPrevTopNavPosition({ x: 0, y: 0 });
-              }}
-              onMouseMove={handlePrevTopNavMouseMove}
-              aria-label="Previous Project"
-            >
-              <motion.div
-                className="inline-block flex items-center justify-center"
-                animate={{ x: prevTopNavPosition.x, y: prevTopNavPosition.y }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-              >
-                <ArrowLeft size={18} />
-              </motion.div>
-            </Link>
-            <Link
-              to="/works/relay"
-              data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
-              onMouseEnter={() => setHideCursor(true)}
-              onMouseLeave={() => {
-                setHideCursor(false);
-                setNextTopNavPosition({ x: 0, y: 0 });
-              }}
-              onMouseMove={handleNextTopNavMouseMove}
-              aria-label="Next Project"
-            >
-              <motion.div
-                className="inline-block flex items-center justify-center"
-                animate={{ x: nextTopNavPosition.x, y: nextTopNavPosition.y }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-              >
-                <ArrowRight size={18} />
-              </motion.div>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Hero Visual — Breakout area for Radar + state objects ───── */}
-      <section className="w-full mb-16 px-2 md:px-6">
-        <motion.div
-          className="relative max-w-[1600px] mx-auto flex items-center justify-center py-12 md:py-20"
-          variants={heroParent}
-          initial="hidden"
-          animate="visible"
-        >
-          {/* Subtle dark ambient radial glow */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                "radial-gradient(ellipse 60% 70% at 50% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 65%)",
-            }}
-          />
-
-          {/* Floating emotional-state objects — Asymmetric spatial field */}
-          {/* Upper-left: In Flow 3D Model */}
-          <motion.div
-            variants={heroObjects}
-            className="absolute top-8 left-8 md:top-14 md:left-20 lg:left-40"
-            style={{ zIndex: 2 }}
-          >
-            <Suspense
-              fallback={
-                <AuraStateObject
-                  src={auraStateInFlow}
-                  alt="Aura State Object — In Flow"
-                  size="min(104px, 22vw)"
-                  maxTilt={6}
-                  idleDuration={14}
-                  idleY={5}
-                  idleRotate={6}
-                />
-              }
-            >
-              <Aura3DEmotionObject
-                modelUrl={emotionGreenUrl}
-                fallbackSrc={auraStateInFlow}
-                alt="Aura 3D Emotion Object — In Flow"
-                size="min(104px, 22vw)"
-                desiredScale={2.1}
-                idleDuration={14}
-                idleY={5}
-                idleRotate={6}
-              />
-            </Suspense>
-          </motion.div>
-
-          {/* Upper-right: Stressed 3D Model */}
-          <motion.div
-            variants={heroObjects}
-            className="absolute top-4 right-8 md:top-10 md:right-20 lg:right-40"
-            style={{ zIndex: 2 }}
-          >
-            <Suspense
-              fallback={
-                <AuraStateObject
-                  src={auraStateStressed}
-                  alt="Aura State Object — Stressed"
-                  size="min(92px, 20vw)"
-                  maxTilt={7}
-                  idleDuration={12}
-                  idleY={6}
-                  idleRotate={5}
-                />
-              }
-            >
-              <Aura3DEmotionObject
-                modelUrl={emotionPinkUrl}
-                fallbackSrc={auraStateStressed}
-                alt="Aura 3D Emotion Object — Stressed"
-                size="min(92px, 20vw)"
-                desiredScale={2.35}
-                idleDuration={12}
-                idleY={6}
-                idleRotate={5}
-              />
-            </Suspense>
-          </motion.div>
-
-          {/* Lower-left: Open 3D Model */}
-          <motion.div
-            variants={heroObjects}
-            className="absolute bottom-12 left-10 md:left-24 lg:left-48"
-            style={{ zIndex: 2 }}
-          >
-            <Suspense
-              fallback={
-                <AuraStateObject
-                  src={auraStateOpen}
-                  alt="Aura State Object — Open"
-                  size="min(100px, 21vw)"
-                  maxTilt={8}
-                  idleDuration={16}
-                  idleY={7}
-                  idleRotate={4}
-                />
-              }
-            >
-              <Aura3DEmotionObject
-                modelUrl={emotionOrangeUrl}
-                fallbackSrc={auraStateOpen}
-                alt="Aura 3D Emotion Object — Open"
-                size="min(100px, 21vw)"
-                desiredScale={1.75}
-                idleDuration={16}
-                idleY={7}
-                idleRotate={4}
-              />
-            </Suspense>
-          </motion.div>
-
-          {/* Lower-right: Recharging 3D Model */}
-          <motion.div
-            variants={heroObjects}
-            className="absolute bottom-8 right-10 md:bottom-14 md:right-24 lg:right-48"
-            style={{ zIndex: 2 }}
-          >
-            <Suspense
-              fallback={
-                <AuraStateObject
-                  src={auraStateRecharging}
-                  alt="Aura State Object — Recharging"
-                  size="min(76px, 16vw)"
-                  maxTilt={6}
-                  idleDuration={10}
-                  idleY={4}
-                  idleRotate={7}
-                />
-              }
-            >
-              <Aura3DEmotionObject
-                modelUrl={emotionPurpleUrl}
-                fallbackSrc={auraStateRecharging}
-                alt="Aura 3D Emotion Object — Recharging"
-                size="min(76px, 16vw)"
-                desiredScale={1.75}
-                idleDuration={10}
-                idleY={4}
-                idleRotate={7}
-              />
-            </Suspense>
-          </motion.div>
-
-          {/* Central phone visual - Perfectly framed 16:9 video crop showing complete phone top-to-bottom */}
-          <motion.div
-            variants={heroVisual}
-            className="relative z-10 overflow-hidden flex justify-center items-center"
-            style={{
-              width: "min(320px, 80vw)",
-              height: "min(640px, 70vh)",
-            }}
-          >
-            <img
-              src={radarAura}
-              alt="Aura Radar / Nearby Screen"
-              className="h-full w-auto max-w-none object-cover pointer-events-none select-none"
-              style={{
-                objectPosition: "center",
-              }}
-            />
-          </motion.div>
-        </motion.div>
-      </section>
-
-      {/* Secondary Sticky Navigation */}
+      <style>{AURA_CSS}</style>
       <CaseStudyNav
         metaText="AURA"
-        sections={AURA_NAV_SECTIONS}
+        sections={NAV_SECTIONS}
         activeColorClass="text-white"
-        progressBarGradient="bg-gradient-to-r from-[#34D399] via-[#F59E0B] via-[#FF6B50] via-[#E11D48] to-[#A78BFA]"
-        containerMaxWidth="max-w-[1190px]"
+        progressBarGradient="bg-gradient-to-r from-[#3DBE8B] via-[#F2A23A] via-[#FF6B50] via-[#F0645A] to-[#9B87F5]"
+        headGlowColor={CORAL}
       />
+
       <div id="case-study-content">
-
-      {/* ══════════════════════════════════════════════════════════════════
-          02 — PROJECT AT A GLANCE
-          Seamless dark portfolio canvas continuation.
-      ══════════════════════════════════════════════════════════════════ */}
-      <section
-        id="overview"
-        className="pb-16 md:pb-24 px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto scroll-mt-[140px]"
-      >
-        <div className="max-w-[1190px] mx-auto">
-          <FadeInView>
-            <span
-              className="case-tag block mb-6"
-              style={{
-                color: AURA.accent,
-              }}
-            >
-              Project at a Glance
-            </span>
-          </FadeInView>
-
-          <div
-            className="pb-12 mb-12"
-            style={{ borderBottom: `1px solid ${AURA.border}` }}
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-              {/* Primary summary */}
-              <FadeInView className="col-span-1 lg:col-span-8">
-                <p
-                  className="text-[22px] md:text-[28px] lg:text-[32px] font-light leading-relaxed max-w-3xl"
-                  style={{
-                    fontFamily: "'Inter', 'Helvetica Neue', sans-serif",
-                    letterSpacing: "-0.015em",
-                    color: AURA.text,
-                  }}
+        {/* ── Hero ── */}
+        <section id="overview" className={`${pad} pt-24 md:pt-32 pb-12 md:pb-16`}>
+          <div className="max-w-[1190px] mx-auto">
+            <div className="flex justify-between items-start gap-8">
+              <motion.div className="flex-1 min-w-0 max-w-[780px]" variants={heroParent} initial="hidden" animate="visible">
+                <motion.span variants={heroChild} className="case-tag block mb-6 text-white/50">
+                  Aura · Speculative product design · <span style={{ color: CORAL }}>a personal favourite</span>
+                </motion.span>
+                <motion.h1
+                  variants={heroChild}
+                  className="font-display mb-7 text-white"
+                  style={{ fontSize: "clamp(2.5rem, 4.5vw, 4.2rem)", lineHeight: 1.05 }}
                 >
-                  "Aura explores whether digital products can restore the subtle
-                  social awareness we use before approaching another person —
-                  while keeping emotional presence{" "}
-                  <em style={{ fontStyle: "italic", color: AURA.meta }}>
-                    consensual and user-controlled.
-                  </em>
-                  "
-                </p>
-              </FadeInView>
+                  Feel the room <em className="text-white/60">before you approach</em>
+                </motion.h1>
+                <motion.p variants={heroChild} className="text-[17px] md:text-[19px] leading-relaxed max-w-[600px] text-white/70">
+                  A workplace presence concept that brings back the social cues we lose behind screens, headphones and
+                  busy calendars, while each person decides what others can see. Designed in 48 hours for a Figma
+                  hackathon.
+                </motion.p>
+              </motion.div>
 
-              {/* Compact metadata — matches ChemoBuddy 4-col sidebar */}
-              <div className="col-span-1 lg:col-span-4 flex flex-col gap-6">
-                {[
-                  { label: "Context", value: "Figma Hackathon" },
-                  { label: "Timeline", value: "48 hours" },
-                  { label: "Project Type", value: "Speculative product design" },
-                  {
-                    label: "Focus",
-                    value: "Workplace social awareness & emotional presence",
-                  },
-                ].map((item, i) => (
-                  <FadeInView key={item.label} delay={i * 0.06}>
-                    <div>
-                      <h4
-                        className="case-tag mb-1"
-                        style={{
-                          color: AURA.meta,
-                        }}
-                      >
-                        {item.label}
-                      </h4>
-                      <p className="text-[16px] leading-relaxed" style={{ color: AURA.text }}>
-                        {item.value}
-                      </p>
-                    </div>
-                  </FadeInView>
-                ))}
+              <div className="hidden md:flex gap-3 shrink-0 pt-4">
+                <ProjectArrow to={PREV_PROJECT} label="Previous project" dir="prev" />
+                <ProjectArrow to={NEXT_PROJECT} label="Next project" dir="next" />
               </div>
+            </div>
+
+            <motion.dl
+              variants={heroChild}
+              initial="hidden"
+              animate="visible"
+              className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 mt-14 pt-8 border-t border-white/10"
+            >
+              {[
+                ["Role", "Concept, product and interface design"],
+                ["Team", "Saha Rajan and Deepika Kakarla Prabhakar"],
+                ["For", "Figma hackathon, 48 hours"],
+                ["Platform", "Mobile app concept"],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="case-tag text-white/40 mb-1.5">{k}</dt>
+                  <dd className="text-white/85 text-[15px] leading-snug">{v}</dd>
+                </div>
+              ))}
+            </motion.dl>
+          </div>
+        </section>
+
+        {/* ── Stage: the product in its own light ── */}
+        <section aria-label="Aura key visual" className={`${pad} pb-20 md:pb-32`}>
+          <FadeIn className="max-w-[1190px] mx-auto">
+            <HeroStage />
+          </FadeIn>
+        </section>
+
+        {/* ── Problem ── */}
+        <section id="problem" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead
+              tag="Problem"
+              title="Every approach is a guess"
+              body="You can't see how someone is doing, and they can't signal that they need a moment. So you interrupt, and the conversation goes differently."
+            />
+            <FadeIn>
+              <Storyboard />
+            </FadeIn>
+            <FadeIn delay={0.1}>
+              <ul className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-5 mt-12 md:mt-16 pt-8 border-t border-white/10">
+                {CUES.map(([cue, what]) => (
+                  <li key={cue}>
+                    <span className="block text-white text-[15px] font-medium">{cue}</span>
+                    <span className="block mt-1 text-white/55 text-[14px] leading-snug">{what}</span>
+                  </li>
+                ))}
+              </ul>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* ── Sense the room ── */}
+        <section id="sense" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto grid md:grid-cols-[0.9fr_1.1fr] gap-12 md:gap-16 items-center">
+            <FadeIn className="order-2 md:order-1">
+              <div className="relative rounded-[28px] md:rounded-[36px] overflow-hidden px-[14%] py-12 md:py-14" style={{ backgroundColor: CREAM }}>
+                <AuraField />
+                <div className="relative max-w-[340px] mx-auto">
+                  <Phone src={scrRadar} spots={["radar"]} sizes="(min-width: 768px) 340px, 72vw" alt="Nearby radar with colleagues placed by distance and coloured by the state they share" />
+                </div>
+              </div>
+            </FadeIn>
+            <div className="order-1 md:order-2">
+              <SectionHead
+                tag="Sense the room"
+                title="A quiet radar of who's around, and how they're doing"
+                body="Nearby shows colleagues by distance, coloured by the state they choose to share. No numbers to read, just a feel for the room."
+              />
+              <ul className="flex flex-wrap gap-2.5 -mt-4" aria-label="Presence states">
+                {STATES.map((s, i) => (
+                  <StateChip key={s.label} index={i} {...s} />
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ══════════════════════════════════════════════════════════════════
-          03 — OPENING PROBLEM STORY
-          On portfolio rails with Aura's warm alt background.
-      ══════════════════════════════════════════════════════════════════ */}
-      <section
-        id="problem"
-        className="px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto pb-16 md:pb-20"
-      >
-        <div className="max-w-[1190px] mx-auto">
-          {/* Eyebrow */}
-          <FadeInView>
-            <span
-              className="case-tag block mb-6 md:mb-8"
-              style={{
-                color: AURA.accent,
-              }}
-            >
-              The Problem
-            </span>
-          </FadeInView>
-
-          {/* Large editorial statement */}
-          <FadeInView y={24}>
-            <h2
-              className="font-sans font-bold leading-none tracking-tighter mb-8"
-              style={{
-                fontSize: "clamp(2.5rem, 6vw, 5rem)",
-                color: AURA.text,
-                letterSpacing: "-0.04em",
-              }}
-            >
-              Every approach
-              <br />
-              is a guess.
-            </h2>
-          </FadeInView>
-
-          <FadeInView delay={0.1} y={16}>
-            <p
-              className="text-[18px] md:text-[21px] font-light leading-relaxed max-w-3xl mb-16 md:mb-24"
-              style={{ color: AURA.textMuted }}
-            >
-              You can't always see how someone is feeling. They can't always
-              signal that they need a moment. So you interrupt — and the
-              interaction changes.
-            </p>
-          </FadeInView>
-
-          {/* Editorial Storyboard Container */}
-          <FadeInView y={24} className="mb-16 md:mb-20">
-            <div
-              className="w-full rounded-2xl md:rounded-3xl p-4 md:p-5 border border-white/10"
-              style={{ background: "#0B0B0E" }}
-            >
-              {/* Storyboard Header Meta */}
-              <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                <div className="grid overflow-hidden mr-4">
-                  <AnimatePresence initial={false}>
-                    <motion.span
-                      key={currentScenario.title}
-                      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: scenarioDirection * 16 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: scenarioDirection * -16 }}
-                      transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="case-tag text-white/50 col-start-1 row-start-1"
-                    >
-                      {currentScenario.title}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-
-                <div className="flex items-center gap-3 md:gap-4 shrink-0 z-10 pl-2">
-                  <span
-                    className="case-tag text-white/50"
-                  >
-                    0{scenarioIndex + 1} / 0{SCENARIOS.length}
-                  </span>
-                  <div className="flex items-center gap-1">
-                    <button
-                      onClick={(e) => {
-                        handlePrevScenario();
-                        if (scenarioIndex > 1) {
-                          setTimeout(() => setHideCursor(true), 10);
-                        } else {
-                          setHideCursor(false);
-                          setPrevArrowPosition({ x: 0, y: 0 });
-                        }
-                      }}
-                      data-cursor-hide={scenarioIndex !== 0 ? "true" : undefined}
-                      onMouseEnter={() => setHideCursor(true)}
-                      onMouseLeave={() => {
-                        setHideCursor(false);
-                        setPrevArrowPosition({ x: 0, y: 0 });
-                      }}
-                      onMouseMove={handlePrevArrowMouseMove}
-                      disabled={scenarioIndex === 0}
-                      aria-label="Previous scenario"
-                      className={`w-10 h-10 md:w-8 md:h-8 rounded-full border flex items-center justify-center transition duration-300 ease-out overflow-hidden ${
-                        scenarioIndex === 0 
-                          ? "border-white/10 opacity-30 cursor-not-allowed" 
-                          : "border-white/10 opacity-60 hover:border-transparent hover:opacity-100 hover:scale-[1.05] active:scale-[0.97] cursor-pointer hover:bg-[#282834]"
-                      }`}
-                    >
-                      <motion.div
-                        className="inline-block flex items-center justify-center"
-                        animate={{ x: prevArrowPosition.x, y: prevArrowPosition.y }}
-                        transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-                      >
-                        <ArrowLeft size={14} />
-                      </motion.div>
-                    </button>
-                    <button
-                      onClick={(e) => {
-                        handleNextScenario();
-                        if (scenarioIndex < SCENARIOS.length - 2) {
-                          setTimeout(() => setHideCursor(true), 10);
-                        } else {
-                          setHideCursor(false);
-                          setNextArrowPosition({ x: 0, y: 0 });
-                        }
-                      }}
-                      data-cursor-hide={scenarioIndex !== SCENARIOS.length - 1 ? "true" : undefined}
-                      onMouseEnter={() => setHideCursor(true)}
-                      onMouseLeave={() => {
-                        setHideCursor(false);
-                        setNextArrowPosition({ x: 0, y: 0 });
-                      }}
-                      onMouseMove={handleNextArrowMouseMove}
-                      disabled={scenarioIndex === SCENARIOS.length - 1}
-                      aria-label="Next scenario"
-                      className={`w-10 h-10 md:w-8 md:h-8 rounded-full border flex items-center justify-center transition duration-300 ease-out overflow-hidden ${
-                        scenarioIndex === SCENARIOS.length - 1 
-                          ? "border-white/10 opacity-30 cursor-not-allowed" 
-                          : "border-white/10 opacity-60 hover:border-transparent hover:opacity-100 hover:scale-[1.05] active:scale-[0.97] cursor-pointer hover:bg-[#282834]"
-                      }`}
-                    >
-                      <motion.div
-                        className="inline-block flex items-center justify-center"
-                        animate={{ x: nextArrowPosition.x, y: nextArrowPosition.y }}
-                        transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-                      >
-                        <ArrowRight size={14} />
-                      </motion.div>
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              {/* 3-Bay Grid */}
-              <div className="grid overflow-hidden relative">
-                <AnimatePresence initial={false}>
-                  <motion.div 
-                    key={currentScenario.title}
-                    initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: scenarioDirection * 24 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: scenarioDirection * -24 }}
-                    transition={{ duration: 0.45, ease: "easeOut" }}
-                    className="col-start-1 row-start-1 grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5"
-                  >
-                    {currentScenario.panels.map((item) => (
-                      <div key={item.label} className="flex flex-col gap-2.5 group">
-                        {/* Bay Metadata Label */}
-                        <div className="px-1">
-                          <span
-                            className="case-tag text-white/60"
-                          >
-                            {item.label}
-                          </span>
-                        </div>
-
-                        {/* Image Bay */}
-                        <div className="overflow-hidden rounded-xl border border-white/10 bg-black/40">
-                          <img
-                            src={item.src}
-                            alt={item.alt}
-                            className="w-full aspect-[43/64] object-cover rounded-xl block transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-          </FadeInView>
-
-          {/* Missing cues beat — Editorial bridge to the design question */}
-          <div className="pt-6 pb-8">
-            <FadeInView y={16}>
-              <span
-                className="case-tag block mb-4 text-[#FF6B50]"
-              >
-                What we've lost
+        {/* ── Understand the moment ── */}
+        <section aria-labelledby="moment-title" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <FadeIn className="mb-12 md:mb-16">
+              <span className="case-tag block mb-5" style={{ color: CORAL }}>
+                Understand the moment
               </span>
-            </FadeInView>
-
-            <FadeInView delay={0.08} y={18}>
-              <h3 className="text-2xl md:text-3xl lg:text-[32px] font-light text-white leading-snug max-w-2xl mb-7">
-                Modern work can make the cues we rely on harder to read.
-              </h3>
-            </FadeInView>
-
-            <FadeInView delay={0.14} y={16}>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 lg:gap-x-16 gap-y-0 max-w-4xl border-t border-white/10">
-                {[
-                  { cue: "Headphones", observation: "Voice tone disappears." },
-                  { cue: "Screens", observation: "Body language disappears." },
-                  { cue: "Hybrid work", observation: "Proximity disappears." },
-                  {
-                    cue: "Calendars",
-                    observation: "Show availability, not receptivity.",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.cue}
-                    className="flex items-baseline gap-4 py-5 border-b border-white/10"
-                  >
-                    <span
-                      className="case-tag shrink-0 w-24 md:w-28 text-white/40"
-                    >
-                      {item.cue}
-                    </span>
-                    <span className="text-[16px] md:text-[17px] leading-snug text-white/90 font-light whitespace-normal lg:whitespace-nowrap">
-                      {item.observation}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </FadeInView>
-          </div>
-
-          {/* Narrative pause — the big question */}
-          <div className="pt-20 md:pt-32 pb-4 md:pb-8 flex flex-col items-center text-center gap-4 md:gap-6">
-            <FadeInView y={12}>
-              <p
-                className="text-[13px] leading-relaxed"
-                style={{ color: AURA.meta }}
-              >
-                So we asked —
+              <h2 id="moment-title" className="case-section-title">The moment, not the person</h2>
+              <p className="case-body-lg text-white/60 mt-5">
+                Tap someone and Aura shows how sure it is, what the signal is based on and what they said themselves. It
+                never claims to know how anyone feels.
               </p>
-            </FadeInView>
-            <FadeInView delay={0.15} y={20}>
-              <p
-                className="font-sans font-light leading-tight mx-auto"
-                style={{
-                  fontSize: "clamp(1.75rem, 4vw, 3.75rem)",
-                  color: AURA.text,
-                  letterSpacing: "-0.025em",
-                  maxWidth: "22ch",
-                }}
-              >
-                What if we could restore
-                <br />
-                <em style={{ fontStyle: "italic", color: AURA.meta }}>
-                  that sense digitally?
-                </em>
-              </p>
-            </FadeInView>
+            </FadeIn>
+            <ShotRow>
+              <Shot src={scrLauren} index={0} title="Confidence, not certainty" caption="A confidence bar shows how sure Aura is about the state." alt="Lauren R., stressed, 88% confidence, elevated heart rate and back-to-back meetings" />
+              <Shot src={scrPriya} index={1} title="Signals you can see" caption="Calendar, voice and wearable signals sit in plain view." alt="Priya K., recharging, walking with no events in her calendar" />
+              <Shot src={scrNote} index={2} title="Their own words" caption="A short note from the person sits next to what Aura picked up." alt="A suggested note, Deep in Figma for 47 minutes, with Confirm and Edit" />
+            </ShotRow>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ══════════════════════════════════════════════════════════════════
-          04 — INTRODUCING AURA (PRODUCT REVEAL)
-          On portfolio rails.
-      ══════════════════════════════════════════════════════════════════ */}
-      <section
-        id="aura"
-        className="px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto pb-16 md:pb-20 scroll-mt-[140px]"
-        style={{ borderTop: `1px solid ${AURA.border}` }}
-      >
-        <div className="max-w-[1190px] mx-auto pt-16 md:pt-24">
-          
-          {/* A. PRODUCT INTRODUCTION */}
-          <div className="mb-8 md:mb-10 max-w-4xl">
-            <FadeInView>
-              <div className="text-left">
-                <span
-                  className="case-tag block mb-6 md:mb-8"
-                  style={{
-                    color: "#FF6B50",
-                  }}
-                >
-                  Introducing aura
-                </span>
-                <h2
-                  className="font-sans font-medium leading-none tracking-tight mb-8"
-                  style={{
-                    fontSize: "clamp(2rem, 4.5vw, 4rem)",
-                    color: "white",
-                    letterSpacing: "-0.04em",
-                    maxWidth: "18ch",
-                  }}
-                >
-                  A consensual presence layer for the workplace.
-                </h2>
-              </div>
-            </FadeInView>
-
-            <FadeInView delay={0.08} y={16}>
-              <div className="flex flex-col gap-1.5 mb-4 md:mb-6 max-w-md">
-                <p className="text-[19px] md:text-[22px] leading-snug font-light text-white/60">
-                  Not a mood tracker.
-                </p>
-                <p className="text-[19px] md:text-[22px] leading-snug font-light text-white/60">
-                  Not a status message.
-                </p>
-                <p className="text-[19px] md:text-[22px] leading-snug font-normal text-white">
-                  A way to feel the room before you approach.
-                </p>
-              </div>
-            </FadeInView>
-
-            {/* Conceptual Micro-Rail */}
-            <FadeInView delay={0.16} y={16}>
-              <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-4">
-                {[
-                  "SENSE THE ROOM",
-                  "UNDERSTAND THE MOMENT",
-                  "DECIDE HOW TO APPROACH",
-                ].map((step, i) => (
-                  <div key={step} className="flex items-center gap-3 md:gap-4">
-                    <span
-                      className="case-tag"
-                      style={{
-                        color: "rgba(255,255,255,0.4)",
-                      }}
-                    >
-                      {step}
-                    </span>
-                    {i < 2 && (
-                      <span className="text-white/60 hidden md:block text-[10px] font-mono">
-                        →
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </FadeInView>
+        {/* ── Decide how to approach ── */}
+        <section id="approach" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead
+              tag="Decide how to approach"
+              title="Guidance instead of data"
+              body="Aura turns the moment into a kind next step: walk over now, give them space, or reach out another way."
+            />
+            <ShotRow cols={4}>
+              <Shot src={scrContext} index={0} spots={["sendShine"]} sizes="(min-width: 768px) 270px, 72vw" title="A gentle suggestion" caption="Almost free. A quick check-in works." alt="Aura suggests a quick check-in with Send a message and Walk over" />
+              <Shot src={scrSlack} index={1} sizes="(min-width: 768px) 270px, 72vw" title="Reach out another way" caption="A drafted message, sent where they already are." alt="Open Slack sheet with a message drafted for William" />
+              <Shot src={scrWalk} index={2} sizes="(min-width: 768px) 270px, 72vw" title="Walk over" caption="The way to their desk, and a heads-up first." alt="Walk to William I., 25 metres away, with a floor map and Start walking" />
+              <Shot src={scrTimer} index={3} sizes="(min-width: 768px) 270px, 72vw" title="On the way" caption="Simple directions while you walk." alt="Walking directions, 21 metres, continue straight past Meeting Room B" />
+            </ShotRow>
           </div>
+        </section>
 
-          {/* B. EXPERIENCE 01 — SENSE THE ROOM */}
-          <div id="experience" className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center scroll-mt-[140px]">
-            <div className="lg:col-span-6 order-2 lg:order-1">
-              <FadeInView y={16}>
-                <span
-                  className="case-tag block mb-6 text-white/40"
-                >
-                  Sense the room
-                </span>
-                <h3 className="text-3xl md:text-4xl font-light text-white leading-tight mb-6">
-                  Read the room before you approach.
-                </h3>
-                <p className="text-[17px] leading-relaxed text-white/70 max-w-md mb-8">
-                  Radar gives you a peripheral view of nearby colleagues and the presence states they choose to share — giving you context before you approach.
-                </p>
-
-                {/* Compact Presence-State Vocabulary Rail */}
-                <VocabularyRail />
-              </FadeInView>
-            </div>
-            
-            <div className="lg:col-span-6 order-1 lg:order-2">
-              <FadeInView delay={0.12} y={24}>
-                <div className="relative w-full mx-auto max-w-[340px] md:max-w-[400px] lg:max-w-[430px]">
-                  <img
-                    src={radarStaticAura}
-                    alt="Aura Radar Interface"
-                    className="w-full h-auto block mx-auto transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center"
-                  />
-                </div>
-              </FadeInView>
-            </div>
+        {/* ── Consent ── */}
+        <section id="consent" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead
+              tag="Consent"
+              title="Aura can suggest. The person decides."
+              body="Nothing is shared without confirmation, everything runs on the device, and Ghost Mode is one tap away."
+            />
+            <ShotRow cols={4}>
+              <Shot src={scrChoice} index={0} sizes="(min-width: 768px) 270px, 72vw" title="Always your choice" caption="Pick who can see you before anything is shared." alt="Onboarding: whole office, my team only, selected people or nobody" />
+              <Shot src={scrSignals} index={1} sizes="(min-width: 768px) 270px, 72vw" title="Almost zero input" caption="Wearable, calendar and phone signals, all optional." alt="Onboarding: connect a watch, calendar and phone behaviour" />
+              <Shot src={scrPresence} index={2} sizes="(min-width: 768px) 270px, 72vw" title="Confirm or override" caption="Aura proposes a state. You accept it or change it." alt="My Presence with Ghost Mode, Aura detected In flow, Confirm and Override" />
+              <Shot src={scrPeople} index={3} sizes="(min-width: 768px) 270px, 72vw" title="Selected people" caption="Share with five people and no one else." alt="Select People sheet with five colleagues checked" />
+            </ShotRow>
           </div>
+        </section>
 
-          {/* EDITORIAL TRANSITION */}
-          <div className="pt-8 pb-12 md:pt-12 md:pb-20 flex flex-col items-center text-center">
-            <FadeInView y={16}>
-              <h3 className="text-3xl md:text-5xl font-light text-white leading-tight mb-6 md:mb-8 tracking-tight">
-                But a state alone isn't enough.
-              </h3>
-              <p className="text-[18px] md:text-[20px] leading-relaxed text-white/60 max-w-2xl mx-auto">
-                Aura should not claim to tell you how someone feels. It should help communicate the context they choose to share.
-              </p>
-            </FadeInView>
-          </div>
-
-          {/* C. EXPERIENCE 02 — UNDERSTAND THE MOMENT */}
-          <Experience02Showcase />
-
-          {/* D. EXPERIENCE 03 — DECIDE HOW TO APPROACH */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center mb-16 md:mb-24">
-            <div className="lg:col-span-5 order-2 lg:order-1">
-              <FadeInView y={16}>
-                <span
-                  className="case-tag block mb-6 text-white/40"
-                >
-                  Decide how to approach
-                </span>
-                <h3 className="text-3xl md:text-[2.5rem] font-light text-white leading-tight mb-6">
-                  Context becomes a gentler next move.
-                </h3>
-                <p className="text-[17px] leading-relaxed text-white/70 max-w-md">
-                  Aura translates the shared moment into a considerate next step — approach now, give them space, or connect another way.
-                </p>
-              </FadeInView>
-            </div>
-            
-            <div className="lg:col-span-7 order-1 lg:order-2">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-10">
-                <FadeInView delay={0.1} y={24} className="w-full max-w-[280px] md:max-w-[320px]">
-                  <img
-                    src={auraActionStateContext}
-                    alt="Aura Action State Context"
-                    className="w-full h-auto block drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center"
-                  />
-                </FadeInView>
-                
-                <FadeInView delay={0.3} className="hidden sm:block">
-                  <ArrowRight size={24} style={{ color: "rgba(255,255,255,0.35)" }} />
-                </FadeInView>
-                
-                <FadeInView delay={0.5} y={24} className="w-full max-w-[280px] md:max-w-[320px]">
-                  <img
-                    src={auraActionStateResult}
-                    alt="Aura Action State Result"
-                    className="w-full h-auto block drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center"
-                  />
-                </FadeInView>
-              </div>
-            </div>
-          </div>
-
-          {/* E. USER CONTROL / CONSENT */}
-          <div id="consent" className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-6 md:mb-8 scroll-mt-[140px]">
-            <div className="lg:col-span-7 order-1 lg:order-1">
-              <FadeInView y={24}>
-                <div className="relative w-full max-w-[340px] lg:max-w-[420px] mx-auto">
-                  <img
-                    src={auraPrivacyContainer}
-                    alt="Aura Privacy Settings"
-                    className="w-full h-auto block drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center"
-                  />
-                </div>
-              </FadeInView>
-            </div>
-            
-            <div className="lg:col-span-5 order-2 lg:order-2">
-              <FadeInView delay={0.12} y={16}>
-                <span
-                  className="case-tag block mb-6 text-white/40"
-                >
-                  Ethics & consent
-                </span>
-                <h3 className="text-3xl md:text-4xl font-light text-white leading-tight mb-6">
-                  Presence only works when people stay in control.
-                </h3>
-                <p className="text-[17px] leading-relaxed text-white/70 max-w-md mb-8">
-                  Aura can suggest. The person decides what becomes visible.
-                </p>
-                <div className="pl-4 border-l border-white/10">
-                  <p className="text-[13px] leading-relaxed text-white/40 max-w-sm italic">
-                    Ghost Mode, Confirm / Override, broadcasting scope, and Selected People ensure autonomy.
+        {/* ── My Day ── */}
+        <section id="my-day" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <FadeIn>
+              <div className="relative rounded-[28px] md:rounded-[36px] overflow-hidden grid md:grid-cols-[0.8fr_1.2fr] items-center gap-10 md:gap-6 px-7 pt-10 md:px-14 md:py-14" style={{ backgroundColor: CREAM }}>
+                <AuraField />
+                <div className="relative" style={{ color: INK }}>
+                  <span className="block text-[14px] mb-3 opacity-70 font-medium">My Day</span>
+                  <p className="font-display leading-[1.05]" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)" }}>
+                    A private mirror for your own workday
+                  </p>
+                  <p className="mt-5 text-[16px] leading-relaxed opacity-75 max-w-[30rem]">
+                    Energy, focus windows and social battery, kept to yourself. It helps you protect your best hours and
+                    notice when you need a break.
                   </p>
                 </div>
-              </FadeInView>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          05 — BEYOND THE MOMENT (PRODUCT SYSTEM)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section
-        id="beyond"
-        className="px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto pb-16 md:pb-24 scroll-mt-[140px]"
-        style={{ borderTop: `1px solid ${AURA.border}` }}
-      >
-        <div className="max-w-[1190px] mx-auto pt-16 md:pt-24">
-          
-          {/* CHAPTER TITLE */}
-          <div className="mb-16 md:mb-24 max-w-3xl mx-auto text-center">
-            <FadeInView y={16}>
-              <span
-                className="case-tag block mb-6 md:mb-8"
-                style={{
-                  color: "#FF6B50",
-                }}
-              >
-                Beyond the moment
-              </span>
-              <h2
-                className="font-sans font-medium leading-tight tracking-tight mb-8"
-                style={{
-                  fontSize: "clamp(2.5rem, 4.5vw, 4rem)",
-                  color: "white",
-                  letterSpacing: "-0.04em",
-                }}
-              >
-                A system, not just a state.
-              </h2>
-              <p className="text-[19px] md:text-[22px] leading-snug font-light text-white/60 mx-auto max-w-xl">
-                Aura extends the same ideas of awareness and agency across setup, self-reflection and visibility.
-              </p>
-            </FadeInView>
-          </div>
-
-          {/* 01 / SETUP */}
-          <div className="mb-12 md:mb-16 pb-5 md:pb-6">
-            <FadeInView y={16}>
-              <div className="mb-10">
-                <span
-                  className="case-tag block mb-4 text-white/40"
-                >
-                  01 / SETUP
-                </span>
-                <h3 className="text-3xl md:text-4xl font-light text-white leading-tight">
-                  Consent starts before Aura does.
-                </h3>
-              </div>
-            </FadeInView>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-3 lg:gap-5">
-              <FadeInView delay={0.1} y={24}>
-                <div className="flex flex-col items-center">
-                  <img src={auraOnboardingStates} alt="Aura Onboarding States" className="w-full max-w-[320px] lg:max-w-[340px] h-auto drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center" />
-                  <span className="case-tag text-white/40 -mt-5 md:-mt-6">Understand</span>
+                <div className="relative flex justify-center items-end gap-4 md:gap-8 -mb-24 md:mb-0">
+                  <Phone src={scrMyDay} className="w-[46%] max-w-[260px] md:-translate-y-6" sizes="(min-width: 768px) 260px, 44vw" alt="My Day with an energy score of 65 and the day's energy by hour" />
+                  <Phone src={scrPatterns} className="w-[46%] max-w-[260px] md:translate-y-6" sizes="(min-width: 768px) 260px, 44vw" alt="My Day patterns: social battery, focus windows and interaction patterns" />
                 </div>
-              </FadeInView>
-              <FadeInView delay={0.2} y={24}>
-                <div className="flex flex-col items-center">
-                  <img src={auraOnboardingAudience} alt="Aura Onboarding Audience" className="w-full max-w-[320px] lg:max-w-[340px] h-auto drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center" />
-                  <span className="case-tag text-white/40 -mt-5 md:-mt-6">Choose</span>
-                </div>
-              </FadeInView>
-              <FadeInView delay={0.3} y={24}>
-                <div className="flex flex-col items-center">
-                  <img src={auraOnboardingSignals} alt="Aura Onboarding Signals" className="w-full max-w-[320px] lg:max-w-[340px] h-auto drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center" />
-                  <span className="case-tag text-white/40 -mt-5 md:-mt-6">Enable</span>
-                </div>
-              </FadeInView>
-            </div>
-          </div>
-
-          {/* 02 / SELF-AWARENESS */}
-          <div className="mb-24 md:mb-32 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-            <div className="lg:col-span-4 lg:col-start-2 order-1 lg:order-1">
-              <FadeInView y={16}>
-                <span
-                  className="case-tag block mb-6 text-white/40"
-                >
-                  Self-awareness
-                </span>
-                <h3 className="text-3xl md:text-[2.5rem] font-light text-white leading-tight mb-6">
-                  A mirror for your own workday.
-                </h3>
-              </FadeInView>
-            </div>
-            
-            <div className="lg:col-span-7 order-2 lg:order-2">
-              <FadeInView delay={0.1} y={24}>
-                <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-4 lg:gap-4">
-                  <img
-                    src={auraMyDayOverview}
-                    alt="Aura My Day Overview"
-                    className="w-full max-w-[320px] lg:max-w-[400px] xl:max-w-[420px] h-auto block drop-shadow-2xl md:-mt-8 transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center"
-                  />
-                  <img
-                    src={auraMyDayPatterns}
-                    alt="Aura My Day Patterns"
-                    className="w-full max-w-[320px] lg:max-w-[400px] xl:max-w-[420px] h-auto block drop-shadow-2xl md:mt-8 transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center"
-                  />
-                </div>
-              </FadeInView>
-            </div>
-          </div>
-
-          {/* 03 / CONTROL */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-            <div className="lg:col-span-4 lg:col-start-2 order-1 lg:order-1">
-              <FadeInView y={16}>
-                <span
-                  className="case-tag block mb-6 text-white/40"
-                >
-                  Control
-                </span>
-                <h3 className="text-3xl md:text-4xl font-light text-white leading-tight mb-6">
-                  Visibility stays in your hands.
-                </h3>
-                <p className="text-[17px] leading-relaxed text-white/70 max-w-sm mb-6">
-                  From broad visibility to specific people, the person decides exactly where their presence appears.
-                </p>
-              </FadeInView>
-            </div>
-            
-            <div className="lg:col-span-7 order-2 lg:order-2">
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-4 md:gap-6">
-                <FadeInView delay={0.1} y={24} className="w-full max-w-[340px] sm:max-w-[300px] md:max-w-[420px]">
-                  <img
-                    src={auraPresenceControls}
-                    alt="Aura Presence Controls"
-                    className="w-full h-auto block drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center"
-                  />
-                </FadeInView>
-                
-                <FadeInView delay={0.3} className="hidden sm:block z-20 relative">
-                  <ArrowRight size={24} style={{ color: "rgba(255,255,255,0.6)" }} />
-                </FadeInView>
-                
-                <FadeInView delay={0.5} y={24} className="w-full max-w-[340px] sm:max-w-[300px] md:max-w-[420px]">
-                  <img
-                    src={auraPresenceSelectedPeople}
-                    alt="Aura Presence Selected People"
-                    className="w-full h-auto block drop-shadow-2xl transition-transform duration-500 ease-out md:hover:duration-300 md:hover:scale-[1.03] md:hover:-translate-y-1 relative md:hover:z-10 origin-center"
-                  />
-                </FadeInView>
               </div>
-            </div>
+            </FadeIn>
           </div>
+        </section>
 
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          CLOSING THOUGHT & FINAL PRODUCT GALLERY
-          Quiet, cinematic editorial conclusion.
-      ══════════════════════════════════════════════════════════════════ */}
-      <section
-        className="px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto pt-16 md:pt-24 pb-0"
-        style={{ borderTop: `1px solid ${AURA.border}` }}
-      >
-        <div className="max-w-[1190px] mx-auto">
-          
-          {/* 1. CLOSING THOUGHT */}
-          <div className="max-w-3xl mb-16 md:mb-24">
-            <FadeInView y={16}>
-              <span
-                className="case-tag block mb-6 md:mb-8"
-                style={{
-                  color: "#FF6B50",
-                }}
-              >
-                Closing thought
-              </span>
-              <h2
-                className="font-sans font-medium leading-none tracking-tight mb-8 text-white"
-                style={{
-                  fontSize: "clamp(2.25rem, 4.5vw, 4rem)",
-                  letterSpacing: "-0.04em",
-                }}
-              >
-                Presence should create context, not certainty.
-              </h2>
-              <div className="space-y-4 max-w-2xl text-[18px] md:text-[21px] leading-relaxed font-light text-white/70">
-                <p>
-                  Aura began with a simple question: could technology restore some of the social context we lose at work without deciding how people feel for them?
-                </p>
-                <p className="text-white/60">
-                  The resulting concept treats presence as something people can understand, shape and selectively share — not something a system owns.
-                </p>
-              </div>
-            </FadeInView>
-          </div>
-
-          {/* 2. THREE-COLUMN REFLECTION ROW */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8 py-12 md:py-16 border-t border-b border-white/10">
-            <FadeInView delay={0.1} y={16}>
-              <span
-                className="case-tag block mb-4 text-white/40"
-              >
-                Context
-              </span>
-              <h3 className="text-lg md:text-xl font-normal text-white leading-snug mb-3">
-                Make invisible cues more legible.
-              </h3>
-              <p className="text-sm leading-relaxed text-white/60">
-                Give people lightweight context before deciding whether and how to approach.
+        {/* ── Closing ── */}
+        <section className={`${pad} pb-20 md:pb-28`}>
+          <div className="max-w-[1190px] mx-auto">
+            <FadeIn>
+              <p className="font-display text-white max-w-[20ch]" style={{ fontSize: "clamp(2.2rem, 4.6vw, 4rem)", lineHeight: 1.05 }}>
+                Presence should give context, <em className="text-white/55">not certainty.</em>
               </p>
-            </FadeInView>
-
-            <FadeInView delay={0.2} y={16} className="md:border-l md:border-white/10 md:pl-8">
-              <span
-                className="case-tag block mb-4 text-white/40"
-              >
-                Uncertainty
-              </span>
-              <h3 className="text-lg md:text-xl font-normal text-white leading-snug mb-3">
-                Show signals without pretending they are facts.
-              </h3>
-              <p className="text-sm leading-relaxed text-white/60">
-                Confidence, signal sources and user-provided context keep interpretation visible.
-              </p>
-            </FadeInView>
-
-            <FadeInView delay={0.3} y={16} className="md:border-l md:border-white/10 md:pl-8">
-              <span
-                className="case-tag block mb-4 text-white/40"
-              >
-                Agency
-              </span>
-              <h3 className="text-lg md:text-xl font-normal text-white leading-snug mb-3">
-                Keep the person represented in control.
-              </h3>
-              <p className="text-sm leading-relaxed text-white/60">
-                Confirmation, overrides, Ghost Mode and audience controls keep presence consensual.
-              </p>
-            </FadeInView>
+            </FadeIn>
+            <FadeIn delay={0.08}>
+              <dl className="grid md:grid-cols-3 gap-x-10 gap-y-8 mt-12 md:mt-16 pt-8 border-t border-white/10">
+                {[
+                  ["Context", "Make the cues we lost easy to read again."],
+                  ["Uncertainty", "Show signals without passing them off as facts."],
+                  ["Agency", "Keep the person being shown in control."],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt className="text-white text-[15px] font-medium">{k}</dt>
+                    <dd className="mt-1 text-white/55 text-[15px] leading-relaxed">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </FadeIn>
+            <p className="mt-10 text-white/45 text-[14px] leading-relaxed max-w-[60ch]">
+              Designed with Deepika Kakarla Prabhakar in 48 hours at a Figma hackathon. Aura is a speculative concept, not a
+              shipped product.
+            </p>
           </div>
+        </section>
 
-        </div>
-      </section>
-
-      {/* 3. CONTINUOUS CINEMATIC UI REEL */}
-      <AuraMarqueeReel />
-
-      <section className="px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto pb-12 md:pb-16">
-        <div className="max-w-[1190px] mx-auto">
-          {/* 4. FINAL CLOSING STATEMENT */}
-          <div className="pt-6 md:pt-10 w-full flex justify-center">
-            <FadeInView y={16}>
-              <div className="flex flex-col items-center text-center w-full max-w-2xl mx-auto">
-                <h3 className="text-3xl md:text-5xl font-light text-white leading-tight tracking-tight mb-3">
-                  Feel the room.
-                </h3>
-                <h3 className="text-3xl md:text-5xl font-light text-white/60 leading-tight tracking-tight mb-12">
-                  Keep the person in control.
-                </h3>
-                <span
-                  className="case-tag inline-block text-white/35 text-center"
-                >
-                  AURA / 48-HOUR SPECULATIVE PRODUCT DESIGN EXPLORATION
-                </span>
-              </div>
-            </FadeInView>
+        {/* ── Bottom navigation ── */}
+        <section className={`${pad} pb-12`}>
+          <div className="max-w-[1190px] mx-auto flex justify-end gap-4 pt-6 border-t border-white/10">
+            <ProjectArrow to={PREV_PROJECT} label="Previous project" dir="prev" />
+            <ProjectArrow to={NEXT_PROJECT} label="Next project" dir="next" />
           </div>
-        </div>
-      </section>
-
+        </section>
       </div>
-
-      {/* ══════════════════════════════════════════════════════════════════
-          BOTTOM NAVIGATION — matches ChemoBuddy pattern
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="pb-12 px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto">
-        <div className="max-w-[1190px] mx-auto">
-          <div
-            className="flex justify-end gap-4 mt-8 pt-6"
-            style={{ borderTop: `1px solid ${AURA.border}` }}
-          >
-            <Link
-              to="/works/chemobuddy"
-              data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
-              onMouseEnter={() => setHideCursor(true)}
-              onMouseLeave={() => {
-                setHideCursor(false);
-                setPrevBottomNavPosition({ x: 0, y: 0 });
-              }}
-              onMouseMove={handlePrevBottomNavMouseMove}
-              aria-label="Previous Project"
-            >
-              <motion.div
-                className="inline-block flex items-center justify-center"
-                animate={{ x: prevBottomNavPosition.x, y: prevBottomNavPosition.y }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-              >
-                <ArrowLeft size={18} />
-              </motion.div>
-            </Link>
-            <Link
-              to="/works/relay"
-              data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
-              onMouseEnter={() => setHideCursor(true)}
-              onMouseLeave={() => {
-                setHideCursor(false);
-                setNextBottomNavPosition({ x: 0, y: 0 });
-              }}
-              onMouseMove={handleNextBottomNavMouseMove}
-              aria-label="Next Project"
-            >
-              <motion.div
-                className="inline-block flex items-center justify-center"
-                animate={{ x: nextBottomNavPosition.x, y: nextBottomNavPosition.y }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-              >
-                <ArrowRight size={18} />
-              </motion.div>
-            </Link>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
