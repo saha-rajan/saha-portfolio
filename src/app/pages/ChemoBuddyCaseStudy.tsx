@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { ViewSwitch, type CaseView } from "../components/chemobuddy/ViewSwitch";
 import { ResearchView, RESEARCH_SECTIONS } from "../components/chemobuddy/ResearchView";
 import {
@@ -8,8 +8,8 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react";
-import { ArrowLeft, ArrowRight, Heart, MoonStar, BookX, CircleHelp, Trophy } from "lucide-react";
-import { useCursor } from "../contexts/CursorContext";
+import { Heart, MoonStar, BookX, CircleHelp, Trophy } from "lucide-react";
+import { ProjectFiles } from "../components/ProjectFiles";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 import { ACCENT, ALERT, CountUp, DEEP, FadeIn, MINT, SectionHead, TEAL, pad, plusTile } from "../components/chemobuddy/kit";
 
@@ -103,8 +103,6 @@ const NAV_SECTIONS = [
   { id: "results", label: "Results" },
 ];
 
-const PREV_PROJECT = "/works/aisle";
-const NEXT_PROJECT = "/works/aura";
 
 
 
@@ -204,22 +202,6 @@ function ShotRow({ children, cols = 4 }: { children: ReactNode; cols?: 3 | 4 }) 
     <div className={`-mx-6 px-6 md:mx-0 md:px-0 flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 md:pb-0 md:overflow-visible md:grid ${grid} md:gap-8 lg:gap-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
       {children}
     </div>
-  );
-}
-
-function ProjectArrow({ to, label, dir }: { to: string; label: string; dir: "prev" | "next" }) {
-  const { setHideCursor } = useCursor();
-  return (
-    <Link
-      to={to}
-      aria-label={label}
-      data-cursor-hide="true"
-      onMouseEnter={() => setHideCursor(true)}
-      onMouseLeave={() => setHideCursor(false)}
-      className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent"
-    >
-      {dir === "prev" ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
-    </Link>
   );
 }
 
@@ -598,11 +580,6 @@ export function ChemoBuddyCaseStudy() {
                   </span>
                 </motion.div>
               </motion.div>
-
-              <div className="hidden md:flex gap-3 shrink-0 pt-4">
-                <ProjectArrow to={PREV_PROJECT} label="Previous project" dir="prev" />
-                <ProjectArrow to={NEXT_PROJECT} label="Next project" dir="next" />
-              </div>
             </div>
 
             <motion.dl
@@ -833,13 +810,7 @@ export function ChemoBuddyCaseStudy() {
           </motion.div>
         </AnimatePresence>
 
-        {/* ── Bottom navigation ── */}
-        <section className={`${pad} pb-12`}>
-          <div className="max-w-[1190px] mx-auto flex justify-end gap-4 pt-6 border-t border-white/10">
-            <ProjectArrow to={PREV_PROJECT} label="Previous project" dir="prev" />
-            <ProjectArrow to={NEXT_PROJECT} label="Next project" dir="next" />
-          </div>
-        </section>
+        <ProjectFiles current="chemobuddy" />
       </div>
     </div>
   );

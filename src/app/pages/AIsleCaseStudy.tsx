@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
-import { Link } from "react-router-dom";
 import { motion, useReducedMotion, AnimatePresence } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowDown, ChevronUp, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ProjectFiles } from "../components/ProjectFiles";
 import { useCursor } from "../contexts/CursorContext";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 import { InteractiveDotGrid } from "../components/ui/InteractiveDotGrid";
@@ -147,10 +147,6 @@ export function AIsleCaseStudy() {
   const shouldReduceMotion = useReducedMotion();
   
   const [scrollTopArrowPosition, setScrollTopArrowPosition] = useState({ x: 0, y: 0 });
-  const [prevTopNavPosition, setPrevTopNavPosition] = useState({ x: 0, y: 0 });
-  const [nextTopNavPosition, setNextTopNavPosition] = useState({ x: 0, y: 0 });
-  const [prevBottomNavPosition, setPrevBottomNavPosition] = useState({ x: 0, y: 0 });
-  const [nextBottomNavPosition, setNextBottomNavPosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -184,58 +180,6 @@ export function AIsleCaseStudy() {
     const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
     
     setScrollTopArrowPosition({ x: clampedX, y: clampedY });
-  };
-
-  const handlePrevTopNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const link = e.currentTarget;
-    const rect = link.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setPrevTopNavPosition({ x: clampedX, y: clampedY });
-  };
-
-  const handleNextTopNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const link = e.currentTarget;
-    const rect = link.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setNextTopNavPosition({ x: clampedX, y: clampedY });
-  };
-
-  const handlePrevBottomNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const link = e.currentTarget;
-    const rect = link.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setPrevBottomNavPosition({ x: clampedX, y: clampedY });
-  };
-
-  const handleNextBottomNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const link = e.currentTarget;
-    const rect = link.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setNextBottomNavPosition({ x: clampedX, y: clampedY });
   };
 
   const heroParent = {
@@ -358,49 +302,6 @@ export function AIsleCaseStudy() {
               ))}
             </motion.div>
           </motion.div>
-
-          <div className="hidden md:flex gap-3 shrink-0 pt-4">
-            <Link
-              to="/works/relay"
-              data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
-              onMouseEnter={() => setHideCursor(true)}
-              onMouseLeave={() => {
-                setHideCursor(false);
-                setPrevTopNavPosition({ x: 0, y: 0 });
-              }}
-              onMouseMove={handlePrevTopNavMouseMove}
-              aria-label="Previous Project"
-            >
-              <motion.div
-                className="inline-block flex items-center justify-center"
-                animate={{ x: prevTopNavPosition.x, y: prevTopNavPosition.y }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-              >
-                <ArrowLeft size={18} />
-              </motion.div>
-            </Link>
-            <Link
-              to="/works/chemobuddy"
-              data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
-              onMouseEnter={() => setHideCursor(true)}
-              onMouseLeave={() => {
-                setHideCursor(false);
-                setNextTopNavPosition({ x: 0, y: 0 });
-              }}
-              onMouseMove={handleNextTopNavMouseMove}
-              aria-label="Next Project"
-            >
-              <motion.div
-                className="inline-block flex items-center justify-center"
-                animate={{ x: nextTopNavPosition.x, y: nextTopNavPosition.y }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-              >
-                <ArrowRight size={18} />
-              </motion.div>
-            </Link>
-          </div>
         </div>
       </section>
     </div>
@@ -1480,58 +1381,7 @@ export function AIsleCaseStudy() {
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════════════════
-          13 — BOTTOM NAVIGATION (Footer System)
-      ══════════════════════════════════════════════════════════════════ */}
-      <section className="pb-12 px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto">
-        <div className="max-w-[1190px] mx-auto">
-          <div
-            className="flex justify-end gap-4 mt-8 pt-6"
-            style={{ borderTop: `1px solid rgba(255, 255, 255, 0.1)` }}
-          >
-            <Link
-              to="/works/relay"
-              data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
-              onMouseEnter={() => setHideCursor(true)}
-              onMouseLeave={() => {
-                setHideCursor(false);
-                setPrevBottomNavPosition({ x: 0, y: 0 });
-              }}
-              onMouseMove={handlePrevBottomNavMouseMove}
-              aria-label="Previous Project"
-            >
-              <motion.div 
-                className="inline-block flex items-center justify-center"
-                animate={{ x: prevBottomNavPosition.x, y: prevBottomNavPosition.y }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-              >
-                <ArrowLeft size={18} />
-              </motion.div>
-            </Link>
-            <Link
-              to="/works/chemobuddy"
-              data-cursor-hide="true"
-              className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
-              onMouseEnter={() => setHideCursor(true)}
-              onMouseLeave={() => {
-                setHideCursor(false);
-                setNextBottomNavPosition({ x: 0, y: 0 });
-              }}
-              onMouseMove={handleNextBottomNavMouseMove}
-              aria-label="Next Project"
-            >
-              <motion.div 
-                className="inline-block flex items-center justify-center"
-                animate={{ x: nextBottomNavPosition.x, y: nextBottomNavPosition.y }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-              >
-                <ArrowRight size={18} />
-              </motion.div>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ProjectFiles current="aisle" />
       </div>
     </div>
   );

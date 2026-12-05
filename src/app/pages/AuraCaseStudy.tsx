@@ -1,8 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useCursor } from "../contexts/CursorContext";
+import { ProjectFiles } from "../components/ProjectFiles";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 
 // The 3D emotion objects only load on wide screens; phones get light stills instead
@@ -154,8 +152,6 @@ const NAV_SECTIONS = [
   { id: "my-day", label: "My Day" },
 ];
 
-const PREV_PROJECT = "/works/chemobuddy";
-const NEXT_PROJECT = "/works/relay";
 
 const pad = "px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto";
 
@@ -319,22 +315,6 @@ function SectionHead({ tag, title, body }: { tag: string; title: string; body?: 
       <h2 className="case-section-title">{title}</h2>
       {body && <p className="case-body-lg text-white/60 mt-5">{body}</p>}
     </FadeIn>
-  );
-}
-
-function ProjectArrow({ to, label, dir }: { to: string; label: string; dir: "prev" | "next" }) {
-  const { setHideCursor } = useCursor();
-  return (
-    <Link
-      to={to}
-      aria-label={label}
-      data-cursor-hide="true"
-      onMouseEnter={() => setHideCursor(true)}
-      onMouseLeave={() => setHideCursor(false)}
-      className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent"
-    >
-      {dir === "prev" ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
-    </Link>
   );
 }
 
@@ -640,11 +620,6 @@ export function AuraCaseStudy() {
                   hackathon.
                 </motion.p>
               </motion.div>
-
-              <div className="hidden md:flex gap-3 shrink-0 pt-4">
-                <ProjectArrow to={PREV_PROJECT} label="Previous project" dir="prev" />
-                <ProjectArrow to={NEXT_PROJECT} label="Next project" dir="next" />
-              </div>
             </div>
 
             <motion.dl
@@ -834,13 +809,7 @@ export function AuraCaseStudy() {
           </div>
         </section>
 
-        {/* ── Bottom navigation ── */}
-        <section className={`${pad} pb-12`}>
-          <div className="max-w-[1190px] mx-auto flex justify-end gap-4 pt-6 border-t border-white/10">
-            <ProjectArrow to={PREV_PROJECT} label="Previous project" dir="prev" />
-            <ProjectArrow to={NEXT_PROJECT} label="Next project" dir="next" />
-          </div>
-        </section>
+        <ProjectFiles current="aura" />
       </div>
     </div>
   );
