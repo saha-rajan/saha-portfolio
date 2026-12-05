@@ -126,32 +126,18 @@ export function ProjectFiles({ current, pad = PAD }: { current: ProjectSlug; pad
 
   return (
     <section className={`${pad} pb-16 md:pb-24`} aria-labelledby="pf-heading">
-      <div className="max-w-[1190px] mx-auto pt-10 md:pt-14 border-t border-white/10">
-        <div className="grid md:grid-cols-[minmax(0,1fr)_minmax(0,600px)] gap-y-10 gap-x-12 items-end">
-          <div className="md:pb-6">
-            <p className="case-tag text-white/45 mb-4" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
-              Up next
-            </p>
-            <h2 id="pf-heading" className="font-display text-white text-[34px] md:text-[44px] leading-[1.05]">
-              Open the next file
-            </h2>
-            <p className="mt-4 text-white/50 text-[15px] leading-relaxed max-w-[34ch]">
-              {stack[0].title} is on top. <span className="pf-hint">Hover the stack to see </span>
-              <span className="pf-hint-touch">Tap a tab for </span>
-              {others.map((o) => o.title).join(" and ")}.
-            </p>
-          </div>
-
-          <div className="pf-stack" data-no-text-cursor="true">
-            {stack
-              .map((p, i) => ({ p, i }))
-              .reverse()
-              .map(({ p, i }) => (
-                <FileCard key={p.slug} p={p} depth={i} front={i === 0} />
-              ))}
-          </div>
+      <div className="max-w-[1190px] mx-auto pt-12 md:pt-16 border-t border-white/10">
+        <h2 id="pf-heading" className="sr-only">
+          Up next: {stack[0].title}. More case studies: {others.map((o) => o.title).join(", ")}
+        </h2>
+        <div className="pf-stack" data-no-text-cursor="true">
+          {stack
+            .map((p, i) => ({ p, i }))
+            .reverse()
+            .map(({ p, i }) => (
+              <FileCard key={p.slug} p={p} depth={i} front={i === 0} />
+            ))}
         </div>
-
       </div>
     </section>
   );
