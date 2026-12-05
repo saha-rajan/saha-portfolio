@@ -1,9 +1,5 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import chemoShot from "../../assets/chemobuddy/cb-dash-50-750.webp";
-import auraShot from "../../assets/aura/aura-myday-480.webp";
-import relayShot from "../../assets/relay/relay-home-780.webp";
-import aisleShot from "../../assets/aisle-dashboard-thumb.jpg";
 import "./project-files.css";
 
 // The end of every case study: the next project as a folder, the rest of the
@@ -22,8 +18,6 @@ type Project = {
   bg: string;
   ink: string;
   accent: string;
-  shot: string;
-  shape: "phone" | "screen";
 };
 
 // Order of the case studies: ChemoBuddy → Aura → Relay → AIsle → back to ChemoBuddy.
@@ -37,8 +31,6 @@ const PROJECTS: Project[] = [
     bg: "#AADDE4",
     ink: "#0E2B2D",
     accent: "#7FC3C9",
-    shot: chemoShot,
-    shape: "phone",
   },
   {
     slug: "aura",
@@ -49,8 +41,6 @@ const PROJECTS: Project[] = [
     bg: "#F7C8BC",
     ink: "#3A1824",
     accent: "#CFC4FF",
-    shot: auraShot,
-    shape: "phone",
   },
   {
     slug: "relay",
@@ -61,8 +51,6 @@ const PROJECTS: Project[] = [
     bg: "#F7D046",
     ink: "#1E1B2E",
     accent: "#F25C8A",
-    shot: relayShot,
-    shape: "phone",
   },
   {
     slug: "aisle",
@@ -73,8 +61,6 @@ const PROJECTS: Project[] = [
     bg: "#8FBBA8",
     ink: "#0B1F17",
     accent: "#FF6B50",
-    shot: aisleShot,
-    shape: "screen",
   },
 ];
 
@@ -83,36 +69,19 @@ function FileCard({ p, depth, front }: { p: Project; depth: number; front: boole
     <Link
       to={`/works/${p.slug}`}
       className={`pf-file${front ? " pf-front" : ""}`}
-      style={
-        {
-          "--bg": p.bg,
-          "--ink": p.ink,
-          "--accent": p.accent,
-          "--k": depth,
-          zIndex: 10 - depth,
-        } as React.CSSProperties
-      }
-      aria-label={front ? `Next project: ${p.title}, ${p.line}` : `${p.title} case study`}
+      style={{ "--tint": p.bg, "--k": depth, zIndex: 10 - depth } as React.CSSProperties}
+      aria-label={front ? `Next project: ${p.title}` : `${p.title} case study`}
     >
       <span className="pf-tab" aria-hidden="true">
-        <span className="pf-tab-no">{p.no}</span>
+        <span className="pf-dot" />
         <span className="pf-tab-title">{p.title}</span>
       </span>
       <span className="pf-body">
-        <span className="pf-shade" aria-hidden="true" />
         <span className="pf-copy">
+          <span className="pf-label">{front ? "Next project" : p.no}</span>
           <span className="pf-title font-display">{p.title}</span>
-          <span className="pf-line">{p.line}</span>
-          <span className="pf-kind">{p.kind}</span>
-          {front && (
-            <span className="pf-cta">
-              Open the file <ArrowUpRight size={15} aria-hidden="true" />
-            </span>
-          )}
         </span>
-        <span className={`pf-shot pf-shot-${p.shape}`} aria-hidden="true">
-          <img src={p.shot} alt="" loading="lazy" decoding="async" draggable={false} />
-        </span>
+        {front && <ArrowUpRight className="pf-arrow" size={18} aria-hidden="true" />}
       </span>
     </Link>
   );
@@ -125,8 +94,8 @@ export function ProjectFiles({ current, pad = PAD }: { current: ProjectSlug; pad
   const others = stack.slice(1);
 
   return (
-    <section className={`${pad} pb-16 md:pb-24`} aria-labelledby="pf-heading">
-      <div className="max-w-[1190px] mx-auto pt-12 md:pt-16 border-t border-white/10">
+    <section className={`${pad} pb-12`} aria-labelledby="pf-heading">
+      <div className="max-w-[1190px] mx-auto pt-8 border-t border-white/10 flex justify-end">
         <h2 id="pf-heading" className="sr-only">
           Up next: {stack[0].title}. More case studies: {others.map((o) => o.title).join(", ")}
         </h2>
