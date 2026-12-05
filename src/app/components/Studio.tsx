@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useCursor } from "../contexts/CursorContext";
 import { StudioThreadPreview } from "../pages/StudioDetail";
+import { isPhone } from "./EngineStudio";
 
 const mono = { fontFamily: "'IBM Plex Mono', monospace" };
 const EASE = [0.65, 0, 0.35, 1] as const;
@@ -97,6 +98,8 @@ function StudioWindow() {
     const el = frameRef.current;
     if (!el || entering) return;
     resetCursor();
+    // phones open the light Studio, which doesn't match the desktop frame this zooms into: go straight there
+    if (isPhone()) { navigate("/studio"); return; }
     setEntering({ rect: el.getBoundingClientRect(), drift: drift.get() });
   };
 
