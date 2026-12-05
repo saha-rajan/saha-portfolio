@@ -24,6 +24,16 @@ import { TrifoldViewer, SheetViewer, StackViewer, ScrollTrifold, ScrollFlip, Scr
 import { ThreadView, type Rect, type MediaState } from "../components/ThreadView";
 import { ScrollDuo, DuoViewer, DUO_STAGES, useDuoStage, type DuoArt } from "../components/ScrollDuo";
 import { EngineThreadCard, EngineTile, EngineViewer, isPhone } from "../components/EngineStudio";
+import { StudioPhone, type PhoneWork } from "../components/StudioPhone";
+import trailerStill from "../../assets/phone/future_fab_heroes_trailer_still.jpg";
+import video1Still from "../../assets/phone/video1_still.jpg";
+import video2Still from "../../assets/phone/video2_still.jpg";
+import video3Still from "../../assets/phone/video3_still.jpg";
+import video4Still from "../../assets/phone/video4_still.jpg";
+import video5Still from "../../assets/phone/video5_still.jpg";
+import vrTourStill from "../../assets/phone/vr_tour_1_still.jpg";
+import robotStill from "../../assets/phone/robot_still.jpg";
+import talentVaultStill from "../../assets/phone/talentvault_still.jpg";
 import trifoldOutsideMid from "../../assets/swap_trifold_outside_mid.jpg";
 import trifoldInsideMid from "../../assets/swap_trifold_inside_mid.jpg";
 import ffhInfographicFrontMid from "../../assets/ffh_infographic_front_mid.jpg";
@@ -421,8 +431,8 @@ function ViewSwitch({ view, onChange }: { view: StudioView; onChange: (v: Studio
 }
 
 // Back button + layout switch, pinned to the top of the page (or of the homepage preview window)
-function StudioChrome({ view, onChange, showBack = true, fadeInBack = false }: {
-  view: StudioView; onChange: (v: StudioView) => void; showBack?: boolean;
+function StudioChrome({ view, onChange, showBack = true, fadeInBack = false, showSwitch = true }: {
+  view: StudioView; onChange: (v: StudioView) => void; showBack?: boolean; showSwitch?: boolean;
   fadeInBack?: boolean; // the homepage window has no Back button, so ease it in after entering through it
 }) {
   return (
@@ -448,9 +458,9 @@ function StudioChrome({ view, onChange, showBack = true, fadeInBack = false }: {
       </motion.div>}
 
       {/* Layout switch — level with the Back button */}
-      <div className="fixed top-4 md:top-8 left-1/2 -translate-x-1/2 z-[1001]">
+      {showSwitch && <div className="fixed top-4 md:top-8 left-1/2 -translate-x-1/2 z-[1001]">
         <ViewSwitch view={view} onChange={onChange} />
-      </div>
+      </div>}
     </>
   );
 }
@@ -527,6 +537,24 @@ function LandingThumb({ item, playing, preview }: { item: StudioItem; playing: b
   return <img src={src} alt="" draggable={false} decoding="async" className="block w-full h-auto select-none pointer-events-none" style={{ backgroundColor: item.backgroundColor }} />;
 }
 
+// Phones: one light still per work (films and animated PNGs get a single frame)
+const PHONE_STILLS: Record<number, string> = {
+  5: trailerStill, 6: video1Still, 7: video2Still, 8: video3Still, 9: video4Still, 10: video5Still, 11: vrTourStill,
+  1: robotStill, 2: talentVaultStill,
+};
+const phoneWorks: PhoneWork[] = sections.flatMap((section) =>
+  threadItems.filter((item) => item.category === section.key).map((item) => ({
+    id: item.id, title: item.title, meta: item.meta, blurb: item.blurb, cta: item.cta, category: item.category,
+    still: item.duo
+      ? { src: item.duo.icon, aspect: 1 }
+      : item.sheets
+        ? { src: item.sheets.thumbs[0], aspect: item.sheets.aspect }
+        : item.trifold
+          ? { src: item.url, aspect: 1200 / 927 }
+          : { src: PHONE_STILLS[item.id] ?? item.thumb ?? item.url, aspect: studioItems.find((x) => x.id === item.id)!.aspect },
+  }))
+);
+
 // The Studio's thread view, frozen between the whole canvas (0) and the page's landing frame (1).
 // The homepage shows this scaled down as a window into the Studio, and runs it to 1 while growing
 // the window to full screen, so the hand-off to the real page is seamless.
@@ -556,12 +584,14 @@ export function StudioDetail() {
   const [expandedId, setExpandedId] = useState<number | null>(null);
   const expandedItem = studioItems.find((item) => item.id === expandedId);
   const [view, setView] = useState<StudioView>(initialView);
+  // phones get the light single-column Studio (see StudioPhone); the rest of this page is for bigger screens
+  const [phone] = useState(isPhone);
 
   // Always land at the start of the page: the browser shouldn't restore an old scroll position
   useEffect(() => {
     const previous = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
-    if (view === "grid") window.scrollTo(0, 0); // the thread view sets its own starting point
+    if (view === "grid" || phone) window.scrollTo(0, 0); // the thread view sets its own starting point
     return () => { window.history.scrollRestoration = previous; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -593,9 +623,11 @@ export function StudioDetail() {
 
   return (
     <div className="min-h-screen w-full bg-[#000000] text-white">
-      <StudioChrome view={view} onChange={changeView} fadeInBack={arrivedFromPreview} />
+      <StudioChrome view={view} onChange={changeView} fadeInBack={arrivedFromPreview} showSwitch={!phone} />
 
-      {view === "thread" ? (
+      {phone ? (
+        <StudioPhone works={phoneWorks} sections={sections} onOpen={setExpandedId} />
+      ) : view === "thread" ? (
         <ThreadView
           items={threadItems}
           sections={sections}
