@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent as RPointerEvent } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { useCursor } from "../contexts/CursorContext";
 import { CaseStudyNav } from "../components/CaseStudyNav";
@@ -95,32 +95,139 @@ function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; 
   );
 }
 
-// A phone-shaped frame around a captured prototype screen
-function Phone({ src, alt, className = "", eager = false }: { src: string; alt: string; className?: string; eager?: boolean }) {
+// Small live details laid over a screen (positions are % of the captured screen)
+type Hotspot = "turnDot" | "wordRing" | "passButton";
+function Hotspots({ spots }: { spots: Hotspot[] }) {
   return (
-    <div className={`rounded-[2.4rem] bg-[#121118] p-[5px] ring-1 ring-white/10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] ${className}`}>
-      <img
-        src={src}
-        alt={alt}
-        width={720}
-        height={1556}
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-        className="block w-full h-auto rounded-[2.1rem]"
-      />
+    <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      {spots.includes("turnDot") && (
+        <span className="absolute w-[2.8%] aspect-square -translate-x-1/2 -translate-y-1/2" style={{ left: "21.1%", top: "55.75%" }}>
+          <span className="relay-ping absolute inset-0 rounded-full bg-[#F25C8A]" />
+          <span className="relay-ping absolute inset-0 rounded-full bg-[#F25C8A]" style={{ animationDelay: "0.9s" }} />
+        </span>
+      )}
+      {spots.includes("wordRing") && (
+        <span
+          className="relay-glow absolute w-[14.4%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{ left: "12.45%", top: "93%" }}
+        />
+      )}
+      {spots.includes("passButton") && (
+        <span className="absolute overflow-hidden rounded-full" style={{ left: "22.8%", right: "5.4%", top: "90.1%", height: "5.9%" }}>
+          <span className="relay-shine absolute inset-y-0 -left-1/3 w-1/3" />
+        </span>
+      )}
     </div>
   );
 }
 
-function Shot({ src, alt, caption, title }: { src: string; alt: string; caption: string; title: string }) {
+const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+// A phone-shaped frame around a captured prototype screen.
+// On a mouse it tilts toward the pointer and catches a little glare; on touch it just sits there.
+function Phone({
+  src,
+  alt,
+  className = "",
+  eager = false,
+  spots = [],
+  tilt = true,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  eager?: boolean;
+  spots?: Hotspot[];
+  tilt?: boolean;
+}) {
+  const reduce = useReducedMotion();
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const rx = useSpring(useTransform(py, [0, 1], [7, -7]), { stiffness: 180, damping: 18 });
+  const ry = useSpring(useTransform(px, [0, 1], [-9, 9]), { stiffness: 180, damping: 18 });
+  const glareX = useTransform(px, [0, 1], ["0%", "100%"]);
+  const glareY = useTransform(py, [0, 1], ["0%", "100%"]);
+  const glare = useTransform([glareX, glareY] as MotionValue<string>[], ([x, y]: string[]) =>
+    `radial-gradient(circle at ${x} ${y}, rgba(255,255,255,0.32), transparent 55%)`
+  );
+  const live = tilt && !reduce;
+
+  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
+    if (!live || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width);
+    py.set((e.clientY - r.top) / r.height);
+  };
+  const onLeave = () => {
+    px.set(0.5);
+    py.set(0.5);
+  };
+
   return (
-    <figure className="snap-center shrink-0 w-[72vw] max-w-[300px] md:w-auto md:max-w-none">
-      <Phone src={src} alt={alt} />
+    <div className={`[perspective:1200px] ${className}`}>
+      <motion.div
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+        style={live ? { rotateX: rx, rotateY: ry } : undefined}
+        whileHover={live ? { y: -8, scale: 1.015 } : undefined}
+        transition={{ type: "spring", stiffness: 260, damping: 20 }}
+        className="group/phone relative rounded-[2.4rem] bg-[#121118] p-[5px] ring-1 ring-white/10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] transition-shadow duration-300 hover:shadow-[0_45px_80px_-24px_rgba(0,0,0,0.7)] [transform-style:preserve-3d]"
+      >
+        <div className="relative overflow-hidden rounded-[2.1rem]">
+          <img
+            src={src}
+            alt={alt}
+            width={720}
+            height={1556}
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
+            className="block w-full h-auto"
+          />
+          {spots.length > 0 && <Hotspots spots={spots} />}
+          {live && (
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/phone:opacity-100 mix-blend-soft-light"
+              style={{ background: glare }}
+            />
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+function Shot({
+  src,
+  alt,
+  caption,
+  title,
+  index = 0,
+  spots,
+}: {
+  src: string;
+  alt: string;
+  caption: string;
+  title: string;
+  index?: number;
+  spots?: Hotspot[];
+}) {
+  const reduce = useReducedMotion();
+  const lean = index % 2 === 0 ? -3 : 3;
+  return (
+    <motion.figure
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 48, rotate: lean, scale: 0.94 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ type: "spring", stiffness: 120, damping: 16, delay: index * 0.09 }}
+      className="snap-center shrink-0 w-[72vw] max-w-[300px] md:w-auto md:max-w-none"
+    >
+      <Phone src={src} alt={alt} spots={spots} />
       <figcaption className="mt-5 pr-2">
         <span className="block text-white text-[15px] font-medium">{title}</span>
         <span className="block mt-1 text-white/55 text-[14px] leading-relaxed">{caption}</span>
       </figcaption>
-    </figure>
+    </motion.figure>
   );
 }
 
@@ -162,21 +269,93 @@ function ProjectArrow({ to, label, dir }: { to: string; label: string; dir: "pre
   );
 }
 
-function Cast({ size = 4, className = "" }: { size?: number; className?: string }) {
+// The pixel cast idles with a little two-frame hop and jumps when you point at (or tap) one
+function Cast({ size = 4, className = "", wave = false }: { size?: number; className?: string; wave?: boolean }) {
+  const reduce = useReducedMotion();
   return (
     <div className={`flex items-end gap-[3%] ${className}`} aria-hidden="true">
       {CAST.map((c, i) => (
-        <img
+        <span
           key={i}
-          src={c.src}
-          alt=""
-          width={c.w * size}
-          height={c.h * size}
-          className="h-auto [image-rendering:pixelated] drop-shadow-[0_6px_0_rgba(30,27,46,0.12)]"
-          style={{ width: `${c.w * size}px`, maxWidth: "18%" }}
-        />
+          className="relay-bob block"
+          style={{ animationDelay: `${wave ? i * 0.16 : i * 0.37}s`, width: `${c.w * size}px`, maxWidth: "18%" }}
+        >
+          <motion.img
+            src={c.src}
+            alt=""
+            width={c.w * size}
+            height={c.h * size}
+            draggable={false}
+            whileHover={reduce ? undefined : { y: -size * 3, rotate: i % 2 ? 6 : -6 }}
+            whileTap={reduce ? undefined : { y: -size * 4, scale: 1.08 }}
+            transition={{ type: "spring", stiffness: 500, damping: 12 }}
+            className="block w-full h-auto [image-rendering:pixelated] drop-shadow-[0_6px_0_rgba(30,27,46,0.12)] cursor-pointer select-none"
+          />
+        </span>
       ))}
     </div>
+  );
+}
+
+// "Relay" with each letter dropping in, then wobbling under the pointer
+function Wordmark() {
+  const reduce = useReducedMotion();
+  return (
+    <p
+      aria-label="Relay"
+      className="leading-[0.9] tracking-[-0.04em] flex"
+      style={{ fontFamily: RELAY_DISPLAY, fontWeight: 800, fontSize: "clamp(4rem, 9vw, 7.5rem)" }}
+    >
+      {"Relay".split("").map((ch, i) => (
+        <motion.span
+          key={i}
+          aria-hidden="true"
+          className="inline-block"
+          initial={reduce ? false : { y: -60, opacity: 0, rotate: -12 }}
+          whileInView={{ y: 0, opacity: 1, rotate: 0 }}
+          viewport={{ once: true }}
+          transition={{ type: "spring", stiffness: 420, damping: 14, delay: 0.25 + i * 0.07 }}
+          whileHover={reduce ? undefined : { y: -10, rotate: i % 2 ? 8 : -8, transition: { type: "spring", stiffness: 600, damping: 10 } }}
+        >
+          {ch}
+        </motion.span>
+      ))}
+    </p>
+  );
+}
+
+function Swatch({ name, hex, ink, index }: { name: string; hex: string; ink: string; index: number }) {
+  const reduce = useReducedMotion();
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(hex);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1200);
+    } catch {
+      /* clipboard can be blocked; the hex is printed on the swatch anyway */
+    }
+  };
+  return (
+    <motion.button
+      type="button"
+      onClick={copy}
+      aria-label={`${name} ${hex}, copy colour`}
+      initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.6, y: 12 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ type: "spring", stiffness: 300, damping: 18, delay: 0.05 * index }}
+      whileHover={reduce ? undefined : { y: -4, scale: 1.05 }}
+      whileTap={reduce ? undefined : { scale: 0.94 }}
+      className="relative rounded-2xl p-2.5 flex flex-col justify-end items-start text-left min-h-[88px] ring-1 ring-black/5 overflow-hidden"
+      style={{ backgroundColor: hex, color: ink }}
+    >
+      <span className="text-[12px] leading-tight" style={{ fontFamily: RELAY_BODY, fontWeight: 800 }}>
+        {copied ? "Copied" : name}
+      </span>
+      <span className="text-[10px] opacity-70 font-mono">{hex}</span>
+      <span aria-live="polite" className="sr-only">{copied ? `${hex} copied` : ""}</span>
+    </motion.button>
   );
 }
 
@@ -185,6 +364,145 @@ const stageDots = {
   backgroundImage: "radial-gradient(rgba(30,27,46,0.13) 1px, transparent 1.4px)",
   backgroundSize: "18px 18px",
 };
+
+// One phone on the hero stage: fans out from the middle, then floats and drifts with the pointer
+function StagePhone({
+  src,
+  alt,
+  className,
+  rotate,
+  fromX,
+  delay,
+  floatDelay,
+  depth,
+  mx,
+  my,
+  eager,
+  spots,
+}: {
+  src: string;
+  alt: string;
+  className: string;
+  rotate: number;
+  fromX: string;
+  delay: number;
+  floatDelay: string;
+  depth: number;
+  mx: MotionValue<number>;
+  my: MotionValue<number>;
+  eager?: boolean;
+  spots?: Hotspot[];
+}) {
+  const reduce = useReducedMotion();
+  const x = useTransform(mx, (v) => v * depth);
+  const y = useTransform(my, (v) => v * depth * 0.6);
+  return (
+    <motion.div className={className} style={reduce ? undefined : { x, y }}>
+      <motion.div
+        initial={reduce ? { opacity: 0 } : { opacity: 0, x: fromX, rotate: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, x: 0, rotate, scale: 1 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ type: "spring", stiffness: 90, damping: 14, delay }}
+      >
+        <div className="relay-float" style={{ animationDelay: floatDelay }}>
+          <Phone src={src} alt={alt} eager={eager} spots={spots} />
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function HeroStage() {
+  const mxRaw = useMotionValue(0);
+  const myRaw = useMotionValue(0);
+  const mx = useSpring(mxRaw, { stiffness: 60, damping: 16 });
+  const my = useSpring(myRaw, { stiffness: 60, damping: 16 });
+  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || !finePointer()) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mxRaw.set(((e.clientX - r.left) / r.width - 0.5) * 2);
+    myRaw.set(((e.clientY - r.top) / r.height - 0.5) * 2);
+  };
+  const onLeave = () => {
+    mxRaw.set(0);
+    myRaw.set(0);
+  };
+  return (
+    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]" style={stageDots} onPointerMove={onMove} onPointerLeave={onLeave}>
+      <div className="grid md:grid-cols-[0.9fr_1.1fr] items-center gap-10 md:gap-4 px-7 pt-10 md:px-14 md:py-0">
+        <div className="md:py-16" style={{ color: INK }}>
+          <Cast size={5} className="mb-6 md:mb-8" />
+          <Wordmark />
+          <p className="mt-4 max-w-[19rem] text-[17px] md:text-[19px] leading-snug" style={{ fontFamily: RELAY_BODY, fontWeight: 700 }}>
+            One short story with your friends. One turn each, always finished.
+          </p>
+        </div>
+
+        {/* Three phones on wide screens, one on phones */}
+        <div className="relative h-[420px] sm:h-[520px] md:h-[600px] lg:h-[640px]">
+          <StagePhone
+            src={scrWrite}
+            alt="Relay writing screen, part 2 of 3, with 30 hours left on the turn"
+            className="hidden md:block absolute w-[38%] left-[2%] top-[18%]"
+            rotate={-7}
+            fromX="45%"
+            delay={0.35}
+            floatDelay="-2s"
+            depth={-14}
+            mx={mx}
+            my={my}
+            spots={["wordRing", "passButton"]}
+          />
+          <StagePhone
+            src={scrPage}
+            alt="A finished Relay story open on page 2 of 6"
+            className="hidden md:block absolute w-[38%] right-[0%] top-[20%]"
+            rotate={7}
+            fromX="-45%"
+            delay={0.45}
+            floatDelay="-4s"
+            depth={18}
+            mx={mx}
+            my={my}
+          />
+          <StagePhone
+            src={scrHome}
+            alt="Relay home screen with the writer's stories and whose turn it is"
+            eager
+            className="absolute w-[62%] sm:w-[52%] md:w-[44%] left-1/2 -translate-x-1/2 top-0 md:top-[8%] z-10"
+            rotate={0}
+            fromX="0%"
+            delay={0.15}
+            floatDelay="0s"
+            depth={8}
+            mx={mx}
+            my={my}
+            spots={["turnDot"]}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Keyframes for the idle loops; all of them stop for people who ask for less motion
+const RELAY_CSS = `
+@media (prefers-reduced-motion: no-preference) {
+  .relay-float { animation: relay-float 6s ease-in-out infinite; }
+  .relay-bob { animation: relay-bob 1.4s steps(1, end) infinite; }
+  .relay-ping { animation: relay-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  .relay-glow { animation: relay-glow 2.4s ease-in-out infinite; }
+  .relay-shine { animation: relay-shine 3.6s ease-in-out infinite; }
+  .relay-wiggle:hover svg { animation: relay-nudge 0.5s ease-in-out; }
+}
+@keyframes relay-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes relay-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6%); } }
+@keyframes relay-ping { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
+@keyframes relay-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(63, 185, 132, 0); } 50% { box-shadow: 0 0 0 6px rgba(63, 185, 132, 0.28); } }
+@keyframes relay-shine { 0%, 55% { transform: translateX(0) skewX(-20deg); } 100% { transform: translateX(480%) skewX(-20deg); } }
+@keyframes relay-nudge { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2px, -2px); } }
+.relay-shine { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); }
+`;
 
 export function RelayCaseStudy() {
   const reduce = useReducedMotion();
@@ -220,6 +538,7 @@ export function RelayCaseStudy() {
 
   return (
     <div className="case-polish min-h-screen font-sans bg-black text-white selection:bg-white selection:text-black">
+      <style>{RELAY_CSS}</style>
       <CaseStudyNav
         metaText="RELAY"
         sections={NAV_SECTIONS}
@@ -252,7 +571,7 @@ export function RelayCaseStudy() {
                   <button
                     type="button"
                     onClick={open("prototype")}
-                    className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full font-medium text-[15px] transition-transform duration-200 hover:-translate-y-0.5"
+                    className="relay-wiggle inline-flex items-center gap-2 min-h-11 px-5 rounded-full active:scale-[0.96] transition-transform font-medium text-[15px] transition-transform duration-200 hover:-translate-y-0.5"
                     style={{ backgroundColor: STAGE, color: INK }}
                   >
                     Try the prototype
@@ -261,7 +580,7 @@ export function RelayCaseStudy() {
                   <button
                     type="button"
                     onClick={open("video")}
-                    className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full border border-white/20 text-white/85 text-[15px] hover:border-white/40 hover:text-white transition-colors"
+                    className="relay-wiggle inline-flex items-center gap-2 min-h-11 px-5 rounded-full active:scale-[0.96] transition border border-white/20 text-white/85 text-[15px] hover:border-white/40 hover:text-white"
                   >
                     <Play size={14} className="fill-current" aria-hidden="true" />
                     Watch the film
@@ -299,42 +618,7 @@ export function RelayCaseStudy() {
         {/* ── Stage: the brand on its yellow ── */}
         <section aria-label="Relay key visual" className={`${pad} pb-20 md:pb-32`}>
           <FadeIn className="max-w-[1190px] mx-auto">
-            <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]" style={stageDots}>
-              <div className="grid md:grid-cols-[0.9fr_1.1fr] items-center gap-10 md:gap-4 px-7 pt-10 md:px-14 md:py-0">
-                <div className="md:py-16" style={{ color: INK }}>
-                  <Cast size={5} className="mb-6 md:mb-8" />
-                  <p
-                    className="leading-[0.9] tracking-[-0.04em]"
-                    style={{ fontFamily: RELAY_DISPLAY, fontWeight: 800, fontSize: "clamp(4rem, 9vw, 7.5rem)" }}
-                  >
-                    Relay
-                  </p>
-                  <p className="mt-4 max-w-[19rem] text-[17px] md:text-[19px] leading-snug" style={{ fontFamily: RELAY_BODY, fontWeight: 700 }}>
-                    One short story with your friends. One turn each, always finished.
-                  </p>
-                </div>
-
-                {/* Three phones on wide screens, one on phones */}
-                <div className="relative h-[420px] sm:h-[520px] md:h-[600px] lg:h-[640px]">
-                  <Phone
-                    src={scrWrite}
-                    alt="Relay writing screen, part 2 of 3, with 30 hours left on the turn"
-                    className="hidden md:block absolute w-[38%] left-[2%] top-[18%] -rotate-[7deg]"
-                  />
-                  <Phone
-                    src={scrPage}
-                    alt="A finished Relay story open on page 2 of 6"
-                    className="hidden md:block absolute w-[38%] right-[0%] top-[20%] rotate-[7deg]"
-                  />
-                  <Phone
-                    src={scrHome}
-                    alt="Relay home screen with the writer's stories and whose turn it is"
-                    eager
-                    className="absolute w-[62%] sm:w-[52%] md:w-[44%] left-1/2 -translate-x-1/2 top-0 md:top-[8%] z-10"
-                  />
-                </div>
-              </div>
-            </div>
+            <HeroStage />
           </FadeIn>
         </section>
 
@@ -368,21 +652,12 @@ export function RelayCaseStudy() {
               <FadeIn delay={0.08} className="md:col-span-2">
                 <figure className="h-full rounded-3xl bg-[#F7F5FF] p-4 md:p-5 flex flex-col">
                   <div className="grid grid-cols-4 gap-2 flex-1">
-                    {PALETTE.map((c) => (
-                      <div
-                        key={c.hex}
-                        className="rounded-2xl p-2.5 flex flex-col justify-end min-h-[88px] ring-1 ring-black/5"
-                        style={{ backgroundColor: c.hex, color: c.ink }}
-                      >
-                        <span className="text-[12px] leading-tight" style={{ fontFamily: RELAY_BODY, fontWeight: 800 }}>
-                          {c.name}
-                        </span>
-                        <span className="text-[10px] opacity-70 font-mono">{c.hex}</span>
-                      </div>
+                    {PALETTE.map((c, i) => (
+                      <Swatch key={c.hex} index={i} {...c} />
                     ))}
                   </div>
                   <figcaption className="mt-4 px-1 text-[14px] leading-relaxed" style={{ color: "#4A4660", fontFamily: RELAY_BODY, fontWeight: 600 }}>
-                    Each kind of story gets its own pastel card, so you can tell them apart before reading a word.
+                    Each kind of story gets its own pastel card, so you can tell them apart before reading a word. Tap a colour to copy it.
                   </figcaption>
                 </figure>
               </FadeIn>
@@ -392,7 +667,7 @@ export function RelayCaseStudy() {
             <FadeIn delay={0.1} className="mt-4 md:mt-5">
               <div className="rounded-3xl bg-[#F7F5FF] divide-y divide-[#E9E6F5]" style={{ color: INK }}>
                 {TYPE.map((t) => (
-                  <div key={t.name} className="grid md:grid-cols-[220px_1fr] gap-2 md:gap-8 items-baseline px-6 md:px-10 py-6">
+                  <div key={t.name} className="group/type grid md:grid-cols-[220px_1fr] gap-2 md:gap-8 items-baseline px-6 md:px-10 py-6 transition-colors duration-300 hover:bg-white first:rounded-t-3xl last:rounded-b-3xl">
                     <div>
                       <span className="block text-[14px]" style={{ fontFamily: RELAY_BODY, fontWeight: 800 }}>
                         {t.name}
@@ -402,7 +677,7 @@ export function RelayCaseStudy() {
                       </span>
                     </div>
                     <p
-                      className="leading-tight break-words"
+                      className="leading-tight break-words transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/type:translate-x-2 motion-reduce:transition-none motion-reduce:group-hover/type:translate-x-0"
                       style={{
                         fontFamily: t.family,
                         fontWeight: t.weight,
@@ -429,9 +704,9 @@ export function RelayCaseStudy() {
               body="Start a private story with friends, take a seat in a public one, or carry on a story whose writer had to stop."
             />
             <ShotRow>
-              <FadeIn><Shot src={scrFriends} title="Write with friends" caption="A private story behind a code. Invite friends and keep a streak going." alt="Relay Friends tab with Start a group, a join code field and your groups" /></FadeIn>
-              <FadeIn delay={0.08}><Shot src={scrJoin} title="Join a story" caption="Pick a character in a public story. Open spots show as question marks." alt="Relay Join tab listing public stories by genre with open character spots" /></FadeIn>
-              <FadeIn delay={0.16}><Shot src={scrContinue} title="Continue a story" caption="When a writer drops out, someone else takes over their character." alt="Relay Continue tab with stories that need a new writer" /></FadeIn>
+              <Shot src={scrFriends} index={0} title="Write with friends" caption="A private story behind a code. Invite friends and keep a streak going." alt="Relay Friends tab with Start a group, a join code field and your groups" />
+              <Shot src={scrJoin} index={1} title="Join a story" caption="Pick a character in a public story. Open spots show as question marks." alt="Relay Join tab listing public stories by genre with open character spots" />
+              <Shot src={scrContinue} index={2} title="Continue a story" caption="When a writer drops out, someone else takes over their character." alt="Relay Continue tab with stories that need a new writer" />
             </ShotRow>
           </div>
         </section>
@@ -446,9 +721,9 @@ export function RelayCaseStudy() {
               body="Each turn shows what the last writer wrote, who you are playing and how long you have. A sentence or two is enough."
             />
             <ShotRow>
-              <FadeIn><Shot src={scrHome} title="Whose turn it is" caption="Home leads with your stories and the time left on each turn." alt="Relay home screen with Neon Noodle Bar, your turn, 30 hours left" /></FadeIn>
-              <FadeIn delay={0.08}><Shot src={scrWrite} title="Writing your part" caption="Read the last part, see your character's goal, write, then pass it on." alt="Relay writing screen as Detective Lau with a Done, pass it on button" /></FadeIn>
-              <FadeIn delay={0.16}><Shot src={scrClock} title="Loose ends" caption="Open questions in the story are tracked so the ending can tie them up." alt="The Clockmaker's Daughter story view with loose ends and the story so far" /></FadeIn>
+              <Shot src={scrHome} index={0} spots={["turnDot"]} title="Whose turn it is" caption="Home leads with your stories and the time left on each turn." alt="Relay home screen with Neon Noodle Bar, your turn, 30 hours left" />
+              <Shot src={scrWrite} index={1} spots={["wordRing", "passButton"]} title="Writing your part" caption="Read the last part, see your character's goal, write, then pass it on." alt="Relay writing screen as Detective Lau with a Done, pass it on button" />
+              <Shot src={scrClock} index={2} title="Loose ends" caption="Open questions in the story are tracked so the ending can tie them up." alt="The Clockmaker's Daughter story view with loose ends and the story so far" />
             </ShotRow>
           </div>
         </section>
@@ -463,10 +738,10 @@ export function RelayCaseStudy() {
               body="Finished stories turn into books with a cover, page turns and every writer's name on the front."
             />
             <ShotRow cols={4}>
-              <FadeIn><Shot src={scrCover} title="The cover" caption="Credits every writer by name." alt="Cover of the finished story The Last Bus to Somewhere by Leo, Mira and Jun" /></FadeIn>
-              <FadeIn delay={0.06}><Shot src={scrPage} title="Reading" caption="A calm serif page, one part at a time." alt="A page of The Last Bus to Somewhere set in a serif typeface" /></FadeIn>
-              <FadeIn delay={0.12}><Shot src={scrBooks} title="Books" caption="A shelf of finished stories, by genre." alt="Relay Books tab with a best twist of the week and finished stories" /></FadeIn>
-              <FadeIn delay={0.18}><Shot src={scrYou} title="You" caption="Streaks and badges for finishing on time." alt="Relay profile with an on-time streak, stories, reactions and badges" /></FadeIn>
+              <Shot src={scrCover} index={0} title="The cover" caption="Credits every writer by name." alt="Cover of the finished story The Last Bus to Somewhere by Leo, Mira and Jun" />
+              <Shot src={scrPage} index={1} title="Reading" caption="A calm serif page, one part at a time." alt="A page of The Last Bus to Somewhere set in a serif typeface" />
+              <Shot src={scrBooks} index={2} title="Books" caption="A shelf of finished stories, by genre." alt="Relay Books tab with a best twist of the week and finished stories" />
+              <Shot src={scrYou} index={3} title="You" caption="Streaks and badges for finishing on time." alt="Relay profile with an on-time streak, stories, reactions and badges" />
             </ShotRow>
           </div>
         </section>
@@ -487,7 +762,7 @@ export function RelayCaseStudy() {
                     <button
                       type="button"
                       onClick={open("video")}
-                      className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full text-[15px] text-white transition-transform duration-200 hover:-translate-y-0.5"
+                      className="relay-wiggle inline-flex items-center gap-2 min-h-11 px-5 rounded-full active:scale-[0.96] transition-transform text-[15px] text-white transition-transform duration-200 hover:-translate-y-0.5"
                       style={{ backgroundColor: INK, fontFamily: RELAY_BODY, fontWeight: 800 }}
                     >
                       <Play size={14} className="fill-current" aria-hidden="true" />
@@ -496,7 +771,7 @@ export function RelayCaseStudy() {
                     <button
                       type="button"
                       onClick={open("prototype")}
-                      className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full text-[15px] bg-white transition-transform duration-200 hover:-translate-y-0.5"
+                      className="relay-wiggle inline-flex items-center gap-2 min-h-11 px-5 rounded-full active:scale-[0.96] transition-transform text-[15px] bg-white transition-transform duration-200 hover:-translate-y-0.5"
                       style={{ color: INK, fontFamily: RELAY_BODY, fontWeight: 800 }}
                     >
                       Try the prototype
@@ -505,7 +780,7 @@ export function RelayCaseStudy() {
                   </div>
                 </div>
                 <div className="hidden md:flex justify-center items-end h-full pt-10">
-                  <Cast size={9} className="justify-center translate-y-2" />
+                  <Cast size={9} wave className="justify-center translate-y-2" />
                 </div>
               </div>
             </FadeIn>
