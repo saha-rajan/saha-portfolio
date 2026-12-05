@@ -1,3430 +1,961 @@
-import image_9a41f841d18e2e15b19fa5b42310fca9fe85eb4d from 'figma:asset/9a41f841d18e2e15b19fa5b42310fca9fe85eb4d.png';
-import image_5ca30773ef0f5e0dccd8b3b0a1b71cc509b1730b from 'figma:asset/5ca30773ef0f5e0dccd8b3b0a1b71cc509b1730b.png';
-import image_056f058b598dbb5ba9ed90f94b8880797dac30da from '../../assets/chemobuddy_command_center_dashboard.png';
-import image_59d13c8214ad12598c9d2470478d8fa2004aad78 from '../../assets/chemobuddy_3d_symptom_tracker.png';
-import image_0a7341009409eb5c92a8468f00f59b855a2e96ec from 'figma:asset/0a7341009409eb5c92a8468f00f59b855a2e96ec.png';
-import image_6b94fbe06bc29faf769f47c274b9f57570099e4e from 'figma:asset/6b94fbe06bc29faf769f47c274b9f57570099e4e.png';
-import image_47e793bbbd9b6c47a009bc5cd565225ecbc3555b from 'figma:asset/47e793bbbd9b6c47a009bc5cd565225ecbc3555b.png';
-import image_e729558bff1e5dee9e2a0b10d9b52f172c77e485 from 'figma:asset/e729558bff1e5dee9e2a0b10d9b52f172c77e485.png';
-import image_7296505a3b71e68e6b283ec15441144609a3f5de from 'figma:asset/7296505a3b71e68e6b283ec15441144609a3f5de.png';
-import image_a31aa83ff5a2652f2e2e0df7dc93513326077d46 from 'figma:asset/a31aa83ff5a2652f2e2e0df7dc93513326077d46.png';
-import image_f2c47c6a5a9d2a5d5c859311c484da6a51b0991b from 'figma:asset/f2c47c6a5a9d2a5d5c859311c484da6a51b0991b.png';
-import image_968b63f5dfbb9f45ef1796a9e98d86b5754ea0fc from 'figma:asset/968b63f5dfbb9f45ef1796a9e98d86b5754ea0fc.png';
-import image_307f0cf6112994805ecbfc5bb3e4e6418d34c654 from 'figma:asset/307f0cf6112994805ecbfc5bb3e4e6418d34c654.png';
-import image_d05c765267812f70ede7b87791a22dcbe4a96f4d from 'figma:asset/d05c765267812f70ede7b87791a22dcbe4a96f4d.png';
-import image_23cc25120b76c47d60a57ba62b2e267771164b93 from 'figma:asset/23cc25120b76c47d60a57ba62b2e267771164b93.png';
-import image_ace2ee9ac19cb07f350613998cea2e538ed19b28 from 'figma:asset/ace2ee9ac19cb07f350613998cea2e538ed19b28.png';
-import image_3222020273b0d24c0782bbea6801687e8ad2499a from 'figma:asset/3222020273b0d24c0782bbea6801687e8ad2499a.png';
-import image_f9ee50abc6dcd9e3b860995a9fab69f8900c118b from 'figma:asset/f9ee50abc6dcd9e3b860995a9fab69f8900c118b.png';
-import image_7b12ed23134ee9b99fea891ec6bc912b3be0ec87 from 'figma:asset/7b12ed23134ee9b99fea891ec6bc912b3be0ec87.png';
-import image_ca40c914b63d117033bf40e44298bdf300d79d85 from 'figma:asset/ca40c914b63d117033bf40e44298bdf300d79d85.png';
-import image_befeaba9aa8513d7ed7947c448c03dda01c18294 from 'figma:asset/befeaba9aa8513d7ed7947c448c03dda01c18294.png';
-import image_f8f8935eeffa8c1764b65eb66b6d14d377527bf4 from 'figma:asset/f8f8935eeffa8c1764b65eb66b6d14d377527bf4.png';
-import image_b16062226f3bb2066b289a790fbad2e44621e2c7 from 'figma:asset/b16062226f3bb2066b289a790fbad2e44621e2c7.png';
-import image_69e1d0b2ac815640f0c2d1fb4f31f0ed44315ef5 from 'figma:asset/69e1d0b2ac815640f0c2d1fb4f31f0ed44315ef5.png';
-import image_7185839779b789cbfbfd75fdfef3c494ccafb053 from 'figma:asset/7185839779b789cbfbfd75fdfef3c494ccafb053.png';
-import image_872548eb54e3a9a24e2d9fe1ba3961431a895775 from 'figma:asset/872548eb54e3a9a24e2d9fe1ba3961431a895775.png';
-import { useEffect, useState, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { motion, useInView, useMotionValue, useSpring, AnimatePresence, useReducedMotion } from "motion/react";
-import { ArrowLeft, ArrowRight, X, ArrowUpRight, Layers, Lightbulb, Target, FileText, Clock, Activity, Users, Calendar, UserCheck, Sparkles, Pencil, Layout, TestTube, TrendingUp, BookOpen, Rocket, ChevronUp, ChevronDown, Trophy, Monitor, Play, Pause } from "lucide-react";
-import chemoBanner from "../../assets/Chemo banner.png";
-import chemoAudioFile from "../../assets/ChemoBuddy Audio.mp3";
-import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { useEffect, useRef, useState, type ReactNode, type PointerEvent as RPointerEvent } from "react";
+import { Link } from "react-router-dom";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import { ArrowLeft, ArrowRight, Heart, MoonStar, BookX, CircleHelp, Trophy } from "lucide-react";
 import { useCursor } from "../contexts/CursorContext";
-import { useChakku } from "../contexts/ChakkuContext";
-import { literatureReviewData, ResearchPaper } from '../../data/research/literatureReview';
-import { competitiveAnalysisData, CompetitiveProduct } from '../../data/research/competitiveAnalysis';
-import Frame69 from "../../imports/Frame69";
-import Frame1686557570 from "../../imports/Frame1686557570";
-import CompetetiveAnalysis from "../../imports/CompetetiveAnalysis";
-import { HighlightOnScroll } from "../components/HighlightOnScroll";
 import { CaseStudyNav } from "../components/CaseStudyNav";
-import { UserResearchArtifact, AffinityMappingArtifact } from "../components/ResearchArtifacts";
 
-// Animated Counter Component
-function AnimatedCounter({ value, decimals = 0 }: { value: number; decimals?: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const motionValue = useMotionValue(0);
-  // bounce: 0 so the number settles on its value instead of overshooting it
-  const springValue = useSpring(motionValue, { duration: 1600, bounce: 0 });
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [displayValue, setDisplayValue] = useState(0);
+// Screens exported from the ChemoBuddy Figma file at 3x (1125 × 2436), WebP.
+// Each comes in two sizes: the 3x export, and a 750px copy for phones
+import dash0Lg from "../../assets/chemobuddy/cb-dash-0.webp";
+import dash0Sm from "../../assets/chemobuddy/cb-dash-0-750.webp";
+import dash10Lg from "../../assets/chemobuddy/cb-dash-10.webp";
+import dash10Sm from "../../assets/chemobuddy/cb-dash-10-750.webp";
+import dash50Lg from "../../assets/chemobuddy/cb-dash-50.webp";
+import dash50Sm from "../../assets/chemobuddy/cb-dash-50-750.webp";
+import dash100Lg from "../../assets/chemobuddy/cb-dash-100.webp";
+import dash100Sm from "../../assets/chemobuddy/cb-dash-100-750.webp";
+import welcome1Lg from "../../assets/chemobuddy/cb-welcome-1.webp";
+import welcome1Sm from "../../assets/chemobuddy/cb-welcome-1-750.webp";
+import welcome2Lg from "../../assets/chemobuddy/cb-welcome-2.webp";
+import welcome2Sm from "../../assets/chemobuddy/cb-welcome-2-750.webp";
+import welcome3Lg from "../../assets/chemobuddy/cb-welcome-3.webp";
+import welcome3Sm from "../../assets/chemobuddy/cb-welcome-3-750.webp";
+import welcome4Lg from "../../assets/chemobuddy/cb-welcome-4.webp";
+import welcome4Sm from "../../assets/chemobuddy/cb-welcome-4-750.webp";
+import chatHomeLg from "../../assets/chemobuddy/cb-chat-home.webp";
+import chatHomeSm from "../../assets/chemobuddy/cb-chat-home-750.webp";
+import chatFormatLg from "../../assets/chemobuddy/cb-chat-format.webp";
+import chatFormatSm from "../../assets/chemobuddy/cb-chat-format-750.webp";
+import chatVideoLg from "../../assets/chemobuddy/cb-chat-video.webp";
+import chatVideoSm from "../../assets/chemobuddy/cb-chat-video-750.webp";
+import chatQuizLg from "../../assets/chemobuddy/cb-chat-quiz.webp";
+import chatQuizSm from "../../assets/chemobuddy/cb-chat-quiz-750.webp";
+import body1Lg from "../../assets/chemobuddy/cb-body-1.webp";
+import body1Sm from "../../assets/chemobuddy/cb-body-1-750.webp";
+import body2Lg from "../../assets/chemobuddy/cb-body-2.webp";
+import body2Sm from "../../assets/chemobuddy/cb-body-2-750.webp";
+import body3Lg from "../../assets/chemobuddy/cb-body-3.webp";
+import body3Sm from "../../assets/chemobuddy/cb-body-3-750.webp";
+import body4Lg from "../../assets/chemobuddy/cb-body-4.webp";
+import body4Sm from "../../assets/chemobuddy/cb-body-4-750.webp";
+import body5Lg from "../../assets/chemobuddy/cb-body-5.webp";
+import body5Sm from "../../assets/chemobuddy/cb-body-5-750.webp";
+import flagLg from "../../assets/chemobuddy/cb-flag.webp";
+import flagSm from "../../assets/chemobuddy/cb-flag-750.webp";
+import flagErLg from "../../assets/chemobuddy/cb-flag-er.webp";
+import flagErSm from "../../assets/chemobuddy/cb-flag-er-750.webp";
 
-  useEffect(() => {
-    if (isInView) {
-      motionValue.set(value);
-    }
-  }, [isInView, motionValue, value]);
+// Lesson cards from the education library, cut out of the Figma frames at 3x
+import cardHydrate from "../../assets/chemobuddy/card-hydrate.webp";
+import cardNausea from "../../assets/chemobuddy/card-nausea.webp";
+import cardFatigue from "../../assets/chemobuddy/card-fatigue.webp";
+import cardBurnout from "../../assets/chemobuddy/card-burnout.webp";
+import cardGivingUp from "../../assets/chemobuddy/card-giving-up.webp";
+import cardAnxiety from "../../assets/chemobuddy/card-anxiety.webp";
+import cardAvoid from "../../assets/chemobuddy/card-avoid.webp";
+import cardFood from "../../assets/chemobuddy/card-food.webp";
 
-  useEffect(() => {
-    const unsubscribe = springValue.on("change", (latest) => {
-      setDisplayValue(Math.min(latest, value));
-    });
-    return unsubscribe;
-  }, [springValue]);
+type Screen = { lg: string; sm: string };
+const scr = (lg: string, sm: string): Screen => ({ lg, sm });
 
-  return <span ref={ref}>{displayValue.toFixed(decimals)}</span>;
+const DASH = [
+  { pct: 0, label: "Day one", src: scr(dash0Lg, dash0Sm), alt: "Home before the clinic syncs: treatment progress 0%, no appointments or medicines yet" },
+  { pct: 10, label: "Cycle one", src: scr(dash10Lg, dash10Sm), alt: "Home at 10% treatment progress with an oncology follow-up and Cabozantinib 60 mg once daily" },
+  { pct: 50, label: "Halfway", src: scr(dash50Lg, dash50Sm), alt: "Home at 50% treatment progress with the next appointment and next IV dose" },
+  { pct: 100, label: "Finished", src: scr(dash100Lg, dash100Sm), alt: "Home at 100%: treatment completed on 23 February 2026" },
+];
+
+const STEPS = [
+  { label: "Body", note: "Tap the part of the body", src: scr(body1Lg, body1Sm), alt: "Record your symptom: a full body map split into head and neck, upper body and lower body" },
+  { label: "Area", note: "Turn the head to the right view", src: scr(body2Lg, body2Sm), alt: "Four views of the head to choose where the pain is" },
+  { label: "Spot", note: "Point at the exact muscle", src: scr(body3Lg, body3Sm), alt: "A 3D head with the occipitofrontalis highlighted" },
+  { label: "Pain", note: "Rate each spot from 1 to 5", src: scr(body4Lg, body4Sm), alt: "Rate the pain level from 1 to 5 for each selected spot" },
+  { label: "Save", note: "Add timing, notes or a photo", src: scr(body5Lg, body5Sm), alt: "Record your symptom with a severity scale, start and end time, notes and photo upload" },
+];
+
+const CARDS = [
+  { id: "hydrate", src: cardHydrate, alt: "Staying hydrated during chemo, 2 minute video" },
+  { id: "burnout", src: cardBurnout, alt: "Coping with chemo burnout, 2 minute video" },
+  { id: "avoid", src: cardAvoid, alt: "What to avoid in the first week, 2 minute video" },
+  { id: "nausea", src: cardNausea, alt: "Managing nausea after chemo, 2 minute video" },
+  { id: "anxiety", src: cardAnxiety, alt: "Managing anxiety and worry, 2 minute video" },
+  { id: "food", src: cardFood, alt: "Handling early nausea with food choices, 2 minute video" },
+  { id: "fatigue", src: cardFatigue, alt: "Coping with chemo fatigue, 2 minute video" },
+  { id: "giving-up", src: cardGivingUp, alt: "When you feel like giving up, 2 minute video" },
+];
+
+// ChemoBuddy's own colours, sampled from the screens
+const TEAL = "#37717A";
+const DEEP = "#163F4A";
+const MINT = "#E5F0EF";
+const ALERT = "#E0464B";
+
+const NAV_SECTIONS = [
+  { id: "overview", label: "Overview" },
+  { id: "problem", label: "Problem" },
+  { id: "home", label: "Home" },
+  { id: "companion", label: "Companion" },
+  { id: "symptoms", label: "Symptoms" },
+  { id: "safety", label: "Safety" },
+  { id: "results", label: "Results" },
+];
+
+const PREV_PROJECT = "/works/aisle";
+const NEXT_PROJECT = "/works/aura";
+
+const pad = "px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto";
+
+const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+// A soft grid of plus signs on mint, the clinic's quiet pattern
+const PLUS_SVG =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 10v8M10 14h8' stroke='%2337717A' stroke-opacity='0.16' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E";
+const plusTile = {
+  backgroundColor: MINT,
+  backgroundImage: `url("${PLUS_SVG}")`,
+  backgroundSize: "28px 28px",
+} as const;
+
+function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: reduce ? 0 : 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.7, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
+// Screen corners follow an iPhone at 375 points wide (about 40pt), so nothing peeks out
+const SCREEN_RADIUS = "10.6% / 4.9%";
+const FRAME_RADIUS = "12.6% / 5.9%";
 
-// --- Phase 2A Lightbox Components ---
-const ImageLightbox = ({ isOpen, onClose, imageSrc, imageAlt }) => {
-  if (!isOpen) return null;
+function ScreenImg({ src, alt, sizes, eager = false, className = "" }: { src: Screen; alt: string; sizes: string; eager?: boolean; className?: string }) {
   return (
-    <AnimatePresence>
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4"
+    <picture>
+      {/* Phones always get the 750px file to keep memory low; wide screens pick by pixel density */}
+      <source media="(max-width: 767px)" srcSet={src.sm} />
+      <img
+        src={src.lg}
+        srcSet={`${src.sm} 750w, ${src.lg} 1125w`}
+        sizes={sizes}
+        alt={alt}
+        width={1125}
+        height={2436}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        className={`block w-full h-auto ${className}`}
+      />
+    </picture>
+  );
+}
+
+// A phone-shaped frame around a Figma screen.
+// On a mouse it tilts toward the pointer and catches a little glare; on touch it just sits there.
+// `children` replaces the single image (used for screens that swap in place)
+function Phone({
+  src,
+  alt = "",
+  className = "",
+  eager = false,
+  tilt = true,
+  sizes = "(min-width: 768px) 340px, 72vw",
+  children,
+}: {
+  src?: Screen;
+  alt?: string;
+  className?: string;
+  eager?: boolean;
+  tilt?: boolean;
+  sizes?: string;
+  children?: ReactNode;
+}) {
+  const reduce = useReducedMotion();
+  const px = useMotionValue(0.5);
+  const py = useMotionValue(0.5);
+  const rx = useSpring(useTransform(py, [0, 1], [6, -6]), { stiffness: 180, damping: 18 });
+  const ry = useSpring(useTransform(px, [0, 1], [-8, 8]), { stiffness: 180, damping: 18 });
+  const glareX = useTransform(px, [0, 1], ["0%", "100%"]);
+  const glareY = useTransform(py, [0, 1], ["0%", "100%"]);
+  const glare = useTransform([glareX, glareY] as MotionValue<string>[], ([x, y]: string[]) =>
+    `radial-gradient(circle at ${x} ${y}, rgba(255,255,255,0.35), transparent 55%)`
+  );
+  const live = tilt && !reduce;
+
+  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
+    if (!live || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    px.set((e.clientX - r.left) / r.width);
+    py.set((e.clientY - r.top) / r.height);
+  };
+  const onLeave = () => {
+    px.set(0.5);
+    py.set(0.5);
+  };
+
+  return (
+    <div className={`[perspective:1200px] ${className}`}>
+      <motion.div
+        onPointerMove={onMove}
+        onPointerLeave={onLeave}
+        whileHover={live ? { y: -8 } : undefined}
+        transition={{ type: "spring", stiffness: 260, damping: 20 }}
+        className="group/phone relative bg-[#101416] p-[2.2%] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_-20px_rgba(0,0,0,0.55)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_45px_80px_-24px_rgba(0,0,0,0.7)]"
+        style={{ borderRadius: FRAME_RADIUS, ...(live ? { rotateX: rx, rotateY: ry } : {}) }}
       >
-        <button onClick={onClose} className="absolute top-6 right-6 text-white/50 hover:text-white">
-          <X size={32} />
-        </button>
-        <motion.img 
-          initial={{ scale: 0.98 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 0.2 }}
-          src={imageSrc} 
-          alt={imageAlt} 
-          className="max-w-[90vw] max-h-[88vh] object-contain rounded-lg border border-white/10"
-          onClick={(e) => e.stopPropagation()}
-        />
+        <div className="relative overflow-hidden isolate bg-white" style={{ borderRadius: SCREEN_RADIUS }}>
+          {children ?? (src && <ScreenImg src={src} alt={alt} sizes={sizes} eager={eager} />)}
+          {live && (
+            <motion.div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/phone:opacity-100 mix-blend-soft-light"
+              style={{ background: glare }}
+            />
+          )}
+        </div>
       </motion.div>
-    </AnimatePresence>
+    </div>
   );
-};
+}
 
-// Research Database Row
-const ResearchTableRow = ({ row }: { row: ResearchPaper }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
-  
-  if (!row) return null;
-
+function Shot({
+  src,
+  alt,
+  caption,
+  title,
+  index = 0,
+  sizes,
+}: {
+  src: Screen;
+  alt: string;
+  caption: string;
+  title: string;
+  index?: number;
+  sizes?: string;
+}) {
+  const reduce = useReducedMotion();
+  const lean = index % 2 === 0 ? -3 : 3;
   return (
-    <>
-      <tr 
-        onClick={() => setIsExpanded(!isExpanded)}
-        className="border-b border-white/5 hover:bg-white/[0.02] cursor-pointer transition-colors group"
+    <motion.figure
+      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 48, rotate: lean, scale: 0.94 }}
+      whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ type: "spring", stiffness: 120, damping: 16, delay: index * 0.09 }}
+      className="snap-center shrink-0 w-[68vw] max-w-[290px] md:w-auto md:max-w-none"
+    >
+      <Phone src={src} alt={alt} sizes={sizes} />
+      <figcaption className="mt-5 pr-2">
+        <span className="block text-white text-[15px] font-medium">{title}</span>
+        <span className="block mt-1 text-white/55 text-[14px] leading-relaxed">{caption}</span>
+      </figcaption>
+    </motion.figure>
+  );
+}
+
+// Phones sit side by side on wide screens and swipe sideways on phones
+function ShotRow({ children, cols = 4 }: { children: ReactNode; cols?: 3 | 4 }) {
+  const grid = cols === 4 ? "md:grid-cols-4" : "md:grid-cols-3";
+  return (
+    <div className={`-mx-6 px-6 md:mx-0 md:px-0 flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 md:pb-0 md:overflow-visible md:grid ${grid} md:gap-8 lg:gap-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
+      {children}
+    </div>
+  );
+}
+
+function SectionHead({ tag, title, body, className = "mb-12 md:mb-16", tone = TEAL }: { tag: string; title: string; body?: string; className?: string; tone?: string }) {
+  return (
+    <FadeIn className={className}>
+      <span className="case-tag block mb-5" style={{ color: tone === TEAL ? "#7FC3C9" : tone }}>
+        {tag}
+      </span>
+      <h2 className="case-section-title">{title}</h2>
+      {body && <p className="case-body-lg text-white/60 mt-5">{body}</p>}
+    </FadeIn>
+  );
+}
+
+function ProjectArrow({ to, label, dir }: { to: string; label: string; dir: "prev" | "next" }) {
+  const { setHideCursor } = useCursor();
+  return (
+    <Link
+      to={to}
+      aria-label={label}
+      data-cursor-hide="true"
+      onMouseEnter={() => setHideCursor(true)}
+      onMouseLeave={() => setHideCursor(false)}
+      className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent"
+    >
+      {dir === "prev" ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
+    </Link>
+  );
+}
+
+// Cycles through a set of screens while in view; any tap takes over and stops the loop
+function useAutoStep(count: number, ms: number) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement | null>(null);
+  const inView = useInView(ref, { amount: 0.5 });
+  const [index, setIndex] = useState(0);
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    if (reduce || held || !inView) return;
+    const t = window.setInterval(() => setIndex((i) => (i + 1) % count), ms);
+    return () => window.clearInterval(t);
+  }, [reduce, held, inView, count, ms]);
+  const pick = (i: number) => {
+    setHeld(true);
+    setIndex(i);
+  };
+  return { ref, index, pick };
+}
+
+// Screens stacked in one phone; the chosen one fades in, the rest wait underneath
+function SwapScreens({ screens, index, sizes }: { screens: { src: Screen; alt: string }[]; index: number; sizes: string }) {
+  return (
+    <div className="relative">
+      {screens.map((s, i) => (
+        <div
+          key={i}
+          aria-hidden={i !== index}
+          className={`${i === 0 ? "relative" : "absolute inset-0"} transition-opacity duration-500 ease-out motion-reduce:transition-none`}
+          style={{ opacity: i === index ? 1 : 0 }}
+        >
+          <ScreenImg src={s.src} alt={i === index ? s.alt : ""} sizes={sizes} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// One phone on the hero stage: fans out from the middle, then floats and drifts with the pointer
+function StagePhone({
+  src,
+  sizes,
+  alt,
+  className,
+  rotate,
+  fromX,
+  delay,
+  floatDelay,
+  depth,
+  mx,
+  my,
+  eager,
+}: {
+  src: Screen;
+  sizes: string;
+  alt: string;
+  className: string;
+  rotate: number;
+  fromX: string;
+  delay: number;
+  floatDelay: string;
+  depth: number;
+  mx: MotionValue<number>;
+  my: MotionValue<number>;
+  eager?: boolean;
+}) {
+  const reduce = useReducedMotion();
+  const x = useTransform(mx, (v) => v * depth);
+  const y = useTransform(my, (v) => v * depth * 0.6);
+  return (
+    <motion.div className={className} style={reduce ? undefined : { x, y }}>
+      <motion.div
+        initial={reduce ? { opacity: 0 } : { opacity: 0, x: fromX, rotate: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, x: 0, rotate, scale: 1 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ type: "spring", stiffness: 90, damping: 14, delay }}
       >
-        <td className="p-6 align-top w-[15%] border-r border-white/5">
-          <div className="text-white font-medium mb-2 pr-4">{row.paperTitle}</div>
-        </td>
-        <td className="p-6 align-top text-[#A7A7A7] w-[15%] text-sm leading-relaxed border-r border-white/5">
-          <div className="line-clamp-3">{row.studyAim}</div>
-        </td>
-        <td className="p-6 align-top text-[#A7A7A7] w-[10%] text-sm leading-relaxed border-r border-white/5">
-          <div className="line-clamp-3">{row.method}</div>
-        </td>
-        <td className="p-6 align-top text-white w-[20%] text-sm leading-relaxed border-r border-white/5">
-          <div className="line-clamp-3">{row.keyLearning}</div>
-        </td>
-        <td className="p-6 align-top text-[#A7A7A7] w-[20%] text-sm leading-relaxed border-r border-white/5">
-          <div className="line-clamp-3">{row.researchGap}</div>
-        </td>
-        <td className="p-6 align-top text-[#5A5A5A] w-[20%] text-sm leading-relaxed relative pr-10">
-          <span className="opacity-70 italic">{row.designRelevance}</span>
-          <div className="absolute top-6 right-6 opacity-50 group-hover:opacity-100 transition-opacity">
-            {isExpanded ? <ChevronUp size={16} className="text-[#1CB4F5]" /> : <ChevronDown size={16} className="text-[#1CB4F5]" />}
-          </div>
-        </td>
-      </tr>
-      
-      {/* Expanded State Drawer */}
-      <AnimatePresence>
-        {isExpanded && (
-          <motion.tr
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="border-b border-white/5 bg-[#121217]"
-          >
-            <td colSpan={6} className="p-0">
-              <div className="p-8 grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="flex flex-col gap-6">
-                  <div>
-                    <div className="case-label mb-2">PAPER / STUDY</div>
-                    <div className="text-white text-sm leading-relaxed">{row.paperTitle}</div>
-                  </div>
-                  <div>
-                    <div className="case-label mb-2">AUTHORS / RESEARCHERS</div>
-                    <div className="text-[#A7A7A7] text-sm leading-relaxed">{row.authors}</div>
-                  </div>
-                </div>
-                <div className="md:col-span-2 flex flex-col gap-6">
-                  <div>
-                    <div className="case-label mb-2">FULL CONCLUSION</div>
-                    <div className="text-[#A7A7A7] text-sm leading-relaxed">{row.conclusion}</div>
-                  </div>
-                  {row.url && row.url !== '-' && (
-                    <div>
-                      <a href={row.url} target="_blank" rel="noopener noreferrer" className="case-meta text-[#1CB4F5] hover:text-white transition-colors flex items-center gap-1 w-max">
-                        View original source <ArrowUpRight size={14} />
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </td>
-          </motion.tr>
-        )}
-      </AnimatePresence>
-    </>
+        <div className="cb-float" style={{ animationDelay: floatDelay }}>
+          <Phone src={src} alt={alt} eager={eager} sizes={sizes} />
+        </div>
+      </motion.div>
+    </motion.div>
   );
-};
+}
 
-const rolePlayData = {
-  scenarios: [
-    {
-      id: 1,
-      title: "Scenario 1",
-      subtitle: "New Diagnosis",
-      desc: "A patient just beginning chemotherapy educational."
-    },
-    {
-      id: 2,
-      title: "Scenario 2",
-      subtitle: "Mid-Treatment Management",
-      desc: "A patient tracking side effects and trying to decide whether symptoms require medical attention."
-    },
-    {
-      id: 3,
-      title: "Scenario 3",
-      subtitle: "Caregiver Communication",
-      desc: "A family member seeking information about how to assist with medication timing and emotional reassurance."
-    }
-  ],
-  sessions: [
-    {
-      id: 1,
-      desc: "Dr. Umar acted as both patient and caregiver in separate sessions, demonstrating likely behaviors, questions, and emotional responses."
-    },
-    {
-      id: 2,
-      desc: "I acted as a facilitator, prompting interactions with draft wireframes, information cards, and mock chatbot conversations to observe where confusion or anxiety arose."
-    },
-    {
-      id: 3,
-      desc: "Sessions were conducted as guided think-aloud activities, discussing what felt helpful, what was missing, and what could increase clarity or comfort."
-    }
-  ]
-};
-
-const affinityData = [
-  {
-    id: 1,
-    category: "Overwhelm & Fatigue",
-    color: "#FFDDA1",
-    stickies: [
-      "Cognitive overload when too much information is presented at once.",
-      "Fatigue causes patients to abandon long reading materials.",
-      "Anxiety increases when educational content lacks prioritization."
-    ]
-  },
-  {
-    id: 2,
-    category: '"Is This Normal?" - Symptom Confusion',
-    color: "#A1D6FF",
-    stickies: [
-      "Difficulty differentiating expected side-effects vs. medical emergencies.",
-      "Over-reliance on unverified online sources.",
-      "Stress from inconsistent advice between platforms."
-    ]
-  },
-  {
-    id: 3,
-    category: "Trust & Credibility",
-    color: "#D4A1FF",
-    stickies: [
-      "Users question the credibility of health apps.",
-      "AI skepticism, especially among older adults.",
-      "Preference for brand-linked or clinician-reviewed sources."
-    ]
-  },
-  {
-    id: 4,
-    category: 'Caregiver "Invisible Workload"',
-    color: "#FFA1D6",
-    stickies: [
-      "Caregivers juggle logistics with little formal guidance.",
-      "Emotional labor remains unacknowledged.",
-      "No structured digital channel to share updates or reminders."
-    ]
-  },
-  {
-    id: 5,
-    category: "Tech Comfort & Accessibility",
-    color: "#A1FFAA",
-    stickies: [
-      "Varying digital literacy levels among patients and caregivers.",
-      "Preference for large fonts, voice interfaces, or familiar platforms.",
-      "Accessibility needs heightened by fatigue or neuropathy."
-    ]
-  }
-];
-
-const timelineData = [
-  {
-    id: 1,
-    phase: "Secondary Research",
-    week: "Week (1-3)",
-    title: "Literature review & Competitive analysis",
-    desc: "Explored 11 peer-reviewed oncology journals and Evaluated 8 healthcare and oncology apps to identify usability gaps.",
-    output: "4 key problem clusters, feature benchmarking matrix"
-  },
-  {
-    id: 2,
-    phase: "User Research",
-    week: "Week (4-5)",
-    title: "Surveys & Interviews",
-    desc: "Gathering input from cancer patients, caregivers, and medical mentors to understand emotional, educational and technical pain points.",
-    output: "Personas"
-  },
-  {
-    id: 3,
-    phase: "Data Synthesis",
-    week: "Week (6-7)",
-    title: "Synthesis & Insight mapping",
-    desc: "Transcribed interviews and clustered findings into themes, trust, overload, accessibility and caregiver support.",
-    output: "Affinity map + design opportunity areas"
-  },
-  {
-    id: 4,
-    phase: "User Testing",
-    week: "Week (8-10)",
-    title: "Validation & Design direction",
-    desc: "Worked with oncology mentor to validate findings, align concepts with accuracy and define requirements for prototyping.",
-    output: "Validated problem statement + user needs"
-  }
-];
-
-const TimelineLightbox = ({ isOpen, onClose, title, metadata, layoutId }: { isOpen: boolean, onClose: () => void, title: string, metadata: string, layoutId?: string }) => {
+// "ChemoBuddy" with a heartbeat line drawn underneath
+function Wordmark() {
+  const reduce = useReducedMotion();
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-8"
-        >
-          <button onClick={onClose} className="absolute top-4 right-4 md:top-6 md:right-6 text-white/50 hover:text-white z-50 p-2">
-            <X size={28} />
-          </button>
-          <motion.div 
-            layoutId={layoutId}
-            initial={layoutId ? undefined : { scale: 0.98, opacity: 0, y: 20 }}
-            animate={layoutId ? undefined : { scale: 1, opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[1500px] h-[85vh] bg-[#0a0a0c] border border-white/10 rounded-xl flex flex-col overflow-hidden shadow-2xl relative"
-          >
-            {/* Header */}
-            <div className="p-6 md:px-8 md:py-6 border-b border-white/10 flex items-center justify-between shrink-0 bg-[#121217]">
-              <div>
-                <h3 className="text-xl md:text-2xl text-white font-bold font-sans uppercase tracking-tight">{title}</h3>
-                <span className="case-meta text-[#A7A7A7] mt-1.5 block">Research process</span>
-              </div>
-              {metadata && (
-                <div className="case-meta px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-white/90">
-                  {metadata}
-                </div>
-              )}
-            </div>
-            
-            {/* Scrollable Area */}
-            <div className="flex-1 overflow-auto custom-scrollbar p-6 md:p-12 bg-[#0a0a0c]">
-              <div className="max-w-[1200px] mx-auto">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative pt-4">
-                  {/* Horizontal Line for Desktop */}
-                  <div className="hidden lg:block absolute top-[28px] left-10 right-10 h-[1px] bg-white/20" />
-                  
-                  {timelineData.map((phase) => (
-                    <div key={phase.id} className="relative z-10 flex flex-col items-start text-left">
-                      {/* Dot */}
-                      <div className="w-4 h-4 rounded-full bg-[#121217] border-[3px] border-white mb-6 z-20 flex-shrink-0 lg:mx-0 shadow-[0_0_0_8px_#0a0a0c]" />
-                      
-                      {/* Phase Info */}
-                      <h4 className="text-xl font-serif text-white mb-1">{phase.phase}</h4>
-                      <p className="case-meta text-[#A7A7A7] mb-6 tracking-widest">{phase.week}</p>
-                      
-                      {/* Card */}
-                      <div className="bg-[#121217] border border-white/10 p-6 md:p-8 rounded-xl flex flex-col w-full min-h-[220px]">
-                        <div className="font-bold text-white mb-4 text-base">{phase.title}</div>
-                        <p className="text-[#A7A7A7] text-sm font-sans leading-relaxed mb-6">{phase.desc}</p>
-                        <div className="mt-auto text-[11px] font-mono text-[#5A5A5A] italic leading-relaxed">
-                          Output: {phase.output}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div style={{ color: DEEP }}>
+      <p className="font-display leading-[0.95] tracking-[-0.02em]" style={{ fontSize: "clamp(3rem, 6.4vw, 5.6rem)" }}>
+        ChemoBuddy
+      </p>
+      <svg viewBox="0 0 320 36" className="mt-3 w-[min(320px,70%)] h-auto" aria-hidden="true">
+        <motion.path
+          d="M0 18 H118 L128 18 L136 4 L148 32 L158 10 L166 18 H320"
+          fill="none"
+          stroke={TEAL}
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          initial={reduce ? false : { pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1], delay: 0.4 }}
+        />
+        <circle cx="166" cy="18" r="4.5" fill={TEAL} className="cb-beat" style={{ transformOrigin: "166px 18px" }} />
+      </svg>
+    </div>
   );
-};
+}
 
-const brainstormingData = [
-  {
-    id: 1,
-    category: "Healthcare App Features",
-    color: "#D4A1FF",
-    stickies: [
-      "Looking at AI insights of the recorded symptom",
-      "Downloading symptom into a document",
-      "Recording symptom",
-      "Dashboard overview",
-      "Reminders to log in symptom",
-      "Symptom chatbot, ask questions about particular symptom",
-      "Consult physician if the symptom is redflag",
-      "Share particular symptom with caregiver/ physician"
-    ]
-  },
-  {
-    id: 2,
-    category: "Appointment and Medication Management",
-    color: "#A1D6FF",
-    stickies: [
-      "manage appointments",
-      "Caretaker invitation",
-      'Ordering / refilling medication via app "if possible"',
-      "Add personal details, medical history, medications",
-      "Medication details/ information"
-    ]
-  },
-  {
-    id: 3,
-    category: "Treatment Information",
-    color: "#A1FFAA",
-    stickies: [
-      "Looking at Multimodal edu videos/ resources for consistent symptom",
-      "Chemotherapy progress, how many cycles done, how many left",
-      "Ice-breaker questions",
-      "voice and text navigation",
-      "Onboarding education",
-      "Follow up questions on certain topic"
-    ]
-  }
-];
-
-const BrainstormingLightbox = ({ isOpen, onClose, title, metadata, layoutId }: { isOpen: boolean, onClose: () => void, title: string, metadata: string, layoutId?: string }) => {
+function HeroStage() {
+  const mxRaw = useMotionValue(0);
+  const myRaw = useMotionValue(0);
+  const mx = useSpring(mxRaw, { stiffness: 60, damping: 16 });
+  const my = useSpring(myRaw, { stiffness: 60, damping: 16 });
+  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || !finePointer()) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mxRaw.set(((e.clientX - r.left) / r.width - 0.5) * 2);
+    myRaw.set(((e.clientY - r.top) / r.height - 0.5) * 2);
+  };
+  const onLeave = () => {
+    mxRaw.set(0);
+    myRaw.set(0);
+  };
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-8"
-        >
-          <button onClick={onClose} className="absolute top-4 right-4 md:top-6 md:right-6 text-white/50 hover:text-white z-50 p-2">
-            <X size={28} />
-          </button>
-          <motion.div 
-            layoutId={layoutId}
-            initial={layoutId ? undefined : { scale: 0.98, opacity: 0, y: 20 }}
-            animate={layoutId ? undefined : { scale: 1, opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[1500px] h-[85vh] bg-[#0a0a0c] border border-white/10 rounded-xl flex flex-col overflow-hidden shadow-2xl relative"
-          >
-            {/* Header */}
-            <div className="p-6 md:px-8 md:py-6 border-b border-white/10 flex items-center justify-between shrink-0 bg-[#121217]">
-              <div>
-                <h3 className="text-xl md:text-2xl text-white font-bold font-sans uppercase tracking-tight">{title}</h3>
-                <span className="case-meta text-[#A7A7A7] mt-1.5 block">Concept Generation</span>
-              </div>
-              {metadata && (
-                <div className="case-meta px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-white/90">
-                  {metadata}
-                </div>
-              )}
-            </div>
-            
-            {/* Scrollable Area */}
-            <div className="flex-1 overflow-auto custom-scrollbar p-6 md:p-12 bg-[#0a0a0c]">
-              <div className="max-w-[1200px] mx-auto space-y-16">
-                
-                {brainstormingData.map(group => (
-                  <div key={group.id}>
-                    <h4 className="text-xl md:text-2xl font-serif text-white mb-6 flex items-center gap-3">
-                      <span className="w-3 h-3 rounded-full" style={{ backgroundColor: group.color }} />
-                      {group.category}
-                    </h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                      {group.stickies.map((sticky, idx) => (
-                        <div 
-                          key={idx} 
-                          className="bg-[#121217] p-8 rounded-xl flex flex-col relative overflow-hidden group min-h-[160px]"
-                          style={{ borderTop: `2px solid ${group.color}40`, borderLeft: '1px solid rgba(255,255,255,0.1)', borderRight: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}
-                        >
-                          <div className="absolute top-0 left-0 right-0 h-16 opacity-5 bg-gradient-to-b from-current to-transparent pointer-events-none" style={{ color: group.color }} />
-                          <p className="text-[#A7A7A7] text-sm font-sans leading-relaxed relative z-10">{sticky}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]" style={plusTile} onPointerMove={onMove} onPointerLeave={onLeave}>
+      <div className="grid md:grid-cols-[0.85fr_1.15fr] items-center gap-10 md:gap-4 px-7 pt-10 md:px-14 md:py-0">
+        <div className="md:py-16">
+          <Wordmark />
+          <p className="mt-6 max-w-[21rem] text-[17px] md:text-[19px] leading-snug font-medium" style={{ color: DEEP }}>
+            Your treatment plan, your questions and your symptoms, in one calm place.
+          </p>
+        </div>
 
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-const AffinityMappingLightbox = ({ isOpen, onClose, title, metadata, layoutId }: { isOpen: boolean, onClose: () => void, title: string, metadata: string, layoutId?: string }) => {
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-8"
-        >
-          <button onClick={onClose} className="absolute top-4 right-4 md:top-6 md:right-6 text-white/50 hover:text-white z-50 p-2">
-            <X size={28} />
-          </button>
-          <motion.div 
-            layoutId={layoutId}
-            initial={layoutId ? undefined : { scale: 0.98, opacity: 0, y: 20 }}
-            animate={layoutId ? undefined : { scale: 1, opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[1500px] h-[85vh] bg-[#0a0a0c] border border-white/10 rounded-xl flex flex-col overflow-hidden shadow-2xl relative"
-          >
-            {/* Header */}
-            <div className="p-6 md:px-8 md:py-6 border-b border-white/10 flex items-center justify-between shrink-0 bg-[#121217]">
-              <div>
-                <h3 className="text-xl md:text-2xl text-white font-bold font-sans uppercase tracking-tight">{title}</h3>
-                <span className="case-meta text-[#A7A7A7] mt-1.5 block">Research synthesis</span>
-              </div>
-              {metadata && (
-                <div className="case-meta px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-white/90">
-                  {metadata}
-                </div>
-              )}
-            </div>
-            
-            {/* Scrollable Area */}
-            <div className="flex-1 overflow-auto custom-scrollbar p-6 md:p-12 bg-[#0a0a0c]">
-              <div className="max-w-[1200px] mx-auto space-y-16">
-                
-                {affinityData.map(group => (
-                  <div key={group.id}>
-                    <h4 className="text-xl md:text-2xl font-serif text-white mb-6 flex items-center gap-3">
-                      <span className="w-3 h-3 rounded-full" style={{ backgroundColor: group.color }} />
-                      {group.category}
-                    </h4>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      {group.stickies.map((sticky, idx) => (
-                        <div 
-                          key={idx} 
-                          className="bg-[#121217] p-8 rounded-xl flex flex-col relative overflow-hidden group min-h-[160px]"
-                          style={{ borderTop: `2px solid ${group.color}40`, borderLeft: '1px solid rgba(255,255,255,0.1)', borderRight: '1px solid rgba(255,255,255,0.1)', borderBottom: '1px solid rgba(255,255,255,0.1)' }}
-                        >
-                          <div className="absolute top-0 left-0 right-0 h-16 opacity-5 bg-gradient-to-b from-current to-transparent pointer-events-none" style={{ color: group.color }} />
-                          <p className="text-[#A7A7A7] text-sm font-sans leading-relaxed relative z-10">{sticky}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-const RolePlayLightbox = ({ isOpen, onClose, title, metadata, layoutId }: { isOpen: boolean, onClose: () => void, title: string, metadata: string, layoutId?: string }) => {
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-8"
-        >
-          <button onClick={onClose} className="absolute top-4 right-4 md:top-6 md:right-6 text-white/50 hover:text-white z-50 p-2">
-            <X size={28} />
-          </button>
-          <motion.div 
-            layoutId={layoutId}
-            initial={layoutId ? undefined : { scale: 0.98, opacity: 0, y: 20 }}
-            animate={layoutId ? undefined : { scale: 1, opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[1500px] h-[85vh] bg-[#0a0a0c] border border-white/10 rounded-xl flex flex-col overflow-hidden shadow-2xl relative"
-          >
-            {/* Header */}
-            <div className="p-6 md:px-8 md:py-6 border-b border-white/10 flex items-center justify-between shrink-0 bg-[#121217]">
-              <div>
-                <h3 className="text-xl md:text-2xl text-white font-bold font-sans uppercase tracking-tight">{title}</h3>
-                <span className="case-meta text-[#A7A7A7] mt-1.5 block">Role-play synthesis</span>
-              </div>
-              {metadata && (
-                <div className="case-meta px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-white/90">
-                  {metadata}
-                </div>
-              )}
-            </div>
-            
-            {/* Scrollable Area */}
-            <div className="flex-1 overflow-auto custom-scrollbar p-6 md:p-12 bg-[#0a0a0c]">
-              <div className="max-w-[1200px] mx-auto space-y-16">
-                
-                {/* Scenario Design */}
-                <div>
-                  <h4 className="text-2xl font-serif text-white mb-4">Scenario Design</h4>
-                  <p className="text-[#A7A7A7] mb-8 font-sans text-base leading-relaxed">
-                    Working with Dr. Umar, I developed three realistic use-case scripts based on real patient journeys he had encountered.
-                  </p>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {rolePlayData.scenarios.map(s => (
-                      <div key={s.id} className="bg-[#121217] border border-white/10 p-8 rounded-xl flex flex-col">
-                        <div className="case-meta text-[#5A5A5A] mb-2">{s.title}</div>
-                        <div className="font-bold text-white mb-4 text-lg">{s.subtitle}</div>
-                        <p className="text-[#A7A7A7] text-sm font-sans leading-relaxed">{s.desc}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Role-play Sessions */}
-                <div>
-                  <h4 className="text-2xl font-serif text-white mb-8">Role-play Sessions</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {rolePlayData.sessions.map(s => (
-                      <div key={s.id} className="bg-[#121217] border border-white/10 p-8 rounded-xl flex flex-col justify-center">
-                        <p className="text-[#A7A7A7] text-sm font-sans leading-relaxed">{s.desc}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-const TableLightbox = ({ isOpen, onClose, title, metadata, layoutId }: { isOpen: boolean, onClose: () => void, title: string, metadata: string, layoutId?: string }) => {
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-8"
-        >
-          <button onClick={onClose} className="absolute top-4 right-4 md:top-6 md:right-6 text-white/50 hover:text-white z-50 p-2">
-            <X size={28} />
-          </button>
-          <motion.div 
-            layoutId={layoutId}
-            initial={layoutId ? undefined : { scale: 0.98, opacity: 0, y: 20 }}
-            animate={layoutId ? undefined : { scale: 1, opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[1500px] h-[85vh] bg-[#0a0a0c] border border-white/10 rounded-xl flex flex-col overflow-hidden shadow-2xl relative"
-          >
-            {/* Header */}
-            <div className="p-6 md:px-8 md:py-6 border-b border-white/10 flex items-center justify-between shrink-0 bg-[#121217]">
-              <div>
-                <h3 className="text-xl md:text-2xl text-white font-bold font-sans uppercase tracking-tight">{title}</h3>
-                <span className="case-meta text-[#A7A7A7] mt-1.5 block">Research database</span>
-              </div>
-              {metadata && (
-                <div className="case-meta px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-white/90">
-                  {metadata}
-                </div>
-              )}
-            </div>
-            
-            {/* Scrollable Area */}
-            <div className="flex-1 overflow-auto custom-scrollbar bg-[#0a0a0c]">
-              <table className="w-full text-left border-collapse min-w-[1000px]">
-                <thead className="sticky top-0 bg-[#0a0a0c] z-10 shadow-[0_1px_0_0_rgba(255,255,255,0.1)]">
-                  <tr>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[15%] bg-[#0a0a0c]">PAPER / STUDY</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[15%] bg-[#0a0a0c]">STUDY AIM</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[10%] bg-[#0a0a0c]">METHOD</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[20%] bg-[#0a0a0c]">KEY LEARNING</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[20%] bg-[#0a0a0c]">RESEARCH GAP</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[20%] bg-[#0a0a0c]">DESIGN RELEVANCE</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {literatureReviewData.map((paper) => (
-                    <ResearchTableRow key={paper.id} row={paper} />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-
-// Competitive Analysis Database Modal
-const CompetitiveAnalysisLightbox = ({ isOpen, onClose, title, metadata, layoutId }: { isOpen: boolean, onClose: () => void, title: string, metadata: string, layoutId?: string }) => {
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-8"
-        >
-          <button onClick={onClose} className="absolute top-4 right-4 md:top-6 md:right-6 text-white/50 hover:text-white z-50 p-2">
-            <X size={28} />
-          </button>
-          <motion.div 
-            layoutId={layoutId}
-            initial={layoutId ? undefined : { scale: 0.98, opacity: 0, y: 20 }}
-            animate={layoutId ? undefined : { scale: 1, opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[1500px] h-[85vh] bg-[#0a0a0c] border border-white/10 rounded-xl flex flex-col overflow-hidden shadow-2xl relative"
-          >
-            {/* Header */}
-            <div className="p-6 md:px-8 md:py-6 border-b border-white/10 flex items-center justify-between shrink-0 bg-[#121217]">
-              <div>
-                <h3 className="text-xl md:text-2xl text-white font-bold font-sans uppercase tracking-tight">{title}</h3>
-                <span className="case-meta text-[#A7A7A7] mt-1.5 block">Product landscape</span>
-              </div>
-              {metadata && (
-                <div className="case-meta px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-white/90">
-                  {metadata}
-                </div>
-              )}
-            </div>
-            
-            {/* Scrollable Area */}
-            <div className="flex-1 overflow-auto custom-scrollbar bg-[#0a0a0c]">
-              <table className="w-full text-left border-collapse min-w-[1350px]">
-                <thead className="sticky top-0 bg-[#0a0a0c] z-10 shadow-[0_1px_0_0_rgba(255,255,255,0.1)]">
-                  <tr>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[12%] bg-[#0a0a0c]">APP / PLATFORM</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[12%] bg-[#0a0a0c]">PRIMARY FOCUS</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[16%] bg-[#0a0a0c]">KEY FEATURES</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[16%] bg-[#0a0a0c]">STRENGTHS</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[16%] bg-[#0a0a0c]">WEAKNESSES</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[8%] bg-[#0a0a0c] text-center">USER RATING</th>
-                    <th className="case-meta text-[#5A5A5A] p-6 font-normal w-[20%] bg-[#0a0a0c] pl-8">GAP IDENTIFIED</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {competitiveAnalysisData.map((product) => (
-                    <tr 
-                      key={product.id}
-                      className="border-b border-white/5 hover:bg-white/[0.02] transition-colors group"
-                    >
-                      <td className="p-6 align-top w-[12%] border-r border-white/5">
-                        <div className="text-white font-sans font-semibold mb-2 pr-4">{product.appName}</div>
-                      </td>
-                      <td className="p-6 align-top text-[#A7A7A7] w-[12%] text-sm leading-relaxed border-r border-white/5">
-                        <div className="line-clamp-3">{product.primaryFocus}</div>
-                      </td>
-                      <td className="p-6 align-top text-[#A7A7A7] w-[16%] text-sm leading-relaxed border-r border-white/5">
-                        <div className="line-clamp-3">{product.keyFeatures}</div>
-                      </td>
-                      <td className="p-6 align-top text-[#A7A7A7] w-[16%] text-sm leading-relaxed border-r border-white/5">
-                        <div className="line-clamp-3">{product.strengths}</div>
-                      </td>
-                      <td className="p-6 align-top text-[#A7A7A7] w-[16%] text-sm leading-relaxed border-r border-white/5">
-                        <div className="line-clamp-3">{product.weaknesses}</div>
-                      </td>
-                      <td className="p-6 align-top text-[#A7A7A7] w-[8%] text-sm leading-relaxed border-r border-white/5 text-center">
-                        <div className="font-mono">{product.userRating}</div>
-                      </td>
-                      <td className="p-6 align-top w-[20%] text-sm leading-relaxed">
-                        <div className="text-white border-l border-[#1CB4F5]/30 pl-4 py-1 line-clamp-3">{product.gapIdentified}</div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-};
-// ------------------------------------------
-
-const ResearchDatabasePreview = ({ type, data }: { type: 'literature' | 'competitive' | 'role_play' | 'affinity_mapping' | 'timeline' | 'brainstorming', data: any[] }) => {
-  const isLit = type === 'literature';
-  const displayData = data.slice(0, 3);
-
-  return (
-    <div className="w-full bg-[#0a0a0c] border border-white/5 rounded-lg overflow-hidden relative flex flex-col h-full pointer-events-none">
-      <div className="flex border-b border-white/10 bg-[#0a0a0c] p-3 pb-2 shrink-0">
-        {isLit ? (
-          <>
-            <div className="w-[30%] case-meta text-[8px] text-[#5A5A5A] truncate pr-2">PAPER / STUDY</div>
-            <div className="w-[30%] case-meta text-[8px] text-[#5A5A5A] truncate pr-2">METHOD</div>
-            <div className="w-[40%] case-meta text-[8px] text-[#5A5A5A] truncate">KEY LEARNING</div>
-          </>
-        ) : type === 'competitive' ? (
-          <>
-            <div className="w-[20%] case-meta text-[8px] text-[#5A5A5A] truncate pr-2">APP / PLATFORM</div>
-            <div className="w-[25%] case-meta text-[8px] text-[#5A5A5A] truncate pr-2">PRIMARY FOCUS</div>
-            <div className="w-[25%] case-meta text-[8px] text-[#5A5A5A] truncate pr-2">STRENGTHS</div>
-            <div className="w-[30%] case-meta text-[8px] text-[#5A5A5A] pl-2 truncate">GAP IDENTIFIED</div>
-          </>
-        ) : type === 'role_play' ? (
-          <>
-            <div className="w-[30%] case-meta text-[8px] text-[#5A5A5A] truncate pr-2">SCENARIO</div>
-            <div className="w-[70%] case-meta text-[8px] text-[#5A5A5A] truncate">DESCRIPTION</div>
-          </>
-        ) : type === 'timeline' ? (
-          <>
-            <div className="w-[30%] case-meta text-[8px] text-[#5A5A5A] truncate pr-2">PHASE</div>
-            <div className="w-[70%] case-meta text-[8px] text-[#5A5A5A] truncate">FOCUS</div>
-          </>
-        ) : type === 'affinity_mapping' ? (
-          <>
-            <div className="w-[50%] case-meta text-[8px] text-[#5A5A5A] truncate pr-2">THEME</div>
-            <div className="w-[50%] case-meta text-[8px] text-[#5A5A5A] truncate">INSIGHTS</div>
-          </>
-        ) : (
-          <>
-            <div className="w-[50%] case-meta text-[8px] text-[#5A5A5A] truncate pr-2">FEATURE CATEGORY</div>
-            <div className="w-[50%] case-meta text-[8px] text-[#5A5A5A] truncate">IDEAS GENERATED</div>
-          </>
-        )}
-      </div>
-      
-      <div className="flex-1 p-3 pt-0 relative overflow-hidden">
-        {displayData.map((row, i) => (
-          <div key={row.id || i} className="flex border-b border-white/5 py-2">
-            {isLit ? (
-              <>
-                <div className="w-[30%] text-[9px] text-white font-sans font-semibold pr-3 line-clamp-2 leading-snug">{row.paperTitle}</div>
-                <div className="w-[30%] text-[9px] text-[#A7A7A7] pr-3 line-clamp-2 leading-snug">{row.method}</div>
-                <div className="w-[40%] text-[9px] text-[#A7A7A7] line-clamp-3 leading-snug">{row.keyLearning}</div>
-              </>
-            ) : type === 'competitive' ? (
-              <>
-                <div className="w-[20%] text-[9px] text-white font-sans font-semibold pr-2 truncate">{row.appName}</div>
-                <div className="w-[25%] text-[9px] text-[#A7A7A7] pr-2 line-clamp-2 leading-snug">{row.primaryFocus}</div>
-                <div className="w-[25%] text-[9px] text-[#A7A7A7] pr-2 line-clamp-2 leading-snug">{row.strengths}</div>
-                <div className="w-[30%] text-[9px] text-white border-l border-[#1CB4F5]/30 pl-2 line-clamp-2 leading-snug">{row.gapIdentified}</div>
-              </>
-            ) : type === 'role_play' ? (
-              <>
-                <div className="w-[30%] text-[9px] text-white font-sans font-semibold pr-3 line-clamp-2 leading-snug">{row.title}</div>
-                <div className="w-[70%] text-[9px] text-[#A7A7A7] line-clamp-3 leading-snug">{row.desc}</div>
-              </>
-            ) : type === 'timeline' ? (
-              <>
-                <div className="w-[30%] text-[9px] text-white font-sans font-semibold pr-3 line-clamp-2 leading-snug">{row.phase}</div>
-                <div className="w-[70%] text-[9px] text-[#A7A7A7] line-clamp-3 leading-snug">{row.title}</div>
-              </>
-            ) : (
-              <>
-                <div className="w-[50%] text-[9px] text-white font-sans font-semibold pr-3 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: row.color }} />
-                  <span className="truncate">{row.category}</span>
-                </div>
-                <div className="w-[50%] text-[9px] text-[#A7A7A7]">{row.stickies?.length || 0} {type === 'brainstorming' ? 'ideas' : 'key insights'}</div>
-              </>
-            )}
-          </div>
-        ))}
-        <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-[#0a0a0c] to-transparent pointer-events-none" />
+        {/* Three phones on wide screens, one on phones */}
+        <div className="relative h-[440px] sm:h-[540px] md:h-[620px] lg:h-[660px]">
+          <StagePhone
+            src={scr(chatVideoLg, chatVideoSm)}
+            sizes="260px"
+            alt="A short video lesson about Cabozantinib and Nivolumab"
+            className="hidden md:block absolute w-[37%] left-[2%] top-[18%]"
+            rotate={-7}
+            fromX="45%"
+            delay={0.35}
+            floatDelay="-2s"
+            depth={-14}
+            mx={mx}
+            my={my}
+          />
+          <StagePhone
+            src={scr(body3Lg, body3Sm)}
+            sizes="260px"
+            alt="The symptom tracker with a spot on the back of the head highlighted"
+            className="hidden md:block absolute w-[37%] right-[0%] top-[20%]"
+            rotate={7}
+            fromX="-45%"
+            delay={0.45}
+            floatDelay="-4s"
+            depth={18}
+            mx={mx}
+            my={my}
+          />
+          <StagePhone
+            src={scr(dash50Lg, dash50Sm)}
+            sizes="(min-width: 768px) 300px, 62vw"
+            alt="ChemoBuddy home: your chemo journey at 50%, with appointments and daily medicines"
+            eager
+            className="absolute w-[62%] sm:w-[50%] md:w-[43%] left-1/2 -translate-x-1/2 top-0 md:top-[8%] z-10"
+            rotate={0}
+            fromX="0%"
+            delay={0.15}
+            floatDelay="0s"
+            depth={8}
+            mx={mx}
+            my={my}
+          />
+        </div>
       </div>
     </div>
   );
-};
+}
 
-// Case Study Navigation Sections
-const CHEMOBUDDY_NAV_SECTIONS = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'context', label: 'Problem' },
-  { id: 'solution', label: 'Solution' },
-  { id: 'research', label: 'Research' },
-  { id: 'design', label: 'Design' },
-  { id: 'testing', label: 'Testing & Impact' }
-];
+// A number that counts up the first time it scrolls into view
+function CountUp({ to, prefix = "", suffix = "" }: { to: number; prefix?: string; suffix?: string }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const [value, setValue] = useState(reduce ? to : 0);
+  useEffect(() => {
+    if (!inView || reduce) return;
+    const c = animate(0, to, { duration: 1.4, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setValue(Math.round(v)) });
+    return () => c.stop();
+  }, [inView, reduce, to]);
+  return (
+    <span ref={ref} className="tabular-nums">
+      {prefix}
+      {value}
+      {suffix}
+    </span>
+  );
+}
+
+// The home screen at four points in treatment; the ring fills as you go
+function ProgressDemo() {
+  const { ref, index, pick } = useAutoStep(DASH.length, 2600);
+  return (
+    <div ref={ref} className="relative overflow-hidden rounded-[28px] md:rounded-[36px] grid md:grid-cols-[1fr_1fr] items-center gap-10 md:gap-6 px-7 pt-10 md:px-14 md:py-14" style={plusTile}>
+      <div style={{ color: DEEP }}>
+        <span className="block text-[14px] mb-3 font-medium" style={{ color: TEAL }}>
+          Home
+        </span>
+        <p className="font-display leading-[1.05]" style={{ fontSize: "clamp(2rem, 3.8vw, 3.1rem)" }}>
+          Where am I in treatment?
+        </p>
+        <p className="mt-5 text-[16px] leading-relaxed max-w-[26rem] opacity-80">
+          One ring answers it. Appointments and medicines sync from the clinic, so nothing has to be typed in.
+        </p>
+        <div role="radiogroup" aria-label="Treatment progress" className="mt-8 flex flex-wrap gap-2">
+          {DASH.map((d, i) => {
+            const on = i === index;
+            return (
+              <button
+                key={d.pct}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => pick(i)}
+                className="relative min-h-11 px-4 rounded-full text-[14px] font-medium transition-colors duration-300 active:scale-[0.96]"
+                style={{ color: on ? "#fff" : DEEP }}
+              >
+                {on && (
+                  <motion.span
+                    layoutId="cb-progress-pill"
+                    className="absolute inset-0 rounded-full"
+                    style={{ backgroundColor: TEAL }}
+                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                  />
+                )}
+                {!on && <span className="absolute inset-0 rounded-full ring-1 ring-inset" style={{ ["--tw-ring-color" as string]: "rgba(22,63,74,0.2)" }} />}
+                <span className="relative tabular-nums">
+                  {d.pct}% <span className="opacity-70 font-normal">· {d.label}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <div className="relative flex justify-center -mb-28 md:mb-0">
+        <Phone className="w-[70%] max-w-[300px]" sizes="(min-width: 768px) 300px, 62vw">
+          <SwapScreens screens={DASH} index={index} sizes="(min-width: 768px) 300px, 62vw" />
+        </Phone>
+      </div>
+    </div>
+  );
+}
+
+// Five taps from "it hurts" to a saved symptom, played back step by step
+function SymptomDemo() {
+  const { ref, index, pick } = useAutoStep(STEPS.length, 2400);
+  return (
+    <div ref={ref} className="grid md:grid-cols-[1fr_1fr] gap-10 md:gap-16 items-center">
+      <div>
+        <ol className="space-y-1" aria-label="Recording a symptom">
+          {STEPS.map((s, i) => {
+            const on = i === index;
+            const done = i < index;
+            return (
+              <li key={s.label}>
+                <button
+                  type="button"
+                  aria-current={on ? "step" : undefined}
+                  onClick={() => pick(i)}
+                  className="group/step w-full text-left flex items-center gap-4 min-h-14 py-2 px-3 -mx-3 rounded-2xl transition-colors duration-300 hover:bg-white/[0.04]"
+                >
+                  <span
+                    className="relative shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-medium tabular-nums transition-colors duration-300"
+                    style={{ backgroundColor: on ? TEAL : done ? "rgba(127,195,201,0.18)" : "rgba(255,255,255,0.06)", color: on ? "#fff" : done ? "#7FC3C9" : "rgba(255,255,255,0.5)" }}
+                  >
+                    {on && <span className="cb-ping absolute inset-0 rounded-full opacity-0" style={{ backgroundColor: TEAL }} aria-hidden="true" />}
+                    <span className="relative">{i + 1}</span>
+                  </span>
+                  <span className="min-w-0">
+                    <span className={`block text-[16px] transition-colors duration-300 ${on ? "text-white" : "text-white/55 group-hover/step:text-white/80"}`}>{s.label}</span>
+                    <span className={`block text-[14px] leading-snug transition-colors duration-300 ${on ? "text-white/60" : "text-white/35"}`}>{s.note}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+        <div className="mt-6 h-[3px] rounded-full bg-white/10 overflow-hidden max-w-[22rem]" aria-hidden="true">
+          <motion.div className="h-full rounded-full origin-left" style={{ backgroundColor: "#7FC3C9" }} animate={{ scaleX: (index + 1) / STEPS.length }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
+        </div>
+      </div>
+      <div className="flex justify-center">
+        <div className="relative w-[72%] max-w-[320px]">
+          <div className="absolute -inset-[18%] rounded-full blur-3xl opacity-50 pointer-events-none" style={{ background: "radial-gradient(circle, rgba(127,195,201,0.35), transparent 62%)" }} aria-hidden="true" />
+          <Phone className="relative" sizes="(min-width: 768px) 320px, 66vw">
+            <SwapScreens screens={STEPS} index={index} sizes="(min-width: 768px) 320px, 66vw" />
+          </Phone>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// The lesson library drifts past; hover pauses it and the hearts can be tapped
+function LessonCard({ id, src, alt, liked, onLike, hidden }: { id: string; src: string; alt: string; liked: boolean; onLike: (id: string) => void; hidden?: boolean }) {
+  const reduce = useReducedMotion();
+  return (
+    <li className="relative shrink-0 w-[190px] md:w-[230px] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0" aria-hidden={hidden}>
+      <img src={src} alt={hidden ? "" : alt} width={497} height={932} loading="lazy" decoding="async" draggable={false} className="block w-full h-auto select-none" />
+      <motion.button
+        type="button"
+        tabIndex={hidden ? -1 : 0}
+        aria-pressed={liked}
+        aria-label={liked ? `Remove ${alt} from saved` : `Save ${alt}`}
+        onClick={() => onLike(id)}
+        whileTap={reduce ? undefined : { scale: 0.8 }}
+        className="absolute flex items-center justify-center w-11 h-11 -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ left: "86%", top: "53.6%" }}
+      >
+        <motion.span
+          animate={liked && !reduce ? { scale: [1, 1.45, 1] } : { scale: 1 }}
+          transition={{ duration: 0.4 }}
+          className="flex"
+        >
+          <Heart size={24} strokeWidth={2} className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]" style={{ color: liked ? ALERT : "#fff", fill: liked ? ALERT : "transparent" }} />
+        </motion.span>
+      </motion.button>
+    </li>
+  );
+}
+
+function Library() {
+  const reduce = useReducedMotion();
+  const [liked, setLiked] = useState<Record<string, boolean>>({ burnout: true });
+  const toggle = (id: string) => setLiked((l) => ({ ...l, [id]: !l[id] }));
+  const count = Object.values(liked).filter(Boolean).length;
+  return (
+    <div>
+      <div className={`relative ${reduce ? "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "overflow-hidden"} -mx-6 md:mx-0 md:rounded-[28px] py-8 md:py-10`} style={plusTile}>
+        <ul className={`flex gap-4 md:gap-5 w-max px-6 md:px-8 ${reduce ? "" : "cb-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]"}`} aria-label="Lessons in the library">
+          {CARDS.map((c) => (
+            <LessonCard key={c.id} {...c} liked={!!liked[c.id]} onLike={toggle} />
+          ))}
+          {!reduce && CARDS.map((c) => <LessonCard key={`${c.id}-2`} {...c} liked={!!liked[c.id]} onLike={toggle} hidden />)}
+        </ul>
+      </div>
+      <p className="mt-4 text-white/45 text-[14px]" aria-live="polite">
+        <Heart size={13} className="inline -mt-0.5 mr-1.5" style={{ color: ALERT, fill: ALERT }} aria-hidden="true" />
+        {count} saved for later. Tap a heart to save one.
+      </p>
+    </div>
+  );
+}
+
+// Keyframes for the idle loops; all of them stop for people who ask for less motion
+const CB_CSS = `
+@media (prefers-reduced-motion: no-preference) {
+  .cb-float { animation: cb-float 6s ease-in-out infinite; }
+  .cb-beat { animation: cb-beat 1.6s ease-in-out infinite; }
+  .cb-ping { animation: cb-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+  .cb-marquee { animation: cb-marquee 48s linear infinite; }
+  .cb-alert { animation: cb-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
+}
+@keyframes cb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes cb-beat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.5); } 40% { transform: scale(0.9); } }
+@keyframes cb-ping { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes cb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+`;
 
 export function ChemoBuddyCaseStudy() {
-  const navigate = useNavigate();
-  const { setHideCursor } = useCursor();
-  const [showScrollTop, setShowScrollTop] = useState(false);
-  const [scrollTopArrowPosition, setScrollTopArrowPosition] = useState({ x: 0, y: 0 });
-  const [prevTopNavPosition, setPrevTopNavPosition] = useState({ x: 0, y: 0 });
-  const [nextTopNavPosition, setNextTopNavPosition] = useState({ x: 0, y: 0 });
-  const [prevBottomNavPosition, setPrevBottomNavPosition] = useState({ x: 0, y: 0 });
-  const [nextBottomNavPosition, setNextBottomNavPosition] = useState({ x: 0, y: 0 });
-  const shouldReduceMotion = useReducedMotion();
-  const { isSessionActive } = useChakku();
-
-  // Audio Sync Scrolling
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isAudioActive, setIsAudioActive] = useState(false);
-  const [audioProgress, setAudioProgress] = useState(0);
-  const [audioDuration, setAudioDuration] = useState(0);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const progressBarRef = useRef<HTMLDivElement | null>(null);
-  const lastScrolledIndexRef = useRef<number>(-1);
-  const isDraggingRef = useRef(false);
-
-  const scrollTimestamps = [
-    { time: 0, id: 'hero' },
-    { time: 24, id: 'overview' },
-    { time: 40, id: 'context' },
-    { time: 71, id: 'solution' },
-    { time: 80, id: 'command-center' },
-    { time: 99, id: 'ai-companion' },
-    { time: 122, id: 'symptom-tracker' },
-    { time: 146, id: 'research' },
-    { time: 158, id: 'key-insights' },
-    { time: 164, id: 'insight-1' },
-    { time: 175, id: 'insight-2' },
-    { time: 186, id: 'insight-3' },
-    { time: 195, id: 'constraint' },
-    { time: 209, id: 'design' },
-    { time: 225, id: 'caregiver-access' },
-    { time: 235, id: 'testing' },
-    { time: 244, id: 'iteration-1' },
-    { time: 252, id: 'iteration-2' },
-    { time: 258, id: 'iteration-3' },
-    { time: 265, id: 'impact' },
-    { time: 285, id: 'learnings' }
-  ];
-
-  const handlePointerMoveRef = useRef<(e: PointerEvent) => void>(null);
-  const handlePointerUpRef = useRef<() => void>(null);
-
-  const handleScrub = (clientX: number) => {
-    if (!progressBarRef.current || !audioRef.current) return;
-    const duration = audioRef.current.duration || 1;
-    const rect = progressBarRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-    const percentage = x / rect.width;
-    audioRef.current.currentTime = percentage * duration;
-    setAudioProgress(percentage * 100);
-  };
-
-  handlePointerMoveRef.current = (e: PointerEvent) => {
-    if (isDraggingRef.current) {
-      handleScrub(e.clientX);
-    }
-  };
-
-  handlePointerUpRef.current = () => {
-    isDraggingRef.current = false;
-    document.removeEventListener('pointermove', handlePointerMoveRef.current!);
-    document.removeEventListener('pointerup', handlePointerUpRef.current!);
-  };
-
-  const handlePointerDown = (e: React.PointerEvent) => {
-    isDraggingRef.current = true;
-    handleScrub(e.clientX);
-    document.addEventListener('pointermove', handlePointerMoveRef.current!);
-    document.addEventListener('pointerup', handlePointerUpRef.current!);
-  };
-
-  useEffect(() => {
-    let animationFrameId: number;
-
-    const scrollLoop = () => {
-      if (audioRef.current && isAudioActive) {
-        const currentTime = audioRef.current.currentTime;
-        const duration = audioRef.current.duration || 1;
-        
-        if (!isDraggingRef.current) {
-          setAudioProgress((currentTime / duration) * 100);
-        }
-
-        if (!audioRef.current.paused && !isDraggingRef.current) {
-          let targetIndex = -1;
-          for (let i = scrollTimestamps.length - 1; i >= 0; i--) {
-            if (currentTime >= scrollTimestamps[i].time) {
-              targetIndex = i;
-              break;
-            }
-          }
-          
-          if (targetIndex !== -1 && targetIndex !== lastScrolledIndexRef.current) {
-            lastScrolledIndexRef.current = targetIndex;
-            const targetMark = scrollTimestamps[targetIndex];
-            const targetEl = document.getElementById(targetMark.id);
-            
-            if (targetEl) {
-              const offset = window.innerHeight * 0.15;
-              const targetY = Math.max(0, targetEl.offsetTop - offset);
-              window.scrollTo({ top: targetY, behavior: 'smooth' });
-            }
-          }
-        }
-      }
-      animationFrameId = requestAnimationFrame(scrollLoop);
-    };
-    
-    scrollLoop();
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [isAudioActive]);
-
-  const toggleAudio = () => {
-    if (audioRef.current) {
-      if (!isAudioActive) {
-        setIsAudioActive(true);
-      }
-      
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        audioRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
-  };
-
-  const stopAudio = () => {
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      setIsPlaying(false);
-      setIsAudioActive(false);
-      setAudioProgress(0);
-      lastScrolledIndexRef.current = -1;
-      window.dispatchEvent(new CustomEvent('chakku-audio-ended', { detail: { target: 'chemobuddy' } }));
-    }
-  };
-
-  useEffect(() => {
-    const handlePlayAudio = (e: Event) => {
-      const customEvent = e as CustomEvent;
-      if (customEvent.detail?.target === 'chemobuddy') {
-        if (audioRef.current) {
-          setIsAudioActive(true);
-          audioRef.current.play();
-          setIsPlaying(true);
-        }
-      }
-    };
-    window.addEventListener('chakku-play-audio', handlePlayAudio);
-    return () => window.removeEventListener('chakku-play-audio', handlePlayAudio);
-  }, []);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      // Calculate how close to bottom
-      const isNearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 600;
-      
-      // Show button when user scrolls down 300px AND not near bottom
-      if (window.scrollY > 300 && !isNearBottom) {
-        setShowScrollTop(true);
-      } else {
-        setShowScrollTop(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-  const [lightboxAlt, setLightboxAlt] = useState<string>('');
-  const [tableLightboxOpen, setTableLightboxOpen] = useState<{type: 'lit_review' | 'comp_analysis' | 'role_play' | 'affinity_mapping' | 'timeline' | 'brainstorming', title: string, metadata: string} | null>(null);
-  
-  // Lock body scroll when lightboxes are open
-  useEffect(() => {
-    if (lightboxImage || tableLightboxOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    
-    // ESC listener
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setLightboxImage(null);
-        setTableLightboxOpen(null);
-      }
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => {
-      window.removeEventListener('keydown', handleEsc);
-      document.body.style.overflow = 'unset';
-    };
-  }, [lightboxImage, tableLightboxOpen]);
-
-  const openImage = (src: string, alt: string) => {
-    setLightboxImage(src);
-    setLightboxAlt(alt);
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleScrollTopMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setScrollTopArrowPosition({ x: clampedX, y: clampedY });
-  };
-
-  const handlePrevTopNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setPrevTopNavPosition({ x: clampedX, y: clampedY });
-  };
-
-  const handleNextTopNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setNextTopNavPosition({ x: clampedX, y: clampedY });
-  };
-
-  const handlePrevBottomNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setPrevBottomNavPosition({ x: clampedX, y: clampedY });
-  };
-
-  const handleNextBottomNavMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const button = e.currentTarget;
-    const rect = button.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    
-    const maxMove = 6;
-    const clampedX = Math.max(-maxMove, Math.min(maxMove, x * 0.25));
-    const clampedY = Math.max(-maxMove, Math.min(maxMove, y * 0.25));
-    
-    setNextBottomNavPosition({ x: clampedX, y: clampedY });
+  const heroParent = { hidden: {}, visible: { transition: { staggerChildren: reduce ? 0 : 0.18 } } };
+  const heroChild = {
+    hidden: { opacity: 0, y: reduce ? 0 : 16 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } },
   };
 
   return (
-    <div className="case-polish bg-black min-h-screen text-[#A7A7A7] font-sans selection:bg-white selection:text-black">
-      <audio 
-        ref={audioRef} 
-        src={chemoAudioFile} 
-        onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration)}
-        onEnded={() => {
-          setIsPlaying(false);
-          setIsAudioActive(false);
-          window.dispatchEvent(new CustomEvent('chakku-audio-ended', { detail: { target: 'chemobuddy' } }));
-        }} 
-        onPause={() => setIsPlaying(false)}
-        onPlay={() => setIsPlaying(true)}
-      />
-
-      <AnimatePresence>
-        {isAudioActive && (
-          <motion.div 
-            className="fixed left-1/2 -translate-x-1/2 z-[20000] bg-[#121217]/90 backdrop-blur-md border border-white/10 rounded-full px-5 py-3 flex items-center gap-5 shadow-2xl transition-[bottom] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            style={{ bottom: isSessionActive ? '110px' : '48px' }}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 50 }}
-          >
-            <button 
-              onClick={toggleAudio}
-              className="text-white hover:text-[#1CB4F5] transition-colors"
-            >
-              {isPlaying ? <Pause size={18} /> : <Play size={18} />}
-            </button>
-            
-            <div 
-              className="relative w-48 md:w-80 h-4 flex items-center cursor-pointer group"
-              ref={progressBarRef}
-              onPointerDown={handlePointerDown}
-            >
-              {/* Background Track */}
-              <div className="absolute left-0 w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                <div 
-                  className="h-full bg-[#1CB4F5] transition-[width] duration-100 ease-linear" 
-                  style={{ width: `${audioProgress}%` }} 
-                />
-              </div>
-              
-              {/* Timestamp Dots */}
-              {audioDuration > 0 && scrollTimestamps.map((ts, i) => (
-                <div
-                  key={i}
-                  className="absolute w-1 h-1 rounded-full bg-white/40 pointer-events-none transition duration-300 group-hover:bg-white/80"
-                  style={{ 
-                    left: `calc(${(ts.time / audioDuration) * 100}% - 2px)`,
-                    top: '50%',
-                    transform: 'translateY(-50%)'
-                  }}
-                />
-              ))}
-
-              {/* Scrubber handle */}
-              <div 
-                className="absolute w-3 h-3 bg-white rounded-full shadow-md transform -translate-x-1/2 transition-transform scale-0 group-hover:scale-100"
-                style={{ left: `${audioProgress}%` }}
-              />
-            </div>
-
-            <button 
-              onClick={stopAudio}
-              className="text-white/50 hover:text-white transition-colors ml-1"
-            >
-              <X size={18} />
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Scroll to Top Button */}
-      <motion.button
-        onClick={scrollToTop}
-        data-cursor-hide="true"
-        onMouseEnter={() => setHideCursor(true)}
-        onMouseLeave={() => {
-          setHideCursor(false);
-          setScrollTopArrowPosition({ x: 0, y: 0 });
-        }}
-        onMouseMove={handleScrollTopMouseMove}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ 
-          opacity: showScrollTop ? 1 : 0,
-          y: showScrollTop ? 0 : 20,
-          pointerEvents: showScrollTop ? 'auto' : 'none'
-        }}
-        transition={{ duration: 0.3 }}
-        className="fixed bottom-28 right-6 md:right-12 lg:right-24 z-[10000] w-12 h-12 bg-white/10 backdrop-blur-sm rounded-md flex items-center justify-center text-white hover:bg-[#282834] hover:scale-110 transition-[background-color,scale] duration-300"
-        style={{ fontFamily: "'IBM Plex Mono', monospace" }}
-        aria-label="Scroll to top"
-      >
-        <motion.div
-          className="inline-block flex items-center justify-center"
-          animate={{ x: scrollTopArrowPosition.x, y: scrollTopArrowPosition.y }}
-          transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-        >
-          <ChevronUp size={20} />
-        </motion.div>
-      </motion.button>
-
-      {/* 01 — HERO */}
-      <section id="hero" className="pt-24 md:pt-32 pb-10 md:pb-12 px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto w-full">
-        <div className="flex justify-between items-start gap-8">
-          
-          <div className="flex-1 min-w-0 max-w-[760px]">
-            <motion.h1 
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="case-hero-title mb-5"
-            >
-              ChemoBuddy
-            </motion.h1>
-            
-            <motion.p 
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1, duration: 0.6, ease: "easeOut" }}
-              className="case-body-lg max-w-[640px] mb-8"
-            >
-              Bridging the knowledge gap in cancer care through a personalized, AI-driven digital companion.
-            </motion.p>
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
-              className="flex flex-wrap items-center gap-3"
-            >
-              <span className="inline-block border border-white/20 rounded-full px-4 py-1.5 case-meta text-white text-xs">
-                2025
-              </span>
-              <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-yellow-500/10 to-yellow-500/5 border border-yellow-400/20">
-                <Trophy size={14} className="text-yellow-400" />
-                <span className="case-meta text-yellow-100/90 text-xs tracking-wide uppercase">
-                  Selected for a Mayo Clinic Observership
-                </span>
-              </div>
-              
-              {!isAudioActive && (
-                <button
-                  onClick={toggleAudio}
-                  className="flex items-center gap-2 px-4 py-1.5 min-h-11 sm:min-h-0 rounded-full bg-white/10 hover:bg-white/20 transition border border-white/20 text-white text-xs tracking-wide uppercase case-meta"
-                >
-                  <Play size={14} />
-                  <span>Listen to Case Study</span>
-                </button>
-              )}
-            </motion.div>
-          </div>
-            
-          {/* Prev/Next Navigation */}
-          <div className="hidden md:flex gap-3 shrink-0 pt-4">
-            <Link 
-              to="/works/aisle" 
-              data-cursor-hide="true"
-              className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-[#282834] hover:border-transparent hover:text-white transition duration-300 opacity-70 hover:opacity-100 overflow-hidden"
-              onMouseEnter={() => setHideCursor(true)}
-              onMouseLeave={() => {
-                setHideCursor(false);
-                setPrevTopNavPosition({ x: 0, y: 0 });
-              }}
-              onMouseMove={handlePrevTopNavMouseMove}
-              aria-label="Previous Project"
-            >
-              <motion.div
-                className="inline-block flex items-center justify-center"
-                animate={{ x: prevTopNavPosition.x, y: prevTopNavPosition.y }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-              >
-                <ArrowLeft size={18} />
-              </motion.div>
-            </Link>
-            <Link 
-              to="/works/aura" 
-              data-cursor-hide="true"
-              className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:bg-[#282834] hover:border-transparent hover:text-white transition duration-300 opacity-70 hover:opacity-100 overflow-hidden"
-              onMouseEnter={() => setHideCursor(true)}
-              onMouseLeave={() => {
-                setHideCursor(false);
-                setNextTopNavPosition({ x: 0, y: 0 });
-              }}
-              onMouseMove={handleNextTopNavMouseMove}
-              aria-label="Next Project"
-            >
-              <motion.div
-                className="inline-block flex items-center justify-center"
-                animate={{ x: nextTopNavPosition.x, y: nextTopNavPosition.y }}
-                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-              >
-                <ArrowRight size={18} />
-              </motion.div>
-            </Link>
-          </div>
-          
-        </div>
-      </section>
-
-      {/* Banner Section - Full Width */}
-      <section className="w-full mb-16 px-2 md:px-6">
-        <motion.div 
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="w-full max-w-[1600px] mx-auto bg-[#121217] border border-white/10 rounded-lg overflow-hidden relative group hover:border-white/20 transition-colors"
-        >
-          <img 
-            src={chemoBanner}
-            alt="ChemoBuddy Banner"
-            className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.01]"
-          />
-        </motion.div>
-      </section>
-
-      {/* Secondary Sticky Navigation */}
+    <div className="case-polish min-h-screen font-sans bg-black text-white selection:bg-white selection:text-black">
+      <style>{CB_CSS}</style>
       <CaseStudyNav
         metaText="CHEMOBUDDY"
-        sections={CHEMOBUDDY_NAV_SECTIONS}
-        activeColorClass="text-[#1CB4F5]"
-        progressBarColor="bg-[#1CB4F5]"
+        sections={NAV_SECTIONS}
+        activeColorClass="text-[#7FC3C9]"
+        progressBarColor="bg-[#7FC3C9]"
+        headGlowColor="#7FC3C9"
       />
+
       <div id="case-study-content">
-
-      {/* Resume main container */}
-      <section className="pb-16 px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto">
-        <div className="max-w-[1190px] mx-auto">
-        
-          {/* 02 — PROJECT AT A GLANCE */}
-          <motion.div 
-            id="overview"
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="flex flex-col gap-12 mb-24 case-content-container scroll-mt-[140px]"
-          >
-            <div className="border-b border-white/10 pb-12">
-              <span className="case-eyebrow block mb-6">Project at a Glance</span>
-              
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-                {/* Primary Summary */}
-                <div className="col-span-1 lg:col-span-8">
-                  <p className="case-body-lg case-reading-width">
-                    ChemoBuddy is a digital healthcare platform created in partnership with Mayo Clinic to empower chemotherapy patients and their caregivers. The platform delivers personalized education, real-time guidance, and user-friendly tracking capabilities. Through AI-powered personalization, multimodal learning experiences, and clinically validated content, ChemoBuddy helps patients stay informed, supported, and confident throughout their treatment journey.
-                  </p>
-                </div>
-                
-                {/* Compact Metadata */}
-                <div className="col-span-1 lg:col-span-4 flex flex-col gap-6">
-                  <div>
-                    <h4 className="case-meta text-xs mb-1">Role</h4>
-                    <p className="case-body text-white">UI/UX Designer & Researcher</p>
-                  </div>
-                  <div>
-                    <h4 className="case-meta text-xs mb-1">Timeline</h4>
-                    <p className="case-body text-white">10 weeks</p>
-                  </div>
-                  <div>
-                    <h4 className="case-meta text-xs mb-1">Clinical Partners</h4>
-                    <p className="case-caption text-white">
-                      Shah Noor Shafqat, MFA (ASU)<br/>
-                      Dr. Irbaz Riaz, MD (Mayo Clinic)<br/>
-                      Dr. Umar Janjua, MD (Mayo Clinic)
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Horizontal Editorial Metrics */}
-            <div className="w-full">
-              <motion.div 
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={{
-                  hidden: {},
-                  visible: { 
-                    transition: { staggerChildren: 0.14 }
-                  }
-                }}
-                className="flex flex-col md:flex-row gap-10 md:gap-16 lg:gap-24"
-              >
-                {/* Outcomes Group */}
-                <div className="flex-1">
-                  <div className="case-meta text-[11px] text-[#8A8A8A] uppercase tracking-widest mb-4">Outcomes</div>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-4">
-                    {/* Metric 01: 94% */}
-                    <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-4 overflow-hidden">
-                      <motion.div 
-                        className="absolute left-0 top-0 bottom-0 w-[1px] bg-white/10 origin-top" 
-                        variants={{
-                          hidden: { scaleY: shouldReduceMotion ? 1 : 0, opacity: shouldReduceMotion ? 0 : 1 },
-                          visible: { scaleY: 1, opacity: 1, transition: { duration: 0.5, delay: 0.1, ease: "easeOut" } }
-                        }} 
-                      />
-                      <motion.div 
-                        className="flex flex-col"
-                        variants={{
-                          hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
-                          visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
-                        }}
-                      >
-                        <span className="case-metric text-white mb-1">94%</span>
-                        <span className="case-meta text-[#A7A7A7] text-[10px]">Task Completion</span>
-                      </motion.div>
-                    </motion.div>
-
-                    {/* Metric 02: -65% */}
-                    <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-4 overflow-hidden">
-                      <motion.div 
-                        className="absolute left-0 top-0 bottom-0 w-[1px] bg-white/10 origin-top" 
-                        variants={{
-                          hidden: { scaleY: shouldReduceMotion ? 1 : 0, opacity: shouldReduceMotion ? 0 : 1 },
-                          visible: { scaleY: 1, opacity: 1, transition: { duration: 0.5, delay: 0.1, ease: "easeOut" } }
-                        }} 
-                      />
-                      <motion.div 
-                        className="flex flex-col"
-                        variants={{
-                          hidden: { opacity: 0, x: shouldReduceMotion ? 0 : -50 },
-                          visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } }
-                        }}
-                      >
-                        <span className="case-metric text-white mb-1">-65%</span>
-                        <span className="case-meta text-[#A7A7A7] text-[10px]">Info Overwhelm</span>
-                      </motion.div>
-                    </motion.div>
-
-                    {/* Metric 03: 100% */}
-                    <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-4 overflow-hidden">
-                      <motion.div 
-                        className="absolute left-0 top-0 bottom-0 w-[1px] bg-white/10 origin-top" 
-                        variants={{
-                          hidden: { scaleY: shouldReduceMotion ? 1 : 0, opacity: shouldReduceMotion ? 0 : 1 },
-                          visible: { scaleY: 1, opacity: 1, transition: { duration: 0.5, delay: 0.1, ease: "easeOut" } }
-                        }} 
-                      />
-                      <motion.div 
-                        className="flex flex-col"
-                        variants={{
-                          hidden: { opacity: 0, x: shouldReduceMotion ? 0 : -50 },
-                          visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } }
-                        }}
-                      >
-                        <span className="case-metric text-white mb-1">100%</span>
-                        <span className="case-meta text-[#A7A7A7] text-[10px]">Caregiver Access</span>
-                      </motion.div>
-                    </motion.div>
-                  </div>
-                </div>
-
-                {/* Timeline Group */}
-                <div className="md:min-w-[200px]">
-                  <div className="case-meta text-[11px] text-[#8A8A8A] uppercase tracking-widest mb-4">Timeline</div>
-                  <div className="grid grid-cols-1">
-                    {/* Metric 04: 10 Wks */}
-                    <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-4 overflow-hidden">
-                      <motion.div 
-                        className="absolute left-0 top-0 bottom-0 w-[1px] bg-white/10 origin-top" 
-                        variants={{
-                          hidden: { scaleY: shouldReduceMotion ? 1 : 0, opacity: shouldReduceMotion ? 0 : 1 },
-                          visible: { scaleY: 1, opacity: 1, transition: { duration: 0.5, delay: 0.1, ease: "easeOut" } }
-                        }} 
-                      />
-                      <motion.div 
-                        className="flex flex-col"
-                        variants={{
-                          hidden: { opacity: 0, x: shouldReduceMotion ? 0 : -50 },
-                          visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } }
-                        }}
-                      >
-                        <span className="case-metric text-white mb-1">10 Wks</span>
-                        <span className="case-meta text-[#A7A7A7] text-[10px]">Research to Hi-Fi</span>
-                      </motion.div>
-                    </motion.div>
-                  </div>
-                </div>
+        {/* ── Hero ── */}
+        <section id="overview" className={`${pad} pt-24 md:pt-32 pb-12 md:pb-16`}>
+          <div className="max-w-[1190px] mx-auto">
+            <div className="flex justify-between items-start gap-8">
+              <motion.div className="flex-1 min-w-0 max-w-[780px]" variants={heroParent} initial="hidden" animate="visible">
+                <motion.span variants={heroChild} className="case-tag block mb-6 text-white/50">
+                  ChemoBuddy · Healthcare product design · with Mayo Clinic
+                </motion.span>
+                <motion.h1
+                  variants={heroChild}
+                  className="font-display mb-7 text-white"
+                  style={{ fontSize: "clamp(2.5rem, 4.5vw, 4.2rem)", lineHeight: 1.05 }}
+                >
+                  Chemotherapy, explained <em className="text-white/60">gently</em>
+                </motion.h1>
+                <motion.p variants={heroChild} className="text-[17px] md:text-[19px] leading-relaxed max-w-[600px] text-white/70">
+                  A companion app that turns a thick treatment binder into a calm home screen, short lessons and a
+                  symptom tracker you can point at. Designed in ten weeks with clinicians at Mayo Clinic.
+                </motion.p>
+                <motion.div variants={heroChild} className="mt-8">
+                  <span className="inline-flex items-center gap-2 min-h-9 px-4 rounded-full border border-[#E8C468]/25 bg-[#E8C468]/[0.07] text-[#F1DCA0] text-[14px]">
+                    <Trophy size={14} aria-hidden="true" />
+                    Selected for a Mayo Clinic Observership
+                  </span>
+                </motion.div>
               </motion.div>
+
+              <div className="hidden md:flex gap-3 shrink-0 pt-4">
+                <ProjectArrow to={PREV_PROJECT} label="Previous project" dir="prev" />
+                <ProjectArrow to={NEXT_PROJECT} label="Next project" dir="next" />
+              </div>
             </div>
-          </motion.div>
 
-          {/* 4. Content Sections */}
-          <div className="space-y-32">
-            
-            {/* 03 — THE PROBLEM */}
-            <motion.section
-              id="context"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="case-content-container scroll-mt-[140px]"
+            <motion.dl
+              variants={heroChild}
+              initial="hidden"
+              animate="visible"
+              className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 mt-14 pt-8 border-t border-white/10"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <Target className="text-[#1CB4F5]" size={20} />
-                <span className="case-eyebrow">The Problem</span>
-              </div>
-              
-              <h2 className="case-section-title mb-12">
-                200 pages of static text vs. a digital companion.
-              </h2>
-
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-                {/* Left Column - Body Text */}
-                <div className="lg:col-span-5">
-                  <p className="case-body-lg">
-                    Chemotherapy patients manage an enormous amount of medical and emotional stress. Many receive thick binders of generic information and must juggle symptoms, schedules, and medications while coping with uncertainty.
-                  </p>
-                  
-                  {/* HMW Statement (Secondary) */}
-                  <div className="mt-12 case-card-base p-6 border-l-2 border-[#1CB4F5] border-t-0 border-r-0 border-b-0 bg-transparent rounded-r-xl rounded-l-sm">
-                    <h4 className="case-meta text-[11px] mb-3">How Might We</h4>
-                    <p className="case-body text-white">
-                      Transform overwhelming, static chemotherapy education into a personalized, supportive, and accessible digital companion for patients and their caregivers?
-                    </p>
-                  </div>
+              {[
+                ["Role", "UX design and research"],
+                ["Partners", "Mayo Clinic and ASU"],
+                ["Timeline", "10 weeks, 2025"],
+                ["Platform", "Mobile app"],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="case-tag text-white/40 mb-1.5">{k}</dt>
+                  <dd className="text-white/85 text-[15px] leading-snug">{v}</dd>
                 </div>
-
-                {/* Right Column - Problem Areas */}
-                <motion.div 
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={{
-                    hidden: {},
-                    visible: { transition: { staggerChildren: 0.1 } }
-                  }}
-                  className="lg:col-span-7 flex flex-col gap-4"
-                >
-                  <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="border-t border-white/10 pt-6 flex gap-6 items-start">
-                    <div className="flex flex-col items-center gap-2 mt-1">
-                      <span className="case-meta text-[#1CB4F5] text-xs">01</span>
-                      <FileText size={20} className="text-[#1CB4F5]" />
-                    </div>
-                    <div>
-                      <h3 className="text-white text-lg font-bold mb-2 font-sans">Information Overload</h3>
-                      <p className="case-body text-[15px]">
-                        Printed materials are overwhelming, disconnected, and rarely tailored to an individual's specific treatment type or immediate phase of care.
-                      </p>
-                    </div>
-                  </motion.div>
-                  
-                  <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="border-t border-white/10 pt-6 flex gap-6 items-start">
-                    <div className="flex flex-col items-center gap-2 mt-1">
-                      <span className="case-meta text-[#1CB4F5] text-xs">02</span>
-                      <Clock size={20} className="text-[#1CB4F5]" />
-                    </div>
-                    <div>
-                      <h3 className="text-white text-lg font-bold mb-2 font-sans">24/7 Anxiety</h3>
-                      <p className="case-body text-[15px]">
-                        Questions and fear naturally arise late at night when clinical help isn't readily available, leaving patients feeling isolated and anxious.
-                      </p>
-                    </div>
-                  </motion.div>
-                  
-                  <motion.div variants={{ hidden: { opacity: 0, y: 15 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5 } } }} className="border-t border-white/10 pt-6 flex gap-6 items-start">
-                    <div className="flex flex-col items-center gap-2 mt-1">
-                      <span className="case-meta text-[#1CB4F5] text-xs">03</span>
-                      <Activity size={20} className="text-[#1CB4F5]" />
-                    </div>
-                    <div>
-                      <h3 className="text-white text-lg font-bold mb-2 font-sans">Symptom Confusion</h3>
-                      <p className="case-body text-[15px]">
-                        Patients struggle to assess whether a side effect is normal, expected, or an emergency requiring immediate medical intervention.
-                      </p>
-                    </div>
-                  </motion.div>
-                </motion.div>
-              </div>
-            </motion.section>
-
-            {/* 04 — SOLUTION PREVIEW */}
-            <motion.section
-              id="solution"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="case-content-container pb-12 scroll-mt-[140px]"
-            >
-              <div className="flex items-center gap-3 mb-6">
-                <Monitor className="text-[#1CB4F5]" size={20} />
-                <span className="case-eyebrow">Solution Preview</span>
-              </div>
-              
-              <h2 className="case-section-title mb-24">
-                The Core Experience
-              </h2>
-
-              <div className="space-y-32">
-                {/* 01 Command Center Dashboard */}
-                <motion.div 
-                  id="command-center"
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7 }}
-                >
-                  <div className="order-2 lg:order-1 col-span-1 lg:col-span-7">
-                    <div className="w-full rounded-2xl overflow-hidden border border-white/10 shadow-lg">
-                      <img src={image_056f058b598dbb5ba9ed90f94b8880797dac30da} alt="Command Center Dashboard" className="w-full h-auto object-cover" />
-                    </div>
-                  </div>
-                  <div className="order-1 lg:order-2 col-span-1 lg:col-span-5">
-                    <h3 className="case-subsection-title mb-4">Command Center Dashboard</h3>
-                    <p className="case-body-lg">
-                      A centralized, calm hub designed to reduce cognitive burden. It prioritizes relevant daily actions, upcoming schedules, and immediate symptom-logging access without overwhelming the patient with non-essential data.
-                    </p>
-                  </div>
-                </motion.div>
-
-                {/* 02 AI Educational Companion */}
-                <motion.div 
-                  id="ai-companion"
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7 }}
-                >
-                  <div className="col-span-1 lg:col-span-5">
-                    <h3 className="case-subsection-title mb-4">AI Educational Companion</h3>
-                    <p className="case-body-lg">
-                      An intelligent, empathetic chat interface providing personalized, clinically-bounded education. It proactively surfaces relevant resources and answers late-night questions, effectively bridging the 24/7 knowledge gap.
-                    </p>
-                  </div>
-                  <div className="col-span-1 lg:col-span-7">
-                    <div className="w-full rounded-2xl overflow-hidden border border-white/10 shadow-lg">
-                      <img src={image_5ca30773ef0f5e0dccd8b3b0a1b71cc509b1730b} alt="AI Educational Companion" className="w-full h-auto object-cover" />
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* 03 3D Symptom Tracker */}
-                <motion.div 
-                  id="symptom-tracker"
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7 }}
-                >
-                  <div className="order-2 lg:order-1 col-span-1 lg:col-span-7">
-                    <div className="w-full rounded-2xl overflow-hidden border border-white/10 shadow-lg">
-                      <img src={image_59d13c8214ad12598c9d2470478d8fa2004aad78} alt="3D Symptom Tracker Interface" className="w-full h-auto object-cover" />
-                    </div>
-                  </div>
-                  <div className="order-1 lg:order-2 col-span-1 lg:col-span-5">
-                    <h3 className="case-subsection-title mb-4">3D Symptom Tracker</h3>
-                    <p className="case-body-lg">
-                      An intuitive anatomical interface allowing patients to precisely log where they feel pain or discomfort. It bypasses complex medical terminology and provides clear visual communication of symptom history to their care team.
-                    </p>
-                  </div>
-                </motion.div>
-              </div>
-            </motion.section>
-
-
-
-{/* Section: Research */}
-<motion.section
-  id="research"
-  initial={{ opacity: 0, y: 12 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true }}
-  transition={{ duration: 0.5 }}
-  className="case-content-container scroll-mt-[140px]"
->
-  {/* RESEARCH OPENING */}
-  <div className="flex items-center gap-3 mb-6">
-    <Lightbulb className="text-[#1CB4F5]" size={20} />
-    <span className="case-eyebrow">Research</span>
-  </div>
-
-  <h2 className="case-section-title mb-8">
-    Understanding the Needs of Patients and Caregivers
-  </h2>
-
-  <div className="case-body-lg case-reading-width mb-24">
-    To design a truly supportive companion, I needed to understand the distinct learning patterns, emotional coping mechanisms, and communication needs of chemotherapy patients. This meant looking beyond clinical data to understand how patients interpret complex medical information, confront uncertainty, and lean on their caregivers.
-  </div>
-
-  {/* COMPACT RESEARCH APPROACH */}
-  <div className="mb-32">
-    <h3 className="case-meta text-[#5A5A5A] mb-8 border-b border-white/10 pb-4">
-      Research Approach
-    </h3>
-    <motion.div 
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      variants={{
-        hidden: {},
-        visible: { transition: { staggerChildren: 0.14 } }
-      }}
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-    >
-      {/* 01 Literature Review */}
-      <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-6 overflow-hidden">
-        <motion.div 
-          className="absolute left-0 top-0 bottom-0 w-[1px] bg-white/10 origin-top" 
-          variants={{
-            hidden: { scaleY: shouldReduceMotion ? 1 : 0, opacity: shouldReduceMotion ? 0 : 1 },
-            visible: { scaleY: 1, opacity: 1, transition: { duration: 0.5, delay: 0.1, ease: "easeOut" } }
-          }} 
-        />
-        <motion.div 
-          className="flex flex-col"
-          variants={{
-            hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 15 },
-            visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
-          }}
-        >
-          <div className="case-meta text-[#1CB4F5] mb-2">01</div>
-          <h4 className="text-white font-sans font-bold mb-1">Literature Review</h4>
-          <p className="case-caption text-[#A7A7A7]">11 peer-reviewed oncology & mHealth studies.</p>
-        </motion.div>
-      </motion.div>
-
-      {/* 02 Competitive Analysis */}
-      <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-6 overflow-hidden">
-        <motion.div 
-          className="absolute left-0 top-0 bottom-0 w-[1px] bg-white/10 origin-top" 
-          variants={{
-            hidden: { scaleY: shouldReduceMotion ? 1 : 0, opacity: shouldReduceMotion ? 0 : 1 },
-            visible: { scaleY: 1, opacity: 1, transition: { duration: 0.5, delay: 0.1, ease: "easeOut" } }
-          }} 
-        />
-        <motion.div 
-          className="flex flex-col"
-          variants={{
-            hidden: { opacity: 0, x: shouldReduceMotion ? 0 : -50 },
-            visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } }
-          }}
-        >
-          <div className="case-meta text-[#1CB4F5] mb-2">02</div>
-          <h4 className="text-white font-sans font-bold mb-1">Competitive Analysis</h4>
-          <p className="case-caption text-[#A7A7A7]">8 existing oncology & digital health applications.</p>
-        </motion.div>
-      </motion.div>
-
-      {/* 03 Role-Play Research */}
-      <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-6 overflow-hidden">
-        <motion.div 
-          className="absolute left-0 top-0 bottom-0 w-[1px] bg-white/10 origin-top" 
-          variants={{
-            hidden: { scaleY: shouldReduceMotion ? 1 : 0, opacity: shouldReduceMotion ? 0 : 1 },
-            visible: { scaleY: 1, opacity: 1, transition: { duration: 0.5, delay: 0.1, ease: "easeOut" } }
-          }} 
-        />
-        <motion.div 
-          className="flex flex-col"
-          variants={{
-            hidden: { opacity: 0, x: shouldReduceMotion ? 0 : -50 },
-            visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } }
-          }}
-        >
-          <div className="case-meta text-[#1CB4F5] mb-2">03</div>
-          <h4 className="text-white font-sans font-bold mb-1">Role-Play Research</h4>
-          <p className="case-caption text-[#A7A7A7]">Structured scenarios with clinical oncology mentor.</p>
-        </motion.div>
-      </motion.div>
-
-      {/* 04 Synthesis */}
-      <motion.div variants={{ hidden: {}, visible: {} }} className="relative pl-6 overflow-hidden">
-        <motion.div 
-          className="absolute left-0 top-0 bottom-0 w-[1px] bg-white/10 origin-top" 
-          variants={{
-            hidden: { scaleY: shouldReduceMotion ? 1 : 0, opacity: shouldReduceMotion ? 0 : 1 },
-            visible: { scaleY: 1, opacity: 1, transition: { duration: 0.5, delay: 0.1, ease: "easeOut" } }
-          }} 
-        />
-        <motion.div 
-          className="flex flex-col"
-          variants={{
-            hidden: { opacity: 0, x: shouldReduceMotion ? 0 : -50 },
-            visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } }
-          }}
-        >
-          <div className="case-meta text-[#1CB4F5] mb-2">04</div>
-          <h4 className="text-white font-sans font-bold mb-1">Synthesis</h4>
-          <p className="case-caption text-[#A7A7A7]">Affinity mapping and thematic clustering.</p>
-        </motion.div>
-      </motion.div>
-    </motion.div>
-  </div>
-
-  {/* KEY RESEARCH INSIGHTS */}
-  <div id="key-insights" className="mb-24">
-    <h3 className="case-meta text-[#1CB4F5] mb-12 flex items-center gap-4">
-      Key Research Insights
-      <div className="h-[1px] bg-gradient-to-r from-[#1CB4F5]/50 to-transparent flex-grow"></div>
-    </h3>
-
-    {/* INSIGHT 01 */}
-    <div id="insight-1" className="mb-20">
-      <div className="mb-12">
-        <div className="case-meta text-[#1CB4F5] mb-4">Insight 1</div>
-        <h4 className="case-subsection-title mb-6">
-          Cognitive overload demands directive, bite-sized guidance.
-        </h4>
-        <p className="case-body-lg mb-12">
-          Patients are frequently overwhelmed by generalized medical materials. During treatment, cognitive fatigue severely limits information retention, making standard medical encyclopedias ineffective.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <div className="case-label mb-3">Evidence</div>
-            <ul className="space-y-3 border-l border-white/10 pl-6">
-              <li className="case-body">Dr. Umar's clinical insight: "Patients stop listening after five minutes."</li>
-              <li className="case-body">Patients crave clear, actionable guidance: "Do this next" beats presenting multiple options.</li>
-              <li className="case-body">Videos and infographics help fatigued patients retain information more effectively than text alone.</li>
-            </ul>
+              ))}
+            </motion.dl>
           </div>
-          <div className="border-l-2 border-[#1CB4F5] pl-6 h-fit">
-            <div className="case-meta text-[#1CB4F5] mb-3">What this means for the product</div>
-            <p className="case-body text-white">
-              Deliver personalized, progressive, and multimodal education modules tailored to the user's specific treatment protocol rather than a static library of articles.
+        </section>
+
+        {/* ── Stage ── */}
+        <section aria-label="ChemoBuddy key visual" className={`${pad} pb-20 md:pb-32`}>
+          <FadeIn className="max-w-[1190px] mx-auto">
+            <HeroStage />
+          </FadeIn>
+        </section>
+
+        {/* ── Problem ── */}
+        <section id="problem" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead
+              tag="Problem"
+              title="Two hundred pages, and the questions come at night"
+              body="Patients leave the clinic with a binder of generic printouts. The worry starts later, at home, when no one is there to ask."
+            />
+            <div className="grid md:grid-cols-3 gap-3 md:gap-5">
+              {[
+                { icon: BookX, title: "Too much, too general", body: "Printed guides rarely match your drug, your stage or your energy that day." },
+                { icon: MoonStar, title: "Alone at 2 a.m.", body: "Questions and fear arrive when the clinic is closed." },
+                { icon: CircleHelp, title: "Is this normal?", body: "It's hard to tell an expected side effect from an emergency." },
+              ].map((p, i) => (
+                <FadeIn key={p.title} delay={i * 0.08}>
+                  <div className="group/p h-full flex md:block gap-4 rounded-3xl bg-white/[0.04] ring-1 ring-white/[0.06] p-5 md:p-8 transition-colors duration-300 hover:bg-white/[0.06]">
+                    <span className="shrink-0 inline-flex w-11 h-11 rounded-2xl items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/p:-rotate-6 group-hover/p:scale-110 motion-reduce:transition-none motion-reduce:group-hover/p:transform-none" style={{ backgroundColor: "rgba(127,195,201,0.12)", color: "#7FC3C9" }}>
+                      <p.icon size={20} aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="md:mt-6 text-white text-[17px] font-medium">{p.title}</p>
+                      <p className="mt-1.5 md:mt-2 text-white/55 text-[15px] leading-relaxed">{p.body}</p>
+                    </div>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Welcome ── */}
+        <section aria-labelledby="welcome-title" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <FadeIn className="mb-12 md:mb-16">
+              <span className="case-tag block mb-5" style={{ color: "#7FC3C9" }}>
+                First open
+              </span>
+              <h2 id="welcome-title" className="case-section-title">A welcome, not a form</h2>
+              <p className="case-body-lg text-white/60 mt-5">
+                Four warm slides, then a five-digit code from the care team pulls in the treatment plan. No typing in
+                drug names.
+              </p>
+            </FadeIn>
+            <ShotRow>
+              <Shot src={scr(welcome1Lg, welcome1Sm)} index={0} sizes="(min-width: 768px) 270px, 68vw" title="A companion" caption="Guidance through the whole journey." alt="Welcome to your companion, with a patient and her doctor" />
+              <Shot src={scr(welcome2Lg, welcome2Sm)} index={1} sizes="(min-width: 768px) 270px, 68vw" title="A dashboard" caption="Everything in the care plan in one place." alt="Your journey dashboard, with pharmacists in the background" />
+              <Shot src={scr(welcome3Lg, welcome3Sm)} index={2} sizes="(min-width: 768px) 270px, 68vw" title="The care team" caption="Doctors and nurses, a message away." alt="Connect with your care team, with a smiling doctor" />
+              <Shot src={scr(welcome4Lg, welcome4Sm)} index={3} sizes="(min-width: 768px) 270px, 68vw" title="Any doubt" caption="A chat that is there day and night." alt="Have doubts? Let's chat, with a hand holding a phone" />
+            </ShotRow>
+          </div>
+        </section>
+
+        {/* ── Home ── */}
+        <section id="home" className={`${pad} pb-20 md:pb-32`}>
+          <FadeIn className="max-w-[1190px] mx-auto">
+            <ProgressDemo />
+          </FadeIn>
+        </section>
+
+        {/* ── Companion ── */}
+        <section id="companion" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead
+              tag="Companion"
+              title="Ask anything, learn it your way"
+              body="The chat knows the treatment plan, so answers are about your drugs, not drugs in general. Each lesson comes as video, audio or text."
+            />
+            <ShotRow>
+              <Shot src={scr(chatHomeLg, chatHomeSm)} index={0} sizes="(min-width: 768px) 270px, 68vw" title="Pick up where you left off" caption="Past chats, by date and topic." alt="Hello Sarah, welcome to ChemoBuddy, with past chats and Start new chat" />
+              <Shot src={scr(chatFormatLg, chatFormatSm)} index={1} sizes="(min-width: 768px) 270px, 68vw" title="Choose a format" caption="Video, audio, flashcards or a text guide." alt="The chat asking which learning format works best, with video session chosen" />
+              <Shot src={scr(chatVideoLg, chatVideoSm)} index={2} sizes="(min-width: 768px) 270px, 68vw" title="Two-minute lessons" caption="Short videos about your own medicines." alt="A video lesson: what is Cabozantinib and Nivolumab, by Dr. Emily Carter" />
+              <Shot src={scr(chatQuizLg, chatQuizSm)} index={3} sizes="(min-width: 768px) 270px, 68vw" title="A quick check" caption="Two questions to make it stick." alt="A quiz in the chat: how is Nivolumab given, with the correct answer chosen" />
+            </ShotRow>
+          </div>
+        </section>
+
+        {/* ── Symptoms ── */}
+        <section id="symptoms" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead
+              tag="Symptoms"
+              title="Point to where it hurts"
+              body="No medical words needed. Tap the body, turn the head, mark the spot and rate it. The care team sees exactly what you meant."
+            />
+            <FadeIn>
+              <SymptomDemo />
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* ── Safety ── */}
+        <section id="safety" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <FadeIn>
+              <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] grid md:grid-cols-[0.9fr_1.1fr] items-center gap-10 md:gap-6 px-7 pt-10 md:px-14 md:py-14 bg-[#FBEDEC]">
+                <div style={{ color: "#3A1416" }}>
+                  <span className="flex items-center gap-2.5 text-[14px] mb-3 font-medium" style={{ color: "#B3282D" }}>
+                    <span className="relative flex w-2.5 h-2.5" aria-hidden="true">
+                      <span className="cb-alert absolute inset-0 rounded-full" style={{ backgroundColor: ALERT }} />
+                      <span className="relative w-2.5 h-2.5 rounded-full" style={{ backgroundColor: ALERT }} />
+                    </span>
+                    Found in testing
+                  </span>
+                  <p className="font-display leading-[1.05]" style={{ fontSize: "clamp(2rem, 3.8vw, 3.1rem)" }}>
+                    When it's urgent, it says so
+                  </p>
+                  <p className="mt-5 text-[16px] leading-relaxed max-w-[27rem] opacity-80">
+                    Testers typed emergencies into a chat built for learning. Now a fever of 104°F gets a clear warning,
+                    a Call clinic button and the nearest ER, never a lesson.
+                  </p>
+                </div>
+                <div className="relative flex justify-center items-end gap-4 md:gap-8 -mb-24 md:mb-0">
+                  <Phone src={scr(flagLg, flagSm)} className="w-[46%] max-w-[260px] md:-translate-y-6" sizes="(min-width: 768px) 260px, 44vw" alt="The chat replying to a 104°F fever with an urgent warning, Call clinic and Nearest ER" />
+                  <Phone src={scr(flagErLg, flagErSm)} className="w-[46%] max-w-[260px] md:translate-y-6" sizes="(min-width: 768px) 260px, 44vw" alt="The chat listing the nearest emergency rooms with distances" />
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* ── Library ── */}
+        <section aria-labelledby="library-title" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <FadeIn className="mb-12 md:mb-16">
+              <span className="case-tag block mb-5" style={{ color: "#7FC3C9" }}>
+                Library
+              </span>
+              <h2 id="library-title" className="case-section-title">Small lessons for hard days</h2>
+              <p className="case-body-lg text-white/60 mt-5">
+                Hydration, food, fatigue and feelings, each in two minutes. One illustrated character carries every
+                lesson, so it feels like a friend, not a textbook.
+              </p>
+            </FadeIn>
+            <FadeIn>
+              <Library />
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* ── Results ── */}
+        <section id="results" className={`${pad} pb-20 md:pb-28`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead
+              tag="Results"
+              title="Tested with a clinician and two role-play patients"
+              body="Three moderated think-aloud sessions shaped the last round: calmer chat spacing, the emergency warning and audio summaries."
+            />
+            <FadeIn>
+              <dl className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-10 pt-8 border-t border-white/10">
+                {[
+                  { n: 94, suffix: "%", label: "of tasks completed" },
+                  { n: 65, prefix: "−", suffix: "%", label: "less information overwhelm" },
+                  { n: 10, label: "weeks from research to tested prototype" },
+                ].map((m) => (
+                  <div key={m.label}>
+                    <dt className="sr-only">{m.label}</dt>
+                    <dd>
+                      <span className="block font-display text-white leading-none" style={{ fontSize: "clamp(3rem, 6vw, 4.8rem)" }}>
+                        <CountUp to={m.n} prefix={m.prefix} suffix={m.suffix} />
+                      </span>
+                      <span className="block mt-3 text-white/55 text-[15px]">{m.label}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </FadeIn>
+
+            <FadeIn delay={0.08}>
+              <figure className="mt-16 md:mt-24">
+                <blockquote className="font-display text-white max-w-[22ch]" style={{ fontSize: "clamp(2.2rem, 4.6vw, 4rem)", lineHeight: 1.05 }}>
+                  “It doesn't feel like an app. <em className="text-white/55">It feels like a companion.”</em>
+                </blockquote>
+                <figcaption className="mt-6 text-white/45 text-[15px]">A test participant</figcaption>
+              </figure>
+            </FadeIn>
+
+            <p className="mt-14 text-white/45 text-[14px] leading-relaxed max-w-[64ch]">
+              With Dr. Irbaz Riaz and Dr. Umar Janjua at Mayo Clinic, and Shah Noor Shafqat at ASU. ChemoBuddy is an
+              education tool; it never diagnoses, and urgent questions always go to the care team.
             </p>
           </div>
-        </div>
+        </section>
+
+        {/* ── Bottom navigation ── */}
+        <section className={`${pad} pb-12`}>
+          <div className="max-w-[1190px] mx-auto flex justify-end gap-4 pt-6 border-t border-white/10">
+            <ProjectArrow to={PREV_PROJECT} label="Previous project" dir="prev" />
+            <ProjectArrow to={NEXT_PROJECT} label="Next project" dir="next" />
+          </div>
+        </section>
       </div>
-      
-      <div className="w-full">
-        <div className="case-label mb-4">Supporting artifact / findings</div>
-        <UserResearchArtifact />
-      </div>
-    </div>
-
-    {/* INSIGHT 02 */}
-    <div id="insight-2" className="mb-20">
-      <div className="mb-12">
-        <div className="case-meta text-[#1CB4F5] mb-4">Insight 2</div>
-        <h4 className="case-subsection-title mb-6">
-          The persistent anxiety of "Is this normal?"
-        </h4>
-        <p className="case-body-lg mb-12">
-          Patients frequently experience symptom uncertainty, having difficulty differentiating expected chemotherapy side effects from critical symptoms that require immediate medical attention.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <div className="case-label mb-3">Evidence</div>
-            <ul className="space-y-3 border-l border-white/10 pl-6">
-              <li className="case-body">Thematic cluster: High anxiety surrounding the inability to interpret physical changes during treatment cycles.</li>
-              <li className="case-body">Literature review highlighted the need for better symptom management and patient-reported outcome tracking.</li>
-            </ul>
-          </div>
-          <div className="border-l-2 border-[#1CB4F5] pl-6 h-fit">
-            <div className="case-meta text-[#1CB4F5] mb-3">What this means for the product</div>
-            <p className="case-body text-white">
-              Implement a visual symptom tracker that provides instant, clear guidance on expected side effects and appropriate next steps.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="w-full">
-        <div className="case-label mb-4">Supporting artifact / affinity mapping</div>
-        <AffinityMappingArtifact />
-      </div>
-    </div>
-
-    {/* INSIGHT 03 */}
-    <div id="insight-3" className="mb-20">
-      <div className="mb-12">
-        <div className="case-meta text-[#1CB4F5] mb-4">Insight 3</div>
-        <h4 className="case-subsection-title mb-6">
-          The caregiver's invisible workload is unsupported.
-        </h4>
-        <p className="case-body-lg mb-12">
-          Family members and caregivers carry a significant emotional and logistical burden, yet existing digital health platforms consistently exclude them from the primary user experience.
-        </p>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <div className="case-label mb-3">Evidence</div>
-            <ul className="space-y-3 border-l border-white/10 pl-6">
-              <li className="case-body">Competitive Analysis Gap: There was a clear lack of empathy-driven interfaces and caregiver inclusion in existing solutions.</li>
-              <li className="case-body">Role-play synthesis: Family members require dedicated dashboards with digestible summaries like "today's focus" and "symptoms to monitor."</li>
-              <li className="case-body">Thematic cluster: The caregiver's invisible workload.</li>
-            </ul>
-          </div>
-          <div className="border-l-2 border-[#1CB4F5] pl-6 h-fit">
-            <div className="case-meta text-[#1CB4F5] mb-3">What this means for the product</div>
-            <p className="case-body text-white">
-              Create dedicated caregiver access providing digestible summaries, progress reports, and shared tracking without compromising patient autonomy.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  {/* AI + CLINICAL TRUST AS A PRODUCT CONSTRAINT */}
-  <motion.div 
-    id="constraint"
-    initial="hidden"
-    whileInView="visible"
-    viewport={{ once: true }}
-    className="mb-24 relative bg-[#121217] rounded-r-2xl border-y border-r border-white/5 p-8 lg:p-12"
-  >
-    <motion.div 
-      variants={{ hidden: { height: 0 }, visible: { height: "100%", transition: { duration: 0.8, ease: "easeOut" } } }}
-      className="absolute left-0 top-0 w-1 bg-[#FF4E4E]"
-    />
-    
-    <span className="case-meta text-[#FF4E4E] mb-4 block">Critical product constraint</span>
-    <h4 className="case-subsection-title mb-6">AI Requires Clear Clinical Boundaries</h4>
-    <p className="case-body-lg mb-8 max-w-3xl">
-      Conversational AI and chatbots prove most effective as educational support tools. Clinical oversight remains essential for patient safety, trust, and ethical responsibility.
-    </p>
-
-    <div className="bg-black/40 p-5 rounded-xl border border-white/5 inline-block">
-      <div className="case-meta text-[#A7A7A7] mb-2 text-[10px]">Design principle</div>
-      <p className="case-body text-white font-medium">
-        Position AI strictly for empathetic education and navigation support—never as a diagnostic instrument or unrestricted medical decision-maker.
-      </p>
-    </div>
-  </motion.div>
-
-  {/* PERSONA TREATMENT - COMPRESSED */}
-  <div className="mb-24">
-    <h3 className="case-meta text-[#5A5A5A] mb-8 border-b border-white/10 pb-4">
-      Who I Designed For
-    </h3>
-    <p className="case-body-lg mb-12 max-w-3xl">
-      Profiles derived from literature review, competitive analysis, and clinical mentor scenarios, representing patients at different treatment stages with distinct emotional, physical, and digital needs.
-    </p>
-
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-      {/* Profile 1 */}
-      <div className="bg-[#121217] rounded-xl border border-white/5 p-6 flex flex-col h-full">
-        <div className="flex justify-between items-start mb-6">
-          <div>
-            <h4 className="text-xl text-white font-bold mb-1 font-sans">Sarah, 58</h4>
-            <p className="case-meta text-[#A7A7A7]">Early Stage Patient</p>
-          </div>
-        </div>
-        <div className="mb-6">
-          <div className="case-label mb-2">Synthesized need</div>
-          <p className="case-body text-white italic">Overwhelmed by medical binders. Needs to know what to expect today.</p>
-        </div>
-        <div className="mt-auto pt-6 border-t border-white/5">
-          <button 
-            onClick={() => openImage(image_0a7341009409eb5c92a8468f00f59b855a2e96ec, "Persona Sarah")}
-            className="case-meta text-[#1CB4F5] hover:text-white transition-colors flex items-center gap-2 group min-h-11"
-          >
-            View full profile <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-      </div>
-
-      {/* Profile 2 */}
-      <div className="bg-[#121217] rounded-xl border border-white/5 p-6 flex flex-col h-full">
-        <div className="flex justify-between items-start mb-6">
-          <div>
-            <h4 className="text-xl text-white font-bold mb-1 font-sans">Rachel, 48</h4>
-            <p className="case-meta text-[#A7A7A7]">Mid-Treatment</p>
-          </div>
-        </div>
-        <div className="mb-6">
-          <div className="case-label mb-2">Synthesized need</div>
-          <p className="case-body text-white italic">Uncertain if severe fatigue is normal. Concerned about caregiver burden.</p>
-        </div>
-        <div className="mt-auto pt-6 border-t border-white/5">
-          <button 
-            onClick={() => openImage(image_6b94fbe06bc29faf769f47c274b9f57570099e4e, "Persona Rachel")}
-            className="case-meta text-[#1CB4F5] hover:text-white transition-colors flex items-center gap-2 group min-h-11"
-          >
-            View full profile <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  {/* DEEP RESEARCH */}
-  <div className="mb-32 border border-white/10 rounded-xl bg-[#0a0a0c] overflow-hidden">
-    <div className="flex items-center justify-between p-6 bg-[#121217] border-b border-white/10 shrink-0">
-      <div>
-        <span className="case-meta text-white block mb-1">Deep research</span>
-        <span className="case-caption text-[#A7A7A7]">Methodology, source review & supporting artifacts</span>
-      </div>
-    </div>
-    
-    <div className="p-6 md:p-8">
-      {/* Unified Artifact Gallery */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          {/* Lit Review Shell */}
-          <div 
-            onClick={() => setTableLightboxOpen({type: 'lit_review', title: "Literature Review", metadata: `${literatureReviewData.length} STUDIES`})}
-            className="flex flex-col border border-white/10 rounded-xl bg-[#121217] overflow-hidden group cursor-pointer h-[280px] hover:border-white/30 transition-colors relative"
-          >
-            <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand table <ArrowUpRight size={10} /></div>
-            <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
-              <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">Literature review</span>
-                <span className="case-meta text-[#5A5A5A] text-[10px]">{literatureReviewData.length} STUDIES</span>
-              </div>
-            </div>
-            <motion.div 
-              layoutId="literature-database"
-              className="flex-1 relative overflow-hidden flex items-center justify-center p-5 bg-[#0a0a0c]"
-            >
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors z-10 pointer-events-none" />
-              <div className="w-full h-full transform group-hover:scale-[1.01] transition-transform duration-300">
-                <ResearchDatabasePreview type="literature" data={literatureReviewData} />
-              </div>
-            </motion.div>
-          </div>
-          
-          {/* Comp Analysis Shell */}
-          <div 
-            onClick={() => setTableLightboxOpen({type: 'comp_analysis', title: "Competitive Analysis", metadata: `${competitiveAnalysisData.length} PRODUCTS`})}
-            className="flex flex-col border border-white/10 rounded-xl bg-[#121217] overflow-hidden group cursor-pointer h-[280px] hover:border-white/30 transition-colors relative"
-          >
-            <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand table <ArrowUpRight size={10} /></div>
-            <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
-              <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">Competitive analysis</span>
-                <span className="case-meta text-[#5A5A5A] text-[10px]">{`${competitiveAnalysisData.length} PRODUCTS / APPLICATIONS`}</span>
-              </div>
-            </div>
-            <motion.div 
-              layoutId="competitive-database"
-              className="flex-1 relative overflow-hidden flex items-center justify-center p-5 bg-[#0a0a0c]"
-            >
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors z-10 pointer-events-none" />
-              <div className="w-full h-full transform group-hover:scale-[1.01] transition-transform duration-300">
-                <ResearchDatabasePreview type="competitive" data={competitiveAnalysisData} />
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Role-Play Scenarios */}
-          <div 
-            onClick={() => setTableLightboxOpen({type: 'role_play', title: "Role-Play Scenarios", metadata: "3 SCENARIOS"})}
-            className="flex flex-col border border-white/10 rounded-xl bg-[#121217] overflow-hidden group cursor-pointer h-[280px] hover:border-white/30 transition-colors relative"
-          >
-            <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand details <ArrowUpRight size={10} /></div>
-            <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
-              <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">Role-play scenarios</span>
-                <span className="case-meta text-[#5A5A5A] text-[10px]">3 Scenarios</span>
-              </div>
-            </div>
-            <motion.div 
-              layoutId="roleplay-database"
-              className="flex-1 relative overflow-hidden flex items-center justify-center p-5 bg-[#0a0a0c]"
-            >
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors z-10 pointer-events-none" />
-              <div className="w-full h-full transform group-hover:scale-[1.01] transition-transform duration-300">
-                <ResearchDatabasePreview type="role_play" data={rolePlayData.scenarios} />
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Affinity Mapping */}
-          <div 
-            onClick={() => setTableLightboxOpen({type: 'affinity_mapping', title: "Affinity Mapping", metadata: "5 THEMES"})}
-            className="flex flex-col border border-white/10 rounded-xl bg-[#121217] overflow-hidden group cursor-pointer h-[280px] hover:border-white/30 transition-colors relative"
-          >
-            <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand details <ArrowUpRight size={10} /></div>
-            <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
-              <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">Affinity mapping & synthesis</span>
-                <span className="case-meta text-[#5A5A5A] text-[10px]">5 Themes</span>
-              </div>
-            </div>
-            <motion.div 
-              layoutId="affinity-database"
-              className="flex-1 relative overflow-hidden flex items-center justify-center p-5 bg-[#0a0a0c]"
-            >
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors z-10 pointer-events-none" />
-              <div className="w-full h-full transform group-hover:scale-[1.01] transition-transform duration-300">
-                <ResearchDatabasePreview type="affinity_mapping" data={affinityData} />
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Brainstorming */}
-          <div 
-            onClick={() => setTableLightboxOpen({type: 'brainstorming', title: "Brainstorming & Concept Generation", metadata: "19 IDEAS"})}
-            className="flex flex-col border border-white/10 rounded-xl bg-[#121217] overflow-hidden group cursor-pointer h-[280px] hover:border-white/30 transition-colors relative"
-          >
-            <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand details <ArrowUpRight size={10} /></div>
-            <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
-              <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">Brainstorming & concept generation</span>
-                <span className="case-meta text-[#5A5A5A] text-[10px]">19 Ideas</span>
-              </div>
-            </div>
-            <motion.div 
-              layoutId="brainstorming-database"
-              className="flex-1 relative overflow-hidden flex items-center justify-center p-5 bg-[#0a0a0c]"
-            >
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors z-10 pointer-events-none" />
-              <div className="w-full h-full transform group-hover:scale-[1.01] transition-transform duration-300">
-                <ResearchDatabasePreview type="brainstorming" data={brainstormingData} />
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Timeline */}
-          <div 
-            onClick={() => setTableLightboxOpen({type: 'timeline', title: "Research Timeline", metadata: "10 WEEKS"})}
-            className="flex flex-col border border-white/10 rounded-xl bg-[#121217] overflow-hidden group cursor-pointer h-[280px] hover:border-white/30 transition-colors relative"
-          >
-            <div className="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white px-2 py-1 rounded text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Expand details <ArrowUpRight size={10} /></div>
-            <div className="flex justify-between items-start p-5 border-b border-white/10 shrink-0 bg-[#121217] relative z-10">
-              <div>
-                <span className="case-meta text-[11px] text-white block mb-0.5">Research timeline</span>
-                <span className="case-meta text-[#5A5A5A] text-[10px]">10 Weeks</span>
-              </div>
-            </div>
-            <motion.div 
-              layoutId="timeline-database"
-              className="flex-1 relative overflow-hidden flex items-center justify-center p-5 bg-[#0a0a0c]"
-            >
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors z-10 pointer-events-none" />
-              <div className="w-full h-full transform group-hover:scale-[1.01] transition-transform duration-300">
-                <ResearchDatabasePreview type="timeline" data={timelineData} />
-              </div>
-            </motion.div>
-          </div>
-          
-        </div>
-      </div>
-  </div>
-</motion.section>
-
-{/* Section: Design Process */}
-<motion.section
-  id="design"
-  initial={{ opacity: 0, y: 12 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true }}
-  transition={{ duration: 0.5 }}
-  className="case-content-container scroll-mt-[140px]"
->
-  <div className="flex items-center gap-3 mb-6">
-    <Sparkles className="text-[#1CB4F5]" size={20} />
-    <span className="case-eyebrow">Design process</span>
-  </div>
-
-  <h2 className="case-section-title mb-6">
-    From Research to Product
-  </h2>
-
-  <p className="case-body-lg mb-16 max-w-3xl">
-    The three major research insights naturally evolved into actionable design directions.
-  </p>
-
-  {/* Research -> principle -> direction, read across each row */}
-  <motion.div
-    initial={{ opacity: 0, y: 12 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-100px" }}
-    transition={{ duration: 0.5 }}
-    className="mb-24"
-  >
-    <div role="table" aria-label="How research insights became product directions">
-      <div role="row" className="hidden md:grid grid-cols-3 gap-x-10 pb-4 border-b border-white/20">
-        <span role="columnheader" className="case-label pl-8">Research insight</span>
-        <span role="columnheader" className="case-label">Design principle</span>
-        <span role="columnheader" className="case-label pl-[30px] !text-[#1CB4F5]">Product direction</span>
-      </div>
-      <div role="row" className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-3 py-7 border-b border-white/10">
-        <div role="cell" className="flex gap-4">
-          <span className="font-['IBM_Plex_Mono'] text-sm text-[#5A5A5A] pt-0.5 w-4 shrink-0">1</span>
-          <div>
-            <span className="case-label block mb-1 md:hidden">Research insight</span>
-            <p className="text-white font-semibold text-lg leading-snug">Cognitive overload</p>
-          </div>
-        </div>
-        <div role="cell" className="pl-8 md:pl-0">
-          <span className="case-label block mb-1 md:hidden">Design principle</span>
-          <p className="text-[#B4B4B4] text-lg leading-snug">Actionable, bite-sized guidance</p>
-        </div>
-        <div role="cell" className="pl-8 md:pl-0 flex items-start gap-3">
-          <ArrowRight size={18} aria-hidden="true" className="hidden md:block text-[#1CB4F5] mt-1 shrink-0" />
-          <div>
-            <span className="case-label block mb-1 md:hidden">Product direction</span>
-            <p className="text-white font-semibold text-lg leading-snug">Multimodal Education</p>
-          </div>
-        </div>
-      </div>
-      <div role="row" className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-3 py-7 border-b border-white/10">
-        <div role="cell" className="flex gap-4">
-          <span className="font-['IBM_Plex_Mono'] text-sm text-[#5A5A5A] pt-0.5 w-4 shrink-0">2</span>
-          <div>
-            <span className="case-label block mb-1 md:hidden">Research insight</span>
-            <p className="text-white font-semibold text-lg leading-snug">"Is this normal?"</p>
-          </div>
-        </div>
-        <div role="cell" className="pl-8 md:pl-0">
-          <span className="case-label block mb-1 md:hidden">Design principle</span>
-          <p className="text-[#B4B4B4] text-lg leading-snug">Instant symptom clarity</p>
-        </div>
-        <div role="cell" className="pl-8 md:pl-0 flex items-start gap-3">
-          <ArrowRight size={18} aria-hidden="true" className="hidden md:block text-[#1CB4F5] mt-1 shrink-0" />
-          <div>
-            <span className="case-label block mb-1 md:hidden">Product direction</span>
-            <p className="text-white font-semibold text-lg leading-snug">Visual Symptom Tracking</p>
-          </div>
-        </div>
-      </div>
-      <div role="row" className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-3 py-7 border-b border-white/10">
-        <div role="cell" className="flex gap-4">
-          <span className="font-['IBM_Plex_Mono'] text-sm text-[#5A5A5A] pt-0.5 w-4 shrink-0">3</span>
-          <div>
-            <span className="case-label block mb-1 md:hidden">Research insight</span>
-            <p className="text-white font-semibold text-lg leading-snug">Caregiver workload</p>
-          </div>
-        </div>
-        <div role="cell" className="pl-8 md:pl-0">
-          <span className="case-label block mb-1 md:hidden">Design principle</span>
-          <p className="text-[#B4B4B4] text-lg leading-snug">Digestible shared progress</p>
-        </div>
-        <div role="cell" className="pl-8 md:pl-0 flex items-start gap-3">
-          <ArrowRight size={18} aria-hidden="true" className="hidden md:block text-[#1CB4F5] mt-1 shrink-0" />
-          <div>
-            <span className="case-label block mb-1 md:hidden">Product direction</span>
-            <p className="text-white font-semibold text-lg leading-snug">Controlled Caregiver Access</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    {/* All three directions meet in one place */}
-    <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-x-10">
-      <div className="md:col-start-3 border-t-2 border-[#1CB4F5] pt-5 md:pl-[30px]">
-        <span className="case-label block mb-1">Foundational experience</span>
-        <p className="text-white font-semibold text-lg leading-snug">Centralized Dashboard</p>
-      </div>
-    </div>
-  </motion.div>
-
-  {/* Transition Text */}
-  <p className="case-body-lg italic mb-24 max-w-3xl border-l-2 border-[#1CB4F5] pl-6 py-2">
-    Research established the priorities. I translated them into a system designed around clarity, reassurance, safety and patient autonomy.
-  </p>
-
-  {/* Early Explorations */}
-  <div className="mb-24">
-    <h3 className="case-meta text-[#5A5A5A] mb-8 border-b border-white/10 pb-4">
-      Early Explorations
-    </h3>
-    <p className="case-body-lg mb-8 max-w-3xl">
-      Initial wireframes prioritized simplicity: minimal taps, large touch targets, and clear visual hierarchy—designed specifically for patients with limited digital fluency or low energy.
-    </p>
-
-    <div 
-      className="bg-[#121217] border border-white/10 rounded-xl p-4 overflow-hidden cursor-pointer group hover:border-white/30 transition-colors relative"
-      onClick={() => openImage(image_47e793bbbd9b6c47a009bc5cd565225ecbc3555b, "Early Explorations - Onboarding Flow")}
-    >
-      <div className="absolute top-6 right-6 bg-black/60 backdrop-blur-sm text-white px-3 py-1.5 rounded-full text-[10px] font-['IBM_Plex_Mono'] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity z-20 pointer-events-none border border-white/10 flex items-center gap-1">Explore early flow <ArrowUpRight size={12} /></div>
-      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors z-10 pointer-events-none rounded-xl" />
-      <div className="case-meta text-[#5A5A5A] text-[10px] mb-4">Low-fidelity / onboarding flow</div>
-      <img 
-        src={image_47e793bbbd9b6c47a009bc5cd565225ecbc3555b} 
-        alt="User journey map showing the complete onboarding flow" 
-        className="w-full h-auto rounded-lg opacity-80 group-hover:opacity-100 group-hover:scale-[1.01] transition duration-300"
-      />
-    </div>
-  </div>
-
-              {/* High-Fidelity Solutions */}
-              <p className="text-white font-bold text-[32px] mb-16">High-Fidelity Solutions</p>
-
-              {/* Onboarding */}
-              <div className="mb-24">
-                <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-8 mb-12">
-                  <div>
-                    <h3 className="text-white font-bold text-[24px] mb-3">Onboarding</h3>
-                    <p className="text-[16px] italic">Building Trust from Hello</p>
-                  </div>
-                  <div className="space-y-6">
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="case-body">Create immediate safety and trust during a vulnerable moment.</p>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">How:</p>
-                      <ul className="list-none space-y-2">
-                        <li className="case-body">• Secure clinic code authentication via hospital API</li>
-                        <li className="case-body">• Automatic import of treatment schedules and medications</li>
-                        <li className="case-body">• Progressive feature introduction to prevent overwhelm</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="case-body">Patients entering during diagnosis need empathy and calm reassurance, not complexity.</p>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Two placeholder grids side by side */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                  <motion.div 
-                    className="w-full"
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7 }}
-                  >
-                    <img 
-                      src={image_e729558bff1e5dee9e2a0b10d9b52f172c77e485} 
-                      alt="Onboarding screens showing welcome, journey starts, connect with care team, and have doubts chat screens" 
-                      className="w-full h-auto rounded-lg transition-transform duration-350 hover:scale-105 cursor-pointer"
-                    />
-                  </motion.div>
-                  <motion.div 
-                    className="w-full"
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    <img 
-                      src={image_a31aa83ff5a2652f2e2e0df7dc93513326077d46} 
-                      alt="Welcome to your companion onboarding screen showing patient login and continue as guest options" 
-                      className="w-full h-auto rounded-lg transition-transform duration-350 hover:scale-105 cursor-pointer"
-                    />
-                  </motion.div>
-                </div>
-                
-                {/* Existing placeholder below */}
-                <motion.div 
-                  className="w-full"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.2 }}
-                >
-                  <img 
-                    src={image_7296505a3b71e68e6b283ec15441144609a3f5de} 
-                    alt="Onboarding flow showing patient code entry, verification, setting up account, and welcome screens" 
-                    className="w-full h-auto rounded-lg transition-transform duration-350 hover:scale-105 cursor-pointer"
-                  />
-                </motion.div>
-              </div>
-
-              {/* Dashboard */}
-              <div className="mb-24">
-                <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-8 mb-12">
-                  <div>
-                    <h3 className="text-white font-bold text-[24px] mb-3">Dashboard</h3>
-                    <p className="text-[16px] italic">Treatment Command Center</p>
-                  </div>
-                  <div className="space-y-6">
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="case-body">Deliver clarity on progress and daily actions at a glance.</p>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">How:</p>
-                      <ul className="list-none space-y-2">
-                        <li className="case-body">• Circular progress tracker for treatment cycles</li>
-                        <li className="case-body">• Daily check-in prompts and smart medication reminders</li>
-                        <li className="case-body">• Auto-synced appointments from clinic portal</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="case-body">This becomes the patient's home base—combining clinical precision with emotional support.</p>
-                    </div>
-                  </div>
-                </div>
-                <motion.div 
-                  className="w-full"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7 }}
-                >
-                  <img 
-                    src={image_f2c47c6a5a9d2a5d5c859311c484da6a51b0991b} 
-                    alt="Dashboard interface comparison showing unsynced and synced states with treatment progress, appointments, and medication reminders" 
-                    className="w-full h-auto rounded-lg transition-transform duration-350 hover:scale-105 cursor-pointer"
-                  />
-                </motion.div>
-              </div>
-
-              {/* Chatbot */}
-              <div className="mb-24">
-                <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-8 mb-12">
-                  <div>
-                    <h3 className="text-white font-bold text-[24px] mb-3">AI Chatbot</h3>
-                    <p className="text-[16px] italic">Compassion Meets Intelligence</p>
-                  </div>
-                  <div className="space-y-6">
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="case-body">Provide accessible education with emotional intelligence.</p>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">How:</p>
-                      <ul className="list-none space-y-2">
-                        <li className="case-body">• Multimodal responses (text, audio, video)</li>
-                        <li className="case-body">• Context-aware and emotionally adaptive</li>
-                        <li className="case-body">• Red flag detection with Mayo Clinic-validated content</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="case-body">Reassurance matters as much as accuracy.</p>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Two column grid with chatbot interfaces */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                  <motion.div 
-                    className="w-full rounded-lg overflow-hidden"
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.7 }}
-                  >
-                    <img 
-                      src={image_968b63f5dfbb9f45ef1796a9e98d86b5754ea0fc} 
-                      alt="AI Chatbot onboarding and learning format selection screens" 
-                      className="w-full h-auto transition-transform duration-350 hover:scale-105 cursor-pointer"
-                    />
-                  </motion.div>
-                  <motion.div 
-                    className="w-full rounded-lg overflow-hidden"
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    <img 
-                      src={image_307f0cf6112994805ecbfc5bb3e4e6418d34c654} 
-                      alt="AI Chatbot video education interface with treatment information" 
-                      className="w-full h-auto transition-transform duration-350 hover:scale-105 cursor-pointer"
-                    />
-                  </motion.div>
-                </div>
-
-                {/* Full width chatbot conversation interface */}
-                <motion.div 
-                  className="w-full rounded-lg overflow-hidden"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, delay: 0.2 }}
-                >
-                  <img 
-                    src={image_d05c765267812f70ede7b87791a22dcbe4a96f4d} 
-                    alt="AI Chatbot conversation flows showing video review, quiz, and symptom guidance" 
-                    className="w-full h-auto transition-transform duration-350 hover:scale-105 cursor-pointer"
-                  />
-                </motion.div>
-              </div>
-
-              {/* Multimodal Education */}
-              <div className="mb-24">
-                <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-8 mb-12">
-                  <div>
-                    <h3 className="text-white font-bold text-[24px] mb-3">Multimodal Education</h3>
-                    <p className="text-[16px] italic">Learning Your Way</p>
-                  </div>
-                  <div className="space-y-6">
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="case-body">Deliver cancer education in formats that match patients' learning preferences and energy levels.</p>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">How:</p>
-                      <ul className="list-none space-y-2">
-                        <li className="case-body">• Text articles, audio narration, and video explanations</li>
-                        <li className="case-body">• Bite-sized content designed for chemo brain</li>
-                        <li className="case-body">• Personalized library based on treatment type and stage</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="case-body">Flexible formats reduce cognitive load and increase retention during treatment.</p>
-                    </div>
-                  </div>
-                </div>
-                <motion.div 
-                  className="w-full rounded-lg overflow-hidden"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7 }}
-                >
-                  <img 
-                    src={image_23cc25120b76c47d60a57ba62b2e267771164b93} 
-                    alt="Multimodal education interface showing video, audio, and text learning formats with various health topics" 
-                    className="w-full h-auto transition-transform duration-350 hover:scale-105 cursor-pointer"
-                  />
-                </motion.div>
-              </div>
-
-              {/* Symptom Tracker */}
-              <div className="mb-24">
-                <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-8 mb-12">
-                  <div>
-                    <h3 className="text-white font-bold text-[24px] mb-3">Symptom Tracker</h3>
-                    <p className="text-[16px] italic">Making the Invisible Visible</p>
-                  </div>
-                  <div className="space-y-6">
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="case-body">Help patients quickly log symptoms and understand what's normal vs. critical.</p>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">How:</p>
-                      <ul className="list-none space-y-2">
-                        <li className="case-body">• Interactive body map with severity sliders</li>
-                        <li className="case-body">• AI pattern recognition and photo capture</li>
-                        <li className="case-body">• Historical graphs linked to treatment timeline</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="case-body">Visual feedback reduces fear and empowers informed decisions.</p>
-                    </div>
-                  </div>
-                </div>
-                <motion.div 
-                  className="w-full rounded-lg overflow-hidden"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7 }}
-                >
-                  <img 
-                    src={image_ace2ee9ac19cb07f350613998cea2e538ed19b28} 
-                    alt="Symptom tracker body map interface showing pain location selection with 3D anatomical models" 
-                    className="w-full h-auto transition-transform duration-350 hover:scale-105 cursor-pointer"
-                  />
-                </motion.div>
-                
-                {/* Symptom severity and recording screens */}
-                <motion.div 
-                  className="w-full rounded-lg overflow-hidden mt-8"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                >
-                  <img 
-                    src={image_3222020273b0d24c0782bbea6801687e8ad2499a} 
-                    alt="Symptom tracker pain level rating and symptom recording interface with severity scale" 
-                    className="w-full h-auto transition-transform duration-350 hover:scale-105 cursor-pointer"
-                  />
-                </motion.div>
-              </div>
-
-              {/* Caregiver Access */}
-              <div id="caregiver-access" className="mb-24">
-                <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-8 mb-12">
-                  <div>
-                    <h3 className="text-white font-bold text-[24px] mb-3">Caregiver Access</h3>
-                    <p className="text-[16px] italic">Support Without Compromise</p>
-                  </div>
-                  <div className="space-y-6">
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Goal:</p>
-                      <p className="case-body">Enable caregivers to help while preserving patient autonomy.</p>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">How:</p>
-                      <ul className="list-none space-y-2">
-                        <li className="case-body">• Secure invitation with role-based permissions</li>
-                        <li className="case-body">• Instant toggle controls with privacy alerts</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-[16px] mb-2">Why:</p>
-                      <p className="case-body">Transparent, consent-based sharing builds trust.</p>
-                    </div>
-                  </div>
-                </div>
-                <motion.div 
-                  className="w-full rounded-lg overflow-hidden"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7 }}
-                >
-                  <img 
-                    src={image_f9ee50abc6dcd9e3b860995a9fab69f8900c118b} 
-                    alt="Caregiver dashboard showing privacy settings, permissions management, and data sharing preferences for managing patient access" 
-                    className="w-full h-auto transition-transform duration-350 hover:scale-105 cursor-pointer"
-                  />
-                </motion.div>
-              </div>
-            </motion.section>
-
-            {/* Section 06: User Testing */}
-            <motion.section
-              id="testing"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="scroll-mt-[140px]"
-            >
-              <motion.div 
-                className="flex items-center gap-3 mb-6"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <TestTube className="text-[#1CB4F5]" size={24} />
-                <span className="case-eyebrow">User testing</span>
-              </motion.div>
-
-              <motion.h2 
-                className="case-section-title mb-12"
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-              >
-                Testing with Purpose
-              </motion.h2>
-
-              <motion.p 
-                className="case-body mb-8"
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-              >
-                I conducted three moderated sessions using think-aloud protocol: one with Dr. Umar and two with role-play participants simulating patient and caregiver experiences.
-              </motion.p>
-
-              <h3 className="text-white font-bold text-[24px] mb-6">Test Scenarios</h3>
-              <ul className="list-none space-y-2 mb-16 ml-6">
-                <li className="case-body">• Complete onboarding and verify sync</li>
-                <li className="case-body">• Ask chatbot about side effects</li>
-                <li className="case-body">• Log a symptom and confirm submission</li>
-                <li className="case-body">• Find educational content on fatigue</li>
-              </ul>
-
-              {/* Editorial Design Iterations Sequence */}
-              <div className="space-y-32 mb-32">
-                {/* ITERATION 01 */}
-                <div id="iteration-1" className="flex flex-col">
-                  {/* Header */}
-                  <div className="mb-8 border-t border-white/10 pt-6">
-                    <p className="case-label mb-2">Iteration 1</p>
-                    <h3 className="case-subsection-title">Reducing Cognitive Load</h3>
-                  </div>
-
-                  <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start lg:items-center">
-                    {/* Screenshots (75% width on desktop) */}
-                    <div className="w-full lg:w-[72%] grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 relative">
-                      <motion.div
-                        className="flex flex-col"
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, ease: "easeOut" }}
-                      >
-                        <p className="case-label mb-3">Before</p>
-                        <div className="w-full flex items-center justify-center">
-                          <img src={image_7b12ed23134ee9b99fea891ec6bc912b3be0ec87} alt="ChemoBuddy chat before testing" className="w-full h-auto max-h-[76vh] object-contain" />
-                        </div>
-                      </motion.div>
-
-                      {/* Connector */}
-                      <motion.div 
-                        className="hidden md:flex absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.2, delay: 0.1, ease: "easeOut" }}
-                      >
-                        <span className="text-white/40 text-xl font-light">→</span>
-                      </motion.div>
-
-                      <motion.div
-                        className="flex flex-col"
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
-                      >
-                        <p className="case-label text-[#1CB4F5] mb-3">After</p>
-                        <div className="w-full flex items-center justify-center relative">
-                          <img src={image_ca40c914b63d117033bf40e44298bdf300d79d85} alt="ChemoBuddy chat after testing" className="w-full h-auto max-h-[76vh] object-contain" />
-                        </div>
-                      </motion.div>
-                    </div>
-
-                    {/* Annotation (25% width on desktop) */}
-                    <motion.div 
-                      className="w-full lg:w-[28%] flex flex-col pt-4 lg:pt-0"
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
-                    >
-                      <div className="border-l-2 border-[#1CB4F5]/30 pl-4 lg:pl-6">
-                        <p className="case-label text-[#1CB4F5] mb-2">What changed</p>
-                        <h4 className="text-white font-bold text-[16px] mb-3">Clearer Chat Hierarchy</h4>
-                        <p className="text-[#A7A7A7] text-[15px] leading-relaxed">
-                          Simplified chat interface with increased whitespace and alternating message colors to improve visual rhythm and reduce cognitive load during symptom tracking conversations.
-                        </p>
-                      </div>
-                    </motion.div>
-                  </div>
-                </div>
-
-                {/* ITERATION 02 */}
-                <div id="iteration-2" className="flex flex-col">
-                  {/* Header */}
-                  <div className="mb-8 border-t border-white/10 pt-6">
-                    <p className="case-label mb-2">Iteration 2</p>
-                    <h3 className="case-subsection-title">Making Sync Status Visible</h3>
-                  </div>
-
-                  <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start lg:items-center">
-                    {/* Screenshots (75% width on desktop) */}
-                    <div className="w-full lg:w-[72%] grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 relative">
-                      <motion.div
-                        className="flex flex-col"
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, ease: "easeOut" }}
-                      >
-                        <p className="case-label mb-3">Before</p>
-                        <div className="w-full flex items-center justify-center">
-                          <img src={image_befeaba9aa8513d7ed7947c448c03dda01c18294} alt="Dashboard before testing" className="w-full h-auto max-h-[76vh] object-contain" />
-                        </div>
-                      </motion.div>
-
-                      {/* Connector */}
-                      <motion.div 
-                        className="hidden md:flex absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.2, delay: 0.1, ease: "easeOut" }}
-                      >
-                        <span className="text-white/40 text-xl font-light">→</span>
-                      </motion.div>
-
-                      <motion.div
-                        className="flex flex-col"
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
-                      >
-                        <p className="case-label text-[#1CB4F5] mb-3">After</p>
-                        <div className="w-full flex items-center justify-center relative">
-                          <img src={image_f8f8935eeffa8c1764b65eb66b6d14d377527bf4} alt="Dashboard after testing" className="w-full h-auto max-h-[76vh] object-contain" />
-                        </div>
-                      </motion.div>
-                    </div>
-
-                    {/* Annotation (25% width on desktop) */}
-                    <motion.div 
-                      className="w-full lg:w-[28%] flex flex-col pt-4 lg:pt-0"
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
-                    >
-                      <div className="border-l-2 border-[#1CB4F5]/30 pl-4 lg:pl-6">
-                        <p className="case-label text-[#1CB4F5] mb-2">What changed</p>
-                        <h4 className="text-white font-bold text-[16px] mb-3">Immediate Sync Confirmation</h4>
-                        <p className="text-[#A7A7A7] text-[15px] leading-relaxed">
-                          Added animated sync confirmation with timestamp to provide immediate feedback and build user confidence in data reliability and cloud backup status.
-                        </p>
-                      </div>
-                    </motion.div>
-                  </div>
-                </div>
-
-                {/* ITERATION 03 */}
-                <div id="iteration-3" className="flex flex-col">
-                  {/* Header */}
-                  <div className="mb-8 border-t border-white/10 pt-6">
-                    <p className="case-label mb-2">Iteration 3</p>
-                    <h3 className="case-subsection-title">Designing for Critical Moments</h3>
-                  </div>
-
-                  <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start lg:items-center">
-                    {/* Screenshots (75% width on desktop) */}
-                    <div className="w-full lg:w-[72%] grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 relative">
-                      <motion.div
-                        className="flex flex-col"
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, ease: "easeOut" }}
-                      >
-                        <p className="case-label mb-3">Before</p>
-                        <div className="w-full flex items-center justify-center">
-                          <img src={image_b16062226f3bb2066b289a790fbad2e44621e2c7} alt="Emergency detection before testing" className="w-full h-auto max-h-[76vh] object-contain" />
-                        </div>
-                      </motion.div>
-
-                      {/* Connector */}
-                      <motion.div 
-                        className="hidden md:flex absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.2, delay: 0.1, ease: "easeOut" }}
-                      >
-                        <span className="text-white/40 text-xl font-light">→</span>
-                      </motion.div>
-
-                      <motion.div
-                        className="flex flex-col"
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
-                      >
-                        <p className="case-label text-[#1CB4F5] mb-3">After</p>
-                        <div className="w-full flex items-center justify-center relative">
-                          <img src={image_69e1d0b2ac815640f0c2d1fb4f31f0ed44315ef5} alt="Emergency detection after testing" className="w-full h-auto max-h-[76vh] object-contain" />
-                        </div>
-                      </motion.div>
-                    </div>
-
-                    <motion.div 
-                      className="w-full lg:w-[28%] flex flex-col pt-4 lg:pt-0"
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
-                    >
-                      <div className="border-l-2 border-[#1CB4F5]/30 pl-4 lg:pl-6">
-                        <p className="case-label text-[#1CB4F5] mb-2">What changed</p>
-                        <h4 className="text-white font-bold text-[16px] mb-3">Clearer Emergency Actions</h4>
-                        <p className="text-[#A7A7A7] text-[15px] leading-relaxed">
-                          Designed and integrated an NLP-based emergency detection system with easily accessible alert buttons to support fast action in critical moments.
-                        </p>
-                      </div>
-                    </motion.div>
-                  </div>
-                </div>
-
-                {/* ITERATION 04 */}
-                <div className="flex flex-col">
-                  {/* Header */}
-                  <div className="mb-8 border-t border-white/10 pt-6">
-                    <p className="case-label mb-2">Iteration 4</p>
-                    <h3 className="case-subsection-title">Supporting Different Ways to Learn</h3>
-                  </div>
-
-                  <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start lg:items-center">
-                    {/* Screenshots (75% width on desktop) */}
-                    <div className="w-full lg:w-[72%] grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 relative">
-                      <motion.div
-                        className="flex flex-col"
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, ease: "easeOut" }}
-                      >
-                        <p className="case-label mb-3">Before</p>
-                        <div className="w-full flex items-center justify-center">
-                          <img src={image_7185839779b789cbfbfd75fdfef3c494ccafb053} alt="Education assistant before testing" className="w-full h-auto max-h-[76vh] object-contain" />
-                        </div>
-                      </motion.div>
-
-                      {/* Connector */}
-                      <motion.div 
-                        className="hidden md:flex absolute top-[55%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-8 h-8 items-center justify-center"
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.2, delay: 0.1, ease: "easeOut" }}
-                      >
-                        <span className="text-white/40 text-xl font-light">→</span>
-                      </motion.div>
-
-                      <motion.div
-                        className="flex flex-col"
-                        initial={{ opacity: 0, y: 12 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }}
-                      >
-                        <p className="case-label text-[#1CB4F5] mb-3">After</p>
-                        <div className="w-full flex items-center justify-center relative">
-                          <img src={image_872548eb54e3a9a24e2d9fe1ba3961431a895775} alt="Education assistant after testing" className="w-full h-auto max-h-[76vh] object-contain" />
-                        </div>
-                      </motion.div>
-                    </div>
-
-                    <motion.div 
-                      className="w-full lg:w-[28%] flex flex-col pt-4 lg:pt-0"
-                      initial={{ opacity: 0 }}
-                      whileInView={{ opacity: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: 0.3, ease: "easeOut" }}
-                    >
-                      <div className="border-l-2 border-[#1CB4F5]/30 pl-4 lg:pl-6">
-                        <p className="case-label text-[#1CB4F5] mb-2">What changed</p>
-                        <h4 className="text-white font-bold text-[16px] mb-3">Audio as an Alternative Format</h4>
-                        <p className="text-[#A7A7A7] text-[15px] leading-relaxed">
-                          Implemented audio summaries across sections to help users consume key insights faster and more effortlessly.
-                        </p>
-                      </div>
-                    </motion.div>
-                  </div>
-                </div>
-              </div>
-
-              {/* User Feedback Table */}
-              <h3 className="text-white font-bold text-[24px] mb-6">What Users Said & What I Changed</h3>
-              <div className="space-y-4 mb-16">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div 
-                    className="border-t border-white/10 pt-5"
-                    onMouseEnter={() => setHideCursor(true)}
-                    onMouseLeave={() => setHideCursor(false)}
-                  >
-                    <p className="text-white font-bold text-[16px] mb-2">User Feedback</p>
-                    <p className="leading-relaxed text-[16px]">"The chat feels crowded"</p>
-                  </div>
-                  <div 
-                    className="border-t border-white/10 pt-5"
-                    onMouseEnter={() => setHideCursor(true)}
-                    onMouseLeave={() => setHideCursor(false)}
-                  >
-                    <p className="text-[#1CB4F5] font-bold text-[16px] mb-2">Design Response</p>
-                    <p className="leading-relaxed text-[16px]">Added whitespace and alternating message colors for rhythm</p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div 
-                    className="border-t border-white/10 pt-5"
-                    onMouseEnter={() => setHideCursor(true)}
-                    onMouseLeave={() => setHideCursor(false)}
-                  >
-                    <p className="text-white font-bold text-[16px] mb-2">User Feedback</p>
-                    <p className="leading-relaxed text-[16px]">"I'm unsure if my data synced"</p>
-                  </div>
-                  <div 
-                    className="border-t border-white/10 pt-5"
-                    onMouseEnter={() => setHideCursor(true)}
-                    onMouseLeave={() => setHideCursor(false)}
-                  >
-                    <p className="text-[#1CB4F5] font-bold text-[16px] mb-2">Design Response</p>
-                    <p className="leading-relaxed text-[16px]">Added animated "Synced 2 hours ago" confirmation</p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div 
-                    className="border-t border-white/10 pt-5"
-                    onMouseEnter={() => setHideCursor(true)}
-                    onMouseLeave={() => setHideCursor(false)}
-                  >
-                    <p className="text-white font-bold text-[16px] mb-2">User Feedback</p>
-                    <p className="leading-relaxed text-[16px]">"I need instant warnings for fever"</p>
-                  </div>
-                  <div 
-                    className="border-t border-white/10 pt-5"
-                    onMouseEnter={() => setHideCursor(true)}
-                    onMouseLeave={() => setHideCursor(false)}
-                  >
-                    <p className="text-[#1CB4F5] font-bold text-[16px] mb-2">Design Response</p>
-                    <p className="leading-relaxed text-[16px]">Integrated NLP emergency detection with alert buttons</p>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div 
-                    className="border-t border-white/10 pt-5"
-                    onMouseEnter={() => setHideCursor(true)}
-                    onMouseLeave={() => setHideCursor(false)}
-                  >
-                    <p className="text-white font-bold text-[16px] mb-2">User Feedback</p>
-                    <p className="leading-relaxed text-[16px]">"I prefer listening to reading"</p>
-                  </div>
-                  <div 
-                    className="border-t border-white/10 pt-5"
-                    onMouseEnter={() => setHideCursor(true)}
-                    onMouseLeave={() => setHideCursor(false)}
-                  >
-                    <p className="text-[#1CB4F5] font-bold text-[16px] mb-2">Design Response</p>
-                    <p className="leading-relaxed text-[16px]">Added audio summaries across all sections</p>
-                  </div>
-                </div>
-              </div>
-            </motion.section>
-
-            {/* Section 07: Impact */}
-            <motion.section
-              id="impact"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <motion.div 
-                className="flex items-center gap-3 mb-6"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <TrendingUp className="text-[#1CB4F5]" size={24} />
-                <span className="case-eyebrow">Impact</span>
-              </motion.div>
-
-              <motion.h2 
-                className="case-section-title mb-12"
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-              >
-                Validation Through Results
-              </motion.h2>
-
-              <h3 className="text-white font-bold text-[24px] mb-6">Quantitative Wins</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-                <motion.div 
-                  className="bg-[#121217] p-8 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-colors text-center cursor-pointer"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                  onMouseEnter={() => setHideCursor(true)}
-                  onMouseLeave={() => setHideCursor(false)}
-                >
-                  <p className="case-metric mb-3">
-                    <AnimatedCounter value={94} decimals={0} />%
-                  </p>
-                  <p className="text-white font-bold mb-2">Task Completion</p>
-                  <p className="text-sm leading-relaxed">Test scenarios completed successfully</p>
-                </motion.div>
-
-                <motion.div 
-                  className="bg-[#121217] p-8 rounded-lg border border-white/5 hover:bg-[#282834] hover:border-transparent transition-colors text-center cursor-pointer"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
-                  onMouseEnter={() => setHideCursor(true)}
-                  onMouseLeave={() => setHideCursor(false)}
-                >
-                  <p className="case-metric mb-3">
-                    <AnimatedCounter value={85} decimals={0} />%
-                  </p>
-                  <p className="text-white font-bold mb-2">Engagement Increase</p>
-                  <p className="text-sm leading-relaxed">Session time: 4.2 → 7.8 minutes</p>
-                </motion.div>
-              </div>
-
-              <h3 className="text-white font-bold text-[24px] mb-6">Qualitative Win</h3>
-              <motion.div 
-                className="bg-gradient-to-br from-[#121217] to-[#0A0A0A] border border-white/10 rounded-2xl p-8 md:p-12 mb-16"
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <p className="text-white text-2xl md:text-3xl font-normal italic leading-relaxed mb-4">
-                  "It doesn't feel like an app, it feels like a companion."
-                </p>
-                <p className="text-[#A7A7A7] text-[16px]">— Test Participant</p>
-              </motion.div>
-
-              <motion.p 
-                className="case-body mb-12"
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                Clinicians praised the balance between safety and support. Caregivers valued clarity and permission-based access.
-              </motion.p>
-
-            </motion.section>
-
-            {/* Section 08: Key Learnings */}
-            <motion.section
-              id="learnings"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <motion.div 
-                className="flex items-center gap-3 mb-6"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <Lightbulb className="text-[#1CB4F5]" size={24} />
-                <span className="case-eyebrow">Learnings</span>
-              </motion.div>
-
-              <motion.h2 
-                className="case-section-title mb-12"
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-              >
-                Designing for Trust
-              </motion.h2>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-                <motion.div 
-                  className="border-t border-white/10 pt-5"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5 }}
-                  onMouseEnter={() => setHideCursor(true)}
-                  onMouseLeave={() => setHideCursor(false)}
-                >
-                  <h4 className="text-white font-bold mb-3 text-[18px]">Empathy is Measurable</h4>
-                  <p className="text-[16px] leading-relaxed">
-                    Whitespace and supportive tone directly influenced emotional outcomes.
-                  </p>
-                </motion.div>
-
-                <motion.div 
-                  className="border-t border-white/10 pt-5"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
-                  onMouseEnter={() => setHideCursor(true)}
-                  onMouseLeave={() => setHideCursor(false)}
-                >
-                  <h4 className="text-white font-bold mb-3 text-[18px]">Progressive Disclosure Works</h4>
-                  <p className="text-[16px] leading-relaxed">
-                    Chunked information helps overwhelmed patients process complex data.
-                  </p>
-                </motion.div>
-
-                <motion.div 
-                  className="border-t border-white/10 pt-5"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                  onMouseEnter={() => setHideCursor(true)}
-                  onMouseLeave={() => setHideCursor(false)}
-                >
-                  <h4 className="text-white font-bold mb-3 text-[18px]">Accessibility Expands Impact</h4>
-                  <p className="text-[16px] leading-relaxed">
-                    Inclusive design serves patients across age ranges and energy levels.
-                  </p>
-                </motion.div>
-
-                <motion.div 
-                  className="border-t border-white/10 pt-5"
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.3 }}
-                  onMouseEnter={() => setHideCursor(true)}
-                  onMouseLeave={() => setHideCursor(false)}
-                >
-                  <h4 className="text-white font-bold mb-3 text-[18px]">Collaboration Ensures Safety</h4>
-                  <p className="text-[16px] leading-relaxed">
-                    Continuous clinical feedback validated every feature's safety and practicality.
-                  </p>
-                </motion.div>
-              </div>
-
-              <motion.div 
-                className="bg-gradient-to-br from-[#121217] to-[#0A0A0A] border border-white/5 rounded-2xl p-8 md:p-12 mb-12"
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <p className="text-white font-bold text-[20px] mb-3">The Takeaway</p>
-                <p className="text-white text-xl leading-relaxed">
-                  Healthcare UX transcends usability—it must reassure, educate, and connect.
-                </p>
-              </motion.div>
-            </motion.section>
-
-            {/* Section 09: What's Next */}
-            <motion.section
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <motion.div 
-                className="flex items-center gap-3 mb-6"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-              >
-                <Rocket className="text-[#1CB4F5]" size={24} />
-                <span className="case-eyebrow">What's next</span>
-              </motion.div>
-
-              <motion.h2 
-                className="case-section-title mb-12"
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-              >
-                Future Vision
-              </motion.h2>
-
-              <div className="space-y-12 mb-16">
-                <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6">
-                  <p className="text-white font-bold text-[18px]">Seamless Integration:</p>
-                  <p className="case-body">
-                    Direct Mayo Clinic portal connection with single sign-on and cross-device QR sync for desktop/TV viewing.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6">
-                  <p className="text-white font-bold text-[18px]">Platform Expansion:</p>
-                  <p className="case-body">
-                    While mobile serves convenience, older patients benefit from larger screens for video education and caregiver communication.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6">
-                  <p className="text-white font-bold text-[18px]">AR/VR Education:</p>
-                  <p className="case-body">
-                    Long-term vision for immersive visualizations of chemotherapy processes to demystify treatment and reduce anxiety.
-                  </p>
-                </div>
-              </div>
-
-              {/* Closing Statement */}
-              <motion.div 
-                className="bg-gradient-to-br from-[#121217] to-[#0A0A0A] border border-white/10 rounded-2xl p-8 md:p-12"
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <p className="text-white text-lg leading-relaxed">
-                  This project demonstrates my ability to conduct ethical research in sensitive healthcare contexts, translate complex clinical needs into compassionate design solutions, and iterate based on real human feedback to create meaningful impact.
-                </p>
-              </motion.div>
-            </motion.section>
-
-          </div>
-
-          {/* Bottom Navigation */}
-          <div className="flex justify-end gap-4 mt-12 pt-6 border-t border-white/10">
-             <Link 
-               to="/works/aisle" 
-               data-cursor-hide="true"
-               className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#282834] hover:border-transparent transition duration-300 opacity-70 hover:opacity-100 overflow-hidden"
-               onMouseEnter={() => setHideCursor(true)}
-               onMouseLeave={() => {
-                 setHideCursor(false);
-                 setPrevBottomNavPosition({ x: 0, y: 0 });
-               }}
-               onMouseMove={handlePrevBottomNavMouseMove}
-               aria-label="Previous Project"
-             >
-               <motion.div
-                 className="inline-block flex items-center justify-center"
-                 animate={{ x: prevBottomNavPosition.x, y: prevBottomNavPosition.y }}
-                 transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-               >
-                 <ArrowLeft size={18} />
-               </motion.div>
-             </Link>
-             <Link 
-               to="/works/aura" 
-               data-cursor-hide="true"
-               className="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#282834] hover:border-transparent transition duration-300 opacity-70 hover:opacity-100 overflow-hidden"
-               onMouseEnter={() => setHideCursor(true)}
-               onMouseLeave={() => {
-                 setHideCursor(false);
-                 setNextBottomNavPosition({ x: 0, y: 0 });
-               }}
-               onMouseMove={handleNextBottomNavMouseMove}
-               aria-label="Next Project"
-             >
-               <motion.div
-                 className="inline-block flex items-center justify-center"
-                 animate={{ x: nextBottomNavPosition.x, y: nextBottomNavPosition.y }}
-                 transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.5 }}
-               >
-                 <ArrowRight size={18} />
-               </motion.div>
-             </Link>
-          </div>
-
-        </div>
-      </section>
-
-      </div>
-
-      {/* Lightboxes */}
-      <ImageLightbox 
-        isOpen={!!lightboxImage} 
-        onClose={() => setLightboxImage(null)} 
-        imageSrc={lightboxImage || ''} 
-        imageAlt={lightboxAlt} 
-      />
-      <TableLightbox 
-        isOpen={tableLightboxOpen?.type === 'lit_review'} 
-        onClose={() => setTableLightboxOpen(null)} 
-        title={tableLightboxOpen?.title || ''} 
-        metadata={tableLightboxOpen?.metadata || ''}
-        layoutId="literature-database" 
-      />
-      <CompetitiveAnalysisLightbox 
-        isOpen={tableLightboxOpen?.type === 'comp_analysis'} 
-        onClose={() => setTableLightboxOpen(null)} 
-        title={tableLightboxOpen?.title || ''} 
-        metadata={tableLightboxOpen?.metadata || ''}
-        layoutId="competitive-database" 
-      />
-      <RolePlayLightbox 
-        isOpen={tableLightboxOpen?.type === 'role_play'} 
-        onClose={() => setTableLightboxOpen(null)} 
-        title={tableLightboxOpen?.title || ''} 
-        metadata={tableLightboxOpen?.metadata || ''}
-        layoutId="roleplay-database" 
-      />
-      <AffinityMappingLightbox 
-        isOpen={tableLightboxOpen?.type === 'affinity_mapping'} 
-        onClose={() => setTableLightboxOpen(null)} 
-        title={tableLightboxOpen?.title || ''} 
-        metadata={tableLightboxOpen?.metadata || ''}
-        layoutId="affinity-database" 
-      />
-      <TimelineLightbox 
-        isOpen={tableLightboxOpen?.type === 'timeline'} 
-        onClose={() => setTableLightboxOpen(null)} 
-        title={tableLightboxOpen?.title || ''} 
-        metadata={tableLightboxOpen?.metadata || ''}
-        layoutId="timeline-database" 
-      />
-      <BrainstormingLightbox 
-        isOpen={tableLightboxOpen?.type === 'brainstorming'} 
-        onClose={() => setTableLightboxOpen(null)} 
-        title={tableLightboxOpen?.title || ''} 
-        metadata={tableLightboxOpen?.metadata || ''}
-        layoutId="brainstorming-database" 
-      />
     </div>
   );
 }
