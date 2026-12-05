@@ -23,7 +23,7 @@ import iconOpen from "../../assets/aura_icon_open.png";
 import iconInvisible from "../../assets/aura_icon_invisible.png";
 import iconTransitioning from "../../assets/aura_icon_transitioning.png";
 
-// App screens exported from the Figma file at 3x (1179px wide, pixel for pixel) as WebP,
+// Phone mockups exported from the Figma file at 3x (1263px wide, pixel for pixel) as WebP,
 // each with a 780px copy for phones
 import radarLg from "../../assets/aura/aura-radar.webp";
 import radarSm from "../../assets/aura/aura-radar-780.webp";
@@ -210,10 +210,10 @@ function Hotspots({ spots }: { spots: Hotspot[] }) {
   );
 }
 
-// A phone-shaped frame around a captured app screen. It stays still under the pointer.
-// Corners follow the iPhone the screens were designed on, so no bezel peeks out
-const SCREEN_RADIUS = "12.5% / 5.77%";
-const FRAME_RADIUS = "14.2% / 6.69%";
+// Each image is a finished phone mockup from the Figma file ("Portfolio mockups" page):
+// a 393x852 screen in a 14pt bezel, 421x880 overall, exported at 3x with a transparent outside.
+// The live details sit inside the screen area so they never spill over the bezel
+const SCREEN_BOX = { left: `${(14 / 421) * 100}%`, top: `${(14 / 880) * 100}%`, width: `${(393 / 421) * 100}%`, height: `${(852 / 880) * 100}%`, borderRadius: "14% / 6.46%" };
 
 function Phone({
   src,
@@ -232,28 +232,27 @@ function Phone({
 }) {
   return (
     <div className={className}>
-      <div
-        className="relative bg-[#141214] p-[2.2%] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_-20px_rgba(0,0,0,0.55)]"
-        style={{ borderRadius: FRAME_RADIUS }}
-      >
-        <div className="relative overflow-hidden isolate bg-[#FDF8F4]" style={{ borderRadius: SCREEN_RADIUS }}>
-          {/* Phones always get the 780px copy to stay light; wide screens pick by pixel density */}
-          <picture>
-            <source media="(max-width: 767px)" srcSet={src.sm} />
-            <img
-              src={src.lg}
-              srcSet={`${src.sm} 780w, ${src.lg} 1179w`}
-              sizes={sizes}
-              alt={alt}
-              width={393}
-              height={852}
-              loading={eager ? "eager" : "lazy"}
-              decoding="async"
-              className="block w-full h-auto"
-            />
-          </picture>
-          {spots.length > 0 && <Hotspots spots={spots} />}
-        </div>
+      <div className="relative drop-shadow-[0_28px_36px_rgba(0,0,0,0.35)]">
+        {/* Phones always get the 780px copy to stay light; wide screens pick by pixel density */}
+        <picture>
+          <source media="(max-width: 767px)" srcSet={src.sm} />
+          <img
+            src={src.lg}
+            srcSet={`${src.sm} 780w, ${src.lg} 1263w`}
+            sizes={sizes}
+            alt={alt}
+            width={421}
+            height={880}
+            loading={eager ? "eager" : "lazy"}
+            decoding="async"
+            className="block w-full h-auto"
+          />
+        </picture>
+        {spots.length > 0 && (
+          <div className="pointer-events-none absolute overflow-hidden isolate" style={SCREEN_BOX}>
+            <Hotspots spots={spots} />
+          </div>
+        )}
       </div>
     </div>
   );
@@ -419,18 +418,18 @@ function HeroStage() {
     >
       <AuraField />
       <div className="relative h-[520px] sm:h-[600px] md:h-[680px] lg:h-[740px]">
-        <StageObject wide={wide} model={emotionPinkUrl} still={stillStressed} label="Stressed" size="min(110px, 17vw)" scale={2.35} className="left-[3%] top-[6%] md:left-[7%] md:top-[10%]" delay={0.6} />
-        <StageObject wide={wide} model={emotionGreenUrl} still={stillInFlow} label="In flow" size="min(120px, 17vw)" scale={2.1} className="right-[3%] top-[30%] md:right-[8%] md:top-[9%]" delay={0.7} />
-        <StageObject wide={wide} model={emotionOrangeUrl} still={stillOpen} label="Open" size="min(104px, 16vw)" scale={1.75} className="left-[3%] bottom-[10%] md:left-[11%] md:bottom-[9%]" delay={0.8} />
+        <StageObject wide={wide} model={emotionPinkUrl} still={stillStressed} label="Stressed" size="min(110px, 17vw)" scale={2.35} className="left-[3%] top-[6%] md:left-[2.5%] md:top-[8%]" delay={0.6} />
+        <StageObject wide={wide} model={emotionGreenUrl} still={stillInFlow} label="In flow" size="min(120px, 17vw)" scale={2.1} className="right-[3%] top-[30%] md:right-[2.5%] md:top-[8%]" delay={0.7} />
+        <StageObject wide={wide} model={emotionOrangeUrl} still={stillOpen} label="Open" size="min(104px, 16vw)" scale={1.75} className="left-[3%] bottom-[10%] md:left-[3%] md:bottom-[9%]" delay={0.8} />
         {wide && (
-          <StageObject wide={wide} model={emotionPurpleUrl} still={stillNone} label="Recharging" size="min(92px, 18vw)" scale={1.75} className="right-[10%] bottom-[10%] md:right-[12%] md:bottom-[11%]" delay={0.9} />
+          <StageObject wide={wide} model={emotionPurpleUrl} still={stillNone} label="Recharging" size="min(92px, 18vw)" scale={1.75} className="right-[10%] bottom-[10%] md:right-[3.5%] md:bottom-[10%]" delay={0.9} />
         )}
 
         <StagePhone
           src={scrLauren}
           sizes="250px"
           alt="Lauren's presence detail: stressed, 88% confidence, three meetings today"
-          className="hidden md:block absolute w-[21%] left-[19%] top-[17%]"
+          className="hidden md:block absolute w-[21%] left-[13%] top-[16%]"
           rotate={0}
           fromX="60%"
           delay={0.35}
@@ -440,7 +439,7 @@ function HeroStage() {
           src={scrWalkover}
           sizes="250px"
           alt="Cameron is open: Aura suggests walking over any time"
-          className="hidden md:block absolute w-[21%] right-[19%] top-[19%]"
+          className="hidden md:block absolute w-[21%] right-[13%] top-[16%]"
           rotate={0}
           fromX="-60%"
           delay={0.45}
