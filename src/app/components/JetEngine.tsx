@@ -347,11 +347,21 @@ export function JetEngine({ explode, look, interactive = false, tour, dolly, fit
       controls?.dispose();
       envMap.dispose();
       pmrem.dispose();
+      // free everything on the GPU: geometry, every material (the swapped-out ones too) and their textures,
+      // then the context itself, so closing the viewer gives the memory back (phones are tight on it)
+      const mats = new Set<THREE.Material>([fill, wireWhite, wireOrange, ...outlines]);
+      meshes.forEach((p) => p.real && ([] as THREE.Material[]).concat(p.real).forEach((m) => mats.add(m)));
       scene.traverse((o) => {
         const m = o as THREE.Mesh;
         if (m.geometry) m.geometry.dispose();
+        if (m.material) ([] as THREE.Material[]).concat(m.material).forEach((x) => mats.add(x));
+      });
+      mats.forEach((m) => {
+        Object.values(m).forEach((v) => v instanceof THREE.Texture && v.dispose());
+        m.dispose();
       });
       renderer.dispose();
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
