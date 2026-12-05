@@ -21,6 +21,8 @@ export function Header() {
   ];
 
   const [isScrolled, setIsScrolled] = useState(false);
+  // Case studies keep the header quiet: no game, About, Resume or Contact, just a slot the page can fill
+  const isCaseStudy = location.pathname.startsWith("/works/");
   const reduceMotion = useReducedMotion();
   const mobileRow = "flex min-h-11 items-center rounded-xl px-3 text-[15px] text-white/90 transition-colors hover:bg-white/5 focus-visible:bg-white/5 focus-visible:outline-none";
 
@@ -99,7 +101,9 @@ export function Header() {
 
 
         {/* Odu Raja game, About, Resume and Contact as small icons in translucent circles, each with a label on hover/focus */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="flex items-center gap-3">
+        {isCaseStudy && <div id="case-header-slot" className="pointer-events-auto flex items-center" />}
+        {!isCaseStudy && <div className="hidden md:flex items-center gap-3">
           {[
             { label: "Play Odu Raja", icon: Gamepad2, href: "https://odu-raja.onrender.com/", onClick: () => trackEvent("navigation_click", { destination: "odu_raja_game" }) },
             { label: "About", icon: User, to: "/about", onClick: undefined },
@@ -126,7 +130,7 @@ export function Header() {
               </Link>
             );
           })}
-        </div>
+        </div>}
 
         {/* Mobile Menu Toggle */}
         <button
@@ -138,6 +142,7 @@ export function Header() {
         >
           {isOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
         </button>
+        </div>
       </div>
 
       {/* Mobile Nav: a dark translucent panel in the header's language, mono type, 44px rows */}
@@ -160,6 +165,7 @@ export function Header() {
               </li>
             ))}
           </ul>
+          {!isCaseStudy && <>
           <div className="my-2 h-px bg-white/10" aria-hidden="true" />
           <ul className="flex flex-col">
             {[
@@ -192,6 +198,7 @@ export function Header() {
               );
             })}
           </ul>
+          </>}
         </motion.nav>
       )}
     </motion.header>
