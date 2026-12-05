@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode, type PointerEvent as RPointerEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { ViewSwitch, type CaseView } from "../components/chemobuddy/ViewSwitch";
+import { ResearchView, RESEARCH_SECTIONS } from "../components/chemobuddy/ResearchView";
 import {
-  animate,
+  AnimatePresence,
   motion,
   useInView,
   useMotionValue,
@@ -13,6 +15,7 @@ import {
 import { ArrowLeft, ArrowRight, Heart, MoonStar, BookX, CircleHelp, Trophy } from "lucide-react";
 import { useCursor } from "../contexts/CursorContext";
 import { CaseStudyNav } from "../components/CaseStudyNav";
+import { ACCENT, ALERT, CountUp, DEEP, FadeIn, MINT, SectionHead, TEAL, pad, plusTile } from "../components/chemobuddy/kit";
 
 // Screens exported from the ChemoBuddy Figma file at 3x (1125 × 2436), WebP.
 // Each comes in two sizes: the 3x export, and a 750px copy for phones
@@ -94,12 +97,6 @@ const CARDS = [
   { id: "giving-up", src: cardGivingUp, alt: "When you feel like giving up, 2 minute video" },
 ];
 
-// ChemoBuddy's own colours, sampled from the screens
-const TEAL = "#37717A";
-const DEEP = "#163F4A";
-const MINT = "#E5F0EF";
-const ALERT = "#E0464B";
-
 const NAV_SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "problem", label: "Problem" },
@@ -113,33 +110,8 @@ const NAV_SECTIONS = [
 const PREV_PROJECT = "/works/aisle";
 const NEXT_PROJECT = "/works/aura";
 
-const pad = "px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto";
 
 const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-// A soft grid of plus signs on mint, the clinic's quiet pattern
-const PLUS_SVG =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 10v8M10 14h8' stroke='%2337717A' stroke-opacity='0.16' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E";
-const plusTile = {
-  backgroundColor: MINT,
-  backgroundImage: `url("${PLUS_SVG}")`,
-  backgroundSize: "28px 28px",
-} as const;
-
-function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: reduce ? 0 : 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay, ease: [0.25, 0.1, 0.25, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 // Screen corners follow an iPhone at 375 points wide (about 40pt), so nothing peeks out
 const SCREEN_RADIUS = "10.6% / 4.9%";
@@ -274,18 +246,6 @@ function ShotRow({ children, cols = 4 }: { children: ReactNode; cols?: 3 | 4 }) 
     <div className={`-mx-6 px-6 md:mx-0 md:px-0 flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 md:pb-0 md:overflow-visible md:grid ${grid} md:gap-8 lg:gap-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}>
       {children}
     </div>
-  );
-}
-
-function SectionHead({ tag, title, body, className = "mb-12 md:mb-16", tone = TEAL }: { tag: string; title: string; body?: string; className?: string; tone?: string }) {
-  return (
-    <FadeIn className={className}>
-      <span className="case-tag block mb-5" style={{ color: tone === TEAL ? "#7FC3C9" : tone }}>
-        {tag}
-      </span>
-      <h2 className="case-section-title">{title}</h2>
-      {body && <p className="case-body-lg text-white/60 mt-5">{body}</p>}
-    </FadeIn>
   );
 }
 
@@ -489,26 +449,6 @@ function HeroStage() {
   );
 }
 
-// A number that counts up the first time it scrolls into view
-function CountUp({ to, prefix = "", suffix = "" }: { to: number; prefix?: string; suffix?: string }) {
-  const reduce = useReducedMotion();
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const [value, setValue] = useState(reduce ? to : 0);
-  useEffect(() => {
-    if (!inView || reduce) return;
-    const c = animate(0, to, { duration: 1.4, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setValue(Math.round(v)) });
-    return () => c.stop();
-  }, [inView, reduce, to]);
-  return (
-    <span ref={ref} className="tabular-nums">
-      {prefix}
-      {value}
-      {suffix}
-    </span>
-  );
-}
-
 // The home screen at four points in treatment; the ring fills as you go
 function ProgressDemo() {
   const { ref, index, pick } = useAutoStep(DASH.length, 2600);
@@ -681,6 +621,14 @@ const CB_CSS = `
 
 export function ChemoBuddyCaseStudy() {
   const reduce = useReducedMotion();
+  // ?view=research opens the research side; the switch sits in the header's top-right corner
+  const [params, setParams] = useSearchParams();
+  const view: CaseView = params.get("view") === "research" ? "research" : "visual";
+  const setView = (v: CaseView) => {
+    if (v === view) return;
+    setParams(v === "research" ? { view: "research" } : {}, { replace: true });
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -695,9 +643,11 @@ export function ChemoBuddyCaseStudy() {
   return (
     <div className="case-polish min-h-screen font-sans bg-black text-white selection:bg-white selection:text-black">
       <style>{CB_CSS}</style>
+      <ViewSwitch view={view} onChange={setView} />
       <CaseStudyNav
-        metaText="CHEMOBUDDY"
-        sections={NAV_SECTIONS}
+        key={view}
+        metaText={view === "research" ? "CHEMOBUDDY · RESEARCH" : "CHEMOBUDDY"}
+        sections={view === "research" ? RESEARCH_SECTIONS : NAV_SECTIONS}
         activeColorClass="text-[#7FC3C9]"
         progressBarColor="bg-[#7FC3C9]"
         headGlowColor="#7FC3C9"
@@ -758,6 +708,18 @@ export function ChemoBuddyCaseStudy() {
           </div>
         </section>
 
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={view}
+            initial={{ opacity: 0, y: reduce ? 0 : 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0.15 : 0.35, ease: [0.25, 0.1, 0.25, 1] }}
+          >
+            {view === "research" ? (
+              <ResearchView />
+            ) : (
+              <>
         {/* ── Stage ── */}
         <section aria-label="ChemoBuddy key visual" className={`${pad} pb-20 md:pb-32`}>
           <FadeIn className="max-w-[1190px] mx-auto">
@@ -947,6 +909,11 @@ export function ChemoBuddyCaseStudy() {
             </p>
           </div>
         </section>
+
+              </>
+            )}
+          </motion.div>
+        </AnimatePresence>
 
         {/* ── Bottom navigation ── */}
         <section className={`${pad} pb-12`}>
