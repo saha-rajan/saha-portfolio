@@ -6,17 +6,40 @@ import { useCursor } from "../contexts/CursorContext";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 import { PrototypeViewer, type PrototypeWork } from "../components/PrototypeViewer";
 
-// Screens captured from the live prototype (WebP, 720px wide, lazy-loaded)
-import scrHome from "../../assets/relay/relay-home.webp";
-import scrWrite from "../../assets/relay/relay-write.webp";
-import scrJoin from "../../assets/relay/relay-join.webp";
-import scrFriends from "../../assets/relay/relay-friends.webp";
-import scrContinue from "../../assets/relay/relay-cont.webp";
-import scrClock from "../../assets/relay/relay-clock.webp";
-import scrBooks from "../../assets/relay/relay-books.webp";
-import scrYou from "../../assets/relay/relay-you.webp";
-import scrCover from "../../assets/relay/relay-cover.webp";
-import scrPage from "../../assets/relay/relay-page.webp";
+// Screens captured from the live prototype at 3x (WebP, lazy-loaded)
+import scrHomeLg from "../../assets/relay/relay-home.webp";
+import scrHomeSm from "../../assets/relay/relay-home-780.webp";
+import scrWriteLg from "../../assets/relay/relay-write.webp";
+import scrWriteSm from "../../assets/relay/relay-write-780.webp";
+import scrJoinLg from "../../assets/relay/relay-join.webp";
+import scrJoinSm from "../../assets/relay/relay-join-780.webp";
+import scrFriendsLg from "../../assets/relay/relay-friends.webp";
+import scrFriendsSm from "../../assets/relay/relay-friends-780.webp";
+import scrContinueLg from "../../assets/relay/relay-cont.webp";
+import scrContinueSm from "../../assets/relay/relay-cont-780.webp";
+import scrClockLg from "../../assets/relay/relay-clock.webp";
+import scrClockSm from "../../assets/relay/relay-clock-780.webp";
+import scrBooksLg from "../../assets/relay/relay-books.webp";
+import scrBooksSm from "../../assets/relay/relay-books-780.webp";
+import scrYouLg from "../../assets/relay/relay-you.webp";
+import scrYouSm from "../../assets/relay/relay-you-780.webp";
+import scrCoverLg from "../../assets/relay/relay-cover.webp";
+import scrCoverSm from "../../assets/relay/relay-cover-780.webp";
+import scrPageLg from "../../assets/relay/relay-page.webp";
+import scrPageSm from "../../assets/relay/relay-page-780.webp";
+
+// Each screen comes in two sizes: 1158px (the prototype at 3x, pixel for pixel) and 780px
+type Screen = { lg: string; sm: string };
+const scrHome: Screen = { lg: scrHomeLg, sm: scrHomeSm };
+const scrWrite: Screen = { lg: scrWriteLg, sm: scrWriteSm };
+const scrJoin: Screen = { lg: scrJoinLg, sm: scrJoinSm };
+const scrFriends: Screen = { lg: scrFriendsLg, sm: scrFriendsSm };
+const scrContinue: Screen = { lg: scrContinueLg, sm: scrContinueSm };
+const scrClock: Screen = { lg: scrClockLg, sm: scrClockSm };
+const scrBooks: Screen = { lg: scrBooksLg, sm: scrBooksSm };
+const scrYou: Screen = { lg: scrYouLg, sm: scrYouSm };
+const scrCover: Screen = { lg: scrCoverLg, sm: scrCoverSm };
+const scrPage: Screen = { lg: scrPageLg, sm: scrPageSm };
 
 // The pixel cast, as tiny vector files
 import spriteWizard from "../../assets/relay/sprite-wizard.svg";
@@ -125,6 +148,10 @@ const finePointer = () => typeof window !== "undefined" && window.matchMedia("(h
 
 // A phone-shaped frame around a captured prototype screen.
 // On a mouse it tilts toward the pointer and catches a little glare; on touch it just sits there.
+// Screen and frame corners follow the prototype's own device (52px on a 385px screen), so nothing peeks out
+const SCREEN_RADIUS = "13.52% / 6.25%";
+const FRAME_RADIUS = "15.1% / 7.17%";
+
 function Phone({
   src,
   alt,
@@ -132,13 +159,15 @@ function Phone({
   eager = false,
   spots = [],
   tilt = true,
+  sizes = "(min-width: 768px) 360px, 72vw",
 }: {
-  src: string;
+  src: Screen;
   alt: string;
   className?: string;
   eager?: boolean;
   spots?: Hotspot[];
   tilt?: boolean;
+  sizes?: string;
 }) {
   const reduce = useReducedMotion();
   const px = useMotionValue(0.5);
@@ -168,21 +197,27 @@ function Phone({
       <motion.div
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        style={live ? { rotateX: rx, rotateY: ry } : undefined}
-        whileHover={live ? { y: -8, scale: 1.015 } : undefined}
+        whileHover={live ? { y: -8 } : undefined}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
-        className="group/phone relative rounded-[2.4rem] bg-[#121118] p-[5px] ring-1 ring-white/10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.55)] transition-shadow duration-300 hover:shadow-[0_45px_80px_-24px_rgba(0,0,0,0.7)] [transform-style:preserve-3d]"
+        className="group/phone relative bg-[#121118] p-[2.2%] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_-20px_rgba(0,0,0,0.55)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_45px_80px_-24px_rgba(0,0,0,0.7)]"
+        style={{ borderRadius: FRAME_RADIUS, ...(live ? { rotateX: rx, rotateY: ry } : {}) }}
       >
-        <div className="relative overflow-hidden rounded-[2.1rem]">
-          <img
-            src={src}
-            alt={alt}
-            width={720}
-            height={1556}
-            loading={eager ? "eager" : "lazy"}
-            decoding="async"
-            className="block w-full h-auto"
-          />
+        <div className="relative overflow-hidden isolate" style={{ borderRadius: SCREEN_RADIUS }}>
+          {/* Phones always get the 780px file to keep memory low; wide screens pick by pixel density */}
+          <picture>
+            <source media="(max-width: 767px)" srcSet={src.sm} />
+            <img
+              src={src.lg}
+              srcSet={`${src.sm} 780w, ${src.lg} 1158w`}
+              sizes={sizes}
+              alt={alt}
+              width={1158}
+              height={2502}
+              loading={eager ? "eager" : "lazy"}
+              decoding="async"
+              className="block w-full h-auto"
+            />
+          </picture>
           {spots.length > 0 && <Hotspots spots={spots} />}
           {live && (
             <motion.div
@@ -204,13 +239,15 @@ function Shot({
   title,
   index = 0,
   spots,
+  sizes,
 }: {
-  src: string;
+  src: Screen;
   alt: string;
   caption: string;
   title: string;
   index?: number;
   spots?: Hotspot[];
+  sizes?: string;
 }) {
   const reduce = useReducedMotion();
   const lean = index % 2 === 0 ? -3 : 3;
@@ -222,7 +259,7 @@ function Shot({
       transition={{ type: "spring", stiffness: 120, damping: 16, delay: index * 0.09 }}
       className="snap-center shrink-0 w-[72vw] max-w-[300px] md:w-auto md:max-w-none"
     >
-      <Phone src={src} alt={alt} spots={spots} />
+      <Phone src={src} alt={alt} spots={spots} sizes={sizes} />
       <figcaption className="mt-5 pr-2">
         <span className="block text-white text-[15px] font-medium">{title}</span>
         <span className="block mt-1 text-white/55 text-[14px] leading-relaxed">{caption}</span>
@@ -270,24 +307,25 @@ function ProjectArrow({ to, label, dir }: { to: string; label: string; dir: "pre
 }
 
 // The pixel cast idles with a little two-frame hop and jumps when you point at (or tap) one
-function Cast({ size = 4, className = "", wave = false }: { size?: number; className?: string; wave?: boolean }) {
+// `px` is Tailwind classes setting --px, the size of one sprite pixel; whole CSS pixels keep the art crisp
+function Cast({ px = "[--px:4px]", className = "", wave = false }: { px?: string; className?: string; wave?: boolean }) {
   const reduce = useReducedMotion();
   return (
-    <div className={`flex items-end gap-[3%] ${className}`} aria-hidden="true">
+    <div className={`flex items-end gap-[calc(var(--px)*3)] ${px} ${className}`} aria-hidden="true">
       {CAST.map((c, i) => (
         <span
           key={i}
           className="relay-bob block"
-          style={{ animationDelay: `${wave ? i * 0.16 : i * 0.37}s`, width: `${c.w * size}px`, maxWidth: "18%" }}
+          style={{ animationDelay: `${wave ? i * 0.16 : i * 0.37}s`, width: `calc(var(--px) * ${c.w})` }}
         >
           <motion.img
             src={c.src}
             alt=""
-            width={c.w * size}
-            height={c.h * size}
+            width={c.w * 8}
+            height={c.h * 8}
             draggable={false}
-            whileHover={reduce ? undefined : { y: -size * 3, rotate: i % 2 ? 6 : -6 }}
-            whileTap={reduce ? undefined : { y: -size * 4, scale: 1.08 }}
+            whileHover={reduce ? undefined : { y: -16, rotate: i % 2 ? 6 : -6 }}
+            whileTap={reduce ? undefined : { y: -22 }}
             transition={{ type: "spring", stiffness: 500, damping: 12 }}
             className="block w-full h-auto [image-rendering:pixelated] drop-shadow-[0_6px_0_rgba(30,27,46,0.12)] cursor-pointer select-none"
           />
@@ -353,7 +391,7 @@ function Swatch({ name, hex, ink, index }: { name: string; hex: string; ink: str
       <span className="text-[12px] leading-tight" style={{ fontFamily: RELAY_BODY, fontWeight: 800 }}>
         {copied ? "Copied" : name}
       </span>
-      <span className="text-[10px] opacity-70 font-mono">{hex}</span>
+      <span className="text-[11px] opacity-75 font-mono tabular-nums">{hex}</span>
       <span aria-live="polite" className="sr-only">{copied ? `${hex} copied` : ""}</span>
     </motion.button>
   );
@@ -368,6 +406,7 @@ const stageDots = {
 // One phone on the hero stage: fans out from the middle, then floats and drifts with the pointer
 function StagePhone({
   src,
+  sizes,
   alt,
   className,
   rotate,
@@ -380,7 +419,8 @@ function StagePhone({
   eager,
   spots,
 }: {
-  src: string;
+  src: Screen;
+  sizes: string;
   alt: string;
   className: string;
   rotate: number;
@@ -405,7 +445,7 @@ function StagePhone({
         transition={{ type: "spring", stiffness: 90, damping: 14, delay }}
       >
         <div className="relay-float" style={{ animationDelay: floatDelay }}>
-          <Phone src={src} alt={alt} eager={eager} spots={spots} />
+          <Phone src={src} alt={alt} eager={eager} spots={spots} sizes={sizes} />
         </div>
       </motion.div>
     </motion.div>
@@ -431,7 +471,7 @@ function HeroStage() {
     <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]" style={stageDots} onPointerMove={onMove} onPointerLeave={onLeave}>
       <div className="grid md:grid-cols-[0.9fr_1.1fr] items-center gap-10 md:gap-4 px-7 pt-10 md:px-14 md:py-0">
         <div className="md:py-16" style={{ color: INK }}>
-          <Cast size={5} className="mb-6 md:mb-8" />
+          <Cast px="[--px:4px] md:[--px:5px]" className="mb-6 md:mb-8" />
           <Wordmark />
           <p className="mt-4 max-w-[19rem] text-[17px] md:text-[19px] leading-snug" style={{ fontFamily: RELAY_BODY, fontWeight: 700 }}>
             One short story with your friends. One turn each, always finished.
@@ -442,6 +482,7 @@ function HeroStage() {
         <div className="relative h-[420px] sm:h-[520px] md:h-[600px] lg:h-[640px]">
           <StagePhone
             src={scrWrite}
+            sizes="260px"
             alt="Relay writing screen, part 2 of 3, with 30 hours left on the turn"
             className="hidden md:block absolute w-[38%] left-[2%] top-[18%]"
             rotate={-7}
@@ -455,6 +496,7 @@ function HeroStage() {
           />
           <StagePhone
             src={scrPage}
+            sizes="260px"
             alt="A finished Relay story open on page 2 of 6"
             className="hidden md:block absolute w-[38%] right-[0%] top-[20%]"
             rotate={7}
@@ -467,6 +509,7 @@ function HeroStage() {
           />
           <StagePhone
             src={scrHome}
+            sizes="(min-width: 768px) 300px, 62vw"
             alt="Relay home screen with the writer's stories and whose turn it is"
             eager
             className="absolute w-[62%] sm:w-[52%] md:w-[44%] left-1/2 -translate-x-1/2 top-0 md:top-[8%] z-10"
@@ -496,7 +539,7 @@ const RELAY_CSS = `
   .relay-wiggle:hover svg { animation: relay-nudge 0.5s ease-in-out; }
 }
 @keyframes relay-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-@keyframes relay-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6%); } }
+@keyframes relay-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--px, 4px) * -1)); } }
 @keyframes relay-ping { 0% { transform: scale(1); opacity: 0.7; } 80%, 100% { transform: scale(3.2); opacity: 0; } }
 @keyframes relay-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(63, 185, 132, 0); } 50% { box-shadow: 0 0 0 6px rgba(63, 185, 132, 0.28); } }
 @keyframes relay-shine { 0%, 55% { transform: translateX(0) skewX(-20deg); } 100% { transform: translateX(480%) skewX(-20deg); } }
@@ -636,7 +679,7 @@ export function RelayCaseStudy() {
               {/* Cast */}
               <FadeIn className="md:col-span-3">
                 <figure className="h-full rounded-3xl p-7 md:p-10 flex flex-col justify-between min-h-[300px]" style={stageDots}>
-                  <Cast size={7} className="justify-center md:justify-start" />
+                  <Cast px="[--px:4px] sm:[--px:6px] md:[--px:7px]" className="justify-center md:justify-start" />
                   <figcaption className="mt-8" style={{ color: INK }}>
                     <span className="block text-[15px]" style={{ fontFamily: RELAY_BODY, fontWeight: 800 }}>
                       The cast
@@ -667,7 +710,7 @@ export function RelayCaseStudy() {
             <FadeIn delay={0.1} className="mt-4 md:mt-5">
               <div className="rounded-3xl bg-[#F7F5FF] divide-y divide-[#E9E6F5]" style={{ color: INK }}>
                 {TYPE.map((t) => (
-                  <div key={t.name} className="group/type grid md:grid-cols-[220px_1fr] gap-2 md:gap-8 items-baseline px-6 md:px-10 py-6 transition-colors duration-300 hover:bg-white first:rounded-t-3xl last:rounded-b-3xl">
+                  <div key={t.name} className="group/type grid md:grid-cols-[220px_1fr] gap-2 md:gap-8 md:items-center px-6 md:px-10 py-6 transition-colors duration-300 hover:bg-white first:rounded-t-3xl last:rounded-b-3xl">
                     <div>
                       <span className="block text-[14px]" style={{ fontFamily: RELAY_BODY, fontWeight: 800 }}>
                         {t.name}
@@ -738,10 +781,10 @@ export function RelayCaseStudy() {
               body="Finished stories turn into books with a cover, page turns and every writer's name on the front."
             />
             <ShotRow cols={4}>
-              <Shot src={scrCover} index={0} title="The cover" caption="Credits every writer by name." alt="Cover of the finished story The Last Bus to Somewhere by Leo, Mira and Jun" />
-              <Shot src={scrPage} index={1} title="Reading" caption="A calm serif page, one part at a time." alt="A page of The Last Bus to Somewhere set in a serif typeface" />
-              <Shot src={scrBooks} index={2} title="Books" caption="A shelf of finished stories, by genre." alt="Relay Books tab with a best twist of the week and finished stories" />
-              <Shot src={scrYou} index={3} title="You" caption="Streaks and badges for finishing on time." alt="Relay profile with an on-time streak, stories, reactions and badges" />
+              <Shot src={scrCover} index={0} sizes="(min-width: 768px) 270px, 72vw" title="The cover" caption="Credits every writer by name." alt="Cover of the finished story The Last Bus to Somewhere by Leo, Mira and Jun" />
+              <Shot src={scrPage} index={1} sizes="(min-width: 768px) 270px, 72vw" title="Reading" caption="A calm serif page, one part at a time." alt="A page of The Last Bus to Somewhere set in a serif typeface" />
+              <Shot src={scrBooks} index={2} sizes="(min-width: 768px) 270px, 72vw" title="Books" caption="A shelf of finished stories, by genre." alt="Relay Books tab with a best twist of the week and finished stories" />
+              <Shot src={scrYou} index={3} sizes="(min-width: 768px) 270px, 72vw" title="You" caption="Streaks and badges for finishing on time." alt="Relay profile with an on-time streak, stories, reactions and badges" />
             </ShotRow>
           </div>
         </section>
@@ -780,7 +823,7 @@ export function RelayCaseStudy() {
                   </div>
                 </div>
                 <div className="hidden md:flex justify-center items-end h-full pt-10">
-                  <Cast size={9} wave className="justify-center translate-y-2" />
+                  <Cast px="[--px:7px] lg:[--px:9px]" wave className="justify-center translate-y-2" />
                 </div>
               </div>
             </FadeIn>
