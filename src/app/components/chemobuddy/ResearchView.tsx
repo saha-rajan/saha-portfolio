@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Maximize2, ShieldAlert, X } from "lucide-react";
 import { literatureReviewData } from "../../../data/research/literatureReview";
 import { competitiveAnalysisData } from "../../../data/research/competitiveAnalysis";
-import { ACCENT, ALERT, CountUp, FadeIn, SectionHead, pad, stage } from "./kit";
+import { ACCENT, ALERT, CountUp, DEEP, FadeIn, SectionHead, TEAL, pad, plusTile } from "./kit";
 
 import wireframes from "../../../assets/chemobuddy/wireframes.webp";
 import sarahPhoto from "../../../assets/chemobuddy/persona-sarah.webp";
@@ -273,20 +273,19 @@ function Evidence() {
 // Sticky notes from the affinity wall; each one straightens up when you point at it
 function Wall() {
   return (
-    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] py-10 md:py-14" style={stage}>
+    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] py-10 md:py-14" style={plusTile}>
       <div className="flex md:grid md:grid-cols-5 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-px-6 md:scroll-px-10 px-6 md:px-10 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {THEMES.map((t, ti) => (
           <FadeIn key={t.title} delay={ti * 0.06} className="snap-start shrink-0 w-[62vw] max-w-[240px] md:w-auto md:max-w-none">
-            <p className="flex items-start gap-2.5 text-[15px] font-medium text-white leading-snug min-h-[2.6em]">
-              <span className="mt-[7px] w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: t.color }} aria-hidden="true" />
+            <p className="text-[15px] font-semibold leading-snug min-h-[2.6em]" style={{ color: DEEP }}>
               {t.title}
             </p>
             <ul className="mt-4 space-y-3">
-              {t.notes.map((n) => (
+              {t.notes.map((n, ni) => (
                 <li
                   key={n}
-                  className="rounded-xl bg-white/[0.04] px-4 py-3.5 text-[14px] leading-snug text-white/75 border-l-2 transition-colors duration-300 hover:bg-white/[0.07]"
-                  style={{ borderColor: t.color }}
+                  className="rounded-[4px] px-4 py-4 text-[14px] leading-snug shadow-[0_8px_16px_-10px_rgba(22,63,74,0.45)] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:rotate-0 hover:-translate-y-1 hover:scale-[1.03] motion-reduce:transition-none"
+                  style={{ backgroundColor: t.color, color: "#2A2A2A", rotate: `${((ti + ni) % 3) - 1}deg` }}
                 >
                   {n}
                 </li>
@@ -460,13 +459,13 @@ export function ResearchView() {
           </FadeIn>
 
           <FadeIn delay={0.1}>
-            <div className="mt-16 md:mt-20 rounded-3xl p-6 md:p-8 flex gap-5 items-start text-white" style={stage}>
+            <div className="mt-16 md:mt-20 rounded-3xl p-6 md:p-8 flex gap-5 items-start bg-[#FBEDEC]" style={{ color: "#3A1416" }}>
               <span className="shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center" style={{ backgroundColor: "rgba(224,70,75,0.12)", color: ALERT }}>
                 <ShieldAlert size={20} aria-hidden="true" />
               </span>
               <div>
                 <p className="text-[18px] font-medium">AI teaches. It never diagnoses.</p>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-white/60 max-w-[46rem]">
+                <p className="mt-1.5 text-[15px] leading-relaxed opacity-75 max-w-[46rem]">
                   Chatbots work best as education and navigation. Clinical decisions stay with the care team, so every
                   urgent message is sent straight to them.
                 </p>
@@ -483,14 +482,14 @@ export function ResearchView() {
           <div className="grid md:grid-cols-2 gap-4 md:gap-5">
             {PERSONAS.map((p, i) => (
               <FadeIn key={p.name} delay={i * 0.08}>
-                <article className="group/pe h-full rounded-[28px] p-6 md:p-8 text-white" style={stage}>
+                <article className="group/pe h-full rounded-[28px] p-6 md:p-8" style={{ ...plusTile, color: DEEP }}>
                   <div className="flex items-center gap-4">
-                    <img src={p.photo} alt="" width={176} height={176} loading="lazy" className="w-16 h-16 rounded-full object-cover scale-100 ring-1 ring-white/10" />
+                    <img src={p.photo} alt="" width={176} height={176} loading="lazy" className="w-16 h-16 rounded-full object-cover scale-100 ring-4 ring-white/70 transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/pe:scale-110 group-hover/pe:-rotate-3 motion-reduce:transition-none" />
                     <div>
                       <p className="text-[20px] font-semibold">
                         {p.name}, {p.age}
                       </p>
-                      <p className="text-[14px] text-white/50">{p.stage}</p>
+                      <p className="text-[14px] opacity-70">{p.stage}</p>
                     </div>
                   </div>
                   <p className="font-display mt-6 leading-[1.2]" style={{ fontSize: "clamp(1.3rem, 2vw, 1.6rem)" }}>
@@ -498,15 +497,15 @@ export function ResearchView() {
                   </p>
                   <ul className="mt-6 space-y-2">
                     {p.needs.map((n) => (
-                      <li key={n} className="flex gap-2.5 text-[15px] text-white/70">
-                        <span className="mt-[9px] w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: ACCENT }} aria-hidden="true" />
+                      <li key={n} className="flex gap-2.5 text-[15px]">
+                        <span className="mt-[9px] w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: TEAL }} aria-hidden="true" />
                         {n}
                       </li>
                     ))}
                   </ul>
                   <ul className="mt-6 flex flex-wrap gap-2" aria-label="Traits">
                     {p.traits.map((t) => (
-                      <li key={t} className="rounded-full bg-white/[0.06] px-3 py-1 text-[13px] text-white/65">
+                      <li key={t} className="rounded-full bg-white/80 px-3 py-1 text-[13px]">
                         {t}
                       </li>
                     ))}
@@ -605,8 +604,8 @@ export function ResearchView() {
           </FadeIn>
 
           <FadeIn delay={0.08}>
-            <div className="mt-16 md:mt-24 rounded-[28px] md:rounded-[36px] p-7 md:p-14 text-white" style={stage}>
-              <span className="block text-[14px] mb-3 font-medium" style={{ color: ACCENT }}>
+            <div className="mt-16 md:mt-24 rounded-[28px] md:rounded-[36px] p-7 md:p-14" style={{ ...plusTile, color: DEEP }}>
+              <span className="block text-[14px] mb-3 font-medium" style={{ color: TEAL }}>
                 What's next
               </span>
               <ul className="grid md:grid-cols-3 gap-6 md:gap-10">
@@ -615,7 +614,7 @@ export function ResearchView() {
                     <p className="font-display leading-[1.1]" style={{ fontSize: "clamp(1.5rem, 2.4vw, 2rem)" }}>
                       {n.title}
                     </p>
-                    <p className="mt-2 text-[15px] leading-relaxed text-white/55">{n.body}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed opacity-75">{n.body}</p>
                   </li>
                 ))}
               </ul>

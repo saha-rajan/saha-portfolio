@@ -13,10 +13,9 @@ export const ACCENT = "#7FC3C9";
 
 export const pad = "px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto";
 
-// A quiet dark stage: the screens carry the colour, the frame stays out of the way
-export const stage = {
-  backgroundColor: "#0D1112",
-  boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.06)",
+// A flat mint stage, the clinic's calm colour, with no pattern on top
+export const plusTile = {
+  backgroundColor: MINT,
 } as const;
 
 export function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {

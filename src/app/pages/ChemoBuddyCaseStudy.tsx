@@ -15,7 +15,7 @@ import {
 import { ArrowLeft, ArrowRight, Heart, MoonStar, BookX, CircleHelp, Trophy } from "lucide-react";
 import { useCursor } from "../contexts/CursorContext";
 import { CaseStudyNav } from "../components/CaseStudyNav";
-import { ACCENT, ALERT, CountUp, FadeIn, SectionHead, TEAL, pad, stage } from "../components/chemobuddy/kit";
+import { ACCENT, ALERT, CountUp, DEEP, FadeIn, MINT, SectionHead, TEAL, pad, plusTile } from "../components/chemobuddy/kit";
 
 // Screens exported from the ChemoBuddy Figma file at 3x (1125 × 2436), WebP.
 // Each comes in two sizes: the 3x export, and a 750px copy for phones
@@ -160,8 +160,8 @@ function Phone({
   const reduce = useReducedMotion();
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
-  const rx = useSpring(useTransform(py, [0, 1], [3, -3]), { stiffness: 180, damping: 18 });
-  const ry = useSpring(useTransform(px, [0, 1], [-4, 4]), { stiffness: 180, damping: 18 });
+  const rx = useSpring(useTransform(py, [0, 1], [6, -6]), { stiffness: 180, damping: 18 });
+  const ry = useSpring(useTransform(px, [0, 1], [-8, 8]), { stiffness: 180, damping: 18 });
   const live = tilt && !reduce;
 
   const onMove = (e: RPointerEvent<HTMLDivElement>) => {
@@ -180,7 +180,7 @@ function Phone({
       <motion.div
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        whileHover={live ? { y: -4 } : undefined}
+        whileHover={live ? { y: -8 } : undefined}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
         className="group/phone relative bg-[#101416] p-[2.2%] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_-20px_rgba(0,0,0,0.55)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_45px_80px_-24px_rgba(0,0,0,0.7)]"
         style={{ borderRadius: FRAME_RADIUS, ...(live ? { rotateX: rx, rotateY: ry } : {}) }}
@@ -339,7 +339,7 @@ function StagePhone({
 function Wordmark() {
   const reduce = useReducedMotion();
   return (
-    <div className="text-white">
+    <div style={{ color: DEEP }}>
       <p className="font-display leading-[0.95] tracking-[-0.02em]" style={{ fontSize: "clamp(2.4rem, 4.4vw, 3.8rem)" }}>
         ChemoBuddy
       </p>
@@ -347,8 +347,8 @@ function Wordmark() {
         <motion.path
           d="M0 18 H118 L128 18 L136 4 L148 32 L158 10 L166 18 H320"
           fill="none"
-          stroke={ACCENT}
-          strokeWidth="2"
+          stroke={TEAL}
+          strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={reduce ? false : { pathLength: 0 }}
@@ -356,7 +356,7 @@ function Wordmark() {
           viewport={{ once: true }}
           transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1], delay: 0.4 }}
         />
-        <circle cx="166" cy="18" r="3.5" fill={ACCENT} style={{ transformOrigin: "166px 18px" }} />
+        <circle cx="166" cy="18" r="4.5" fill={TEAL} className="cb-beat" style={{ transformOrigin: "166px 18px" }} />
       </svg>
     </div>
   );
@@ -378,11 +378,11 @@ function HeroStage() {
     myRaw.set(0);
   };
   return (
-    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]" style={stage} onPointerMove={onMove} onPointerLeave={onLeave}>
+    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]" style={plusTile} onPointerMove={onMove} onPointerLeave={onLeave}>
       <div className="grid md:grid-cols-[0.85fr_1.15fr] items-center gap-10 md:gap-4 px-7 pt-10 md:px-14 md:py-0">
         <div className="md:py-16">
           <Wordmark />
-          <p className="mt-6 max-w-[21rem] text-[16px] md:text-[18px] leading-snug text-white/65">
+          <p className="mt-6 max-w-[21rem] text-[17px] md:text-[19px] leading-snug font-medium" style={{ color: DEEP }}>
             Your treatment plan, your questions and your symptoms, in one calm place.
           </p>
         </div>
@@ -436,9 +436,9 @@ function HeroStage() {
 function ProgressDemo() {
   const { ref, index, pick } = useAutoStep(DASH.length, 2600);
   return (
-    <div ref={ref} className="relative overflow-hidden rounded-[28px] md:rounded-[36px] grid md:grid-cols-[1fr_1fr] items-center gap-10 md:gap-6 px-7 pt-10 md:px-14 md:py-14" style={stage}>
-      <div className="text-white">
-        <span className="block text-[14px] mb-3 font-medium" style={{ color: ACCENT }}>
+    <div ref={ref} className="relative overflow-hidden rounded-[28px] md:rounded-[36px] grid md:grid-cols-[1fr_1fr] items-center gap-10 md:gap-6 px-7 pt-10 md:px-14 md:py-14" style={plusTile}>
+      <div style={{ color: DEEP }}>
+        <span className="block text-[14px] mb-3 font-medium" style={{ color: TEAL }}>
           Home
         </span>
         <p className="font-display leading-[1.05]" style={{ fontSize: "clamp(2rem, 3.8vw, 3.1rem)" }}>
@@ -458,7 +458,7 @@ function ProgressDemo() {
                 aria-checked={on}
                 onClick={() => pick(i)}
                 className="relative min-h-11 px-4 rounded-full text-[14px] font-medium transition-colors duration-300 active:scale-[0.96]"
-                style={{ color: on ? "#fff" : "rgba(255,255,255,0.7)" }}
+                style={{ color: on ? "#fff" : DEEP }}
               >
                 {on && (
                   <motion.span
@@ -468,7 +468,7 @@ function ProgressDemo() {
                     transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   />
                 )}
-                {!on && <span className="absolute inset-0 rounded-full ring-1 ring-inset" style={{ ["--tw-ring-color" as string]: "rgba(255,255,255,0.14)" }} />}
+                {!on && <span className="absolute inset-0 rounded-full ring-1 ring-inset" style={{ ["--tw-ring-color" as string]: "rgba(22,63,74,0.2)" }} />}
                 <span className="relative tabular-nums">
                   {d.pct}% <span className="opacity-70 font-normal">· {d.label}</span>
                 </span>
@@ -570,7 +570,7 @@ function Library() {
   const count = Object.values(liked).filter(Boolean).length;
   return (
     <div>
-      <div className={`relative ${reduce ? "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "overflow-hidden"} -mx-6 md:mx-0 md:rounded-[28px] py-8 md:py-10`} style={stage}>
+      <div className={`relative ${reduce ? "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "overflow-hidden"} -mx-6 md:mx-0 md:rounded-[28px] py-8 md:py-10`} style={plusTile}>
         <ul className={`flex gap-4 md:gap-5 w-max px-6 md:px-8 ${reduce ? "" : "cb-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]"}`} aria-label="Lessons in the library">
           {CARDS.map((c) => (
             <LessonCard key={c.id} {...c} liked={!!liked[c.id]} onLike={toggle} />
@@ -589,8 +589,12 @@ function Library() {
 // Keyframes for the idle loops; all of them stop for people who ask for less motion
 const CB_CSS = `
 @media (prefers-reduced-motion: no-preference) {
-  .cb-marquee { animation: cb-marquee 90s linear infinite; }
+  .cb-beat { animation: cb-beat 1.6s ease-in-out infinite; }
+  .cb-marquee { animation: cb-marquee 48s linear infinite; }
+  .cb-alert { animation: cb-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
 }
+@keyframes cb-beat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.5); } 40% { transform: scale(0.9); } }
+@keyframes cb-ping { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(1.9); opacity: 0; } }
 @keyframes cb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 `;
 
@@ -796,10 +800,11 @@ export function ChemoBuddyCaseStudy() {
         <section id="safety" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <FadeIn>
-              <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] grid md:grid-cols-[0.9fr_1.1fr] items-center gap-10 md:gap-6 px-7 pt-10 md:px-14 md:py-14" style={stage}>
-                <div className="text-white">
-                  <span className="flex items-center gap-2.5 text-[14px] mb-3 font-medium" style={{ color: "#F2797D" }}>
+              <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] grid md:grid-cols-[0.9fr_1.1fr] items-center gap-10 md:gap-6 px-7 pt-10 md:px-14 md:py-14 bg-[#FBEDEC]">
+                <div style={{ color: "#3A1416" }}>
+                  <span className="flex items-center gap-2.5 text-[14px] mb-3 font-medium" style={{ color: "#B3282D" }}>
                     <span className="relative flex w-2.5 h-2.5" aria-hidden="true">
+                      <span className="cb-alert absolute inset-0 rounded-full" style={{ backgroundColor: ALERT }} />
                       <span className="relative w-2.5 h-2.5 rounded-full" style={{ backgroundColor: ALERT }} />
                     </span>
                     Found in testing
