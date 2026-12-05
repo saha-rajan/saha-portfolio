@@ -13,13 +13,10 @@ export const ACCENT = "#7FC3C9";
 
 export const pad = "px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto";
 
-// A soft grid of plus signs on mint, the clinic's quiet pattern
-const PLUS_SVG =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 10v8M10 14h8' stroke='%2337717A' stroke-opacity='0.16' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E";
-export const plusTile = {
-  backgroundColor: MINT,
-  backgroundImage: `url("${PLUS_SVG}")`,
-  backgroundSize: "28px 28px",
+// A quiet dark stage: the screens carry the colour, the frame stays out of the way
+export const stage = {
+  backgroundColor: "#0D1112",
+  boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.06)",
 } as const;
 
 export function FadeIn({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
