@@ -17,8 +17,8 @@ Sources: the Relay prototype (https://relay-svds.netlify.app/) and its competiti
 * In the prototype, the other writers are simulated and progress is saved in the visitor's browser.
 
 ## On the portfolio
-* Relay appears as a card in the homepage works grid (section ID `works`). Opening the card shows the live prototype and the competition video inside the portfolio, without leaving the site.
-* There is no separate case study page for Relay, so never navigate to `/works/relay`.
+* Relay has a short, image-led brand and product case study at `/works/relay`. Its card in the homepage works grid (section ID `works`) opens it.
+* The case study shows the brand (yellow stage, pixel-art cast, pastel palette, and the Bricolage Grotesque, Nunito, Pixelify Sans and Literata typefaces), the three ways in, a writing turn, and finished stories as books. Its buttons open the live prototype and the competition film inside the portfolio.
 
 ## Guardrails
 * Don't invent results, awards, placements, user numbers, or research findings for Relay. None have been provided.

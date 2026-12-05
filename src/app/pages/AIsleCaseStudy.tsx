@@ -361,7 +361,7 @@ export function AIsleCaseStudy() {
 
           <div className="hidden md:flex gap-3 shrink-0 pt-4">
             <Link
-              to="/works/aura"
+              to="/works/relay"
               data-cursor-hide="true"
               className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
@@ -1490,7 +1490,7 @@ export function AIsleCaseStudy() {
             style={{ borderTop: `1px solid rgba(255, 255, 255, 0.1)` }}
           >
             <Link
-              to="/works/aura"
+              to="/works/relay"
               data-cursor-hide="true"
               className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}

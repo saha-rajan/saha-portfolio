@@ -905,7 +905,7 @@ export function AuraCaseStudy() {
               </motion.div>
             </Link>
             <Link
-              to="/works/aisle"
+              to="/works/relay"
               data-cursor-hide="true"
               className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
@@ -1955,7 +1955,7 @@ export function AuraCaseStudy() {
               </motion.div>
             </Link>
             <Link
-              to="/works/aisle"
+              to="/works/relay"
               data-cursor-hide="true"
               className="w-10 h-10 rounded-full border border-white/15 flex items-center justify-center text-white transition duration-300 opacity-70 hover:opacity-100 hover:bg-[#282834] hover:border-transparent overflow-hidden"
               onMouseEnter={() => setHideCursor(true)}
