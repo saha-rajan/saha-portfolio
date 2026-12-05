@@ -9,7 +9,6 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { Heart, MoonStar, BookX, CircleHelp, Trophy } from "lucide-react";
-import { ProjectFiles } from "../components/ProjectFiles";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 import { ACCENT, ALERT, CountUp, DEEP, FadeIn, MINT, SectionHead, TEAL, pad, plusTile } from "../components/chemobuddy/kit";
 
@@ -810,7 +809,6 @@ export function ChemoBuddyCaseStudy() {
           </motion.div>
         </AnimatePresence>
 
-        <ProjectFiles current="chemobuddy" />
       </div>
     </div>
   );

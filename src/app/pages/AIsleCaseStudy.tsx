@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, useReducedMotion, AnimatePresence } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowDown, ChevronUp, ChevronLeft, ChevronRight, Play } from "lucide-react";
-import { ProjectFiles } from "../components/ProjectFiles";
 import { useCursor } from "../contexts/CursorContext";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 import { InteractiveDotGrid } from "../components/ui/InteractiveDotGrid";
@@ -1381,7 +1380,6 @@ export function AIsleCaseStudy() {
         </div>
       </section>
 
-      <ProjectFiles current="aisle" />
       </div>
     </div>
   );

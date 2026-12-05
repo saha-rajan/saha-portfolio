@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, Play } from "lucide-react";
 import { useCursor } from "../contexts/CursorContext";
-import { ProjectFiles } from "../components/ProjectFiles";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 import { PrototypeViewer, type PrototypeWork } from "../components/PrototypeViewer";
 
@@ -748,7 +747,6 @@ export function RelayCaseStudy() {
           </div>
         </section>
 
-        <ProjectFiles current="relay" />
       </div>
 
       <PrototypeViewer

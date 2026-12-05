@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ProjectFiles } from "../components/ProjectFiles";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 
 // The 3D emotion objects only load on wide screens; phones get light stills instead
@@ -809,7 +808,6 @@ export function AuraCaseStudy() {
           </div>
         </section>
 
-        <ProjectFiles current="aura" />
       </div>
     </div>
   );
