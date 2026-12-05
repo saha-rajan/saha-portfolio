@@ -287,8 +287,8 @@ interface ThreadViewProps<T extends ThreadItem> {
 
 const mono = { fontFamily: "'IBM Plex Mono', monospace" };
 const PREVIEW_ZOOM_OUT = 0.5;
-const PREVIEW_DRIFT_STOPS = 4;
-const NEAR_RANGE = 2; // phones: works this many stops either side of the camera keep their media mounted // how far along the thread the homepage preview travels
+const PREVIEW_DRIFT_STOPS = 4; // how far along the thread the homepage preview travels
+const NEAR_RANGE = 1; // phones: works this many stops either side of the camera keep their media mounted
 
 export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia, onOpen, onGrid, logo, introProgress, previewDrift, landing: landingSpec }: ThreadViewProps<T>) {
   const preview = introProgress !== undefined;

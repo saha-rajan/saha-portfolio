@@ -84,7 +84,8 @@ export function JetEngine({ explode, look, interactive = false, tour, dolly, fit
     let disposed = false;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // phones: a lighter canvas (they render it at 3x otherwise, the cap keeps it at 1.5x)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping;
     renderer.toneMappingExposure = 0.95;

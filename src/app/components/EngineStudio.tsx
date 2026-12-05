@@ -8,6 +8,10 @@ import { CloseButton } from "./TrifoldViewer";
 const JetEngine = lazy(() => import("./JetEngine").then((m) => ({ default: m.JetEngine })));
 
 const mono = { fontFamily: "'IBM Plex Mono', monospace" };
+
+// Phones only get the live engine in the full-screen viewer, opened on purpose. Inline it adds ~200 MB as it
+// scrolls into view, on top of the rest of the Studio, and iOS closes the tab.
+export const isPhone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const smoothstep = (t: number) => t * t * (3 - 2 * t);
 const phase = (p: number, start: number, length: number) => smoothstep(clamp01((p - start) / length));
@@ -128,10 +132,11 @@ export function EngineTile({ poster, title, meta, onExpand }: { poster: string; 
   const [ref, near] = useNear<HTMLDivElement>("300px");
   const [look, setLook] = useState<EngineLook>("technical");
   const { explode, state, set } = useExplode(false);
+  const [phone] = useState(isPhone);
   return (
     <div ref={ref} className="relative">
       <button type="button" onClick={onExpand} aria-label={`Open ${title}`} className="relative block w-full overflow-hidden rounded-sm bg-[#050505]" style={{ aspectRatio: "1.6" }}>
-        <EngineStage poster={poster} live={near}>
+        <EngineStage poster={poster} live={near && !phone}>
           {(onReady) => <JetEngine explode={explode} look={look} onReady={onReady} />}
         </EngineStage>
       </button>
@@ -140,10 +145,12 @@ export function EngineTile({ poster, title, meta, onExpand }: { poster: string; 
           <span className="text-white text-xs md:text-sm font-medium tracking-wide">{title}</span>
           <span className="text-white/60 text-[10px] uppercase tracking-[0.18em]">{meta}</span>
         </div>
-        <div className="flex flex-wrap gap-1.5 pointer-events-auto">
-          <Toggle options={STATES} value={state} onChange={set} small />
-          <Toggle options={LOOKS} value={look} onChange={setLook} small />
-        </div>
+        {!phone && (
+          <div className="flex flex-wrap gap-1.5 pointer-events-auto">
+            <Toggle options={STATES} value={state} onChange={set} small />
+            <Toggle options={LOOKS} value={look} onChange={setLook} small />
+          </div>
+        )}
       </div>
     </div>
   );

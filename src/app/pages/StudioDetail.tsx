@@ -23,7 +23,7 @@ import drStrangeThumb from "../../assets/dr_strange_thumbnail.png";
 import { TrifoldViewer, SheetViewer, StackViewer, ScrollTrifold, ScrollFlip, ScrollStack, type SheetPage } from "../components/TrifoldViewer";
 import { ThreadView, type Rect, type MediaState } from "../components/ThreadView";
 import { ScrollDuo, DuoViewer, DUO_STAGES, useDuoStage, type DuoArt } from "../components/ScrollDuo";
-import { EngineThreadCard, EngineTile, EngineViewer } from "../components/EngineStudio";
+import { EngineThreadCard, EngineTile, EngineViewer, isPhone } from "../components/EngineStudio";
 import trifoldOutsideMid from "../../assets/swap_trifold_outside_mid.jpg";
 import trifoldInsideMid from "../../assets/swap_trifold_inside_mid.jpg";
 import ffhInfographicFrontMid from "../../assets/ffh_infographic_front_mid.jpg";
@@ -138,6 +138,7 @@ const studioItems: StudioItem[] = [
 // Button label for opening each piece full screen
 function ctaFor(item: StudioItem) {
   if (item.isExperiment) return "Launch experiment";
+  if (item.engine) return "Open the 3D engine";
   if (item.duo) return "Step through it";
   if (item.trifold) return "Fold it open";
   if (item.sheets?.mode === "stack") return "Shuffle the sheets";
@@ -152,12 +153,13 @@ const scrollPieces: Record<number, { aspect: number; scrollHint: string; dwell?:
     scrollHint: "Keep scrolling: mask on → icon → home screen",
     render: ({ progress }) => <ScrollDuo owl={duoOwl} mask={duoMask} icon={duoIcon} phone={duoPhone} progress={progress} />,
   },
-  22: {
+  // phones show the engine as a still in the thread (see isPhone); the 3D opens from its button
+  ...(isPhone() ? {} : { 22: {
     aspect: 1.6,
     scrollHint: "Keep scrolling to take it apart, layer by layer",
     dwell: 9, // 15 parts to fly through
     render: ({ progress, preview }) => <EngineThreadCard poster={turbofanPoster} progress={progress} preview={preview} />,
-  },
+  } }),
   17: {
     aspect: 1800 / 1391, // the open spread
     scrollHint: "Keep scrolling to unfold it, fold it back and turn it over",
