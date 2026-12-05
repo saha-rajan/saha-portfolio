@@ -7,6 +7,7 @@ import { Link, useLocation } from "react-router-dom";
 import robotImg from "figma:asset/f6768dc39512e7f0508e06a264f0361158314f01.png";
 import sketchImg from "figma:asset/eb4fcc9f54db44a00e4be7b26ee721d1e3cc5cc2.png";
 import gameLogoImg from "figma:asset/0aa009169e7b91ec3d1c260c0af7f996ec0ec4a2.png";
+import gameLogoMid from "../../assets/future_fab_key_art_mid.jpg";
 import futureFabLogo from "../../assets/future_fab_heroes_logo.png";
 import trailerVideo from "../../assets/future_fab_heroes_trailer.mp4";
 import video1 from "../../assets/video1.mp4";
@@ -57,6 +58,7 @@ interface StudioItem {
   meta: string;
   title: string;
   backgroundColor?: string;
+  thumb?: string; // a lighter copy for tiles and the thread; `url` stays the full-res file the viewer opens
   isVideo?: boolean;
   isExperiment?: boolean;
   // Brochure spreads: thumbs stack in the tile, full-res pair drives the 3D viewer
@@ -90,7 +92,7 @@ const studioItems: StudioItem[] = [
     blurb: "A Halloween reimagining of Duo inspired by Hannibal Lecter. I illustrated the character, mask, restraints, costume, and supporting details from scratch in Adobe Illustrator, then developed the artwork into an app icon and mobile UI concept in Figma." },
   { id: 4, category: "graphic", url: futureFabLogo, meta: "Adobe Illustrator · Brand Identity", title: "Future Fab Heroes Logo", backgroundColor: "#000000", aspect: 1024 / 724, logoAt: LOGO_CROP,
     blurb: "Designed the visual identity for Future Fab Heroes, turning Chip-E and semiconductor circuitry into a recognizable game mark." },
-  { id: 3, category: "graphic", url: gameLogoImg, meta: "Adobe Illustrator · Key Art", title: "Future Fab Heroes Key Art", backgroundColor: "#E5E5E5", aspect: 5334 / 3000, logoAt: { x: 0.27, y: 0.0893, w: 0.46, h: 0.8125 },
+  { id: 3, category: "graphic", url: gameLogoImg, thumb: gameLogoMid, meta: "Adobe Illustrator · Key Art", title: "Future Fab Heroes Key Art", backgroundColor: "#E5E5E5", aspect: 5334 / 3000, logoAt: { x: 0.27, y: 0.0893, w: 0.46, h: 0.8125 },
     blurb: "Extended the game identity into illustrated key art, building a Mars-inspired world around Chip-E for promotional use." },
   { id: 18, category: "graphic", url: ffhInfographicFrontThumb, meta: "Print Design · Information Design", title: "Future Fab Heroes Infographic", backgroundColor: "#272A7A", aspect: (2 * 900) / 1164, logoAt: { x: 0.198, y: 0.143, w: 0.62, h: 0.4767 }, // on the front page
     sheets: { pages: [{ src: ffhInfographicFront, label: "Front" }, { src: ffhInfographicBack, label: "Back" }], thumbs: [ffhInfographicFrontThumb, ffhInfographicBackThumb], aspect: 2200 / 2847, mode: "flip" },
@@ -243,7 +245,7 @@ function TileMedia({ item, playing }: { item: StudioItem; playing?: boolean }) {
   }
   return (
     <ImageWithFallback
-      src={item.url}
+      src={item.thumb ?? item.url}
       alt={item.title}
       loading="lazy"
       draggable={false}
@@ -519,7 +521,7 @@ function LandingThumb({ item, playing, preview }: { item: StudioItem; playing: b
     if (preview) return <div className="w-full bg-[#111]" style={{ aspectRatio: String(item.aspect) }} />;
     return <video ref={ref} src={`${item.url}#t=0.1`} muted loop playsInline preload="metadata" className="block w-full h-auto pointer-events-none" style={{ aspectRatio: String(item.aspect) }} />;
   }
-  const src = item.duo ? item.duo.icon : item.sheets ? item.sheets.thumbs[0] : item.url;
+  const src = item.duo ? item.duo.icon : item.sheets ? item.sheets.thumbs[0] : item.thumb ?? item.url;
   return <img src={src} alt="" draggable={false} decoding="async" className="block w-full h-auto select-none pointer-events-none" style={{ backgroundColor: item.backgroundColor }} />;
 }
 
