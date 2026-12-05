@@ -1,6 +1,6 @@
-import { lazy, Suspense, useEffect, useState, type ReactNode, type PointerEvent as RPointerEvent } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useCursor } from "../contexts/CursorContext";
 import { CaseStudyNav } from "../components/CaseStudyNav";
@@ -159,7 +159,6 @@ const NEXT_PROJECT = "/works/aisle";
 
 const pad = "px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto";
 
-const finePointer = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 function useWide() {
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 768px)").matches);
@@ -216,8 +215,7 @@ function Hotspots({ spots }: { spots: Hotspot[] }) {
   );
 }
 
-// A phone-shaped frame around a captured app screen.
-// On a mouse it tilts toward the pointer and catches a little glare; on touch it just sits there.
+// A phone-shaped frame around a captured app screen. It stays still under the pointer.
 // Corners follow the iPhone the screens were designed on, so no bezel peeks out
 const SCREEN_RADIUS = "12.5% / 5.77%";
 const FRAME_RADIUS = "14.2% / 6.69%";
@@ -228,7 +226,6 @@ function Phone({
   className = "",
   eager = false,
   spots = [],
-  tilt = true,
   sizes = "(min-width: 768px) 320px, 72vw",
 }: {
   src: Screen;
@@ -236,41 +233,13 @@ function Phone({
   className?: string;
   eager?: boolean;
   spots?: Hotspot[];
-  tilt?: boolean;
   sizes?: string;
 }) {
-  const reduce = useReducedMotion();
-  const px = useMotionValue(0.5);
-  const py = useMotionValue(0.5);
-  const rx = useSpring(useTransform(py, [0, 1], [7, -7]), { stiffness: 180, damping: 18 });
-  const ry = useSpring(useTransform(px, [0, 1], [-9, 9]), { stiffness: 180, damping: 18 });
-  const glareX = useTransform(px, [0, 1], ["0%", "100%"]);
-  const glareY = useTransform(py, [0, 1], ["0%", "100%"]);
-  const glare = useTransform([glareX, glareY] as MotionValue<string>[], ([x, y]: string[]) =>
-    `radial-gradient(circle at ${x} ${y}, rgba(255,255,255,0.35), transparent 55%)`
-  );
-  const live = tilt && !reduce;
-
-  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
-    if (!live || e.pointerType !== "mouse") return;
-    const r = e.currentTarget.getBoundingClientRect();
-    px.set((e.clientX - r.left) / r.width);
-    py.set((e.clientY - r.top) / r.height);
-  };
-  const onLeave = () => {
-    px.set(0.5);
-    py.set(0.5);
-  };
-
   return (
-    <div className={`[perspective:1200px] ${className}`}>
-      <motion.div
-        onPointerMove={onMove}
-        onPointerLeave={onLeave}
-        whileHover={live ? { y: -8 } : undefined}
-        transition={{ type: "spring", stiffness: 260, damping: 20 }}
-        className="group/phone relative bg-[#141214] p-[2.2%] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_-20px_rgba(0,0,0,0.55)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_rgba(255,255,255,0.14),0_45px_80px_-24px_rgba(0,0,0,0.7)]"
-        style={{ borderRadius: FRAME_RADIUS, ...(live ? { rotateX: rx, rotateY: ry } : {}) }}
+    <div className={className}>
+      <div
+        className="relative bg-[#141214] p-[2.2%] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_30px_60px_-20px_rgba(0,0,0,0.55)]"
+        style={{ borderRadius: FRAME_RADIUS }}
       >
         <div className="relative overflow-hidden isolate bg-[#FDF8F4]" style={{ borderRadius: SCREEN_RADIUS }}>
           {/* Phones always get the 480px copy to stay light; wide screens get the full export */}
@@ -289,15 +258,8 @@ function Phone({
             />
           </picture>
           {spots.length > 0 && <Hotspots spots={spots} />}
-          {live && (
-            <motion.div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/phone:opacity-100 mix-blend-soft-light"
-              style={{ background: glare }}
-            />
-          )}
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -388,7 +350,7 @@ function AuraField({ className = "" }: { className?: string }) {
   );
 }
 
-// One phone on the hero stage: fans out from the middle, then floats and drifts with the pointer
+// One phone on the hero stage: fans out from the middle, then floats gently on its own
 function StagePhone({
   src,
   sizes,
@@ -398,9 +360,6 @@ function StagePhone({
   fromX,
   delay,
   floatDelay,
-  depth,
-  mx,
-  my,
   eager,
   spots,
 }: {
@@ -412,17 +371,12 @@ function StagePhone({
   fromX: string;
   delay: number;
   floatDelay: string;
-  depth: number;
-  mx: MotionValue<number>;
-  my: MotionValue<number>;
   eager?: boolean;
   spots?: Hotspot[];
 }) {
   const reduce = useReducedMotion();
-  const x = useTransform(mx, (v) => v * depth);
-  const y = useTransform(my, (v) => v * depth * 0.6);
   return (
-    <motion.div className={className} style={reduce ? undefined : { x, y }}>
+    <div className={className}>
       <motion.div
         initial={reduce ? { opacity: 0 } : { opacity: 0, x: fromX, rotate: 0, scale: 0.9 }}
         whileInView={{ opacity: 1, x: 0, rotate, scale: 1 }}
@@ -433,7 +387,7 @@ function StagePhone({
           <Phone src={src} alt={alt} eager={eager} spots={spots} sizes={sizes} />
         </div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -479,26 +433,10 @@ function StageObject({
 
 function HeroStage() {
   const wide = useWide();
-  const mxRaw = useMotionValue(0);
-  const myRaw = useMotionValue(0);
-  const mx = useSpring(mxRaw, { stiffness: 60, damping: 16 });
-  const my = useSpring(myRaw, { stiffness: 60, damping: 16 });
-  const onMove = (e: RPointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || !finePointer()) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    mxRaw.set(((e.clientX - r.left) / r.width - 0.5) * 2);
-    myRaw.set(((e.clientY - r.top) / r.height - 0.5) * 2);
-  };
-  const onLeave = () => {
-    mxRaw.set(0);
-    myRaw.set(0);
-  };
   return (
     <div
       className="relative overflow-hidden rounded-[28px] md:rounded-[36px]"
       style={{ backgroundColor: CREAM }}
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
     >
       <AuraField />
       <div className="relative h-[520px] sm:h-[600px] md:h-[680px] lg:h-[740px]">
@@ -518,9 +456,6 @@ function HeroStage() {
           fromX="60%"
           delay={0.35}
           floatDelay="-2s"
-          depth={-14}
-          mx={mx}
-          my={my}
         />
         <StagePhone
           src={scrContext}
@@ -531,9 +466,6 @@ function HeroStage() {
           fromX="-60%"
           delay={0.45}
           floatDelay="-4s"
-          depth={18}
-          mx={mx}
-          my={my}
           spots={["sendShine"]}
         />
         <StagePhone
@@ -546,9 +478,6 @@ function HeroStage() {
           fromX="0%"
           delay={0.15}
           floatDelay="0s"
-          depth={8}
-          mx={mx}
-          my={my}
           spots={["radar"]}
         />
       </div>
