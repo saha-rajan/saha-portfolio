@@ -8,7 +8,7 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react";
-import { Heart, MoonStar, BookX, CircleHelp, Trophy } from "lucide-react";
+import { Heart, MoonStar, BookX, CircleHelp, Trophy, CircleCheck, TrendingDown } from "lucide-react";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 import { ACCENT, ALERT, CountUp, DEEP, FadeIn, MINT, SectionHead, TEAL, pad, plusTile } from "../components/chemobuddy/kit";
 
@@ -538,10 +538,18 @@ export function ChemoBuddyCaseStudy() {
                   A companion app that turns a thick treatment binder into a calm home screen, short lessons and a
                   symptom tracker you can point at. Designed in ten weeks with clinicians at Mayo Clinic.
                 </motion.p>
-                <motion.div variants={heroChild} className="mt-8">
+                <motion.div variants={heroChild} className="mt-8 flex flex-wrap gap-2.5 lg:flex-nowrap lg:w-max">
                   <span className="inline-flex items-center gap-2 min-h-9 px-4 rounded-full border border-[#E8C468]/25 bg-[#E8C468]/[0.07] text-[#F1DCA0] text-[14px]">
                     <Trophy size={14} aria-hidden="true" />
                     Selected for a Mayo Clinic Observership
+                  </span>
+                  <span className="inline-flex items-center gap-2 min-h-9 px-4 rounded-full border border-[#7FC3C9]/25 bg-[#7FC3C9]/[0.07] text-[#BFE3E6] text-[14px]">
+                    <CircleCheck size={14} aria-hidden="true" />
+                    <span><CountUp to={94} suffix="%" /> of tasks completed</span>
+                  </span>
+                  <span className="inline-flex items-center gap-2 min-h-9 px-4 rounded-full border border-[#7FC3C9]/25 bg-[#7FC3C9]/[0.07] text-[#BFE3E6] text-[14px]">
+                    <TrendingDown size={14} aria-hidden="true" />
+                    <span><CountUp to={65} suffix="%" /> less information overwhelm</span>
                   </span>
                 </motion.div>
               </motion.div>
