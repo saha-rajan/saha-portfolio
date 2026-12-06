@@ -289,7 +289,7 @@ function StagePhone({
         viewport={{ once: true, margin: "-80px" }}
         transition={{ type: "spring", stiffness: 90, damping: 14, delay }}
       >
-        <div>
+        <div className="cb-float" style={{ animationDelay: `${-delay * 8}s` }}>
           <Phone src={src} alt={alt} eager={eager} sizes={sizes} />
         </div>
       </motion.div>
@@ -297,44 +297,10 @@ function StagePhone({
   );
 }
 
-// "ChemoBuddy" with a heartbeat line drawn underneath
-function Wordmark() {
-  const reduce = useReducedMotion();
-  return (
-    <div style={{ color: DEEP }}>
-      <p className="font-display leading-[0.95] tracking-[-0.02em]" style={{ fontSize: "clamp(2.4rem, 4.4vw, 3.8rem)" }}>
-        ChemoBuddy
-      </p>
-      <svg viewBox="0 0 320 36" className="mt-3 w-[min(320px,70%)] h-auto" aria-hidden="true">
-        <motion.path
-          d="M0 18 H118 L128 18 L136 4 L148 32 L158 10 L166 18 H320"
-          fill="none"
-          stroke={TEAL}
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={reduce ? false : { pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.6, ease: [0.65, 0, 0.35, 1], delay: 0.4 }}
-        />
-        <circle cx="166" cy="18" r="4.5" fill={TEAL} className="cb-beat" style={{ transformOrigin: "166px 18px" }} />
-      </svg>
-    </div>
-  );
-}
-
 function HeroStage() {
   return (
     <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px]" style={plusTile}>
-      <div className="grid md:grid-cols-[0.85fr_1.15fr] items-center gap-10 md:gap-4 px-7 pt-10 md:px-14 md:py-0">
-        <div className="md:py-16">
-          <Wordmark />
-          <p className="mt-6 max-w-[21rem] text-[17px] md:text-[19px] leading-snug font-medium" style={{ color: DEEP }}>
-            Your treatment plan, your questions and your symptoms, in one calm place.
-          </p>
-        </div>
-
+      <div className="mx-auto max-w-[920px] px-7 pt-10 md:px-14 md:pt-14">
         {/* Three phones on wide screens, one on phones */}
         <div className="relative h-[440px] sm:h-[540px] md:h-[620px] lg:h-[660px]">
           <StagePhone
@@ -528,11 +494,11 @@ function Library() {
 // Keyframes for the idle loops; all of them stop for people who ask for less motion
 const CB_CSS = `
 @media (prefers-reduced-motion: no-preference) {
-  .cb-beat { animation: cb-beat 1.6s ease-in-out infinite; }
+  .cb-float { animation: cb-float 6s ease-in-out infinite; }
   .cb-marquee { animation: cb-marquee 48s linear infinite; }
   .cb-alert { animation: cb-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
 }
-@keyframes cb-beat { 0%, 60%, 100% { transform: scale(1); } 20% { transform: scale(1.5); } 40% { transform: scale(0.9); } }
+@keyframes cb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes cb-ping { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(1.9); opacity: 0; } }
 @keyframes cb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 `;
