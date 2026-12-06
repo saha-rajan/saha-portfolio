@@ -185,9 +185,12 @@ export function Aura3DEmotionObject({
 
       const handleResize = () => {
         if (!containerRef.current || !renderer || !camera) return;
-        const rect = containerRef.current.getBoundingClientRect();
-        const width = rect.width || 100;
-        const height = rect.height || 100;
+        // Layout size, not getBoundingClientRect(): the hero wrapper springs in
+        // from scale(0.6), and a transformed rect would size the drawing buffer
+        // at 60% and leave it stretched (pixelated) once the spring settles.
+        const width = containerRef.current.offsetWidth || 100;
+        const height = containerRef.current.offsetHeight || 100;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
