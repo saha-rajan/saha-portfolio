@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Headphones, Monitor, Building2, CalendarDays } from "lucide-react";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 
 // The 3D emotion objects only load on wide screens; phones get light stills instead
@@ -136,10 +137,10 @@ const SCENARIOS = [
 ];
 
 const CUES = [
-  ["Headphones", "hide tone of voice"],
-  ["Screens", "hide body language"],
-  ["Hybrid work", "removes proximity"],
-  ["Calendars", "show busy, not how someone feels"],
+  { cue: "Headphones", what: "hide tone of voice", Icon: Headphones },
+  { cue: "Screens", what: "hide body language", Icon: Monitor },
+  { cue: "Hybrid work", what: "removes proximity", Icon: Building2 },
+  { cue: "Calendars", what: "show busy, not how someone feels", Icon: CalendarDays },
 ];
 
 const NAV_SECTIONS = [
@@ -668,8 +669,9 @@ export function AuraCaseStudy() {
             </FadeIn>
             <FadeIn delay={0.1}>
               <ul className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-5 mt-12 md:mt-16 pt-8 border-t border-white/10">
-                {CUES.map(([cue, what]) => (
+                {CUES.map(({ cue, what, Icon }) => (
                   <li key={cue}>
+                    <Icon className="w-[18px] h-[18px] mb-3 text-white/70" strokeWidth={1.5} aria-hidden="true" />
                     <span className="block text-white text-[15px] font-medium">{cue}</span>
                     <span className="block mt-1 text-white/55 text-[14px] leading-snug">{what}</span>
                   </li>
