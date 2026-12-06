@@ -369,7 +369,8 @@ function StagePhone({
   );
 }
 
-// A presence object floating on the stage: a live 3D model on wide screens, a still on phones
+// A presence object floating on the stage: a live 3D model on wide screens, a still on phones.
+// Each one rests at its own angle, turns its own way and at its own pace, so they never move in lockstep
 function StageObject({
   model,
   still,
@@ -379,6 +380,9 @@ function StageObject({
   className,
   delay,
   wide,
+  pose,
+  follow,
+  spin,
 }: {
   model: string;
   still: string;
@@ -388,6 +392,9 @@ function StageObject({
   className: string;
   delay: number;
   wide: boolean;
+  pose: [number, number, number];
+  follow: number;
+  spin: number;
 }) {
   const reduce = useReducedMotion();
   return (
@@ -400,7 +407,7 @@ function StageObject({
     >
       {wide ? (
         <Suspense fallback={<img src={still} alt="" width={96} height={96} style={{ width: size, height: "auto" }} />}>
-          <Aura3DEmotionObject modelUrl={model} fallbackSrc={still} alt={`${label} presence object`} size={size} desiredScale={scale} />
+          <Aura3DEmotionObject modelUrl={model} fallbackSrc={still} alt={`${label} presence object`} size={size} desiredScale={scale} pose={pose} follow={follow} spin={spin} />
         </Suspense>
       ) : (
         <img src={still} alt="" width={96} height={96} loading="lazy" decoding="async" className="aura-float block h-auto drop-shadow-[0_12px_18px_rgba(120,60,40,0.18)]" style={{ width: size }} />
@@ -418,11 +425,11 @@ function HeroStage() {
     >
       <AuraField />
       <div className="relative h-[520px] sm:h-[600px] md:h-[680px] lg:h-[740px]">
-        <StageObject wide={wide} model={emotionPinkUrl} still={stillStressed} label="Stressed" size="min(110px, 17vw)" scale={2.35} className="left-[3%] top-[6%] md:left-[2.5%] md:top-[8%]" delay={0.6} />
-        <StageObject wide={wide} model={emotionGreenUrl} still={stillInFlow} label="In flow" size="min(120px, 17vw)" scale={2.1} className="right-[3%] top-[30%] md:right-[2.5%] md:top-[8%]" delay={0.7} />
-        <StageObject wide={wide} model={emotionOrangeUrl} still={stillOpen} label="Open" size="min(104px, 16vw)" scale={1.75} className="left-[3%] bottom-[10%] md:left-[3%] md:bottom-[9%]" delay={0.8} />
+        <StageObject wide={wide} model={emotionPinkUrl} still={stillStressed} label="Stressed" pose={[18, -25, 12]} follow={0.55} spin={6} size="min(110px, 17vw)" scale={2.35} className="left-[3%] top-[6%] md:left-[2.5%] md:top-[8%]" delay={0.6} />
+        <StageObject wide={wide} model={emotionGreenUrl} still={stillInFlow} label="In flow" pose={[-20, 35, -10]} follow={-0.4} spin={-5} size="min(120px, 17vw)" scale={2.1} className="right-[3%] top-[30%] md:right-[2.5%] md:top-[8%]" delay={0.7} />
+        <StageObject wide={wide} model={emotionOrangeUrl} still={stillOpen} label="Open" pose={[10, 60, -15]} follow={0.8} spin={4} size="min(104px, 16vw)" scale={1.75} className="left-[3%] bottom-[10%] md:left-[3%] md:bottom-[9%]" delay={0.8} />
         {wide && (
-          <StageObject wide={wide} model={emotionPurpleUrl} still={stillNone} label="Recharging" size="min(92px, 18vw)" scale={1.75} className="right-[10%] bottom-[10%] md:right-[3.5%] md:bottom-[10%]" delay={0.9} />
+          <StageObject wide={wide} model={emotionPurpleUrl} still={stillNone} label="Recharging" pose={[-30, -50, 20]} follow={-0.65} spin={-7} size="min(92px, 18vw)" scale={1.75} className="right-[10%] bottom-[10%] md:right-[3.5%] md:bottom-[10%]" delay={0.9} />
         )}
 
         <StagePhone
