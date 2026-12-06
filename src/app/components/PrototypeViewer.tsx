@@ -20,14 +20,21 @@ export function PrototypeViewer({
   open,
   onOpenChange,
   returnFocusRef,
+  initialView = "prototype",
 }: {
   work: PrototypeWork;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   returnFocusRef?: RefObject<HTMLElement | null>;
+  initialView?: View;
 }) {
-  const [view, setView] = useState<View>("prototype");
+  const [view, setView] = useState<View>(initialView);
   const { setHideCursor } = useCursor();
+
+  // Each time the viewer opens, start on the view the caller asked for.
+  useEffect(() => {
+    if (open) setView(initialView);
+  }, [open, initialView]);
 
   // The custom cursor can't follow the pointer into the iframe, so the viewer uses the normal cursor.
   useEffect(() => {

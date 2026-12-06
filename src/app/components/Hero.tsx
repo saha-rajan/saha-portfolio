@@ -71,17 +71,10 @@ const projects: Project[] = [
   {
     id: "relay",
     title: "Relay",
-    category: "Design Competition",
+    category: "Brand & Product Design",
     video: relayVideo,
     poster: relayPoster,
     size: "col-span-1",
-    prototype: {
-      title: "Relay",
-      context: "SVDS Design Competition 2026",
-      credit: "with Deepika Kakarla Prabhakar",
-      prototypeUrl: "https://relay-svds.netlify.app/",
-      youtubeId: "9QkFSEtmhQg",
-    },
   },
   {
     id: "talentvault",

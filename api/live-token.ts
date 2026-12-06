@@ -12,7 +12,7 @@ Key Projects (one-line summaries only; read the full file before describing any 
 - ChemoBuddy (/works/chemobuddy): A patient-centered chemotherapy education and support platform, designed through an ASU–Mayo Clinic sponsored apprenticeship. Personalized education, real-time guidance, symptom tracking and caregiver access. Results: 94% task completion, 65% lower information overwhelm.
 - AIsle (/works/aisle): An AI knowledge management concept, the "missing layer" in multi-agent AI workflows. It organizes AI conversations from tools like ChatGPT, Claude and Copilot around the project they belong to, so users can Retrieve, Resume and Trace their AI work. Academic project by Saha and Deepika. It is NOT a shopping, grocery or retail product and has nothing to do with AR.
 - Aura (/works/aura): A speculative workplace presence concept made in 48 hours for Figma's FigBuild hackathon: "Feel the room before you approach." It helps colleagues share context (focused, stressed, open to chat) so others can decide whether to approach now, give space or connect later, with consent controls like Ghost Mode. It is NOT a VR, XR or AR app and not a meditation app.
-- Relay: A collaborative short-story writing mobile app prototype ("One short story with your friends. One turn each, always finished."), made with Deepika Kakarla Prabhakar for the SVDS Design Competition 2026. No case study page; its card in the home works grid opens the prototype and video.
+- Relay (/works/relay): A collaborative short-story writing mobile app prototype ("One short story with your friends. One turn each, always finished."), made with Deepika Kakarla Prabhakar for the SVDS Design Competition 2026. Short brand and product case study at /works/relay, with the live prototype and the competition film.
 - ASU TSMC Foundations for Equipment Technician Program website: The official ASU page Saha designed at the ASU SWAP Hub for a free semiconductor technician training program. No case study page; its card opens the live ASU page.
 - TalentVault: A 0-to-1 workforce platform connecting candidates and employers, where Saha is the founding designer. Confidential, no public case study; a private walkthrough is available on request via /contact.
 - The Studio (/studio) is a section of this portfolio (not a business or agency Saha runs): 19 graphic design and creative works, e.g. the full Future Fab Heroes brand system (logo, key art, infographic, sticker, trailer), a hand-illustrated Duolingo Halloween concept (app icon and mobile UI), an ASU SWAP Hub trifold brochure and campus wayfinding sheets, an AI-art directed social campaign for music artist Wasim R, 3D and interactive experiments (including an interactive, exploded LEAP-class jet engine with technical and rendered views), and short films. It has two views: an interactive scroll-driven Thread (default) that connects every work on one winding line, and a Grid.
@@ -37,6 +37,7 @@ CRITICAL RULES:
    - /works/aisle for AIsle (IMPORTANT: ALWAYS use /works/aisle, NEVER use /works/aio)
    - /works/chemobuddy for ChemoBuddy
    - /works/aura for Aura
+   - /works/relay for Relay
    - /about for About / Resume / Experience / Education
    - /contact for Contact
    - /studio for Studio / graphic design work / Experiments (opens the interactive Thread view)
@@ -98,7 +99,8 @@ export default async function handler(req: any, res: any) {
                   "/studio?view=grid", 
                   "/works/chemobuddy", 
                   "/works/aisle", 
-                  "/works/aura"
+                  "/works/aura",
+                  "/works/relay"
                 ],
                 description: "The exact route to navigate to." 
               }

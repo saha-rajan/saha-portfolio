@@ -13,6 +13,7 @@ import { About } from "./pages/About";
 import { Contact } from "./pages/Contact";
 import { StudioDetail } from "./pages/StudioDetail";
 import { AIsleCaseStudy } from "./pages/AIsleCaseStudy";
+import { RelayCaseStudy } from "./pages/RelayCaseStudy";
 import Grid from "../imports/Grid";
 import { isAnalyticsEnabled } from "./utils/analytics";
 import { MotionConfig } from "motion/react";
@@ -58,6 +59,7 @@ function Layout() {
       "/works/chemobuddy": "Chemo Buddy Case Study | Saha's Portfolio",
       "/works/aura": "AURA Case Study | Saha's Portfolio",
       "/works/aisle": "AIsle Case Study | Saha's Portfolio",
+      "/works/relay": "Relay Case Study | Saha's Portfolio",
     };
     
     const newTitle = pathTitles[location.pathname] || "Page Not Found | Saha's Portfolio";
@@ -141,6 +143,10 @@ const router = createBrowserRouter([
       {
         path: "/works/aisle",
         element: <AIsleCaseStudy />,
+      },
+      {
+        path: "/works/relay",
+        element: <RelayCaseStudy />,
       },
       {
         path: "/works/art-gallery",

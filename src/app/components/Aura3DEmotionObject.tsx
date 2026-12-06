@@ -45,6 +45,12 @@ interface Aura3DEmotionObjectProps {
   idleY?: number;
   idleRotate?: number;
   interactive?: boolean;
+  /** Resting orientation in degrees [x, y, z], so neighbouring objects don't face the same way */
+  pose?: [number, number, number];
+  /** How strongly it turns toward the cursor and with scrolling; negative turns the other way */
+  follow?: number;
+  /** Slow idle turn around its own axis, in degrees per second */
+  spin?: number;
 }
 
 export function Aura3DEmotionObject({
@@ -58,6 +64,9 @@ export function Aura3DEmotionObject({
   idleY = 6,
   idleRotate = 5,
   interactive = true,
+  pose = [0, 0, 0],
+  follow = 1,
+  spin = 0,
 }: Aura3DEmotionObjectProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -87,6 +96,9 @@ export function Aura3DEmotionObject({
     let camera: THREE.PerspectiveCamera;
     let modelPivot: THREE.Group;
     let isComponentMounted = true;
+
+    const poseRad = pose.map((d) => THREE.MathUtils.degToRad(d)) as [number, number, number];
+    const spinRad = THREE.MathUtils.degToRad(spin);
 
     try {
       scene = new THREE.Scene();
@@ -159,6 +171,7 @@ export function Aura3DEmotionObject({
           });
 
           modelPivot.add(model);
+          modelPivot.rotation.set(poseRad[0], poseRad[1], poseRad[2], "YXZ");
           setIsLoaded(true);
         },
         undefined,
@@ -172,9 +185,12 @@ export function Aura3DEmotionObject({
 
       const handleResize = () => {
         if (!containerRef.current || !renderer || !camera) return;
-        const rect = containerRef.current.getBoundingClientRect();
-        const width = rect.width || 100;
-        const height = rect.height || 100;
+        // Layout size, not getBoundingClientRect(): the hero wrapper springs in
+        // from scale(0.6), and a transformed rect would size the drawing buffer
+        // at 60% and leave it stretched (pixelated) once the spring settles.
+        const width = containerRef.current.offsetWidth || 100;
+        const height = containerRef.current.offsetHeight || 100;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
@@ -202,6 +218,7 @@ export function Aura3DEmotionObject({
       };
 
       const animate = (time: number) => {
+        const spinAngle = (time / 1000) * spinRad;
         animationFrameId = requestAnimationFrame(animate);
 
         if (modelPivot && !shouldReduceMotion) {
@@ -250,7 +267,7 @@ export function Aura3DEmotionObject({
           currentY += velocityY;
 
           // Apply simulated position to rotation
-          targetEuler.set(currentX, currentY, 0, "YXZ");
+          targetEuler.set(poseRad[0] + currentX * follow, poseRad[1] + currentY * follow + spinAngle, poseRad[2], "YXZ");
           targetQuaternion.setFromEuler(targetEuler);
           
           modelPivot.quaternion.copy(targetQuaternion);
@@ -271,7 +288,7 @@ export function Aura3DEmotionObject({
       console.warn("WebGL initialization failed:", e);
       setHasError(true);
     }
-  }, [shouldReduceMotion, modelUrl, desiredScale, interactive]);
+  }, [shouldReduceMotion, modelUrl, desiredScale, interactive, pose[0], pose[1], pose[2], follow, spin]);
 
   if (hasError) {
     return (

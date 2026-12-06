@@ -104,6 +104,8 @@ export function ChakkuProvider({ children }: { children: ReactNode }) {
                 targetPath = '/works/chemobuddy';
               } else if (rawPath === '/works/aura' || rawPath === '/aura' || rawPath === 'aura') {
                 targetPath = '/works/aura';
+              } else if (rawPath === '/relay' || rawPath === 'relay') {
+                targetPath = '/works/relay';
               } else if (rawPath === '/resume' || rawPath === '/experience' || rawPath === '/education' || rawPath === '/skills') {
                 targetPath = '/about';
               } else if (rawPath === '/reach-out' || rawPath === '/email') {
@@ -124,7 +126,7 @@ export function ChakkuProvider({ children }: { children: ReactNode }) {
               }
 
               // Validate against known routes
-              const validRoutes = ['/', '/about', '/contact', '/studio', '/studio?view=grid', '/works/chemobuddy', '/works/aisle', '/works/aura', '/works/art-gallery', '/works/e-commerce'];
+              const validRoutes = ['/', '/about', '/contact', '/studio', '/studio?view=grid', '/works/chemobuddy', '/works/aisle', '/works/aura', '/works/relay', '/works/art-gallery', '/works/e-commerce'];
               
               if (validRoutes.includes(targetPath)) {
                 navigate(targetPath);
