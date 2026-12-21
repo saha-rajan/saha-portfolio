@@ -7,6 +7,7 @@ import { useCursor } from "../contexts/CursorContext";
 import { useChakku } from "../contexts/ChakkuContext";
 import { PrototypeViewer, type PrototypeWork } from "./PrototypeViewer";
 import { SkillPills } from "./SkillPills";
+import { phoneWorks as studioWorks } from "../pages/StudioDetail";
 
 // Each card clip is a 1600x1200 (4:3) re-encode with the work scaled down and centred on its own
 // background, so the whole design shows inside the card instead of being cropped. The poster is a
@@ -93,6 +94,37 @@ const projects: Project[] = [
     size: "col-span-1",
   },
 ];
+
+// What each skill pill shows in the grid: case studies by id, Studio pieces by their Studio id.
+// UIUX is the landing selection and keeps the grid exactly as it has always been.
+const WORKS_BY_SKILL: Record<string, { projects: string[]; studio: number[] }> = {
+  UIUX: { projects: projects.map((p) => p.id), studio: [] },
+  "0→1 products": { projects: ["talentvault", "chemobuddy", "aura", "relay", "aisle"], studio: [] },
+  interaction: { projects: ["aura", "aisle", "relay"], studio: [12, 1, 22, 21] },
+  graphics: { projects: ["relay"], studio: [21, 4, 3, 18, 17, 19, 16, 20] },
+  research: { projects: ["chemobuddy", "aisle", "aura", "asu-tsmc"], studio: [] },
+  motion: { projects: ["relay"], studio: [2, 5, 6, 7, 8, 9] },
+  "3D": { projects: ["aura"], studio: [22, 12, 1, 11, 10] },
+  "game design": { projects: [], studio: [4, 3, 5, 18, 16, 11] },
+  AI: { projects: ["aisle", "asu-tsmc"], studio: [20, 5, 22, 10] },
+};
+
+type StudioWork = (typeof studioWorks)[number];
+type GridWork = { kind: "project"; project: Project } | { kind: "studio"; work: StudioWork };
+
+function worksFor(skill: string): GridWork[] {
+  const pick = WORKS_BY_SKILL[skill] ?? WORKS_BY_SKILL.UIUX;
+  return [
+    ...pick.projects.flatMap((id) => {
+      const project = projects.find((p) => p.id === id);
+      return project ? [{ kind: "project" as const, project }] : [];
+    }),
+    ...pick.studio.flatMap((id) => {
+      const work = studioWorks.find((w) => w.id === id);
+      return work ? [{ kind: "studio" as const, work }] : [];
+    }),
+  ];
+}
 
 const chakkuPhrases = [
   "he can talk",
@@ -271,12 +303,13 @@ const GridBackground = memo(function GridBackground() {
 type ProjectCardProps = {
   project: Project;
   index: number;
+  delay: number;
   setCursorMode: ReturnType<typeof useCursor>['setCursorMode'];
   setCursorText: ReturnType<typeof useCursor>['setCursorText'];
 };
 
 // Memoized so cursor-context updates (which re-render Hero) skip the video cards.
-const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, setCursorText }: ProjectCardProps) {
+const ProjectCard = memo(function ProjectCard({ project, delay, setCursorMode, setCursorText }: ProjectCardProps) {
   const shouldReduceMotion = useReducedMotion();
   const [viewerOpen, setViewerOpen] = useState(false);
   const viewerTriggerRef = useRef<HTMLButtonElement>(null);
@@ -285,9 +318,9 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
       id={project.id}
       initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: shouldReduceMotion ? 0 : 0.6 + index * 0.08, duration: shouldReduceMotion ? 0.2 : 0.6, ease: "easeOut" }}
+      transition={{ delay: shouldReduceMotion ? 0 : delay, duration: shouldReduceMotion ? 0.2 : 0.6, ease: "easeOut" }}
       className={`relative group cursor-pointer overflow-hidden rounded-xl aspect-[4/3] w-full ${
-        index === 2 ? 'bg-gradient-to-b from-[#0A0A0A] to-black' : 'bg-[#111]'
+        project.id === 'aura' ? 'bg-gradient-to-b from-[#0A0A0A] to-black' : 'bg-[#111]'
       }`}
     >
       {project.video ? (
@@ -351,7 +384,7 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
       ) : (
         <div className={`absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 [@media(hover:none)]:top-auto [@media(hover:none)]:pt-16 [@media(hover:none)]:pb-5 [@media(hover:none)]:backdrop-blur-none [@media(hover:none)]:bg-transparent [@media(hover:none)]:bg-gradient-to-t [@media(hover:none)]:from-black/95 [@media(hover:none)]:via-black/75 [@media(hover:none)]:to-transparent`}>
           <h3 className="text-xl font-medium mb-1 text-white text-center">{project.title}</h3>
-          {index === 0 && (
+          {project.id === 'chemobuddy' && (
             <motion.div
               className="flex items-center gap-2 mt-2 px-4 py-2 rounded-full bg-gradient-to-r from-yellow-500/20 via-yellow-400/20 to-yellow-500/20 border border-yellow-400/30"
               animate={shouldReduceMotion ? {
@@ -477,9 +510,65 @@ const ProjectCard = memo(function ProjectCard({ project, index, setCursorMode, s
   );
 });
 
+type StudioCardProps = {
+  work: StudioWork;
+  delay: number;
+  setCursorMode: ReturnType<typeof useCursor>['setCursorMode'];
+  setCursorText: ReturnType<typeof useCursor>['setCursorText'];
+};
+
+// A Studio piece in the works grid: its still, whole, on a dark card, opening the piece in the Studio.
+const StudioCard = memo(function StudioCard({ work, delay, setCursorMode, setCursorText }: StudioCardProps) {
+  const shouldReduceMotion = useReducedMotion();
+  return (
+    <Link
+      to={`/studio?open=${work.id}`}
+      aria-label={`${work.title}, from the Studio`}
+      className="col-span-1 block group"
+      onMouseEnter={() => {
+        setCursorMode('project');
+        setCursorText('View\nWork');
+      }}
+      onMouseLeave={() => {
+        setCursorMode('default');
+        setCursorText('');
+      }}
+    >
+      <motion.div
+        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: shouldReduceMotion ? 0 : delay, duration: shouldReduceMotion ? 0.2 : 0.6, ease: "easeOut" }}
+        className="relative overflow-hidden rounded-xl aspect-[4/3] w-full bg-[#111]"
+      >
+        <img
+          src={work.still.src}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-contain p-6 sm:p-8 transition-transform duration-700 group-hover:scale-105"
+        />
+        <span
+          className="absolute left-3 top-3 rounded-full border border-white/10 bg-black/50 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-white/70"
+          style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+        >
+          Studio
+        </span>
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 [@media(hover:none)]:top-auto [@media(hover:none)]:pt-16 [@media(hover:none)]:pb-5 [@media(hover:none)]:backdrop-blur-none [@media(hover:none)]:bg-transparent [@media(hover:none)]:bg-gradient-to-t [@media(hover:none)]:from-black/95 [@media(hover:none)]:via-black/75 [@media(hover:none)]:to-transparent text-center">
+          <h3 className="text-xl font-medium mb-1 text-white">{work.title}</h3>
+          <p className="text-[#A7A7A7] text-[11px] sm:text-xs leading-[1.7]" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{work.meta}</p>
+        </div>
+      </motion.div>
+    </Link>
+  );
+});
+
 export function Hero() {
   const { setHideCursor, setCursorText, setCursorMode } = useCursor();
   const { startSession, isSessionActive } = useChakku();
+  // UIUX is selected on landing; picking another pill swaps the grid to that skill's work
+  const [skill, setSkill] = useState("UIUX");
+  const [hasFiltered, setHasFiltered] = useState(false);
+  const works = worksFor(skill);
 
   return (
     <section className="relative min-h-screen bg-black overflow-hidden pb-8 md:pb-16">
@@ -507,7 +596,14 @@ export function Hero() {
           >
             Designing across healthcare, semiconductors, education &amp; AI{" "}<br className="hidden md:block" />from 0→1 ideas to experiences used by 50,000+ people.
           </p>
-          <SkillPills />
+          <SkillPills
+            selected={skill}
+            onSelect={(next) => {
+              if (next === skill) return;
+              setSkill(next);
+              setHasFiltered(true);
+            }}
+          />
 
           {/* Say Hi Button */}
           {!isSessionActive && (
@@ -532,16 +628,29 @@ export function Hero() {
         </motion.div>
 
         {/* Works Grid */}
-        <div id="works" className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {projects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              setCursorMode={setCursorMode}
-              setCursorText={setCursorText}
-            />
-          ))}
+        {/* Keyed by skill so a new pick fades its cards in; the first load keeps the slower hero entrance */}
+        <div key={skill} id="works" className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {works.map((item, index) => {
+            const delay = hasFiltered ? index * 0.05 : 0.6 + index * 0.08;
+            return item.kind === "project" ? (
+              <ProjectCard
+                key={item.project.id}
+                project={item.project}
+                index={index}
+                delay={delay}
+                setCursorMode={setCursorMode}
+                setCursorText={setCursorText}
+              />
+            ) : (
+              <StudioCard
+                key={`studio-${item.work.id}`}
+                work={item.work}
+                delay={delay}
+                setCursorMode={setCursorMode}
+                setCursorText={setCursorText}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ import { useCursor } from "../contexts/CursorContext";
 // per page load (a full refresh replays it; coming back to Home inside the site does not).
 // Reduced motion skips straight to the tidy state with no overlay.
 
-const SKILLS = ["0→1 products", "interaction", "graphics", "research", "motion", "3D", "game design", "AI"];
+export const SKILLS = ["UIUX", "0→1 products", "interaction", "graphics", "research", "motion", "3D", "game design", "AI"];
 
 // Hand-picked small flaws, one per pill: a pixel or two of drift and slightly uneven side padding.
 const MESSY = [
@@ -22,10 +22,11 @@ const MESSY = [
   { x: -2, px: 12 },
   { x: 2, px: 11 },
   { x: 0, px: 14 },
+  { x: 1, px: 11 },
 ];
 const TIDY = { x: 0, px: 12 };
 // The one pill that is still off after the first pass, fixed on its own a beat later.
-const STRAGGLER = 5;
+const STRAGGLER = 6;
 const STRAGGLER_OFF = { x: -2, px: 12 };
 
 const RED = "#FF3D6E";
@@ -82,7 +83,8 @@ function Gap({ a, b, showLabel, flag }: { a?: Box; b?: Box; showLabel: boolean; 
   );
 }
 
-export function SkillPills() {
+// The pills also filter the works grid below: exactly one is selected at a time.
+export function SkillPills({ selected, onSelect }: { selected: string; onSelect: (skill: string) => void }) {
   const reduceMotion = useReducedMotion();
   // The intro plays once per page load: a full refresh replays it, but coming back to Home from
   // another page in the site shows the pills already tidy.
@@ -143,7 +145,7 @@ export function SkillPills() {
   const first = boxes[0];
 
   return (
-    <ul ref={listRef} className="relative flex flex-wrap items-center gap-2 mb-12" aria-label="Skills">
+    <ul ref={listRef} className="relative flex flex-wrap items-center gap-2 mb-12" aria-label="Filter my work by skill">
       {SKILLS.map((item, i) => {
         const target = reduceMotion
           ? TIDY
@@ -175,9 +177,24 @@ export function SkillPills() {
               setHovered((h) => (h === i ? -1 : h));
               setHideCursor(false);
             }}
-            className="relative rounded-full border border-white/10 bg-[#141414]/60 backdrop-blur-md py-1 text-xs text-[#BDBDBD] whitespace-nowrap"
+            className={`relative rounded-full border backdrop-blur-md py-1 text-xs whitespace-nowrap transition-colors duration-200 ${
+              item === selected
+                ? "border-white/60 bg-white/[0.14] text-white"
+                : "border-white/10 bg-[#141414]/60 text-[#8C8C8C] hover:text-[#D9D9D9] hover:border-white/25"
+            }`}
           >
-            <PillContent item={item} hovered={hovered === i} />
+            <span aria-hidden="true">
+              <PillContent item={item} hovered={hovered === i} />
+            </span>
+            {/* The whole pill is the button; the label above is drawn by PillContent */}
+            <button
+              type="button"
+              aria-pressed={item === selected}
+              onClick={() => onSelect(item)}
+              className="absolute inset-0 rounded-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span className="sr-only">{`Show ${item} work`}</span>
+            </button>
             {/* Selection box that follows the pill */}
             <AnimatePresence>
               {(fullOverlay || (localOverlay && i === STRAGGLER)) && (

@@ -542,7 +542,8 @@ const PHONE_STILLS: Record<number, string> = {
   5: trailerStill, 6: video1Still, 7: video2Still, 8: video3Still, 9: video4Still, 10: video5Still, 11: vrTourStill,
   1: robotStill, 2: talentVaultStill,
 };
-const phoneWorks: PhoneWork[] = sections.flatMap((section) =>
+// Also used by the homepage works grid, where a skill pill can show Studio pieces as cards
+export const phoneWorks: PhoneWork[] = sections.flatMap((section) =>
   threadItems.filter((item) => item.category === section.key).map((item) => ({
     id: item.id, title: item.title, meta: item.meta, blurb: item.blurb, cta: item.cta, category: item.category,
     still: item.duo
@@ -581,7 +582,11 @@ export function StudioDetail() {
   // Arriving through the homepage window: the grid is already on screen, so skip the tile fade-in
   const location = useLocation();
   const arrivedFromPreview = Boolean((location.state as { fromPreview?: boolean } | null)?.fromPreview);
-  const [expandedId, setExpandedId] = useState<number | null>(null);
+  // /studio?open=<id> (a Studio card on the homepage) lands with that piece already open
+  const [expandedId, setExpandedId] = useState<number | null>(() => {
+    const id = Number(new URLSearchParams(location.search).get("open"));
+    return studioItems.some((item) => item.id === id) ? id : null;
+  });
   const expandedItem = studioItems.find((item) => item.id === expandedId);
   const [view, setView] = useState<StudioView>(initialView);
   // phones get the light single-column Studio (see StudioPhone); the rest of this page is for bigger screens
