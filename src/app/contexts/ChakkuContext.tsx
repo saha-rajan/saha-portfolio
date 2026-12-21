@@ -128,7 +128,10 @@ export function ChakkuProvider({ children }: { children: ReactNode }) {
               // Validate against known routes
               const validRoutes = ['/', '/about', '/contact', '/studio', '/studio?view=grid', '/works/chemobuddy', '/works/aisle', '/works/aura', '/works/relay', '/works/art-gallery', '/works/e-commerce'];
               
-              if (validRoutes.includes(targetPath)) {
+              if (targetPath === '/contact') {
+                // there is no contact page any more: open an email instead
+                window.location.href = 'mailto:thiruvenkata.saha@gmail.com';
+              } else if (validRoutes.includes(targetPath)) {
                 navigate(targetPath);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               } else {

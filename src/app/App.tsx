@@ -10,7 +10,6 @@ import { Home } from "./pages/Home";
 import { ChemoBuddyCaseStudy } from "./pages/ChemoBuddyCaseStudy";
 import { AuraCaseStudy } from "./pages/AuraCaseStudy";
 import { About } from "./pages/About";
-import { Contact } from "./pages/Contact";
 import { StudioDetail } from "./pages/StudioDetail";
 import { AIsleCaseStudy } from "./pages/AIsleCaseStudy";
 import { RelayCaseStudy } from "./pages/RelayCaseStudy";
@@ -54,7 +53,6 @@ function Layout() {
     const pathTitles: Record<string, string> = {
       "/": "Saha's Portfolio",
       "/about": "About | Saha's Portfolio",
-      "/contact": "Contact | Saha's Portfolio",
       "/studio": "Studio | Saha's Portfolio",
       "/works/chemobuddy": "Chemo Buddy Case Study | Saha's Portfolio",
       "/works/aura": "AURA Case Study | Saha's Portfolio",
@@ -125,8 +123,9 @@ const router = createBrowserRouter([
         element: <About />,
       },
       {
+        // the contact page is gone; Contact now opens an email, so old links land home
         path: "/contact",
-        element: <Contact />,
+        element: <Navigate to="/" replace />,
       },
       {
         path: "/studio",

@@ -6,6 +6,15 @@ import Ellipse from "../../imports/Ellipse79";
 import { useCursor } from "../contexts/CursorContext";
 import { trackEvent } from "../utils/analytics";
 
+
+const CONTACT_MAILTO = "mailto:thiruvenkata.saha@gmail.com";
+
+// an email link opens the mail app in place; any other outside link opens in a new tab
+const linkTarget = (href: string, label: string) =>
+  href.startsWith("mailto:")
+    ? { "aria-label": `${label} (email thiruvenkata.saha@gmail.com)` }
+    : { target: "_blank", rel: "noopener noreferrer", "aria-label": `${label} (opens in a new tab)` };
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
@@ -108,7 +117,7 @@ export function Header() {
             { label: "Play Odu Raja", icon: Gamepad2, href: "https://odu-raja.onrender.com/", onClick: () => trackEvent("navigation_click", { destination: "odu_raja_game" }) },
             { label: "About", icon: User, to: "/about", onClick: undefined },
             { label: "Resume", icon: FileText, href: "/Thiruvenkata_Saha_Rajan_Resume.pdf", onClick: () => trackEvent("download_resume", { link_name: "resume_header" }) },
-            { label: "Contact", icon: Mail, to: "/contact", onClick: () => trackEvent("navigation_click", { destination: "/contact" }) },
+            { label: "Contact", icon: Mail, href: CONTACT_MAILTO, onClick: () => trackEvent("navigation_click", { destination: "email" }) },
           ].map(({ label, icon: Icon, to, href, onClick }) => {
             const className = "pointer-events-auto group/icon relative flex size-10 items-center justify-center rounded-full border border-white/10 bg-[#141414]/60 backdrop-blur-md text-white transition-colors duration-200 hover:bg-[#141414]/85 hover:border-white/20";
             const inner = (
@@ -121,7 +130,7 @@ export function Header() {
             );
             const hover = { onMouseEnter: () => setHideCursor(true), onMouseLeave: () => setHideCursor(false) };
             return href ? (
-              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} onClick={onClick} className={className} {...hover} data-game-icon={label === "Play Odu Raja" ? "" : undefined}>
+              <a key={label} href={href} {...linkTarget(href, label)} onClick={onClick} className={className} {...hover} data-game-icon={label === "Play Odu Raja" ? "" : undefined}>
                 {inner}
               </a>
             ) : (
@@ -171,7 +180,7 @@ export function Header() {
             {[
               { label: "About", icon: User, to: "/about", onClick: undefined },
               { label: "Resume", icon: FileText, href: "/Thiruvenkata_Saha_Rajan_Resume.pdf", onClick: () => trackEvent("download_resume", { link_name: "resume_header_mobile" }) },
-              { label: "Contact", icon: Mail, to: "/contact", onClick: () => trackEvent("navigation_click", { destination: "/contact" }) },
+              { label: "Contact", icon: Mail, href: CONTACT_MAILTO, onClick: () => trackEvent("navigation_click", { destination: "email" }) },
               { label: "Play Odu Raja", icon: Gamepad2, href: "https://odu-raja.onrender.com/", onClick: () => trackEvent("navigation_click", { destination: "odu_raja_game" }) },
             ].map(({ label, icon: Icon, to, href, onClick }) => {
               const inner = (
@@ -186,7 +195,7 @@ export function Header() {
               return (
                 <li key={label}>
                   {href ? (
-                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} onClick={handle} className={`${mobileRow} gap-3`}>
+                    <a href={href} {...linkTarget(href, label)} onClick={handle} className={`${mobileRow} gap-3`}>
                       {inner}
                     </a>
                   ) : (
