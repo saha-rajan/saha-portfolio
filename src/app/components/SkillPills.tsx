@@ -162,6 +162,7 @@ export function SkillPills({ selected, onSelect }: { selected: string; onSelect:
         return (
           <motion.li
             key={item}
+            data-snow
             ref={(el) => {
               itemRefs.current[i] = el;
             }}

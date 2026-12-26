@@ -51,7 +51,7 @@ export function LoadingScreen({ onLoadingComplete }: LoadingScreenProps) {
       key="loading"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 1.5, ease: [0.22, 1, 0.36, 1] } }}
-      className="fixed inset-0 z-50 bg-black flex items-center justify-center overflow-hidden cursor-none"
+      className="fixed inset-0 z-50 bg-black flex items-center justify-center overflow-hidden"
       onClick={handleEnter}
       onMouseEnter={() => setCursorText("Click to Enter")}
       onMouseLeave={() => setCursorText("")}

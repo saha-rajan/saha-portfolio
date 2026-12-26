@@ -357,7 +357,7 @@ export function About() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className={`relative overflow-hidden rounded-xl bg-[#111] border border-[#333] group cursor-none ${hobby.className}`}
+                    className={`relative overflow-hidden rounded-xl bg-[#111] border border-[#333] group ${hobby.className}`}
                     >
                     <img 
                         src={hobby.image} 

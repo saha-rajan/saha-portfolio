@@ -2,7 +2,6 @@ import { createBrowserRouter, RouterProvider, useLocation, Outlet } from "react-
 import { useEffect } from "react";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import { CustomCursor } from "./components/CustomCursor";
 import { ChakkuProvider, ChakkuOverlay } from "./contexts/ChakkuContext";
 import { CursorProvider } from "./contexts/CursorContext";
 import { useCursor } from "./contexts/CursorContext";
@@ -75,7 +74,6 @@ function Layout() {
   return (
     <ChakkuProvider>
     <div className="min-h-screen bg-black text-white selection:bg-white selection:text-black relative">
-      <CustomCursor />
 
       {!isStudioPage && (
         <div className="fixed inset-0 z-0 flex justify-center pointer-events-none">

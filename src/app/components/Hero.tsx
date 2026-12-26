@@ -228,6 +228,7 @@ function MagneticPill({ setHideCursor }: { setHideCursor: (hide: boolean) => voi
 
   return (
     <div
+      data-snow
       className="relative flex w-full items-center px-5 md:px-4 lg:px-3.5 lg:max-[1199px]:px-2 py-3 sm:py-3.5 lg:py-3 rounded-xl bg-white/5 backdrop-blur-xl border border-white/20 hover:bg-white/10 hover:border-white/30 shadow-lg hover:shadow-xl transition duration-300 overflow-hidden"
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
@@ -335,6 +336,7 @@ const ProjectCard = memo(function ProjectCard({ project, delay, setCursorMode, s
       initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: shouldReduceMotion ? 0 : delay, duration: shouldReduceMotion ? 0.2 : 0.6, ease: "easeOut" }}
+      data-snow
       className={`relative group cursor-pointer overflow-hidden rounded-xl aspect-[4/3] w-full ${
         project.id === 'aura' ? 'bg-gradient-to-b from-[#0A0A0A] to-black' : 'bg-[#111]'
       }`}
@@ -554,6 +556,7 @@ const StudioCard = memo(function StudioCard({ work, delay, setCursorMode, setCur
         initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: shouldReduceMotion ? 0 : delay, duration: shouldReduceMotion ? 0.2 : 0.6, ease: "easeOut" }}
+        data-snow
         className="relative overflow-hidden rounded-xl aspect-[4/3] w-full bg-[#111]"
       >
         <img
@@ -611,6 +614,7 @@ const ExtraCard = memo(function ExtraCard({ extra, delay, onChakku, setCursorMod
       initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: shouldReduceMotion ? 0 : delay, duration: shouldReduceMotion ? 0.2 : 0.6, ease: "easeOut" }}
+      data-snow
       className="relative overflow-hidden rounded-xl aspect-[4/3] w-full bg-[#111]"
     >
       {extra === "odu-raja" ? (
