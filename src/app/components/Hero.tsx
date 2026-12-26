@@ -96,9 +96,9 @@ const projects: Project[] = [
 ];
 
 // What each skill pill shows in the grid: case studies by id, Studio pieces by their Studio id.
-// UIUX is the landing selection and keeps the grid exactly as it has always been.
+// UI/UX is the landing selection and keeps the grid exactly as it has always been.
 const WORKS_BY_SKILL: Record<string, { projects: string[]; studio: number[] }> = {
-  UIUX: { projects: projects.map((p) => p.id), studio: [] },
+  "UI/UX": { projects: projects.map((p) => p.id), studio: [] },
   "0→1 products": { projects: ["talentvault", "chemobuddy", "aura", "relay", "aisle"], studio: [] },
   interaction: { projects: ["aura", "aisle", "relay"], studio: [12, 1, 22, 21] },
   graphics: { projects: ["relay"], studio: [21, 4, 3, 18, 17, 19, 16, 20] },
@@ -113,7 +113,7 @@ type StudioWork = (typeof studioWorks)[number];
 type GridWork = { kind: "project"; project: Project } | { kind: "studio"; work: StudioWork };
 
 function worksFor(skill: string): GridWork[] {
-  const pick = WORKS_BY_SKILL[skill] ?? WORKS_BY_SKILL.UIUX;
+  const pick = WORKS_BY_SKILL[skill] ?? WORKS_BY_SKILL["UI/UX"];
   return [
     ...pick.projects.flatMap((id) => {
       const project = projects.find((p) => p.id === id);
@@ -565,8 +565,8 @@ const StudioCard = memo(function StudioCard({ work, delay, setCursorMode, setCur
 export function Hero() {
   const { setHideCursor, setCursorText, setCursorMode } = useCursor();
   const { startSession, isSessionActive } = useChakku();
-  // UIUX is selected on landing; picking another pill swaps the grid to that skill's work
-  const [skill, setSkill] = useState("UIUX");
+  // UI/UX is selected on landing; picking another pill swaps the grid to that skill's work
+  const [skill, setSkill] = useState("UI/UX");
   const [hasFiltered, setHasFiltered] = useState(false);
   const works = worksFor(skill);
 

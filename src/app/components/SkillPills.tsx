@@ -10,7 +10,7 @@ import { useCursor } from "../contexts/CursorContext";
 // per page load (a full refresh replays it; coming back to Home inside the site does not).
 // Reduced motion skips straight to the tidy state with no overlay.
 
-export const SKILLS = ["UIUX", "0→1 products", "interaction", "graphics", "research", "motion", "3D", "game design", "AI"];
+export const SKILLS = ["UI/UX", "0→1 products", "interaction", "graphics", "research", "motion", "3D", "game design", "AI"];
 
 // Hand-picked small flaws, one per pill: a pixel or two of drift and slightly uneven side padding.
 const MESSY = [

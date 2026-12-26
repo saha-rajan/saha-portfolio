@@ -452,6 +452,48 @@ function AIScene({ phase }: { phase: string }) {
   );
 }
 
+// UI/UX: a cursor glides in and clicks a tiny button; it presses, ripples, and turns into a check.
+function UIUXScene({ phase }: { phase: string }) {
+  const CLICK = 0.55; // s when the cursor lands on the button
+  return (
+    <SceneFrame phase={phase}>
+      <span className="relative block h-[14px] w-[30px]">
+        {/* The button */}
+        <motion.span
+          className="absolute left-[3px] top-[2px] flex h-[10px] w-[22px] items-center justify-center rounded-[3px]"
+          initial={{ scale: 0.6, opacity: 0, backgroundColor: "rgba(255,255,255,0.16)" }}
+          animate={{
+            scale: [0.6, 1, 1, 0.82, 1.06, 1],
+            opacity: 1,
+            backgroundColor: ["rgba(255,255,255,0.16)", "rgba(255,255,255,0.16)", "rgba(255,255,255,0.16)", "#0D99FF", "#0D99FF", "#0D99FF"],
+          }}
+          transition={{ duration: CLICK + 0.45, times: [0, 0.25, CLICK / (CLICK + 0.45), (CLICK + 0.08) / (CLICK + 0.45), (CLICK + 0.22) / (CLICK + 0.45), 1], ease: "easeOut" }}
+        >
+          <svg viewBox="0 0 12 10" width={7} height={6} className="overflow-visible">
+            <motion.path d="M1.5 5.2 4.6 8 10.5 1.8" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...draw(CLICK + 0.15, 0.3)} />
+          </svg>
+        </motion.span>
+        {/* Click ripple */}
+        <motion.span
+          className="absolute left-[3px] top-[2px] h-[10px] w-[22px] rounded-[3px] border border-[#0D99FF]"
+          initial={{ scale: 1, opacity: 0 }}
+          animate={{ scale: [1, 1.55], opacity: [0.9, 0] }}
+          transition={{ delay: CLICK + 0.05, duration: 0.45, ease: "easeOut" }}
+        />
+        {/* The cursor */}
+        <motion.svg
+          viewBox="0 0 12 14" width={9} height={10.5} className="absolute left-0 top-0 overflow-visible"
+          initial={{ x: 30, y: 12, opacity: 0 }}
+          animate={{ x: [30, 16, 16, 18], y: [12, 6, 6, 9], opacity: [0, 1, 1, 1], scale: [1, 1, 0.8, 1] }}
+          transition={{ duration: CLICK + 0.35, times: [0, CLICK / (CLICK + 0.35), (CLICK + 0.08) / (CLICK + 0.35), 1], ease: "easeOut" }}
+        >
+          <path d="M1 1 1 11.5 3.9 8.8 5.9 13 7.7 12.2 5.8 8.1 9.8 8.1Z" fill="white" stroke="#141414" strokeWidth="1" strokeLinejoin="round" />
+        </motion.svg>
+      </span>
+    </SceneFrame>
+  );
+}
+
 type Story = {
   steps: readonly { name: string; ms: number }[];
   Scene: (p: { phase: string }) => JSX.Element;
@@ -459,6 +501,7 @@ type Story = {
 };
 
 const STORIES: Record<string, Story> = {
+  "UI/UX": { steps: playThenLand(1300), Scene: UIUXScene, textBackOn: "land" },
   "0→1 products": { steps: ZERO_TO_ONE, Scene: ZeroToOneScene, textBackOn: "land" },
   graphics: { steps: playThenLand(1200), Scene: GraphicsScene, textBackOn: "land" },
   motion: { steps: playThenLand(1400), Scene: MotionScene, textBackOn: "land" },
