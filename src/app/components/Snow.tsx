@@ -6,7 +6,9 @@ import { useReducedMotion } from "motion/react";
 // cards, the header icons) collects a small pile along its top edge that follows its rounded corners,
 // slumps to an angle of repose and spills off the edges. Sweeping the pointer sideways along the top
 // of a pile rolls the snow up into a snowball that grows as it goes; let go and it rolls on, drops off
-// the edge, lands on whatever is below and bursts back into snow. One canvas, pointer-events: none,
+// the edge, lands on whatever is below and sits there. Grab a snowball and drop it on another one to
+// stack them into a snowman (two or three high): it gets a face, a hat, a scarf and stick arms, and
+// bursts back into snow four seconds later. One canvas, pointer-events: none,
 // so the page underneath works exactly as before. Reduced motion gets no snow at all.
 
 const COL = 3; // px per pile column
@@ -38,7 +40,11 @@ type Ball = {
   held: Pile | null; // the pile it is being rolled along, or null once let go
   restFor: number; // s spent barely moving on a surface
   life: number;
+  on: Ball | null; // the ball it is stacked on, in a snowman
+  bornAt: number; // for a snowman's base: when it was built (ms), so it can burst 4s later
 };
+
+const SNOWMAN_MS = 4000;
 
 // How far a rounded top edge drops below the element's top at a given x.
 function cornerDrop(x: number, w: number, radius: number) {
@@ -167,6 +173,82 @@ export function Snow() {
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerleave", onLeave);
+
+    // Dragging a snowball. The canvas lets every click through, so presses are caught on the window
+    // and only kept when they land on a free snowball; anything else reaches the page as usual.
+    let dragging: Ball | null = null;
+    let swallowClick = false;
+    const root = document.documentElement;
+    const ballAt = (x: number, y: number) => {
+      const py = y + window.scrollY;
+      let best: Ball | null = null;
+      for (const b of balls) {
+        if (b.held || b.on || balls.some((o) => o.on === b)) continue; // only loose, unstacked balls
+        const d = Math.hypot(b.x - x, b.y - py);
+        if (d < b.r + 6 && (!best || d < Math.hypot(best.x - x, best.y - py))) best = b;
+      }
+      return best;
+    };
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0) return;
+      const b = ballAt(e.clientX, e.clientY);
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      dragging = b;
+      swallowClick = true;
+      b.vx = b.vy = 0;
+      root.classList.add("snow-grabbing");
+    };
+    const onHover = (e: PointerEvent) => {
+      if (dragging || e.pointerType !== "mouse") return;
+      root.classList.toggle("snow-grab", !!ballAt(e.clientX, e.clientY));
+    };
+    const onUp = () => {
+      const b = dragging;
+      if (!b) return;
+      dragging = null;
+      root.classList.remove("snow-grabbing");
+      b.x = mouse.x;
+      b.y = mouse.y + window.scrollY;
+      // Dropped on another snowball (or the top of a snowman)? Stack it.
+      let target: Ball | null = null;
+      for (const o of balls) {
+        if (o === b || o.held || balls.some((x) => x.on === o)) continue; // must be the top of its stack
+        let base: Ball = o;
+        let height = 1;
+        while (base.on) {
+          base = base.on;
+          height++;
+        }
+        if (height >= 3) continue;
+        const dx = Math.abs(b.x - o.x);
+        if (dx < o.r + b.r * 0.6 && b.y < o.y + o.r * 0.3 && b.y > o.y - o.r - b.r - 40) {
+          target = o;
+          break;
+        }
+      }
+      if (target) {
+        b.on = target;
+        b.vx = b.vy = 0;
+        let base: Ball = target;
+        while (base.on) base = base.on;
+        base.bornAt = performance.now();
+      } else {
+        b.vx = Math.max(-600, Math.min(600, mouse.vx));
+        b.vy = Math.max(-600, Math.min(600, mouse.vy));
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!swallowClick) return;
+      swallowClick = false;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+    window.addEventListener("pointerdown", onDown, { capture: true });
+    window.addEventListener("pointermove", onHover, { passive: true });
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("click", onClick, { capture: true });
 
     // The top of a pile's snow (or of the bare element) at viewport x, or null if x is off it.
     const surfaceAt = (p: Pile, x: number) => {
@@ -302,16 +384,16 @@ export function Snow() {
       }
       if (held && (!under || under !== held.held || (!sideways && now - mouse.t > 250))) {
         // Let go: it keeps the pointer's push.
-        held.vx = Math.max(-500, Math.min(500, mouse.vx * 0.8));
+        held.vx = Math.max(-300, Math.min(300, mouse.vx * 0.35));
         held.vy = -20;
         held.held = null;
         held = undefined;
       }
-      if (!held && under && sideways) {
+      if (!held && under && sideways && !dragging) {
         const lx = mouse.x - under.rect.left;
         const c = Math.min(under.cols.length - 1, Math.max(0, Math.floor(lx / COL)));
-        if (under.cols[c] > 1.2) {
-          const b: Ball = { x: mouse.x, y: 0, vx: 0, vy: 0, r: 2.5, vol: 6, spin: 0, held: under, restFor: 0, life: 0 };
+        if (under.cols[c] > 0.8) {
+          const b: Ball = { x: mouse.x, y: 0, vx: 0, vy: 0, r: 2.5, vol: 6, spin: 0, held: under, restFor: 0, life: 0, on: null, bornAt: 0 };
           balls.push(b);
           held = b;
         }
@@ -329,7 +411,7 @@ export function Snow() {
           p.cols[i] -= take;
           held.vol += take * COL;
         }
-        held.r = Math.min(14, Math.sqrt(held.vol / Math.PI) * 1.15);
+        held.r = Math.min(18, Math.sqrt(held.vol / Math.PI) * 1.15);
         held.spin += (held.x - px) / Math.max(held.r, 1);
         const lx = held.x - p.rect.left;
         held.y = p.rect.top + cornerDrop(lx, p.rect.width, p.radius) - held.r + scrollY;
@@ -338,7 +420,14 @@ export function Snow() {
       for (let i = balls.length - 1; i >= 0; i--) {
         const b = balls[i];
         b.life += dt;
-        if (b.held) continue;
+        if (b.held || b.on) continue;
+        if (b === dragging) {
+          // Sits right under the pointer.
+          b.x = mouse.x;
+          b.y = mouse.y + scrollY;
+          b.life = 0;
+          continue;
+        }
         b.vy += GRAVITY * dt;
         const pyPage = b.y;
         b.x += b.vx * dt;
@@ -350,7 +439,10 @@ export function Snow() {
           const s = surfaceAt(p, b.x);
           if (s === null) continue;
           const top = s - b.r;
-          if (pyPage - scrollY <= top + 1 && vyView >= top) {
+          // Crossed the surface this frame, or sits a little way into it (it may have just grown).
+          const crossed = pyPage - scrollY <= top + 1 && vyView >= top;
+          const sunk = vyView >= top && vyView - top < Math.max(b.r, 8);
+          if (b.vy >= 0 && (crossed || sunk)) {
             b.y = top + scrollY;
             if (b.vy > 140) {
               b.vy = -b.vy * 0.18; // a soft little bounce
@@ -362,33 +454,55 @@ export function Snow() {
             const lx = b.x - p.rect.left;
             const slope = cornerDrop(lx + 1, p.rect.width, p.radius) - cornerDrop(lx - 1, p.rect.width, p.radius);
             b.vx += slope * 0.5 * GRAVITY * dt;
-            b.vx *= Math.pow(0.35, dt);
+            b.vx *= Math.pow(0.12, dt);
             // A rolling ball keeps picking up a little snow.
             const c = Math.floor(lx / COL);
             if (c >= 0 && c < p.cols.length && p.cols[c] > 0.3) {
               const take = p.cols[c] * 0.3;
               p.cols[c] -= take;
               b.vol += take * COL;
-              b.r = Math.min(14, Math.sqrt(b.vol / Math.PI) * 1.15);
+              b.r = Math.min(18, Math.sqrt(b.vol / Math.PI) * 1.15);
             }
             break;
           }
         }
         b.restFor = onSurface && Math.abs(b.vx) < 12 ? b.restFor + dt : 0;
-        const offBottom = b.y - scrollY - b.r > H + 20;
-        if (b.restFor > 2.2 || offBottom || b.life > 20) {
-          // Burst back into snow that falls and settles again.
-          if (!offBottom) {
-            const n = Math.min(40, Math.round(b.vol / 4));
-            for (let k = 0; k < n; k++) {
-              const ang = Math.random() * Math.PI * 2;
-              const sp = 30 + Math.random() * 90;
-              flakes.push(newFlake(b.x + Math.cos(ang) * b.r * 0.6, b.y - scrollY + Math.sin(ang) * b.r * 0.6, Math.cos(ang) * sp, Math.sin(ang) * sp - 60));
-            }
+      }
+
+      // Stacked balls ride on the one below them, a little sunk in so they read as packed together.
+      const stackOf = (base: Ball) => {
+        const out = [base];
+        for (let top = base, next = balls.find((o) => o.on === top); next; top = next, next = balls.find((o) => o.on === top)) out.push(next);
+        return out;
+      };
+      const burst = (b: Ball) => {
+        const n = Math.min(45, Math.round(b.vol / 3.5));
+        for (let k = 0; k < n; k++) {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = 40 + Math.random() * 110;
+          flakes.push(newFlake(b.x + Math.cos(ang) * b.r * 0.6, b.y - scrollY + Math.sin(ang) * b.r * 0.6, Math.cos(ang) * sp, Math.sin(ang) * sp - 70));
+        }
+      };
+      const gone = new Set<Ball>();
+      for (const base of balls) {
+        if (base.on || gone.has(base)) continue;
+        const stack = stackOf(base);
+        for (let k = 1; k < stack.length; k++) {
+          stack[k].x = stack[k - 1].x;
+          stack[k].y = stack[k - 1].y - stack[k - 1].r - stack[k].r * 0.75;
+        }
+        const offBottom = base.y - scrollY - base.r > H + 20;
+        const snowmanDone = stack.length > 1 && now - base.bornAt > SNOWMAN_MS;
+        // A lone ball melts away after a while; a snowman bursts after its four seconds.
+        const tooOld = stack.length === 1 && base !== dragging && base.restFor > 30;
+        if (offBottom || snowmanDone || tooOld) {
+          for (const b of stack) {
+            if (!offBottom) burst(b);
+            gone.add(b);
           }
-          balls.splice(i, 1);
         }
       }
+      if (gone.size) for (let i = balls.length - 1; i >= 0; i--) if (gone.has(balls[i])) balls.splice(i, 1);
 
       /* -------- draw -------- */
       ctx.clearRect(0, 0, W, H);
@@ -429,7 +543,8 @@ export function Snow() {
       ctx.globalAlpha = 1;
 
       // Snowballs: soft shading and a couple of rolling dimples so the spin reads.
-      for (const b of balls) {
+      // Lowest first, so in a snowman the head is drawn over the body.
+      for (const b of [...balls].sort((m, n) => n.y - m.y)) {
         const x = b.x;
         const y = b.y - scrollY;
         if (y < -30 || y > H + 30) continue;
@@ -451,6 +566,81 @@ export function Snow() {
           }
         }
       }
+
+      // Snowmen: a face, a hat and a scarf on the top ball, stick arms and coal buttons below it.
+      for (const base of balls) {
+        if (base.on) continue;
+        const stack = stackOf(base);
+        if (stack.length < 2) continue;
+        const head = stack[stack.length - 1];
+        const body = stack[stack.length - 2];
+        const hx = head.x;
+        const hy = head.y - scrollY;
+        const r = head.r;
+        // A tiny wobble in the last second warns it is about to go.
+        const left = SNOWMAN_MS - (now - base.bornAt);
+        const shake = left < 1000 ? Math.sin(now / 30) * 0.8 : 0;
+        ctx.save();
+        ctx.translate(shake, 0);
+        // Stick arms from the body
+        const by = body.y - scrollY;
+        ctx.strokeStyle = "#6b4a2b";
+        ctx.lineWidth = Math.max(1, body.r * 0.12);
+        ctx.lineCap = "round";
+        for (const dir of [-1, 1]) {
+          const sx = body.x + dir * body.r * 0.85;
+          const sy = by - body.r * 0.2;
+          const ex = sx + dir * body.r * 0.9;
+          const ey = sy - body.r * 0.55;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(ex, ey);
+          ctx.moveTo(sx + (ex - sx) * 0.6, sy + (ey - sy) * 0.6);
+          ctx.lineTo(sx + (ex - sx) * 0.6 + dir * body.r * 0.25, sy + (ey - sy) * 0.6 - body.r * 0.35);
+          ctx.stroke();
+        }
+        // Coal buttons down the body
+        ctx.fillStyle = "#1d1d22";
+        for (let k = -1; k <= 1; k++) {
+          ctx.beginPath();
+          ctx.arc(body.x, by + k * body.r * 0.38, Math.max(0.8, body.r * 0.09), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Scarf where the head meets the body
+        ctx.fillStyle = "#d8423b";
+        const ny = hy + r * 0.78;
+        ctx.beginPath();
+        ctx.ellipse(hx, ny, r * 0.95, Math.max(1.2, r * 0.2), 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(hx + r * 0.25, ny, Math.max(1.5, r * 0.28), r * 0.75);
+        // Eyes, smile and a carrot nose
+        ctx.fillStyle = "#1d1d22";
+        for (const dir of [-1, 1]) {
+          ctx.beginPath();
+          ctx.arc(hx + dir * r * 0.33, hy - r * 0.22, Math.max(0.8, r * 0.1), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (let k = -2; k <= 2; k++) {
+          const a = Math.PI / 2 + k * 0.32;
+          ctx.beginPath();
+          ctx.arc(hx + Math.cos(a) * r * 0.48, hy + Math.sin(a) * r * 0.48 - r * 0.05, Math.max(0.5, r * 0.055), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#f28b30";
+        ctx.beginPath();
+        ctx.moveTo(hx, hy - r * 0.1);
+        ctx.lineTo(hx + r * 0.75, hy + r * 0.02);
+        ctx.lineTo(hx, hy + r * 0.12);
+        ctx.closePath();
+        ctx.fill();
+        // Top hat
+        ctx.fillStyle = "#16161a";
+        ctx.fillRect(hx - r * 0.85, hy - r * 0.92, r * 1.7, Math.max(1.2, r * 0.16));
+        ctx.fillRect(hx - r * 0.55, hy - r * 1.75, r * 1.1, r * 0.85);
+        ctx.fillStyle = "#d8423b";
+        ctx.fillRect(hx - r * 0.55, hy - r * 1.05, r * 1.1, Math.max(1, r * 0.14));
+        ctx.restore();
+      }
     };
     raf = requestAnimationFrame(frame);
 
@@ -460,9 +650,20 @@ export function Snow() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("pointerdown", onDown, { capture: true });
+      window.removeEventListener("pointermove", onHover);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("click", onClick, { capture: true });
+      root.classList.remove("snow-grab", "snow-grabbing");
     };
   }, [reduceMotion]);
 
   if (reduceMotion) return null;
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[55]" />;
+  return (
+    <>
+      {/* Grab cursors over a snowball and while carrying one */}
+      <style>{`html.snow-grab, html.snow-grab * { cursor: grab !important; } html.snow-grabbing, html.snow-grabbing * { cursor: grabbing !important; user-select: none; }`}</style>
+      <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[55]" />
+    </>
+  );
 }
