@@ -116,7 +116,7 @@ const WORKS_BY_SKILL: Record<string, Pick[]> = {
   research: [P("chemobuddy"), P("aisle"), P("aura"), P("relay")],
   // TalentVault logo animation, FFH trailer, the video clips, turbofan, VR lobby, vibe-coded environment
   motion: [S(2), S(5), ...STUDIO_CLIPS.map(S), S(22), S(11), S(10)],
-  "3D": [S(22), S(12), S(1), S(11), S(10)],
+  "3D": [S(22), S(1), S(11), S(10)],
   // FFH trailer, FFH logo, Odu Raja
   "game design": [S(5), S(4), ODU_RAJA],
   // Aisle, Chakku, FFH trailer, vibe-coded environment, turbofan
