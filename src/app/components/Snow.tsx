@@ -160,9 +160,15 @@ export function Snow() {
           piles.delete(el);
         }
       });
-      // Nobody took its place: the snow falls from where the element was.
+      // Nobody took its place (no element at all in that slot, not even one still fading in), or
+      // nobody did in time: the snow falls from where the element was instead of floating there.
+      const all = Array.from(document.querySelectorAll("[data-snow]"), (el) => el.getBoundingClientRect());
       for (let i = orphans.length - 1; i >= 0; i--) {
-        if (performance.now() - orphans[i].at > ORPHAN_MS) {
+        const o = orphans[i];
+        const slotTaken = all.some(
+          (r) => Math.abs(o.pile.rect.left - r.left) < 8 && Math.abs(o.pile.rect.width - r.width) < 8 && Math.abs(o.pageTop - (r.top + window.scrollY)) < 40,
+        );
+        if (!slotTaken || performance.now() - o.at > ORPHAN_MS) {
           spill(orphans[i].pile);
           orphans.splice(i, 1);
         }
