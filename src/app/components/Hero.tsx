@@ -25,6 +25,8 @@ import asuTsmcVideo from '../../assets/optimized/card-asu-tsmc.mp4';
 import asuTsmcPoster from '../../assets/optimized/card-asu-tsmc.jpg';
 import talentVaultVideo from '../../assets/optimized/card-talentvault.mp4';
 import talentVaultPoster from '../../assets/optimized/card-talentvault.jpg';
+// A still of the Odu Raja title screen, for its card in the game design grid.
+import oduRajaShot from '../../assets/optimized/odu-raja.jpg';
 
 type Project = {
   id: string;
@@ -95,35 +97,49 @@ const projects: Project[] = [
   },
 ];
 
-// What each skill pill shows in the grid: case studies by id, Studio pieces by their Studio id.
+// What each skill pill shows in the grid, in order: case studies by id, Studio pieces by their
+// Studio number, and two cards of their own (the Odu Raja game and Chakku AI).
 // UI/UX is the landing selection and keeps the grid exactly as it has always been.
-const WORKS_BY_SKILL: Record<string, { projects: string[]; studio: number[] }> = {
-  "UI/UX": { projects: projects.map((p) => p.id), studio: [] },
-  "0→1 products": { projects: ["talentvault", "chemobuddy", "aura", "relay", "aisle"], studio: [] },
-  interaction: { projects: ["aura", "aisle", "relay"], studio: [12, 1, 22, 21] },
-  graphics: { projects: ["relay"], studio: [21, 4, 3, 18, 17, 19, 16, 20] },
-  research: { projects: ["chemobuddy", "aisle", "aura", "asu-tsmc"], studio: [] },
-  motion: { projects: ["relay"], studio: [2, 5, 6, 7, 8, 9] },
-  "3D": { projects: ["aura"], studio: [22, 12, 1, 11, 10] },
-  "game design": { projects: [], studio: [4, 3, 5, 18, 16, 11] },
-  AI: { projects: ["aisle", "asu-tsmc"], studio: [20, 5, 22, 10] },
+type Pick = { project: string } | { studio: number } | { extra: "odu-raja" | "chakku" };
+const P = (project: string): Pick => ({ project });
+const S = (studio: number): Pick => ({ studio });
+const ODU_RAJA: Pick = { extra: "odu-raja" };
+const CHAKKU: Pick = { extra: "chakku" };
+const STUDIO_CLIPS = [6, 7, 8, 9]; // Boston, Somewhere Above Earth, Dinner Rush, The Seat Ahead
+const WORKS_BY_SKILL: Record<string, Pick[]> = {
+  "UI/UX": projects.map((p) => P(p.id)),
+  "0→1 products": [P("talentvault"), P("asu-tsmc")],
+  // mandala, turbofan, 3D character, Duolingo Halloween
+  interaction: [S(12), S(22), S(1), S(21), P("relay"), P("aura")],
+  // Duolingo Halloween, FFH logo, FFH key art, infographic, trifold, stickers, AI campaign, wayfinding
+  graphics: [S(21), S(4), S(3), S(18), S(17), S(16), S(20), S(19)],
+  research: [P("chemobuddy"), P("aisle"), P("aura"), P("relay")],
+  // TalentVault logo animation, FFH trailer, the video clips, turbofan, VR lobby, vibe-coded environment
+  motion: [S(2), S(5), ...STUDIO_CLIPS.map(S), S(22), S(11), S(10)],
+  "3D": [P("aura"), S(22), S(12), S(1), S(11), S(10)],
+  // FFH trailer, FFH logo, Odu Raja
+  "game design": [S(5), S(4), ODU_RAJA],
+  // Aisle, Chakku, FFH trailer, vibe-coded environment, turbofan
+  AI: [P("aisle"), CHAKKU, S(5), S(10), S(22)],
 };
 
 type StudioWork = (typeof studioWorks)[number];
-type GridWork = { kind: "project"; project: Project } | { kind: "studio"; work: StudioWork };
+type GridWork =
+  | { kind: "project"; project: Project }
+  | { kind: "studio"; work: StudioWork }
+  | { kind: "extra"; extra: "odu-raja" | "chakku" };
 
 function worksFor(skill: string): GridWork[] {
-  const pick = WORKS_BY_SKILL[skill] ?? WORKS_BY_SKILL["UI/UX"];
-  return [
-    ...pick.projects.flatMap((id) => {
-      const project = projects.find((p) => p.id === id);
-      return project ? [{ kind: "project" as const, project }] : [];
-    }),
-    ...pick.studio.flatMap((id) => {
-      const work = studioWorks.find((w) => w.id === id);
-      return work ? [{ kind: "studio" as const, work }] : [];
-    }),
-  ];
+  const picks = WORKS_BY_SKILL[skill] ?? WORKS_BY_SKILL["UI/UX"];
+  return picks.flatMap((pick): GridWork[] => {
+    if ("extra" in pick) return [{ kind: "extra", extra: pick.extra }];
+    if ("project" in pick) {
+      const project = projects.find((p) => p.id === pick.project);
+      return project ? [{ kind: "project", project }] : [];
+    }
+    const work = studioWorks.find((w) => w.id === pick.studio);
+    return work ? [{ kind: "studio", work }] : [];
+  });
 }
 
 const chakkuPhrases = [
@@ -562,6 +578,118 @@ const StudioCard = memo(function StudioCard({ work, delay, setCursorMode, setCur
   );
 });
 
+// The grid's two cards that are not case studies or Studio pieces: the Odu Raja game, which opens
+// in a new tab, and Chakku AI, which starts a voice chat with Chakku right here.
+type ExtraCardProps = {
+  extra: "odu-raja" | "chakku";
+  delay: number;
+  onChakku: () => void;
+  setCursorMode: ReturnType<typeof useCursor>['setCursorMode'];
+  setCursorText: ReturnType<typeof useCursor>['setCursorText'];
+};
+
+const EXTRA_COPY = {
+  "odu-raja": { title: "Odu Raja!", meta: "Game Design · Three.js · Blender · Multiplayer", cursor: "Play\nGame", badge: "Game" },
+  chakku: { title: "Chakku AI", meta: "Gemini Live · Voice Agent · Portfolio Knowledge Base", cursor: "Say\nHi", badge: "AI" },
+} as const;
+
+const ExtraCard = memo(function ExtraCard({ extra, delay, onChakku, setCursorMode, setCursorText }: ExtraCardProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const copy = EXTRA_COPY[extra];
+  const hover = {
+    onMouseEnter: () => {
+      setCursorMode('project');
+      setCursorText(copy.cursor);
+    },
+    onMouseLeave: () => {
+      setCursorMode('default');
+      setCursorText('');
+    },
+  };
+  const body = (
+    <motion.div
+      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: shouldReduceMotion ? 0 : delay, duration: shouldReduceMotion ? 0.2 : 0.6, ease: "easeOut" }}
+      className="relative overflow-hidden rounded-xl aspect-[4/3] w-full bg-[#111]"
+    >
+      {extra === "odu-raja" ? (
+        <img
+          src={oduRajaShot}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      ) : (
+        <ChakkuArt />
+      )}
+      <span
+        className="absolute left-3 top-3 rounded-full border border-white/10 bg-black/50 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-white/70"
+        style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+      >
+        {copy.badge}
+      </span>
+      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 [@media(hover:none)]:top-auto [@media(hover:none)]:pt-16 [@media(hover:none)]:pb-5 [@media(hover:none)]:backdrop-blur-none [@media(hover:none)]:bg-transparent [@media(hover:none)]:bg-gradient-to-t [@media(hover:none)]:from-black/95 [@media(hover:none)]:via-black/75 [@media(hover:none)]:to-transparent text-center">
+        <h3 className="text-xl font-medium mb-1 text-white">{copy.title}</h3>
+        <p className="text-[#A7A7A7] text-[11px] sm:text-xs leading-[1.7]" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>{copy.meta}</p>
+      </div>
+    </motion.div>
+  );
+  return extra === "odu-raja" ? (
+    <a
+      href="https://odu-raja.onrender.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Odu Raja, play the game (opens in a new tab)"
+      className="col-span-1 block group"
+      {...hover}
+    >
+      {body}
+    </a>
+  ) : (
+    <button
+      type="button"
+      onClick={onChakku}
+      aria-label="Chakku AI, start a voice chat"
+      className="col-span-1 block group w-full text-left cursor-pointer"
+      {...hover}
+    >
+      {body}
+    </button>
+  );
+});
+
+// Chakku's card: the same sparkle as the "meet chakku AI" pill, glowing and breathing on a dark card.
+function ChakkuArt() {
+  const reduceMotion = useReducedMotion();
+  return (
+    <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
+      <motion.div
+        aria-hidden
+        className="absolute h-48 w-48 rounded-full blur-3xl"
+        style={{ background: "radial-gradient(circle, rgba(180,156,255,0.45), rgba(124,196,255,0.15) 60%, transparent 75%)" }}
+        animate={reduceMotion ? undefined : { scale: [1, 1.15, 1], opacity: [0.7, 1, 0.7] }}
+        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.span
+        aria-hidden
+        className="relative text-6xl leading-none text-white/90"
+        animate={reduceMotion ? undefined : { rotate: [0, 90], scale: [1, 1.08, 1] }}
+        transition={{ rotate: { duration: 6, repeat: Infinity, ease: "linear" }, scale: { duration: 3.2, repeat: Infinity, ease: "easeInOut" } }}
+      >
+        ✦
+      </motion.span>
+      <span
+        className="relative text-xs uppercase tracking-[0.2em] text-white/70"
+        style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+      >
+        meet chakku AI
+      </span>
+    </div>
+  );
+}
+
 export function Hero() {
   const { setHideCursor, setCursorText, setCursorMode } = useCursor();
   const { startSession, isSessionActive } = useChakku();
@@ -638,6 +766,17 @@ export function Hero() {
                 project={item.project}
                 index={index}
                 delay={delay}
+                setCursorMode={setCursorMode}
+                setCursorText={setCursorText}
+              />
+            ) : item.kind === "extra" ? (
+              <ExtraCard
+                key={`extra-${item.extra}`}
+                extra={item.extra}
+                delay={delay}
+                onChakku={() => {
+                  if (!isSessionActive) startSession();
+                }}
                 setCursorMode={setCursorMode}
                 setCursorText={setCursorText}
               />
