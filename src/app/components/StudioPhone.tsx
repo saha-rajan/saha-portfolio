@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowUpRight, ArrowDown, ArrowUp } from "lucide-react";
 
@@ -23,10 +23,15 @@ interface Props {
   works: PhoneWork[];
   sections: { key: string; label: string; intro: string }[];
   onOpen: (id: number) => void;
+  startId?: number; // land scrolled to this work (a work card on the homepage links here)
 }
 
-export function StudioPhone({ works, sections, onOpen }: Props) {
+export function StudioPhone({ works, sections, onOpen, startId }: Props) {
   const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (startId === undefined) return;
+    document.getElementById(`work-${startId}`)?.scrollIntoView({ block: "center" });
+  }, [startId]);
   // the thread fills in orange as you scroll down the list
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 60%", "end 60%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
@@ -90,6 +95,7 @@ export function StudioPhone({ works, sections, onOpen }: Props) {
               return (
                 <article
                   key={w.id}
+                  id={`work-${w.id}`}
                   className="relative mb-14"
                   // let the browser skip laying out and painting works far off screen
                   style={{ contentVisibility: "auto", containIntrinsicSize: "auto 560px" }}

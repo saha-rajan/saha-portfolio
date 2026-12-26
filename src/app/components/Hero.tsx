@@ -535,12 +535,35 @@ type StudioCardProps = {
   setCursorText: ReturnType<typeof useCursor>['setCursorText'];
 };
 
-// A Studio piece in the works grid: its still, whole, on a dark card, opening the piece in the Studio.
+// What each Studio piece is, in a word or two, for the tag on its card in the works grid.
+const STUDIO_LABEL: Record<number, string> = {
+  1: "3D Character",
+  2: "Logo Animation",
+  3: "Key Art",
+  4: "Logo Design",
+  5: "Game Trailer",
+  6: "Short Film",
+  7: "Short Film",
+  8: "Short Film",
+  9: "Short Film",
+  10: "3D Environment",
+  11: "VR Environment",
+  12: "Hand Tracking",
+  16: "Sticker Design",
+  17: "Print Trifold",
+  18: "Infographic",
+  19: "Wayfinding",
+  20: "AI Campaign",
+  21: "Illustration",
+  22: "3D Engine",
+};
+
+// A Studio piece in the works grid: its still, whole, on a dark card, taking you to where it sits in the Studio (no popup).
 const StudioCard = memo(function StudioCard({ work, delay, setCursorMode, setCursorText }: StudioCardProps) {
   const shouldReduceMotion = useReducedMotion();
   return (
     <Link
-      to={`/studio?open=${work.id}`}
+      to={`/studio?at=${work.id}`}
       aria-label={`${work.title}, from the Studio`}
       className="col-span-1 block group"
       onMouseEnter={() => {
@@ -570,7 +593,7 @@ const StudioCard = memo(function StudioCard({ work, delay, setCursorMode, setCur
           className="absolute left-3 top-3 rounded-full border border-white/10 bg-black/50 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-white/70"
           style={{ fontFamily: "'IBM Plex Mono', monospace" }}
         >
-          Studio
+          {STUDIO_LABEL[work.id] ?? work.title}
         </span>
         <div className="absolute inset-0 flex flex-col items-center justify-center p-6 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300 backdrop-blur-xl bg-black/60 [@media(hover:none)]:top-auto [@media(hover:none)]:pt-16 [@media(hover:none)]:pb-5 [@media(hover:none)]:backdrop-blur-none [@media(hover:none)]:bg-transparent [@media(hover:none)]:bg-gradient-to-t [@media(hover:none)]:from-black/95 [@media(hover:none)]:via-black/75 [@media(hover:none)]:to-transparent text-center">
           <h3 className="text-xl font-medium mb-1 text-white">{work.title}</h3>
@@ -592,8 +615,8 @@ type ExtraCardProps = {
 };
 
 const EXTRA_COPY = {
-  "odu-raja": { title: "Odu Raja!", meta: "Game Design · Three.js · Blender · Multiplayer", cursor: "Play\nGame", badge: "Game" },
-  chakku: { title: "Chakku AI", meta: "Gemini Live · Voice Agent · Portfolio Knowledge Base", cursor: "Say\nHi", badge: "AI" },
+  "odu-raja": { title: "Odu Raja!", meta: "Game Design · Three.js · Blender · Multiplayer", cursor: "Play\nGame", badge: "Web Game" },
+  chakku: { title: "Chakku AI", meta: "Gemini Live · Voice Agent · Portfolio Knowledge Base", cursor: "Say\nHi", badge: "Voice AI" },
 } as const;
 
 const ExtraCard = memo(function ExtraCard({ extra, delay, onChakku, setCursorMode, setCursorText }: ExtraCardProps) {

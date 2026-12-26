@@ -588,6 +588,11 @@ export function StudioDetail() {
     return studioItems.some((item) => item.id === id) ? id : null;
   });
   const expandedItem = studioItems.find((item) => item.id === expandedId);
+  // /studio?at=<id> (a work card on the homepage) lands on that piece in the Studio, nothing opened
+  const [startId] = useState<number | undefined>(() => {
+    const id = Number(new URLSearchParams(location.search).get("at"));
+    return studioItems.some((item) => item.id === id) ? id : undefined;
+  });
   const [view, setView] = useState<StudioView>(initialView);
   // phones get the light single-column Studio (see StudioPhone); the rest of this page is for bigger screens
   const [phone] = useState(isPhone);
@@ -596,7 +601,7 @@ export function StudioDetail() {
   useEffect(() => {
     const previous = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
-    if (view === "grid" || phone) window.scrollTo(0, 0); // the thread view sets its own starting point
+    if (view === "grid" || (phone && startId === undefined)) window.scrollTo(0, 0); // the thread view sets its own starting point
     return () => { window.history.scrollRestoration = previous; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -631,13 +636,14 @@ export function StudioDetail() {
       <StudioChrome view={view} onChange={changeView} fadeInBack={arrivedFromPreview} showSwitch={!phone} />
 
       {phone ? (
-        <StudioPhone works={phoneWorks} sections={sections} onOpen={setExpandedId} />
+        <StudioPhone works={phoneWorks} sections={sections} onOpen={setExpandedId} startId={startId} />
       ) : view === "thread" ? (
         <ThreadView
           items={threadItems}
           sections={sections}
           onOpen={setExpandedId}
           onGrid={() => changeView("grid")}
+          startId={startId}
           logo={{ src: futureFabLogo, crop: LOGO_CROP }}
           renderMedia={(item, state) => threadMedia(item, state)}
           landing={{ ids: LANDING_IDS, renderThumb: (item, playing) => <LandingThumb item={item} playing={playing} />, aspectOf: landingAspect }}

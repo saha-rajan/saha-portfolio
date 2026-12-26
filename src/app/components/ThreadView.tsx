@@ -283,6 +283,8 @@ interface ThreadViewProps<T extends ThreadItem> {
   previewDrift?: MotionValue<number>;
   // The opening frame: a pin-board of these works (in this order) that you scroll through into the thread
   landing?: { ids: number[]; renderThumb: (item: T, playing: boolean) => ReactNode; aspectOf: (item: T) => number };
+  // Open the page on this work instead of the start (a work card on the homepage links here)
+  startId?: number;
 }
 
 const mono = { fontFamily: "'IBM Plex Mono', monospace" };
@@ -290,7 +292,7 @@ const PREVIEW_ZOOM_OUT = 0.5;
 const PREVIEW_DRIFT_STOPS = 4; // how far along the thread the homepage preview travels
 const NEAR_RANGE = 1; // phones: works this many stops either side of the camera keep their media mounted
 
-export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia, onOpen, onGrid, logo, introProgress, previewDrift, landing: landingSpec }: ThreadViewProps<T>) {
+export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia, onOpen, onGrid, logo, introProgress, previewDrift, landing: landingSpec, startId }: ThreadViewProps<T>) {
   const preview = introProgress !== undefined;
   const stops = useMemo(() => {
     const out: Stop[] = [];
@@ -332,7 +334,9 @@ export function ThreadView<T extends ThreadItem>({ items, sections, renderMedia,
   const [landingOn, setLandingOn] = useState(true);
   const landingOnRef = useRef(true);
   // With a landing frame the page opens at the very start (the pin-board); without one, on the first chapter card
-  const startAt = (Lc: Layout) => (landingSpec && !preview ? 0 : Lc.placed[0].sIn);
+  const startStop = startId === undefined ? -1 : stops.findIndex((st) => st.kind === "card" && st.item.id === startId);
+  const startAt = (Lc: Layout) =>
+    !preview && startStop >= 0 ? Lc.placed[startStop].sIn : landingSpec && !preview ? 0 : Lc.placed[0].sIn;
   const cur = useRef(startAt(L));
 
   useEffect(() => {
