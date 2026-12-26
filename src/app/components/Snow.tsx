@@ -443,7 +443,7 @@ export function Snow() {
           p.cols[i] -= take;
           held.vol += take * COL;
         }
-        held.r = Math.min(18, Math.sqrt(held.vol / Math.PI) * 1.15);
+        held.r = Math.min(22, Math.sqrt(held.vol / Math.PI) * 1.15);
         held.spin += (held.x - px) / Math.max(held.r, 1);
         const lx = held.x - p.rect.left;
         held.y = p.rect.top + cornerDrop(lx, p.rect.width, p.radius) - held.r + scrollY;
@@ -493,13 +493,31 @@ export function Snow() {
               const take = p.cols[c] * 0.3;
               p.cols[c] -= take;
               b.vol += take * COL;
-              b.r = Math.min(18, Math.sqrt(b.vol / Math.PI) * 1.15);
+              b.r = Math.min(22, Math.sqrt(b.vol / Math.PI) * 1.15);
             }
             break;
           }
         }
         b.restFor = onSurface && Math.abs(b.vx) < 12 ? b.restFor + dt : 0;
       }
+
+      // A rolling snowball that runs into a loose one swallows it: their snow adds up into one ball.
+      const inStack = (b: Ball) => !!b.on || balls.some((o) => o.on === b);
+      const moving = (b: Ball) => !!b.held || Math.abs(b.vx) > 15;
+      const eaten = new Set<Ball>();
+      for (const a of balls) {
+        if (eaten.has(a) || a === dragging || !moving(a) || inStack(a)) continue;
+        for (const o of balls) {
+          if (o === a || eaten.has(o) || o === dragging || o.held || inStack(o)) continue;
+          const d = Math.hypot(a.x - o.x, a.y - o.y);
+          if (d < a.r + o.r * 0.8) {
+            a.vol += o.vol;
+            a.r = Math.min(22, Math.sqrt(a.vol / Math.PI) * 1.15);
+            eaten.add(o);
+          }
+        }
+      }
+      if (eaten.size) for (let i = balls.length - 1; i >= 0; i--) if (eaten.has(balls[i])) balls.splice(i, 1);
 
       // Stacked balls ride on the one below them, a little sunk in so they read as packed together.
       const stackOf = (base: Ball) => {
