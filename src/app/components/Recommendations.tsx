@@ -60,6 +60,7 @@ export function Recommendations() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
+              data-snow
               className="bg-[#0A0A0A] p-6 md:p-10 border border-white/5 relative group transition-colors duration-500 rounded-lg max-w-5xl mx-auto w-full"
             >
               {/* Card Header */}

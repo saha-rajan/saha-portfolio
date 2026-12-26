@@ -11,8 +11,8 @@ import { useReducedMotion } from "motion/react";
 
 const COL = 3; // px per pile column
 const GRAVITY = 900; // px/s² for snowballs
-const MAX_FLAKES = 260;
-const SPAWN_PER_PX_S = 0.045; // flakes per second per px of viewport width: mild
+const MAX_FLAKES = 150;
+const SPAWN_PER_PX_S = 0.022; // flakes per second per px of viewport width: mild
 const BAND_ABOVE = 22; // px above a pile where a sideways sweep grabs the snow
 const BAND_BELOW = 10;
 
@@ -69,10 +69,13 @@ export function Snow() {
     let H = 0;
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
+      // The layout viewport, without the scrollbar: innerWidth would squash the drawing sideways.
+      W = document.documentElement.clientWidth;
+      H = document.documentElement.clientHeight;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
+      canvas.style.width = `${W}px`;
+      canvas.style.height = `${H}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
     resize();
@@ -83,11 +86,11 @@ export function Snow() {
     const piles = new Map<Element, Pile>();
 
     const newFlake = (x: number, y: number, vx = 0, vy = 0): Flake => {
-      const r = 0.8 + Math.random() ** 2 * 1.9;
-      return { x, y, vx, vy, r, a: 0.45 + Math.random() * 0.5, phase: Math.random() * Math.PI * 2, term: 28 + r * 22 };
+      const r = 0.6 + Math.random() ** 2.5 * 1.3;
+      return { x, y, vx, vy, r, a: 0.2 + Math.random() * 0.4, phase: Math.random() * Math.PI * 2, term: 28 + r * 22 };
     };
     // Start with some snow already in the air so the page doesn't open on an empty sky.
-    for (let i = 0; i < 70; i++) flakes.push(newFlake(Math.random() * W, Math.random() * H));
+    for (let i = 0; i < 40; i++) flakes.push(newFlake(Math.random() * W, Math.random() * H));
 
     // Turn a vanished element's pile into falling snow, so it drops instead of blinking out.
     const spill = (p: Pile) => {
@@ -112,7 +115,7 @@ export function Snow() {
         const r = el.getBoundingClientRect();
         if (r.width < 8) return;
         const n = Math.max(2, Math.ceil(r.width / COL));
-        const max = Math.min(9, Math.max(3.5, r.height * 0.22));
+        const max = Math.min(6, Math.max(2.5, r.height * 0.18));
         // It has been snowing for a while: every surface starts with a soft, uneven layer.
         const radius = topRadius(el, r.height);
         const cols = new Float32Array(n);
@@ -228,14 +231,20 @@ export function Snow() {
 
         // Landing: crossed the surface of a pile on the way down.
         let landed = false;
-        if (f.vy > 0) {
+        {
           for (const p of live) {
             const s = surfaceAt(p, f.x);
-            if (s !== null && py <= s && f.y >= s) {
+            if (s === null || f.y < s) continue;
+            if (py <= s) {
               const lx = f.x - p.rect.left;
               const c = Math.min(p.cols.length - 1, Math.floor(lx / COL));
               // A flake adds a sliver of depth, a touch more for bigger flakes.
               p.cols[c] += 0.8 + f.r * 0.35;
+              landed = true;
+              break;
+            }
+            // Already inside it: the element is solid, so the flake is hidden behind it and gone.
+            if (f.y < p.rect.bottom) {
               landed = true;
               break;
             }
@@ -386,9 +395,9 @@ export function Snow() {
 
       // Piles
       // A faint cool shadow lets the snow read on white cards as well as on dark ones.
-      ctx.fillStyle = "rgba(255,255,255,0.96)";
-      ctx.shadowColor = "rgba(70,95,140,0.55)";
-      ctx.shadowBlur = 2.5;
+      ctx.fillStyle = "rgba(236,242,252,0.72)";
+      ctx.shadowColor = "rgba(70,95,140,0.35)";
+      ctx.shadowBlur = 2;
       for (const p of live) {
         const { left, top, width } = p.rect;
         const c = p.cols;
@@ -455,5 +464,5 @@ export function Snow() {
   }, [reduceMotion]);
 
   if (reduceMotion) return null;
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[55] h-full w-full" />;
+  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[55]" />;
 }

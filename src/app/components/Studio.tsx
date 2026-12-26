@@ -120,6 +120,7 @@ function StudioWindow() {
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         // named group so hovering the window doesn't trigger the tiles' own hover captions
+        data-snow
         className="group/window relative block w-full overflow-hidden rounded-2xl border border-white/15 bg-black text-left shadow-[0_40px_120px_rgba(0,0,0,0.8)] hover:border-white/35 transition-colors duration-500"
         style={{
           visibility: entering ? "hidden" : "visible",

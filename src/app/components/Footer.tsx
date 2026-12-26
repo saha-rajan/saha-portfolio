@@ -54,7 +54,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-black border-t border-[#333] overflow-hidden">
+    <footer data-snow className="relative bg-black border-t border-[#333] overflow-hidden">
       {/* Content Container */}
       <div className="relative z-10 max-w-[1200px] mx-auto px-8 md:px-16 lg:px-24 py-8 md:py-16">
         <div className="flex justify-between items-center w-full">
