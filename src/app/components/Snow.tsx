@@ -26,8 +26,13 @@ type Pile = {
   cap: Float32Array; // most snow a column holds: less where the rounded corner gets steep
   max: number; // deepest a column may get
   radius: number; // the element's top corner radius
-  rect: DOMRect; // this frame's rect, viewport coords
+  rect: DOMRect; // this frame's rect, viewport coords (the last real one once the element is gone)
 };
+
+// The snow of an element that just left the page, kept a moment in case a new element takes its place
+// (picking a skill pill swaps the cards, mostly into the same slots), drawn where it was meanwhile.
+type Orphan = { pile: Pile; pageTop: number; at: number };
+const ORPHAN_MS = 1500;
 
 type Ball = {
   x: number; // page coords
@@ -98,6 +103,7 @@ export function Snow() {
     // Start with some snow already in the air so the page doesn't open on an empty sky.
     for (let i = 0; i < 40; i++) flakes.push(newFlake(Math.random() * W, Math.random() * H));
 
+    const orphans: Orphan[] = [];
     // Turn a vanished element's pile into falling snow, so it drops instead of blinking out.
     const spill = (p: Pile) => {
       const r = p.rect;
@@ -120,6 +126,11 @@ export function Snow() {
         if (piles.has(el)) return;
         const r = el.getBoundingClientRect();
         if (r.width < 8) return;
+        // Taking the place of an element that just left? Keep its snow (it may still be sliding in).
+        const k = orphans.findIndex(
+          (o) => Math.abs(o.pile.rect.left - r.left) < 8 && Math.abs(o.pile.rect.width - r.width) < 8 && Math.abs(o.pageTop - (r.top + window.scrollY)) < 40,
+        );
+        const adopt = k >= 0 ? orphans.splice(k, 1)[0].pile : null;
         const n = Math.max(2, Math.ceil(r.width / COL));
         const max = Math.min(6, Math.max(2.5, r.height * 0.18));
         // It has been snowing for a while: every surface starts with a soft, uneven layer.
@@ -130,7 +141,9 @@ export function Snow() {
         for (let i = 0; i < n; i++) {
           cap[i] = max * Math.max(0, 1 - cornerDrop(i * COL + COL / 2, r.width, radius) / 3.5);
           const wobble = 0.5 + 0.25 * Math.sin(i * 0.21 + seed) + 0.15 * Math.sin(i * 0.67 + seed * 2);
-          cols[i] = cap[i] * wobble * (0.85 + Math.random() * 0.15);
+          cols[i] = adopt
+            ? Math.min(cap[i], adopt.cols[Math.min(adopt.cols.length - 1, Math.round((i / n) * adopt.cols.length))])
+            : cap[i] * wobble * (0.85 + Math.random() * 0.15);
         }
         piles.set(el, {
           el,
@@ -143,13 +156,31 @@ export function Snow() {
       });
       piles.forEach((p, el) => {
         if (!seen.has(el) || !el.isConnected) {
-          spill(p);
+          orphans.push({ pile: p, pageTop: p.rect.top + window.scrollY, at: performance.now() });
           piles.delete(el);
         }
       });
+      // Nobody took its place: the snow falls from where the element was.
+      for (let i = orphans.length - 1; i >= 0; i--) {
+        if (performance.now() - orphans[i].at > ORPHAN_MS) {
+          spill(orphans[i].pile);
+          orphans.splice(i, 1);
+        }
+      }
     };
     scan();
     const scanTimer = window.setInterval(scan, 700);
+    // Rescan as soon as the page changes, so swapped cards hand their snow over without a gap.
+    let scanQueued = false;
+    const observer = new MutationObserver(() => {
+      if (scanQueued) return;
+      scanQueued = true;
+      requestAnimationFrame(() => {
+        scanQueued = false;
+        scan();
+      });
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
 
     // Pointer, in viewport coords, with a smoothed velocity.
     const mouse = { x: -1e4, y: -1e4, vx: 0, vy: 0, t: performance.now() };
@@ -273,6 +304,7 @@ export function Snow() {
       // Rects for this frame; skip piles that are off screen for collisions and drawing.
       const live: Pile[] = [];
       piles.forEach((p) => {
+        if (!p.el.isConnected) return; // gone: keeps its last real rect until the next scan
         p.rect = p.el.getBoundingClientRect();
         if (p.rect.bottom > -40 && p.rect.top < H + 40 && p.rect.width > 0) live.push(p);
       });
@@ -512,7 +544,15 @@ export function Snow() {
       ctx.fillStyle = "rgba(236,242,252,0.72)";
       ctx.shadowColor = "rgba(70,95,140,0.35)";
       ctx.shadowBlur = 2;
-      for (const p of live) {
+      // Orphaned snow stays drawn where its element was, following the scroll, until it is handed over.
+      const drawn = live.concat(
+        orphans.map((o) => {
+          const r = o.pile.rect;
+          o.pile.rect = new DOMRect(r.left, o.pageTop - scrollY, r.width, r.height);
+          return o.pile;
+        }),
+      );
+      for (const p of drawn) {
         const { left, top, width } = p.rect;
         const c = p.cols;
         let any = false;
@@ -647,6 +687,7 @@ export function Snow() {
     return () => {
       cancelAnimationFrame(raf);
       window.clearInterval(scanTimer);
+      observer.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
