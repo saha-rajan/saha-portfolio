@@ -452,7 +452,7 @@ function AIScene({ phase }: { phase: string }) {
   );
 }
 
-// UI/UX: a tiny screen draws itself as a grey wireframe, snaps into a finished, coloured design,
+// UX: a tiny screen draws itself as a grey wireframe, snaps into a finished, coloured design,
 // and a cursor taps its button.
 function UIUXScene({ phase }: { phase: string }) {
   const HIFI = 0.8; // s when the wireframe turns into the finished UI
@@ -544,7 +544,7 @@ type Story = {
 };
 
 const STORIES: Record<string, Story> = {
-  "UI/UX": { steps: playThenLand(1800), Scene: UIUXScene, textBackOn: "land" },
+  "UX": { steps: playThenLand(1800), Scene: UIUXScene, textBackOn: "land" },
   "0→1 products": { steps: ZERO_TO_ONE, Scene: ZeroToOneScene, textBackOn: "land" },
   graphics: { steps: playThenLand(1200), Scene: GraphicsScene, textBackOn: "land" },
   motion: { steps: playThenLand(1400), Scene: MotionScene, textBackOn: "land" },

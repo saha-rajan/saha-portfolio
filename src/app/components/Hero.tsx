@@ -99,7 +99,7 @@ const projects: Project[] = [
 
 // What each skill pill shows in the grid, in order: case studies by id, Studio pieces by their
 // Studio number, and two cards of their own (the Odu Raja game and Chakku AI).
-// UI/UX is the landing selection and keeps the grid exactly as it has always been.
+// UX is the landing selection and keeps the grid exactly as it has always been.
 type Pick = { project: string } | { studio: number } | { extra: "odu-raja" | "chakku" };
 const P = (project: string): Pick => ({ project });
 const S = (studio: number): Pick => ({ studio });
@@ -107,8 +107,8 @@ const ODU_RAJA: Pick = { extra: "odu-raja" };
 const CHAKKU: Pick = { extra: "chakku" };
 const STUDIO_CLIPS = [6, 7, 8, 9]; // Boston, Somewhere Above Earth, Dinner Rush, The Seat Ahead
 const WORKS_BY_SKILL: Record<string, Pick[]> = {
-  "UI/UX": projects.map((p) => P(p.id)),
-  "0→1 products": [P("talentvault"), P("asu-tsmc")],
+  "UX": projects.map((p) => P(p.id)),
+  "0→1 products": [P("talentvault")],
   // mandala, turbofan, 3D character, Duolingo Halloween
   interaction: [S(12), S(22), S(1), S(21), P("relay"), P("aura")],
   // Duolingo Halloween, FFH logo, FFH key art, infographic, trifold, stickers, AI campaign, wayfinding
@@ -130,7 +130,7 @@ type GridWork =
   | { kind: "extra"; extra: "odu-raja" | "chakku" };
 
 function worksFor(skill: string): GridWork[] {
-  const picks = WORKS_BY_SKILL[skill] ?? WORKS_BY_SKILL["UI/UX"];
+  const picks = WORKS_BY_SKILL[skill] ?? WORKS_BY_SKILL["UX"];
   return picks.flatMap((pick): GridWork[] => {
     if ("extra" in pick) return [{ kind: "extra", extra: pick.extra }];
     if ("project" in pick) {
@@ -720,8 +720,8 @@ function ChakkuArt() {
 export function Hero() {
   const { setHideCursor, setCursorText, setCursorMode } = useCursor();
   const { startSession, isSessionActive } = useChakku();
-  // UI/UX is selected on landing; picking another pill swaps the grid to that skill's work
-  const [skill, setSkill] = useState("UI/UX");
+  // UX is selected on landing; picking another pill swaps the grid to that skill's work
+  const [skill, setSkill] = useState("UX");
   const [hasFiltered, setHasFiltered] = useState(false);
   const works = worksFor(skill);
 
