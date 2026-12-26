@@ -452,40 +452,83 @@ function AIScene({ phase }: { phase: string }) {
   );
 }
 
-// UI/UX: a cursor glides in and clicks a tiny button; it presses, ripples, and turns into a check.
+// UI/UX: a tiny screen draws itself as a grey wireframe, snaps into a finished, coloured design,
+// and a cursor taps its button.
 function UIUXScene({ phase }: { phase: string }) {
-  const CLICK = 0.55; // s when the cursor lands on the button
+  const HIFI = 0.8; // s when the wireframe turns into the finished UI
+  const TAP = 1.2; // s when the cursor presses the button
+  const fadeIn = (delay: number) => ({ initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { delay, duration: 0.15 } });
+  const wire = (delay: number) => ({
+    initial: { opacity: 0 },
+    animate: { opacity: [0, 1, 1, 0] },
+    transition: { delay, duration: HIFI - delay + 0.2, times: [0, 0.2, 0.75, 1] },
+  });
+  const WIRE = { fill: "none", stroke: "rgba(255,255,255,0.45)", strokeWidth: 0.7, strokeDasharray: "1.4 1" } as const;
   return (
     <SceneFrame phase={phase}>
-      <span className="relative block h-[14px] w-[30px]">
-        {/* The button */}
-        <motion.span
-          className="absolute left-[3px] top-[2px] flex h-[10px] w-[22px] items-center justify-center rounded-[3px]"
-          initial={{ scale: 0.6, opacity: 0, backgroundColor: "rgba(255,255,255,0.16)" }}
-          animate={{
-            scale: [0.6, 1, 1, 0.82, 1.06, 1],
-            opacity: 1,
-            backgroundColor: ["rgba(255,255,255,0.16)", "rgba(255,255,255,0.16)", "rgba(255,255,255,0.16)", "#0D99FF", "#0D99FF", "#0D99FF"],
-          }}
-          transition={{ duration: CLICK + 0.45, times: [0, 0.25, CLICK / (CLICK + 0.45), (CLICK + 0.08) / (CLICK + 0.45), (CLICK + 0.22) / (CLICK + 0.45), 1], ease: "easeOut" }}
-        >
-          <svg viewBox="0 0 12 10" width={7} height={6} className="overflow-visible">
-            <motion.path d="M1.5 5.2 4.6 8 10.5 1.8" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" {...draw(CLICK + 0.15, 0.3)} />
-          </svg>
-        </motion.span>
-        {/* Click ripple */}
-        <motion.span
-          className="absolute left-[3px] top-[2px] h-[10px] w-[22px] rounded-[3px] border border-[#0D99FF]"
-          initial={{ scale: 1, opacity: 0 }}
-          animate={{ scale: [1, 1.55], opacity: [0.9, 0] }}
-          transition={{ delay: CLICK + 0.05, duration: 0.45, ease: "easeOut" }}
-        />
+      <span className="relative block h-[18px] w-[30px]">
+        <svg viewBox="0 0 30 18" width={30} height={18} className="absolute inset-0 overflow-visible">
+          {/* Screen frame and its title bar */}
+          <motion.rect x="0.5" y="0.5" width="29" height="17" rx="2.5" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.7)" strokeWidth="0.9" {...draw(0, 0.35)} />
+          <motion.path d="M0.5 4.5h29" stroke="rgba(255,255,255,0.35)" strokeWidth="0.7" {...draw(0.2, 0.2)} />
+          {[3, 5.2, 7.4].map((cx, i) => (
+            <motion.circle key={i} cx={cx} cy="2.5" r="0.7" fill="rgba(255,255,255,0.6)" {...fadeIn(0.3 + i * 0.04)} />
+          ))}
+
+          {/* Wireframe: image placeholder with a cross, two text lines, a button outline */}
+          <motion.g {...wire(0.4)}>
+            <rect x="3" y="6.8" width="9" height="8" rx="1" {...WIRE} />
+            <path d="M3 6.8l9 8M12 6.8l-9 8" stroke="rgba(255,255,255,0.3)" strokeWidth="0.5" />
+          </motion.g>
+          <motion.g {...wire(0.5)}>
+            <path d="M14.5 8h11.5M14.5 10.3h8" {...WIRE} />
+          </motion.g>
+          <motion.g {...wire(0.6)}>
+            <rect x="14.5" y="12.2" width="9" height="3" rx="1.5" {...WIRE} />
+          </motion.g>
+
+          {/* Finished UI: coloured image, solid text, a real button */}
+          <defs>
+            <linearGradient id="uiux-pill-img" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#FF5FA2" />
+              <stop offset="1" stopColor="#7CC4FF" />
+            </linearGradient>
+          </defs>
+          <motion.rect
+            x="3" y="6.8" width="9" height="8" rx="1" fill="url(#uiux-pill-img)"
+            initial={{ opacity: 0, scale: 0.6 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: HIFI, type: "spring", stiffness: 500, damping: 18 }}
+            style={{ transformOrigin: "7.5px 10.8px" }}
+          />
+          <motion.path
+            d="M14.5 8h11.5M14.5 10.3h8" stroke="white" strokeWidth="1.1" strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: 0.9 }}
+            transition={{ delay: HIFI + 0.08, duration: 0.25 }}
+          />
+          <motion.rect
+            x="14.5" y="12.2" width="9" height="3" rx="1.5"
+            initial={{ opacity: 0, scale: 0.6, fill: "#0D99FF" }}
+            animate={{ opacity: 1, scale: [0.6, 1, 1, 0.8, 1], fill: ["#0D99FF", "#0D99FF", "#0D99FF", "#5CC0FF", "#0D99FF"] }}
+            transition={{ delay: HIFI + 0.15, duration: TAP - HIFI + 0.1, times: [0, 0.3, 0.68, 0.8, 1] }}
+            style={{ transformOrigin: "19px 13.7px" }}
+          />
+          {/* Tap ripple */}
+          <motion.circle
+            cx="19" cy="13.7" r="2" fill="none" stroke="#0D99FF" strokeWidth="0.7"
+            initial={{ opacity: 0, scale: 1 }}
+            animate={{ opacity: [0.9, 0], scale: [1, 2.6] }}
+            transition={{ delay: TAP, duration: 0.4, ease: "easeOut" }}
+            style={{ transformOrigin: "19px 13.7px" }}
+          />
+        </svg>
         {/* The cursor */}
         <motion.svg
-          viewBox="0 0 12 14" width={9} height={10.5} className="absolute left-0 top-0 overflow-visible"
-          initial={{ x: 30, y: 12, opacity: 0 }}
-          animate={{ x: [30, 16, 16, 18], y: [12, 6, 6, 9], opacity: [0, 1, 1, 1], scale: [1, 1, 0.8, 1] }}
-          transition={{ duration: CLICK + 0.35, times: [0, CLICK / (CLICK + 0.35), (CLICK + 0.08) / (CLICK + 0.35), 1], ease: "easeOut" }}
+          viewBox="0 0 12 14" width={7} height={8.2} className="absolute left-0 top-0 overflow-visible"
+          initial={{ x: 34, y: 18, opacity: 0 }}
+          animate={{ x: [34, 34, 20, 20, 21], y: [18, 18, 13, 13, 14], opacity: [0, 0, 1, 1, 1], scale: [1, 1, 1, 0.8, 1] }}
+          transition={{ duration: TAP + 0.25, times: [0, (HIFI + 0.05) / (TAP + 0.25), (TAP - 0.05) / (TAP + 0.25), (TAP + 0.05) / (TAP + 0.25), 1], ease: "easeOut" }}
         >
           <path d="M1 1 1 11.5 3.9 8.8 5.9 13 7.7 12.2 5.8 8.1 9.8 8.1Z" fill="white" stroke="#141414" strokeWidth="1" strokeLinejoin="round" />
         </motion.svg>
@@ -501,7 +544,7 @@ type Story = {
 };
 
 const STORIES: Record<string, Story> = {
-  "UI/UX": { steps: playThenLand(1300), Scene: UIUXScene, textBackOn: "land" },
+  "UI/UX": { steps: playThenLand(1800), Scene: UIUXScene, textBackOn: "land" },
   "0→1 products": { steps: ZERO_TO_ONE, Scene: ZeroToOneScene, textBackOn: "land" },
   graphics: { steps: playThenLand(1200), Scene: GraphicsScene, textBackOn: "land" },
   motion: { steps: playThenLand(1400), Scene: MotionScene, textBackOn: "land" },
