@@ -146,12 +146,14 @@ function ShotRow({ children }: { children: ReactNode }) {
 function SectionHead({ id, n, tag, title, body, light = false }: { id: string; n: string; tag: string; title: string; body?: string; light?: boolean }) {
   return (
     <FadeIn className="mb-12 md:mb-16">
-      <div className={`flex items-baseline gap-4 pt-5 mb-8 md:mb-10 border-t ${light ? "border-black/15" : "border-white/15"}`}>
-        <span className="tabular-nums text-[13px]" style={{ fontFamily: M1_FONT, fontWeight: 600, color: light ? INK : "#FFFFFF" }}>
-          {n}
-        </span>
-        <span id={`${id}-label`} className="case-tag" style={{ color: light ? "#5B6067" : ACCENT }}>
-          {tag}
+      <div className={`pt-6 mb-7 md:mb-8 border-t ${light ? "border-black/15" : "border-white/15"}`}>
+        <span className="inline-flex items-center gap-2.5 rounded-full pl-1.5 pr-3.5 py-1.5 bg-white/[0.07] ring-1 ring-white/12">
+          <span className="grid place-items-center h-6 min-w-6 px-1.5 rounded-full bg-white text-[12px] tabular-nums" style={{ fontFamily: M1_FONT, fontWeight: 600, color: INK }}>
+            {n}
+          </span>
+          <span id={`${id}-label`} className="case-tag text-white/85">
+            {tag}
+          </span>
         </span>
       </div>
       <h2 className="case-section-title" style={light ? { color: INK } : undefined}>{title}</h2>
@@ -483,16 +485,6 @@ function EngineExplorer() {
   return (
     <div ref={trackRef} style={scrollMode ? { height: `${100 + LAYERS.length * 34}vh` } : undefined}>
     <div className={scrollMode ? "sticky top-24" : ""}>
-    {scrollMode && (
-      <div className="flex items-center gap-3 mb-4 text-[13px] text-white/45" style={{ fontFamily: M1_FONT }} aria-hidden="true">
-        <span className="tabular-nums text-white">{String(active + 1).padStart(2, "0")}</span>
-        <span className="relative h-px flex-1 max-w-[200px] bg-white/15 overflow-hidden">
-          <motion.span className="absolute inset-y-0 left-0 bg-white" animate={{ width: `${((active + 1) / LAYERS.length) * 100}%` }} transition={{ duration: 0.3 }} />
-        </span>
-        <span className="tabular-nums">08</span>
-        <span className="ml-2">Keep scrolling to step through the engine</span>
-      </div>
-    )}
     <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-4 md:gap-5 items-start">
       <FadeIn>
         <div className="rounded-3xl bg-white/[0.03] ring-1 ring-white/10 p-2 md:p-3">
