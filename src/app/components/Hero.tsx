@@ -21,6 +21,8 @@ import aisleVideo from '../../assets/optimized/card-aisle.mp4';
 import aislePoster from '../../assets/optimized/card-aisle.jpg';
 import relayVideo from '../../assets/optimized/card-relay.mp4';
 import relayPoster from '../../assets/optimized/card-relay.jpg';
+import minus1Video from '../../assets/optimized/card-minus1.mp4';
+import minus1Poster from '../../assets/optimized/card-minus1.jpg';
 import asuTsmcVideo from '../../assets/optimized/card-asu-tsmc.mp4';
 import asuTsmcPoster from '../../assets/optimized/card-asu-tsmc.jpg';
 import talentVaultVideo from '../../assets/optimized/card-talentvault.mp4';
@@ -45,6 +47,14 @@ type Project = {
 };
 
 const projects: Project[] = [
+  {
+    id: "minus1",
+    title: "minus1 - Style what you already own",
+    category: "Product Design · Live",
+    video: minus1Video,
+    poster: minus1Poster,
+    size: "col-span-1",
+  },
   {
     id: "chemobuddy",
     title: "Chemotherapy education platform",
@@ -108,7 +118,7 @@ const CHAKKU: Pick = { extra: "chakku" };
 const STUDIO_CLIPS = [6, 7, 8, 9]; // Boston, Somewhere Above Earth, Dinner Rush, The Seat Ahead
 const WORKS_BY_SKILL: Record<string, Pick[]> = {
   "UX": projects.map((p) => P(p.id)),
-  "0→1 products": [P("talentvault")],
+  "0→1 products": [P("minus1"), P("talentvault")],
   // mandala, turbofan, 3D character, Duolingo Halloween
   interaction: [S(12), S(22), S(1), S(21), P("relay"), P("aura")],
   // Duolingo Halloween, FFH logo, FFH key art, infographic, trifold, stickers, AI campaign, wayfinding
@@ -120,7 +130,7 @@ const WORKS_BY_SKILL: Record<string, Pick[]> = {
   // FFH trailer, FFH logo, Odu Raja
   "game design": [S(5), S(4), ODU_RAJA],
   // Aisle, Chakku, FFH trailer, vibe-coded environment, turbofan
-  AI: [P("aisle"), CHAKKU, S(5), S(10), S(22)],
+  AI: [P("minus1"), P("aisle"), CHAKKU, S(5), S(10), S(22)],
 };
 
 type StudioWork = (typeof studioWorks)[number];

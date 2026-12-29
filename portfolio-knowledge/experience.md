@@ -40,6 +40,10 @@ Sources: Current Resume + Portfolio Case Studies
   * *Context*: AI-powered workplace experience designed and prototyped for Figma's 48-hour FigBuild Hackathon, using a radar-based interaction model.
   * Designed a conceptual workplace emotional presence system.
 
+* **minus1** (12/2026)
+  * *Context*: Saha's own product, live at minus1.style. Designed, built and launched by Saha.
+  * A mobile-first wardrobe app that styles what you already own: snap clothes, pick the occasion and weather, get three outfits from your wardrobe with a reason each one works. Not yet opened to outside testers.
+
 * **Relay**
   * *Context*: SVDS Design Competition 2026, made with Deepika Kakarla Prabhakar.
   * A collaborative short-story writing app prototype: one short story with friends, one turn each, always finished.

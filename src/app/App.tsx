@@ -12,6 +12,7 @@ import { About } from "./pages/About";
 import { StudioDetail } from "./pages/StudioDetail";
 import { AIsleCaseStudy } from "./pages/AIsleCaseStudy";
 import { RelayCaseStudy } from "./pages/RelayCaseStudy";
+import { Minus1CaseStudy } from "./pages/Minus1CaseStudy";
 import Grid from "../imports/Grid";
 import { isAnalyticsEnabled } from "./utils/analytics";
 import { MotionConfig } from "motion/react";
@@ -144,6 +145,10 @@ const router = createBrowserRouter([
       {
         path: "/works/relay",
         element: <RelayCaseStudy />,
+      },
+      {
+        path: "/works/minus1",
+        element: <Minus1CaseStudy />,
       },
       {
         path: "/works/art-gallery",

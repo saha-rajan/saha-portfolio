@@ -169,7 +169,7 @@ export default async function handler(req: any, res: any) {
             properties: {
               topic: { 
                 type: "STRING", 
-                enum: ["resume", "chemobuddy", "aisle", "aura", "relay", "asu-tsmc", "talentvault", "studio", "guardrails"] 
+                enum: ["resume", "chemobuddy", "aisle", "aura", "relay", "asu-tsmc", "talentvault", "minus1", "studio", "guardrails"] 
               }
             },
             required: ["topic"]
