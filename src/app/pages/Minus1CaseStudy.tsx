@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { CaseStudyNav } from "../components/CaseStudyNav";
+import { ENGINE_VISUALS } from "../components/minus1/EngineVisuals";
 
 // App screens captured from the live demo on minus1.style at 3x (WebP, lazy-loaded)
 import scrAddLg from "../../assets/minus1/add.webp";
@@ -369,97 +370,140 @@ function TidyToggle() {
 const LAYERS = [
   {
     name: "Evidence",
+    plain: "It reads your photo, and you have the final word.",
     line: "Every fact knows where it came from.",
     body: "Each attribute is stored with its source: the user, a retailer page or AI vision. User edits outrank everything and are never overwritten. AI may not assert material composition. Unknown stays unknown, and the engine reasons about how good its evidence is.",
   },
   {
     name: "Style ontology",
+    plain: "Every piece gets described on the same few scales.",
     line: "One shared vocabulary for every garment.",
     body: "Pieces map to fixed dimensions that don’t depend on any one wardrobe: colour, texture, visual weight, formality on a 1 to 10 scale, structure on 1 to 5, and aesthetic. Anything outside the vocabulary is kept as a custom label rather than forced into the wrong box.",
   },
   {
     name: "Pair compatibility",
+    plain: "It checks how every two pieces get along.",
     line: "Harmony or tension, one dimension at a time.",
     body: "Pure rules compare every pair of pieces on each dimension and label it harmony or tension. How sure the engine is (high, medium, low, insufficient) is reported separately from the relationship itself, so weak evidence never masquerades as a clash.",
   },
   {
     name: "Whole-outfit reasoning",
+    plain: "It looks at the full outfit, not just pairs.",
     line: "Where a clash becomes a choice.",
     body: "A tension between two pieces can be resolved by the rest of the look. Intentional contrast only exists at this level, when repetition elsewhere supports it. The result is a named state, such as coherent, mixed or contextually weak, never a percentage.",
   },
   {
     name: "Context",
+    plain: "Your plans and the weather set the rules.",
     line: "The day sets the brief.",
     body: "Occasion, setting, weather and conditions become constraints. Each occasion maps to a formality range. At 15°C and below, outerwear stops being optional and becomes a required role in the outfit.",
   },
   {
     name: "Composition",
+    plain: "It builds looks step by step, skipping dead ends.",
     line: "Search the space without brute force.",
     body: "Instead of scoring every combination, the engine builds outfits with a beam search over roles, which keeps it fast as a wardrobe grows into the thousands. Accessories are only added when they raise the outfit’s rank.",
   },
   {
     name: "Ranking",
+    plain: "It sorts looks by what matters most, in order.",
     line: "A strict order of what matters most.",
     body: "No weighted average to tune or hide behind. Outfits are compared on a fixed ladder of criteria, and a lower rung only matters when every rung above it is tied.",
   },
   {
     name: "Shortlist",
+    plain: "You get three looks that are truly different.",
     line: "Three looks that are actually different.",
     body: "A diversity filter stops three near-identical answers that differ by one accessory. Each look lands in a plain tier: fits the occasion, stretches it, unconfirmed, or the best available from what you own.",
   },
 ];
 
-const LADDER = [
-  "Hard conflicts",
-  "Structure",
-  "Context",
-  "Function",
-  "Overall tier",
-  "Core tensions",
-  "Personal fit",
-  "Style",
-  "Optional tensions",
-  "Rotation",
-  "Evidence",
+
+const PHASES = [
+  { name: "Understand", from: 0, to: 1 },
+  { name: "Judge", from: 2, to: 4 },
+  { name: "Choose", from: 5, to: 7 },
 ];
+
+function LayerDetail({ index }: { index: number }) {
+  const layer = LAYERS[index];
+  const Visual = ENGINE_VISUALS[index];
+  return (
+    <div style={{ fontFamily: M1_FONT }}>
+      <Visual />
+      <h3 className="mt-6 text-[22px] md:text-[26px] leading-tight" style={{ fontWeight: 600, letterSpacing: "-0.03em" }}>
+        {layer.plain}
+      </h3>
+      <p className="mt-3 text-[14px] md:text-[15px] leading-relaxed text-[#4B4F55]">{layer.body}</p>
+    </div>
+  );
+}
 
 function EngineExplorer() {
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
-  const layer = LAYERS[active];
   return (
-    <div className="grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-4 md:gap-5">
+    <div className="grid md:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-4 md:gap-5 items-start">
       <FadeIn>
-        <ol className="rounded-3xl bg-white/[0.03] ring-1 ring-white/10 p-2 md:p-3" aria-label="Engine layers">
-          {LAYERS.map((l, i) => {
-            const on = i === active;
-            return (
-              <li key={l.name}>
-                <button
-                  type="button"
-                  onClick={() => setActive(i)}
-                  onMouseEnter={() => setActive(i)}
-                  aria-pressed={on}
-                  className="w-full text-left flex items-baseline gap-4 rounded-2xl px-4 md:px-5 py-3.5 transition-colors duration-200"
-                  style={{ backgroundColor: on ? "rgba(255,255,255,0.08)" : "transparent" }}
-                >
-                  <span className="tabular-nums text-[12px] w-6 shrink-0" style={{ color: on ? "#fff" : "rgba(255,255,255,0.35)", fontFamily: M1_FONT }}>
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="flex-1">
-                    <span className="block text-[16px] md:text-[17px]" style={{ color: on ? "#fff" : "rgba(255,255,255,0.7)", fontWeight: 500 }}>
-                      {l.name}
-                    </span>
-                    <span className="block text-[13px] text-white/45 mt-0.5">{l.line}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+        <div className="rounded-3xl bg-white/[0.03] ring-1 ring-white/10 p-2 md:p-3">
+          {PHASES.map((ph) => (
+            <div key={ph.name} className="mb-1 last:mb-0">
+              <p className="case-tag text-white/35 px-4 md:px-5 pt-3 pb-1.5">{ph.name}</p>
+              <ol>
+                {LAYERS.slice(ph.from, ph.to + 1).map((l, j) => {
+                  const i = ph.from + j;
+                  const on = i === active;
+                  return (
+                    <li key={l.name}>
+                      <button
+                        type="button"
+                        onClick={() => setActive(i)}
+                        onMouseEnter={() => setActive(i)}
+                        aria-expanded={on}
+                        className="w-full text-left flex items-baseline gap-4 rounded-2xl px-4 md:px-5 py-3 transition-colors duration-200"
+                        style={{ backgroundColor: on ? "rgba(255,255,255,0.08)" : "transparent" }}
+                      >
+                        <span className="tabular-nums text-[12px] w-6 shrink-0" style={{ color: on ? "#fff" : "rgba(255,255,255,0.35)", fontFamily: M1_FONT }}>
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="flex-1">
+                          <span className="block text-[16px]" style={{ color: on ? "#fff" : "rgba(255,255,255,0.72)", fontWeight: 500 }}>
+                            {l.name}
+                          </span>
+                          <span className="block text-[13px] text-white/45 mt-0.5">{l.line}</span>
+                        </span>
+                      </button>
+                      {/* On phones the detail opens in place under the layer */}
+                      <AnimatePresence initial={false}>
+                        {on && (
+                          <motion.div
+                            key="m"
+                            className="md:hidden overflow-hidden"
+                            initial={{ height: reduce ? "auto" : 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                          >
+                            <div className="rounded-2xl p-4 mt-1 mb-2" style={{ backgroundColor: PAPER, color: INK }}>
+                              <LayerDetail index={i} />
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          ))}
+        </div>
       </FadeIn>
-      <FadeIn delay={0.08}>
-        <div className="md:sticky md:top-28 rounded-3xl p-7 md:p-10 min-h-[320px] flex flex-col" style={{ backgroundColor: PAPER, color: INK }}>
+      <FadeIn delay={0.08} className="hidden md:block md:sticky md:top-24">
+        <div className="rounded-3xl p-6 lg:p-8" style={{ backgroundColor: PAPER, color: INK }}>
+          <div className="flex items-center justify-between mb-4" style={{ fontFamily: M1_FONT }}>
+            <span className="text-[13px] text-[#6B7077] tabular-nums">Layer {active + 1} of {LAYERS.length} · {LAYERS[active].name}</span>
+            <span className="text-[12px] text-[#6B7077]">{PHASES.find((p) => active >= p.from && active <= p.to)?.name}</span>
+          </div>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={active}
@@ -467,23 +511,8 @@ function EngineExplorer() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="flex-1 flex flex-col"
-              style={{ fontFamily: M1_FONT }}
             >
-              <span className="text-[13px] text-[#6B7077] tabular-nums">Layer {active + 1} of {LAYERS.length}</span>
-              <h3 className="mt-3 text-[26px] md:text-[32px] leading-tight" style={{ fontWeight: 600, letterSpacing: "-0.03em" }}>
-                {layer.name}
-              </h3>
-              <p className="mt-4 text-[15px] md:text-[16px] leading-relaxed text-[#3D4147]">{layer.body}</p>
-              {layer.name === "Ranking" && (
-                <ol className="mt-6 flex flex-wrap gap-1.5">
-                  {LADDER.map((r, i) => (
-                    <li key={r} className="text-[12px] px-2.5 py-1 rounded-full bg-white ring-1 ring-black/10 tabular-nums">
-                      {i + 1}. {r}
-                    </li>
-                  ))}
-                </ol>
-              )}
+              <LayerDetail index={active} />
             </motion.div>
           </AnimatePresence>
         </div>
@@ -553,19 +582,27 @@ export function Minus1CaseStudy() {
         <section id="overview" className={`${pad} pt-24 md:pt-32 pb-12 md:pb-16`}>
           <div className="max-w-[1190px] mx-auto">
             <motion.div className="max-w-[860px]" variants={heroParent} initial="hidden" animate="visible">
-              <motion.span variants={heroChild} className="case-tag block mb-6 text-white/50">
-                minus1 · Founder, designer and engineer · 2026
-              </motion.span>
+              <motion.ul variants={heroChild} className="flex flex-wrap gap-2 mb-7" aria-label="Project">
+                {["minus1", "Founder, designer and engineer", "2026"].map((c, i) => (
+                  <li
+                    key={c}
+                    className="text-[13px] px-3.5 py-1.5 rounded-full ring-1 ring-white/15"
+                    style={{ color: i === 0 ? INK : "rgba(255,255,255,0.75)", backgroundColor: i === 0 ? "#FFFFFF" : "rgba(255,255,255,0.04)", fontFamily: M1_FONT, fontWeight: i === 0 ? 600 : 400 }}
+                  >
+                    {c}
+                  </li>
+                ))}
+              </motion.ul>
               <motion.h1
                 variants={heroChild}
                 className="font-display mb-7 text-white"
-                style={{ fontSize: "clamp(2.5rem, 4.5vw, 4.2rem)", lineHeight: 1.05 }}
+                style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)", lineHeight: 1.02 }}
               >
-                An AI stylist that explains itself, built on the wardrobe you already own
+                Fewer “nothing to wear” mornings, without buying more
               </motion.h1>
               <motion.p variants={heroChild} className="text-[17px] md:text-[19px] leading-relaxed max-w-[640px] text-white/70">
-                AI reads the clothes. An eight-layer rules engine makes the call. Three outfits for the day you’re having, each
-                with a reason. Designed, engineered and shipped end to end, live at minus1.style.
+                minus1 turns the clothes you already own into three outfits for your day, each with a reason it works. AI reads
+                the clothes, an eight-layer rules engine makes the call. Designed, engineered and shipped end to end.
               </motion.p>
               <motion.div variants={heroChild} className="flex flex-wrap items-center gap-3 mt-9">
                 {siteButton("Visit minus1.style")}
@@ -672,7 +709,7 @@ export function Minus1CaseStudy() {
               id="engine"
               tag="The styling engine"
               title="Eight layers between a photo and an outfit"
-              body="The core of minus1 is an engine I designed to make styling decisions the way a good stylist argues them: from evidence, in context, with reasons. Select a layer."
+              body="The core of minus1 is an engine I designed to argue like a good stylist: from evidence, in context, with reasons. It works in three phases: understand the clothes, judge how they go together, choose the best three. Hover or tap a layer to see it work."
             />
             <EngineExplorer />
           </div>
