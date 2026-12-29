@@ -19,7 +19,7 @@ import scrWhySm from "../../assets/minus1/why-644.webp";
 // Screens from the working app
 import imgFromPhoto from "../../assets/minus1/from-the-photo.webp";
 import imgStyleProfile from "../../assets/minus1/style-profile.webp";
-import imgTablet from "../../assets/minus1/tablet.webp";
+import imgIpad from "../../assets/minus1/ipad-outfits.webp";
 
 type Screen = { lg: string; sm: string };
 const scrAdd: Screen = { lg: scrAddLg, sm: scrAddSm };
@@ -185,13 +185,13 @@ function AppCard({ src, alt, w, h, caption, className = "" }: { src: string; alt
 function HeroStage() {
   const reduce = useReducedMotion();
   const phones = [
-    { src: scrTidy, alt: "minus1 Add a piece screen with Tidy selected and the coat on a clean background", cls: "hidden md:block absolute w-[24%] left-[3%] top-[20%] z-10", rotate: -7, from: "40%", delay: 0.35 },
-    { src: scrWhy, alt: "A minus1 outfit with Why it works open: slightly mixed formality, gray keeps the bottom easy to match", cls: "hidden md:block absolute w-[24%] right-[3%] top-[20%] z-10", rotate: 7, from: "-40%", delay: 0.45 },
-    { src: scrBrunch, alt: "minus1 Outfits screen for brunch in cool weather, showing Accent brunch, a strong match", cls: "absolute w-[64%] sm:w-[48%] md:w-[22%] left-1/2 -translate-x-1/2 md:translate-x-0 md:left-[56%] top-[4%] md:top-[34%] z-20", rotate: 0, from: "0%", delay: 0.55, eager: true },
+    { src: scrTidy, alt: "minus1 Add a piece screen with Tidy selected and the coat on a clean background", cls: "hidden md:block absolute w-[21%] left-[2%] top-[30%] z-20", rotate: -6, from: "40%", delay: 0.35 },
+    { src: scrWhy, alt: "A minus1 outfit with Why it works open: slightly mixed formality, gray keeps the bottom easy to match", cls: "hidden md:block absolute w-[21%] right-[2%] top-[30%] z-20", rotate: 6, from: "-40%", delay: 0.45 },
+    { src: scrBrunch, alt: "minus1 Outfits screen for brunch in cool weather, showing Accent brunch, a strong match", cls: "md:hidden absolute w-[64%] sm:w-[48%] left-1/2 -translate-x-1/2 top-[4%] z-10", rotate: 0, from: "0%", delay: 0.15, eager: true },
   ];
   return (
     <div
-      className="relative overflow-hidden rounded-[28px] md:rounded-[36px] h-[560px] sm:h-[680px] md:h-[720px] lg:h-[820px]"
+      className="relative overflow-hidden rounded-[28px] md:rounded-[36px] h-[560px] sm:h-[680px] md:h-[540px] lg:h-[640px] xl:h-[760px]"
       style={{ background: "radial-gradient(120% 90% at 50% 0%, #3a3f47 0%, #1b1c1f 55%, #141414 100%)" }}
     >
       <Wordmark
@@ -199,25 +199,25 @@ function HeroStage() {
         className="pointer-events-none select-none absolute z-0 left-1/2 -translate-x-1/2 -bottom-[0.18em] leading-none text-white/[0.06] whitespace-nowrap"
         style={{ fontSize: "clamp(7rem, 22vw, 19rem)" }}
       />
-      {/* minus1.style at iPad size, behind the phones */}
-      <div className="hidden md:block absolute z-[5] w-[42%] left-1/2 -translate-x-1/2 top-[7%]">
+      {/* iPad, landscape: the Outfits screen laid out for a wider canvas */}
+      <div className="hidden md:block absolute z-10 w-[68%] left-1/2 -translate-x-1/2 top-[9%]">
         <motion.div
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.94 }}
+          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.95 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ type: "spring", stiffness: 80, damping: 16, delay: 0.1 }}
-          className="relative bg-[#1c1d20] p-[2.4%] shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_40px_80px_-24px_rgba(0,0,0,0.7)]"
-          style={{ borderRadius: "6.5% / 5.6%" }}
+          className="relative bg-[#1c1d20] p-[1.6%] shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_40px_80px_-24px_rgba(0,0,0,0.7)]"
+          style={{ borderRadius: "3.4% / 4.8%" }}
         >
           <img
-            src={imgTablet}
-            alt="minus1.style on a tablet: Style what you already own, with the item details screen in the demo"
-            width={900}
-            height={1054}
+            src={imgIpad}
+            alt="minus1 on iPad: the Outfits screen for brunch in cool weather, with three looks side by side, each a strong match"
+            width={1400}
+            height={1001}
             loading="lazy"
             decoding="async"
             className="block w-full h-auto"
-            style={{ borderRadius: "4.6% / 3.9%" }}
+            style={{ borderRadius: "2% / 2.8%" }}
           />
         </motion.div>
       </div>
