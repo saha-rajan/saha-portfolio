@@ -615,7 +615,7 @@ export function Minus1CaseStudy() {
               variants={heroChild}
               initial="hidden"
               animate="visible"
-              className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-8 mt-14 pt-8 border-t border-white/10"
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-8 mt-14 pt-8 border-t border-white/10"
             >
               {[
                 ["8", "layer decision engine"],
@@ -633,6 +633,27 @@ export function Minus1CaseStudy() {
                   </dd>
                 </div>
               ))}
+              <div>
+                <dt className="sr-only">Status</dt>
+                <dd>
+                  <span className="flex items-center gap-3 text-white" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2rem, 3.4vw, 2.8rem)", letterSpacing: "-0.04em", lineHeight: 1 }}>
+                    Live
+                    <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                      <span className="absolute inline-flex h-full w-full rounded-full bg-[#3DDC84] opacity-70 motion-safe:animate-ping" />
+                      <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#3DDC84]" />
+                    </span>
+                  </span>
+                  <a
+                    href={SITE}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 mt-2 whitespace-nowrap text-white/55 hover:text-white text-[14px] leading-snug underline decoration-white/25 underline-offset-4 transition-colors"
+                  >
+                    shipped at minus1.style
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </dd>
+              </div>
             </motion.dl>
           </div>
         </section>
