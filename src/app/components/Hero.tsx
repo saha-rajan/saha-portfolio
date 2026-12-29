@@ -48,19 +48,19 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: "minus1",
-    title: "minus1 - Style what you already own",
-    category: "Product Design · Live",
-    video: minus1Video,
-    poster: minus1Poster,
-    size: "col-span-1",
-  },
-  {
     id: "chemobuddy",
     title: "Chemotherapy education platform",
     category: "UX Case Study",
     video: chemoVideo,
     poster: chemoPoster,
+    size: "col-span-1",
+  },
+  {
+    id: "minus1",
+    title: "minus1 - Style what you already own",
+    category: "Product Design · Live",
+    video: minus1Video,
+    poster: minus1Poster,
     size: "col-span-1",
   },
   {
