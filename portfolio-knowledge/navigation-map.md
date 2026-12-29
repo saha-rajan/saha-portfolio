@@ -26,8 +26,8 @@ Use these exact IDs for `SCROLL_TO`:
 ## minus1 (Route: /works/minus1)
 Saha's own live product, a wardrobe and outfit app. Use these exact IDs for `SCROLL_TO`:
 - `overview` (Top of the page, headline and key numbers)
-- `short` (The 30-second version: challenge, what Saha did, role, constraints)
-- `decisions` (Key decisions, "Minus the noise")
+- `short` (The quick version: challenge, what Saha did, role, constraints)
+- `decisions` (Key decisions, "Four things minus1 leaves out")
 - `engine` (The eight-layer styling engine and how it decides)
 - `product` (The product: Tidy, AI-suggested details, outfits)
 - `build` (How Saha built it, process and stack)

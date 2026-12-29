@@ -12,7 +12,7 @@ Sources: the live product (https://minus1.style) and Saha's own project notes. C
 2. **Check the details**: AI (Google Gemini, clothing photos only) suggests category, colour, type, occasions, seasons and a style profile (formality, structure, visual weight). AI-suggested fields are marked with a sparkle or "suggested" / "from the photo". The user's edits always win. Anything a photo can't show, like brand or fabric composition, stays blank.
 3. **Get three outfits**: the user picks an occasion and weather, or uses automatic local weather. Outfits are chosen by minus1's own deterministic styling rules, not a language model, and appear as swipeable flat-lay cards with plain names (for example "Tonal workday", "Accent brunch"), a word rating such as "Strong match" (no percentage scores) and "Why it works".
 
-## Principles ("Minus the noise")
+## Principles ("Four things minus1 leaves out")
 * Minus shopping: only pieces you own, no ads.
 * Minus guesswork: every look says why it works.
 * Minus made-up details: what a photo can't show stays blank.

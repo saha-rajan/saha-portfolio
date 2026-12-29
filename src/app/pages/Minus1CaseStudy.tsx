@@ -274,7 +274,7 @@ const PRINCIPLES = [
   },
   {
     strike: "Made-up details",
-    title: "Evidence, not authority",
+    title: "Every fact shows its source",
     body: "Every attribute carries its source: you, a retailer page or the model. Your edit always outranks the model and is never overwritten. What a photo can’t prove, like fabric composition, stays unknown.",
   },
   {
@@ -298,23 +298,23 @@ function Principles() {
           <article>
             <p
               className="relative inline-block"
-              style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2.1rem, 4vw, 3.4rem)", letterSpacing: "-0.04em", lineHeight: 1, color: "rgba(20,20,20,0.2)" }}
+              style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2.1rem, 4vw, 3.4rem)", letterSpacing: "-0.04em", lineHeight: 1, color: "rgba(255,255,255,0.22)" }}
             >
               {p.strike}
               <motion.span
                 aria-hidden="true"
                 className="absolute left-[-3%] right-[-3%] top-[55%] h-[3px] origin-left"
-                style={{ backgroundColor: INK }}
+                style={{ backgroundColor: "rgba(255,255,255,0.75)" }}
                 initial={{ scaleX: reduce ? 1 : 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, delay: 0.3 + i * 0.12, ease: [0.65, 0, 0.35, 1] }}
               />
             </p>
-            <h3 className="mt-6 text-[21px] md:text-[23px] leading-snug" style={{ color: INK, fontWeight: 600, letterSpacing: "-0.02em" }}>
+            <h3 className="mt-6 text-white text-[21px] md:text-[23px] leading-snug" style={{ fontWeight: 600, letterSpacing: "-0.02em" }}>
               {p.title}
             </h3>
-            <p className="mt-3 text-[15px] leading-relaxed max-w-[48ch]" style={{ color: "#5B6067" }}>{p.body}</p>
+            <p className="mt-3 text-white/60 text-[15px] leading-relaxed max-w-[48ch]">{p.body}</p>
           </article>
         </FadeIn>
       ))}
@@ -612,7 +612,7 @@ export function Minus1CaseStudy() {
               </motion.h1>
               <motion.p variants={heroChild} className="text-[17px] md:text-[19px] leading-relaxed max-w-[640px] text-white/70">
                 minus1 turns the clothes you already own into three outfits for your day, each with a reason it works. AI reads
-                the clothes, an eight-layer rules engine makes the call. Designed, engineered and shipped end to end.
+                the clothes and an eight-layer rules engine makes the call. I designed, built and shipped it myself.
               </motion.p>
               <motion.div variants={heroChild} className="flex flex-wrap items-center gap-3 mt-9">
                 {siteButton("Visit minus1.style")}
@@ -675,21 +675,21 @@ export function Minus1CaseStudy() {
         {/* ── In short ── */}
         <section id="short" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
-            <SectionHead id="short" n="01" tag="In short" title="The 30-second version" />
+            <SectionHead id="short" n="01" tag="Overview" title="The quick version" />
             <div className="grid md:grid-cols-2 gap-x-16 gap-y-10">
               <FadeIn>
                 <p className="case-tag text-white/45 mb-3">The challenge</p>
                 <p className="text-white/90 text-[19px] md:text-[21px] leading-snug" style={{ letterSpacing: "-0.01em" }}>
                   A wardrobe holds more outfits than anyone can picture at eight in the morning. So we wear the same few things,
-                  decide we have nothing, and buy more. AI stylists answer with confident chat and no reasons, so nobody trusts
-                  them with something this personal.
+                  decide we have nothing, and buy more. AI stylists give confident answers with no reasons, so people don’t
+                  trust them with something this personal.
                 </p>
               </FadeIn>
               <FadeIn delay={0.06}>
                 <p className="case-tag text-white/45 mb-3">What I did</p>
                 <p className="text-white/90 text-[19px] md:text-[21px] leading-snug" style={{ letterSpacing: "-0.01em" }}>
                   Designed and shipped a mobile-first product where AI only describes garments and a deterministic engine
-                  decides. Every recommendation is reproducible, every detail shows its source, and every look says why it works.
+                  decides. The same wardrobe on the same day always gets the same answer, and every look says why it works.
                 </p>
               </FadeIn>
             </div>
@@ -705,8 +705,8 @@ export function Minus1CaseStudy() {
                 <p className="case-tag text-white/45 mb-3">Constraints</p>
                 <ul className="space-y-2 text-white/65 text-[15px] leading-relaxed">
                   <li><span className="text-white">Solo.</span> Every feature had to earn its build cost.</li>
-                  <li><span className="text-white">Trust before cleverness.</span> No made-up scores or details.</li>
-                  <li><span className="text-white">Live, not a prototype.</span> Real photos, real phones, real accounts.</li>
+                  <li><span className="text-white">No made-up numbers.</span> No fake match scores or guessed details.</li>
+                  <li><span className="text-white">Shipped live.</span> Real photos, real phones and real accounts from day one.</li>
                 </ul>
               </FadeIn>
             </div>
@@ -714,7 +714,7 @@ export function Minus1CaseStudy() {
             <FadeIn className="mt-12 md:mt-16">
               <blockquote className="border-l-2 border-white/30 pl-6 md:pl-8 max-w-[880px]">
                 <p className="text-white text-[20px] md:text-[26px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
-                  The question was never “can AI pick an outfit?” It was “can it tell you why, and be right to?” Answering that
+                  Picking an outfit is easy. Explaining why it works, and being right about it, is the hard part. Solving that
                   made the design decision and the architecture decision the same one.
                 </p>
               </blockquote>
@@ -723,31 +723,28 @@ export function Minus1CaseStudy() {
         </section>
 
         {/* ── Decisions ── */}
-        <div style={{ backgroundColor: PAPER }}>
-        <section id="decisions" className={`${pad} pt-20 md:pt-32 pb-20 md:pb-32`}>
+        <section id="decisions" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
               id="decisions"
               n="02"
               tag="Key decisions"
-              title="Minus the noise"
-              body="The name is the brief: remove everything that doesn’t help you get dressed. Four calls shaped the product."
-              light
+              title="Four things minus1 leaves out"
+              body="The name is the brief. If it doesn’t help you get dressed, it goes."
             />
             <Principles />
           </div>
         </section>
-        </div>
 
         {/* ── Engine ── */}
-        <section id="engine" className={`${pad} pt-20 md:pt-32 pb-20 md:pb-32`}>
+        <section id="engine" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
               id="engine"
               n="03"
               tag="The styling engine"
-              title="Eight layers between a photo and an outfit"
-              body="The core of minus1 is an engine I designed to argue like a good stylist: from evidence, in context, with reasons. It works in three phases: understand the clothes, judge how they go together, choose the best three. Hover or tap a layer to see it work."
+              title="Eight layers of rules pick every outfit"
+              body="AI only reads the clothes. The engine I designed does the styling in three phases: understand the pieces, judge how they go together, then choose the best three. Tap a layer to watch it work."
             />
             <EngineExplorer />
           </div>
@@ -760,8 +757,8 @@ export function Minus1CaseStudy() {
               id="product"
               n="04"
               tag="The product"
-              title="Snap, check, get dressed"
-              body="Three steps on the surface. The engine’s rigour shows up as small, honest details: a sparkle on every AI guess, a word instead of a score, a reason under every look."
+              title="Add a piece, set the day, see why"
+              body="The engine stays out of sight. What you see is a sparkle on anything the AI guessed, a plain word where other apps show a score, and a reason under every look."
             />
             <TidyToggle />
 
@@ -799,8 +796,8 @@ export function Minus1CaseStudy() {
               id="build"
               n="05"
               tag="How I built it"
-              title="Decisions first, then code, then the phone"
-              body="Owning design and engineering meant one person could hold the whole argument, from a rule in the engine to the word on the card."
+              title="Rules first, then code, then the phone"
+              body="Doing both design and engineering meant one person held the whole thing, from a rule in the engine to the word on the card."
             />
             <ol className="relative grid md:grid-cols-4 gap-10 md:gap-8">
               <span aria-hidden="true" className="hidden md:block absolute left-0 right-0 top-[7px] h-px bg-white/15" />
@@ -836,7 +833,7 @@ export function Minus1CaseStudy() {
               n="06"
               tag="Testing"
               title="Tested by a lab, then by people"
-              body="The engine was stress-tested on synthetic wardrobes before launch. Then 10+ people used the live product with their own clothes and their own phones."
+              body="Synthetic wardrobes found the engine’s blind spots before launch. Real people on real phones found the rest."
             />
             <div className="grid md:grid-cols-[minmax(0,300px)_1fr] gap-12 md:gap-20">
               <FadeIn className="flex md:flex-col gap-10 md:gap-12">
@@ -879,9 +876,9 @@ export function Minus1CaseStudy() {
             <SectionHead id="reflections" n="07" tag="Reflections" title="What I’d tell the next team" />
             <ol className="divide-y divide-white/10 border-y border-white/10">
               {[
-                ["The design decision was the architecture decision.", "“Every look explains itself” is a UI promise only a rules engine can keep. Owning both sides made it one call instead of a long negotiation between two teams."],
-                ["Trust is provenance you can see.", "A small sparkle and the words “from the photo” did more for credibility than any accuracy claim could."],
-                ["Absence is a signal, not a neutral.", "The engine’s most instructive bug came from treating missing data as harmless. Designing for unknowns is part of designing for AI."],
+                ["Design and architecture were one decision.", "“Every look explains itself” is a promise only a rules engine can keep. Owning both sides made it one call instead of a long back-and-forth between two teams."],
+                ["People trust what they can trace.", "A small sparkle and the words “from the photo” did more for credibility than any accuracy claim could."],
+                ["Treat missing data as a signal.", "The engine’s most useful bug came from treating unknowns as harmless. Designing for AI includes designing for what it can’t see."],
               ].map(([t, b], i) => (
                 <FadeIn key={t} delay={i * 0.05}>
                   <li className="grid md:grid-cols-[64px_1fr_1.2fr] gap-3 md:gap-8 py-8">
