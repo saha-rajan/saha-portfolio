@@ -25,14 +25,14 @@ Use these exact IDs for `SCROLL_TO`:
 
 ## minus1 (Route: /works/minus1)
 Saha's own live product, a wardrobe and outfit app. Use these exact IDs for `SCROLL_TO`:
-- `overview` (Top of the page and overview)
-- `problem` (The problem)
-- `principles` (Principles, "Minus the noise")
-- `add` (Step 1, adding a piece and Tidy)
-- `details` (Step 2, AI-suggested details)
-- `outfits` (Step 3, outfits and why they work)
-- `iteration` (Iteration and landing page versions)
-- `next` (Status and what's next)
+- `overview` (Top of the page, headline and key numbers)
+- `short` (The 30-second version: challenge, what Saha did, role, constraints)
+- `decisions` (Key decisions, "Minus the noise")
+- `engine` (The eight-layer styling engine and how it decides)
+- `product` (The product: Tidy, AI-suggested details, outfits)
+- `build` (How Saha built it, process and stack)
+- `testing` (Engine testing and testing with people)
+- `reflections` (Reflections and the link to try minus1)
 
 ## AIsle (Route: /works/aisle)
 CRITICAL: The route for AIsle is `/works/aisle`. Never use `/works/aio` or any other abbreviation.

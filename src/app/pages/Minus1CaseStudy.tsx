@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Check, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 
 // App screens captured from the live demo on minus1.style at 3x (WebP, lazy-loaded)
@@ -8,43 +8,28 @@ import scrAddLg from "../../assets/minus1/add.webp";
 import scrAddSm from "../../assets/minus1/add-644.webp";
 import scrTidyLg from "../../assets/minus1/tidy.webp";
 import scrTidySm from "../../assets/minus1/tidy-644.webp";
-import scrItemLg from "../../assets/minus1/item.webp";
-import scrItemSm from "../../assets/minus1/item-644.webp";
 import scrDetailsLg from "../../assets/minus1/details.webp";
 import scrDetailsSm from "../../assets/minus1/details-644.webp";
 import scrBrunchLg from "../../assets/minus1/brunch.webp";
 import scrBrunchSm from "../../assets/minus1/brunch-644.webp";
-import scrWorkdayLg from "../../assets/minus1/workday.webp";
-import scrWorkdaySm from "../../assets/minus1/workday-644.webp";
 import scrWhyLg from "../../assets/minus1/why.webp";
 import scrWhySm from "../../assets/minus1/why-644.webp";
 
-// Screens from the working app and the design history
-import imgPhotoTips from "../../assets/minus1/photo-tips.webp";
+// Screens from the working app
 import imgFromPhoto from "../../assets/minus1/from-the-photo.webp";
 import imgStyleProfile from "../../assets/minus1/style-profile.webp";
-import imgWeather from "../../assets/minus1/weather.webp";
-import imgEarlyCard from "../../assets/minus1/early-card.webp";
-import imgLandingV5 from "../../assets/minus1/landing-v5.webp";
-import imgLandingV10 from "../../assets/minus1/landing-v10.webp";
-import imgLandingNow from "../../assets/minus1/landing-now.webp";
-import imgNoise from "../../assets/minus1/minus-the-noise.webp";
 
 type Screen = { lg: string; sm: string };
 const scrAdd: Screen = { lg: scrAddLg, sm: scrAddSm };
 const scrTidy: Screen = { lg: scrTidyLg, sm: scrTidySm };
-const scrItem: Screen = { lg: scrItemLg, sm: scrItemSm };
 const scrDetails: Screen = { lg: scrDetailsLg, sm: scrDetailsSm };
 const scrBrunch: Screen = { lg: scrBrunchLg, sm: scrBrunchSm };
-const scrWorkday: Screen = { lg: scrWorkdayLg, sm: scrWorkdaySm };
 const scrWhy: Screen = { lg: scrWhyLg, sm: scrWhySm };
 
 // minus1's own tokens, taken from the live site
 const INK = "#141414";
 const PAPER = "#F5F5F3";
 const MUTED = "#8E9298";
-const MATCH = "#17704A";
-const MATCH_BG = "#E6F4EC";
 const ACCENT = "#C9CDD2";
 const M1_FONT = "'Geist', ui-sans-serif, system-ui, sans-serif";
 const M1_FONTS_HREF = "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap";
@@ -52,13 +37,13 @@ const SITE = "https://minus1.style";
 
 const NAV_SECTIONS = [
   { id: "overview", label: "Overview" },
-  { id: "problem", label: "Problem" },
-  { id: "principles", label: "Principles" },
-  { id: "add", label: "Add" },
-  { id: "details", label: "Details" },
-  { id: "outfits", label: "Outfits" },
-  { id: "iteration", label: "Iteration" },
-  { id: "next", label: "Next" },
+  { id: "short", label: "In short" },
+  { id: "decisions", label: "Decisions" },
+  { id: "engine", label: "Engine" },
+  { id: "product", label: "Product" },
+  { id: "build", label: "Build" },
+  { id: "testing", label: "Testing" },
+  { id: "reflections", label: "Reflections" },
 ];
 
 const pad = "px-6 md:px-12 lg:px-24 min-[1440px]:px-12 max-w-[1440px] mx-auto";
@@ -275,24 +260,24 @@ function WardrobeMath() {
 
 const PRINCIPLES = [
   {
-    strike: "Made-up details",
-    title: "AI suggests. You decide.",
-    body: "Every detail the AI reads from a photo is marked as a suggestion with its source. Your edit always wins and is never overwritten. If a photo can’t show it, like the brand or the fabric, it stays blank.",
+    strike: "Guesswork",
+    title: "AI reads. Rules decide.",
+    body: "Vision models are good at describing a garment and bad at being accountable for a recommendation. So Gemini only reads the photo, and a deterministic engine makes every styling call. Same wardrobe, same day, same answer, and every look can explain itself.",
   },
   {
-    strike: "Guesswork",
-    title: "Rules pick the outfits, not a chatbot",
-    body: "Outfits come from our own styling rules, not a language model. That means no made-up percentage scores, and every look can say exactly why it works.",
+    strike: "Made-up details",
+    title: "Evidence, not authority",
+    body: "Every attribute carries its source: you, a retailer page or the model. Your edit always outranks the model and is never overwritten. What a photo can’t prove, like fabric composition, stays unknown.",
   },
   {
     strike: "Body rules",
-    title: "Fit is yours to describe, or skip",
-    body: "The fit profile is optional. No BMI maths and no rules about what a body should wear. It only breaks ties, and any coverage preference you set is never overruled.",
+    title: "Fit without body rules",
+    body: "The fit profile is optional and never prescriptive. No BMI maths. It only breaks ties, and stated coverage preferences are hard constraints the engine cannot trade away.",
   },
   {
     strike: "Shopping",
-    title: "Only what you already own",
-    body: "No ads and no shop links in your outfits. A top and a bottom are enough for a first look, and a progress card says what to add next.",
+    title: "Value from two pieces",
+    body: "No ads, no shop links, no chatbot. A top and a bottom are enough for a first look, and the wardrobe grows from there with a clear next piece to add.",
   },
 ];
 
@@ -367,21 +352,154 @@ function TidyToggle() {
           ))}
         </div>
         <h3 className="mt-8 text-white text-[24px] md:text-[28px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
-          Tidy clears the background, on your phone
+          Tidy runs on the phone, not in the cloud
         </h3>
-        <p className="mt-4 text-white/60 text-[15px] md:text-[16px] leading-relaxed max-w-[52ch]">
-          Clothes are judged on light surfaces, so a clean cut-out makes every outfit card read the same. Tidy runs on the
-          device, so it is free and the photo never leaves your phone for this step. We tried generative editing and turned it
-          down: it can quietly change a logo, a texture or a colour. The original photo is always kept.
+        <p className="mt-4 text-white/60 text-[15px] md:text-[16px] leading-relaxed max-w-[50ch]">
+          Clothes are judged on light surfaces, so every piece needs a clean cut-out. I kept background removal on the device:
+          free at any scale, private by default. Generative cleanup was rejected because it can quietly redraw a logo, a texture
+          or a colour. The original photo is always kept.
         </p>
-        <ul className="mt-6 space-y-2 text-white/70 text-[14px]">
-          <li className="flex gap-2.5"><Check size={16} className="mt-0.5 shrink-0" style={{ color: "#7FD1A8" }} aria-hidden="true" />Background removal in the browser, with a lighter fallback for phones short on memory</li>
-          <li className="flex gap-2.5"><Check size={16} className="mt-0.5 shrink-0" style={{ color: "#7FD1A8" }} aria-hidden="true" />Add from a photo, the photo library or a product link</li>
-        </ul>
       </div>
     </div>
   );
 }
+
+
+// The eight layers of the styling engine, in the order a request passes through them
+const LAYERS = [
+  {
+    name: "Evidence",
+    line: "Every fact knows where it came from.",
+    body: "Each attribute is stored with its source: the user, a retailer page or AI vision. User edits outrank everything and are never overwritten. AI may not assert material composition. Unknown stays unknown, and the engine reasons about how good its evidence is.",
+  },
+  {
+    name: "Style ontology",
+    line: "One shared vocabulary for every garment.",
+    body: "Pieces map to fixed dimensions that don’t depend on any one wardrobe: colour, texture, visual weight, formality on a 1 to 10 scale, structure on 1 to 5, and aesthetic. Anything outside the vocabulary is kept as a custom label rather than forced into the wrong box.",
+  },
+  {
+    name: "Pair compatibility",
+    line: "Harmony or tension, one dimension at a time.",
+    body: "Pure rules compare every pair of pieces on each dimension and label it harmony or tension. How sure the engine is (high, medium, low, insufficient) is reported separately from the relationship itself, so weak evidence never masquerades as a clash.",
+  },
+  {
+    name: "Whole-outfit reasoning",
+    line: "Where a clash becomes a choice.",
+    body: "A tension between two pieces can be resolved by the rest of the look. Intentional contrast only exists at this level, when repetition elsewhere supports it. The result is a named state, such as coherent, mixed or contextually weak, never a percentage.",
+  },
+  {
+    name: "Context",
+    line: "The day sets the brief.",
+    body: "Occasion, setting, weather and conditions become constraints. Each occasion maps to a formality range. At 15°C and below, outerwear stops being optional and becomes a required role in the outfit.",
+  },
+  {
+    name: "Composition",
+    line: "Search the space without brute force.",
+    body: "Instead of scoring every combination, the engine builds outfits with a beam search over roles, which keeps it fast as a wardrobe grows into the thousands. Accessories are only added when they raise the outfit’s rank.",
+  },
+  {
+    name: "Ranking",
+    line: "A strict order of what matters most.",
+    body: "No weighted average to tune or hide behind. Outfits are compared on a fixed ladder of criteria, and a lower rung only matters when every rung above it is tied.",
+  },
+  {
+    name: "Shortlist",
+    line: "Three looks that are actually different.",
+    body: "A diversity filter stops three near-identical answers that differ by one accessory. Each look lands in a plain tier: fits the occasion, stretches it, unconfirmed, or the best available from what you own.",
+  },
+];
+
+const LADDER = [
+  "Hard conflicts",
+  "Structure",
+  "Context",
+  "Function",
+  "Overall tier",
+  "Core tensions",
+  "Personal fit",
+  "Style",
+  "Optional tensions",
+  "Rotation",
+  "Evidence",
+];
+
+function EngineExplorer() {
+  const [active, setActive] = useState(0);
+  const reduce = useReducedMotion();
+  const layer = LAYERS[active];
+  return (
+    <div className="grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-4 md:gap-5">
+      <FadeIn>
+        <ol className="rounded-3xl bg-white/[0.03] ring-1 ring-white/10 p-2 md:p-3" aria-label="Engine layers">
+          {LAYERS.map((l, i) => {
+            const on = i === active;
+            return (
+              <li key={l.name}>
+                <button
+                  type="button"
+                  onClick={() => setActive(i)}
+                  onMouseEnter={() => setActive(i)}
+                  aria-pressed={on}
+                  className="w-full text-left flex items-baseline gap-4 rounded-2xl px-4 md:px-5 py-3.5 transition-colors duration-200"
+                  style={{ backgroundColor: on ? "rgba(255,255,255,0.08)" : "transparent" }}
+                >
+                  <span className="tabular-nums text-[12px] w-6 shrink-0" style={{ color: on ? "#fff" : "rgba(255,255,255,0.35)", fontFamily: M1_FONT }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex-1">
+                    <span className="block text-[16px] md:text-[17px]" style={{ color: on ? "#fff" : "rgba(255,255,255,0.7)", fontWeight: 500 }}>
+                      {l.name}
+                    </span>
+                    <span className="block text-[13px] text-white/45 mt-0.5">{l.line}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </FadeIn>
+      <FadeIn delay={0.08}>
+        <div className="md:sticky md:top-28 rounded-3xl p-7 md:p-10 min-h-[320px] flex flex-col" style={{ backgroundColor: PAPER, color: INK }}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active}
+              initial={{ opacity: 0, y: reduce ? 0 : 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="flex-1 flex flex-col"
+              style={{ fontFamily: M1_FONT }}
+            >
+              <span className="text-[13px] text-[#6B7077] tabular-nums">Layer {active + 1} of {LAYERS.length}</span>
+              <h3 className="mt-3 text-[26px] md:text-[32px] leading-tight" style={{ fontWeight: 600, letterSpacing: "-0.03em" }}>
+                {layer.name}
+              </h3>
+              <p className="mt-4 text-[15px] md:text-[16px] leading-relaxed text-[#3D4147]">{layer.body}</p>
+              {layer.name === "Ranking" && (
+                <ol className="mt-6 flex flex-wrap gap-1.5">
+                  {LADDER.map((r, i) => (
+                    <li key={r} className="text-[12px] px-2.5 py-1 rounded-full bg-white ring-1 ring-black/10 tabular-nums">
+                      {i + 1}. {r}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </FadeIn>
+    </div>
+  );
+}
+
+const BUILD_STEPS = [
+  { k: "Rules first", v: "Before any UI, I wrote the product’s decisions down: what the AI may and may not claim, how evidence ranks, what the engine must never trade away. Every later screen and line of code answered to that document." },
+  { k: "Engine and lab", v: "I built the engine as pure, testable rules, then a Synthetic Style Laboratory: seeded wardrobes, from conventional to edge cases to missing data, to expose bias before a real person ever saw an outfit." },
+  { k: "Mobile-first product", v: "The first item page read like a database form. I rebuilt it for one-handed use, added the Outfits screen and the flat-lay cards, and named the product minus1." },
+  { k: "Hardening", v: "Private photo storage, per-user AI limits, Google sign-in, full account deletion, link import with a screenshot fallback, and a lighter Tidy mode for phones short on memory." },
+];
+
+const STACK = ["Next.js", "TypeScript", "Tailwind", "Supabase", "Gemini vision", "On-device background removal", "Open-Meteo", "GSAP"];
 
 export function Minus1CaseStudy() {
   const reduce = useReducedMotion();
@@ -405,18 +523,20 @@ export function Minus1CaseStudy() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } },
   };
 
-  const siteButton = (label: string, light = true) => (
+  const siteButton = (label: string) => (
     <a
       href={SITE}
       target="_blank"
       rel="noopener noreferrer"
       className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full active:scale-[0.96] font-medium text-[15px] transition-transform duration-200 hover:-translate-y-0.5"
-      style={light ? { backgroundColor: "#FFFFFF", color: INK } : { backgroundColor: INK, color: "#FFFFFF" }}
+      style={{ backgroundColor: "#FFFFFF", color: INK }}
     >
       {label}
       <ArrowUpRight size={16} aria-hidden="true" />
     </a>
   );
+
+  const card = "rounded-3xl p-7 md:p-9 bg-white/[0.04] ring-1 ring-white/10";
 
   return (
     <div className="case-polish min-h-screen font-sans bg-black text-white selection:bg-white selection:text-black">
@@ -432,20 +552,20 @@ export function Minus1CaseStudy() {
         {/* ── Hero ── */}
         <section id="overview" className={`${pad} pt-24 md:pt-32 pb-12 md:pb-16`}>
           <div className="max-w-[1190px] mx-auto">
-            <motion.div className="max-w-[800px]" variants={heroParent} initial="hidden" animate="visible">
+            <motion.div className="max-w-[860px]" variants={heroParent} initial="hidden" animate="visible">
               <motion.span variants={heroChild} className="case-tag block mb-6 text-white/50">
-                minus1 · My own product, live
+                minus1 · Founder, designer and engineer · 2026
               </motion.span>
               <motion.h1
                 variants={heroChild}
                 className="font-display mb-7 text-white"
                 style={{ fontSize: "clamp(2.5rem, 4.5vw, 4.2rem)", lineHeight: 1.05 }}
               >
-                A wardrobe app that styles what you already own
+                An AI stylist that explains itself, built on the wardrobe you already own
               </motion.h1>
-              <motion.p variants={heroChild} className="text-[17px] md:text-[19px] leading-relaxed max-w-[620px] text-white/70">
-                Snap your clothes, tell minus1 about your day, and get three outfits from your own wardrobe, each with a plain
-                reason it works. I designed and launched it from first sketch to a live product in December 2026.
+              <motion.p variants={heroChild} className="text-[17px] md:text-[19px] leading-relaxed max-w-[640px] text-white/70">
+                AI reads the clothes. An eight-layer rules engine makes the call. Three outfits for the day you’re having, each
+                with a reason. Designed, engineered and shipped end to end, live at minus1.style.
               </motion.p>
               <motion.div variants={heroChild} className="flex flex-wrap items-center gap-3 mt-9">
                 {siteButton("Visit minus1.style")}
@@ -456,17 +576,22 @@ export function Minus1CaseStudy() {
               variants={heroChild}
               initial="hidden"
               animate="visible"
-              className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 mt-14 pt-8 border-t border-white/10"
+              className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-8 mt-14 pt-8 border-t border-white/10"
             >
               {[
-                ["Role", "Founder: product, brand, UX and build"],
-                ["When", "December 2026"],
-                ["Platform", "Mobile-first web app"],
-                ["Status", "Live, opening to first testers"],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="case-tag text-white/40 mb-1.5">{k}</dt>
-                  <dd className="text-white/85 text-[15px] leading-snug">{v}</dd>
+                ["8", "layer decision engine"],
+                ["10+", "people tested the live product"],
+                ["0", "LLM calls to choose an outfit"],
+                ["1", "person, design to engineering"],
+              ].map(([n, l]) => (
+                <div key={l}>
+                  <dt className="sr-only">{l}</dt>
+                  <dd>
+                    <span className="block text-white tabular-nums" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2rem, 3.4vw, 2.8rem)", letterSpacing: "-0.04em", lineHeight: 1 }}>
+                      {n}
+                    </span>
+                    <span className="block mt-2 text-white/55 text-[14px] leading-snug">{l}</span>
+                  </dd>
                 </div>
               ))}
             </motion.dl>
@@ -479,246 +604,215 @@ export function Minus1CaseStudy() {
           </FadeIn>
         </section>
 
-        {/* ── Problem ── */}
-        <section id="problem" className={`${pad} pb-20 md:pb-32`}>
+        {/* ── In short ── */}
+        <section id="short" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
-            <SectionHead
-              id="problem"
-              tag="Problem"
-              title="“Nothing to wear” in a full wardrobe"
-              body="A wardrobe holds more outfits than anyone can picture at eight in the morning. So we reach for the same few things, decide we have nothing to wear, and buy something else."
-            />
+            <SectionHead id="short" tag="In short" title="The 30-second version" />
+            <div className="grid md:grid-cols-2 gap-4 md:gap-5">
+              <FadeIn className={card}>
+                <h3 className="text-white text-[18px]" style={{ fontWeight: 500 }}>The challenge</h3>
+                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">
+                  A wardrobe holds more outfits than anyone can picture at eight in the morning. So we wear the same few things,
+                  decide we have nothing, and buy more. AI stylists answer with confident chat and no reasons, which is exactly
+                  why people don’t trust them with something as personal as what they wear.
+                </p>
+              </FadeIn>
+              <FadeIn delay={0.06} className={card}>
+                <h3 className="text-white text-[18px]" style={{ fontWeight: 500 }}>What I did</h3>
+                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">
+                  Designed and shipped a mobile-first product where AI only describes garments and a deterministic engine
+                  decides. Every recommendation is reproducible, every detail shows its source, and every look says why it works.
+                </p>
+              </FadeIn>
+              <FadeIn delay={0.1} className={card}>
+                <h3 className="text-white text-[18px]" style={{ fontWeight: 500 }}>My role</h3>
+                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">
+                  Founder: product, brand, UX and engineering. I owned the strategy, the interface, the styling engine, the data
+                  model and the launch.
+                </p>
+              </FadeIn>
+              <FadeIn delay={0.14} className={card}>
+                <h3 className="text-white text-[18px]" style={{ fontWeight: 500 }}>Constraints</h3>
+                <ul className="mt-3 space-y-2 text-white/65 text-[15px] leading-relaxed">
+                  <li><span className="text-white/90">Solo.</span> Every feature had to earn its build cost.</li>
+                  <li><span className="text-white/90">Trust before cleverness.</span> No made-up scores or details.</li>
+                  <li><span className="text-white/90">Live, not a prototype.</span> Real photos, real phones, real accounts.</li>
+                </ul>
+              </FadeIn>
+            </div>
             <WardrobeMath />
+            <FadeIn className="mt-12 md:mt-16">
+              <blockquote className="border-l-2 border-white/30 pl-6 md:pl-8 max-w-[880px]">
+                <p className="text-white text-[20px] md:text-[26px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
+                  The question was never “can AI pick an outfit?” It was “can it tell you why, and be right to?” Answering that
+                  made the design decision and the architecture decision the same one.
+                </p>
+              </blockquote>
+            </FadeIn>
           </div>
         </section>
 
-        {/* ── Principles ── */}
-        <section id="principles" className={`${pad} pb-20 md:pb-32`}>
+        {/* ── Decisions ── */}
+        <section id="decisions" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
-              id="principles"
-              tag="Principles"
+              id="decisions"
+              tag="Key decisions"
               title="Minus the noise"
-              body="The name is the brief: take things away until one good outfit is left. Four decisions shaped everything else."
+              body="The name is the brief: remove everything that doesn’t help you get dressed. Four calls shaped the product."
             />
             <Principles />
           </div>
         </section>
 
-        {/* ── Add a piece ── */}
-        <section id="add" className={`${pad} pb-20 md:pb-32`}>
+        {/* ── Engine ── */}
+        <section id="engine" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
-              id="add"
-              tag="Step 1 · Snap a piece"
-              title="A good photo in one try"
-              body="Most wardrobe apps lose people at the first photo. minus1 shows four short tips before the camera opens, then tidies the result."
+              id="engine"
+              tag="The styling engine"
+              title="Eight layers between a photo and an outfit"
+              body="The core of minus1 is an engine I designed to make styling decisions the way a good stylist argues them: from evidence, in context, with reasons. Select a layer."
             />
-            <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-4 md:gap-5 mb-16 md:mb-24">
-              <AppCard
-                src={imgPhotoTips}
-                w={750}
-                h={900}
-                alt="minus1 Take photo screen: plain background, just the item, laid out neatly, whole item in the picture"
-                caption="Four tips, each with its own line icon, shown once before the camera opens."
-              />
-              <FadeIn delay={0.08}>
-                <div className="h-full rounded-3xl p-7 md:p-10 bg-white/[0.04] ring-1 ring-white/10 flex flex-col justify-center">
-                  <Wordmark className="text-white text-[28px]" />
-                  <p className="mt-5 text-white text-[20px] md:text-[22px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
-                    Value from the first two pieces
-                  </p>
-                  <p className="mt-3 text-white/60 text-[15px] leading-relaxed">
-                    Nobody wants to photograph a whole wardrobe before seeing a single outfit. A top and a bottom are enough for a
-                    first look. After that, a progress card says what to add next, like “Add 1 bottom and 2 jackets or coats for
-                    more variety.”
-                  </p>
-                </div>
-              </FadeIn>
-            </div>
-            <TidyToggle />
+            <EngineExplorer />
           </div>
         </section>
 
-        {/* ── Check the details ── */}
-        <section id="details" className={`${pad} pb-20 md:pb-32`}>
+        {/* ── Product ── */}
+        <section id="product" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
-              id="details"
-              tag="Step 2 · Check the details"
-              title="Every guess shows where it came from"
-              body="The AI reads the photo and fills in what it can see. Each of those fields carries a small sparkle, so you always know what was guessed and what you confirmed."
+              id="product"
+              tag="The product"
+              title="Snap, check, get dressed"
+              body="Three steps on the surface. The engine’s rigour shows up as small, honest details: a sparkle on every AI guess, a word instead of a score, a reason under every look."
             />
-            <ShotRow>
-              <Shot src={scrItem} index={0} title="The piece" caption="Named from the photo, with the tidied image on top." alt="minus1 item page for a gray check overcoat" />
-              <Shot src={scrDetails} index={1} title="Details and style profile" caption="Category, colour and type marked as AI suggestions. Formality, structure and visual weight as simple scales." alt="minus1 item details with AI-suggested category, colour and type, and a style profile" />
-              <Shot src={scrWhy} index={2} title="Used in outfits" caption="The same profile feeds the styling rules, so the reasons can point back to it." alt="An outfit using the overcoat, with Why it works open" />
-            </ShotRow>
+            <TidyToggle />
+
+            <div className="mt-20 md:mt-28">
+              <ShotRow>
+                <Shot src={scrDetails} index={0} title="Check the details" caption="AI-read fields carry a sparkle until you confirm them." alt="minus1 item details with AI-suggested category, colour and type, and a style profile" />
+                <Shot src={scrBrunch} index={1} title="Set the day" caption="Occasion and weather, or your local forecast." alt="minus1 Outfits for brunch in cool weather: Accent brunch, smart casual, strong match" />
+                <Shot src={scrWhy} index={2} title="Know why" caption="Every look explains itself in plain language." alt="Why it works: slightly mixed formality, gray keeps the bottom easy to match, slight formality contrast" />
+              </ShotRow>
+            </div>
+
             <div className="grid md:grid-cols-2 gap-4 md:gap-5 mt-14 md:mt-20">
               <AppCard
                 src={imgFromPhoto}
                 w={693}
                 h={1300}
                 alt="minus1 Details card for a Uniqlo T-shirt, with occasions, seasons and High heat marked as from the photo"
-                caption="In the working app: occasions, seasons and “handles well” are labelled “from the photo”. Brand came from the user, so it has no sparkle."
+                caption="Provenance in the interface: “from the photo” where the model inferred it, nothing where you said so."
               />
               <AppCard
                 src={imgStyleProfile}
                 w={684}
                 h={990}
                 alt="minus1 Style profile card: formality smart casual, structure soft, material and texture marked suggested"
-                caption="Material and texture say “suggested”. The AI is not allowed to claim a fabric composition it can’t see."
+                caption="The ontology, made visible. Material is only ever “suggested”, because a photo can’t prove it."
               />
             </div>
           </div>
         </section>
 
-        {/* ── Outfits ── */}
-        <section id="outfits" className={`${pad} pb-20 md:pb-32`}>
+        {/* ── Build ── */}
+        <section id="build" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
-              id="outfits"
-              tag="Step 3 · Get three outfits"
-              title="Three looks for the day you’re having"
-              body="Pick the occasion and the weather, or let minus1 read your local forecast. Outfits come as flat-lay cards that swipe, with plain names and a short list of reasons."
+              id="build"
+              tag="How I built it"
+              title="Decisions first, then code, then the phone"
+              body="Owning design and engineering meant one person could hold the whole argument, from a rule in the engine to the word on the card."
             />
-            <ShotRow>
-              <Shot src={scrBrunch} index={0} title="Brunch, cool" caption="Occasion and weather set the brief. The card names the look, not a score." alt="minus1 Outfits for brunch in cool weather: Accent brunch, smart casual, strong match" />
-              <Shot src={scrWorkday} index={1} title="Change the day" caption="Switch to work and the same wardrobe gives a business look." alt="minus1 outfit called Colorful workday, business, strong match" />
-              <Shot src={scrWhy} index={2} title="Why it works" caption="Every look explains itself in a few short lines." alt="Why it works: slightly mixed formality, gray keeps the bottom easy to match, slight formality contrast" />
-            </ShotRow>
-            <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-4 md:gap-5 mt-14 md:mt-20 items-stretch">
-              <AppCard
-                src={imgWeather}
-                w={416}
-                h={470}
-                alt="minus1 Outfits header: everyday, indoor and outdoor, cool 12°C, cloudy, your area today feels like 11°C"
-                caption="Automatic local weather, added later: “Your area today: feels like 11°C, cloudy.” You can still change it."
-              />
-              <FadeIn delay={0.08}>
-                <div className="h-full rounded-3xl p-7 md:p-10 bg-white/[0.04] ring-1 ring-white/10 flex flex-col justify-center" style={{ fontFamily: M1_FONT }}>
-                  <div className="flex items-center gap-3">
-                    <span className="text-white text-[18px]" style={{ fontWeight: 600 }}>Tonal workday</span>
-                    <span className="text-[13px] px-3 py-1 rounded-full" style={{ backgroundColor: MATCH_BG, color: MATCH, fontWeight: 500 }}>Strong match</span>
-                  </div>
-                  <p className="mt-5 text-white/60 text-[15px] leading-relaxed">
-                    Names are plain on purpose, like “Tonal workday” or “Accent brunch”. The only rating is a word, because a
-                    “92% match” would claim a precision the rules don’t have.
-                  </p>
-                  <p className="mt-4 flex items-center gap-2 text-white/45 text-[13px]">
-                    <Sparkles size={14} aria-hidden="true" /> AI reads clothing photos only. A body photo, if you add one, is never sent to it.
-                  </p>
-                </div>
-              </FadeIn>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Iteration ── */}
-        <section id="iteration" className={`${pad} pb-20 md:pb-32`}>
-          <div className="max-w-[1190px] mx-auto">
-            <SectionHead
-              id="iteration"
-              tag="Iteration"
-              title="From blunt to genuinely useful on a phone"
-              body="The first item page looked like a database form. I rebuilt it mobile-first, added the Outfits screen, renamed the product minus1, and kept testing on a real iPhone."
-            />
-
-            <div className="grid md:grid-cols-[0.8fr_1.2fr] gap-4 md:gap-5">
-              <AppCard
-                src={imgEarlyCard}
-                w={780}
-                h={1160}
-                alt="An early minus1 outfit card, Tonal dinner out, with placeholder garment shapes"
-                caption="An early outfit card with placeholder shapes, used to settle the flat-lay layout before real photos."
-              />
-              <FadeIn delay={0.08}>
-                <div className="h-full rounded-3xl p-7 md:p-10 bg-white/[0.04] ring-1 ring-white/10 flex flex-col justify-center">
-                  <p className="case-tag text-white/40">First iPhone test</p>
-                  <dl className="mt-6 space-y-6">
-                    {[
-                      ["Found", "Tidy closed the page on some large photos."],
-                      ["Fixed", "Lower memory use, and an automatic lighter mode when a phone runs short."],
-                      ["Found", "Pieces added from a product link came in blank."],
-                      ["Fixed", "Links now bring in the photo, name, brand and category. Shops that block it get a screenshot route instead."],
-                    ].map(([k, v], i) => (
-                      <div key={i} className="grid grid-cols-[72px_1fr] gap-4">
-                        <dt className="text-[13px] pt-0.5" style={{ color: k === "Fixed" ? "#7FD1A8" : "rgba(255,255,255,0.45)" }}>{k}</dt>
-                        <dd className="text-white/80 text-[15px] leading-relaxed">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </FadeIn>
-            </div>
-
-            {/* Landing page versions */}
-            <FadeIn className="mt-16 md:mt-24 mb-8">
-              <h3 className="text-white text-[22px] md:text-[26px]" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
-                Twenty landing pages to say one line
-              </h3>
-              <p className="mt-3 text-white/60 text-[15px] leading-relaxed max-w-[62ch]">
-                The landing page went from a beige page with long copy, to real garment photos and a tappable phone, to a dark,
-                centred hero where the phone plays the whole flow on its own.
-              </p>
-            </FadeIn>
-            <div className="-mx-6 px-6 md:mx-0 md:px-0 flex gap-4 md:gap-5 overflow-x-auto snap-x snap-mandatory pb-4 md:pb-0 md:grid md:grid-cols-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {[
-                { src: imgLandingV5, h: 917, label: "v5", caption: "Real garment photos and an interactive phone." },
-                { src: imgLandingV10, h: 917, label: "v10", caption: "Black hero, centred, cool gray sections." },
-                { src: imgLandingNow, h: 917, label: "Live", caption: "The phone plays add, Tidy, details and outfits." },
-              ].map((v, i) => (
-                <FadeIn key={v.label} delay={i * 0.08} className="snap-center shrink-0 w-[78vw] max-w-[360px] md:w-auto md:max-w-none">
-                  <figure>
-                    <div className="rounded-2xl overflow-hidden ring-1 ring-white/10">
-                      <img src={v.src} alt={`minus1 landing page, ${v.label}`} width={1200} height={v.h} loading="lazy" decoding="async" className="block w-full h-auto" />
-                    </div>
-                    <figcaption className="mt-4">
-                      <span className="block text-white text-[15px] font-medium">{v.label}</span>
-                      <span className="block mt-1 text-white/55 text-[14px] leading-relaxed">{v.caption}</span>
-                    </figcaption>
-                  </figure>
+            <ol className="grid md:grid-cols-2 gap-4 md:gap-5">
+              {BUILD_STEPS.map((s, i) => (
+                <FadeIn key={s.k} delay={i * 0.06}>
+                  <li className={`${card} h-full list-none`}>
+                    <span className="tabular-nums text-[12px] text-white/40" style={{ fontFamily: M1_FONT }}>{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-3 text-white text-[19px]" style={{ fontWeight: 500 }}>{s.k}</h3>
+                    <p className="mt-3 text-white/65 text-[15px] leading-relaxed">{s.v}</p>
+                  </li>
                 </FadeIn>
               ))}
-            </div>
-
-            <FadeIn className="mt-14 md:mt-20">
-              <figure>
-                <div className="rounded-3xl overflow-hidden ring-1 ring-white/10">
-                  <img
-                    src={imgNoise}
-                    alt="Four frames of the Minus the noise section: Shopping, Guesswork, Made-up details and Body rules are struck out one by one, leaving 1 good outfit"
-                    width={1600}
-                    height={789}
-                    loading="lazy"
-                    decoding="async"
-                    className="block w-full h-auto"
-                  />
-                </div>
-                <figcaption className="mt-4 text-white/55 text-[14px] leading-relaxed max-w-[64ch]">
-                  “Minus the noise” became a scroll-driven section: each line is struck out as you scroll, over short video clips,
-                  until one good outfit is left.
-                </figcaption>
-              </figure>
+            </ol>
+            <FadeIn className="mt-10">
+              <ul className="flex flex-wrap gap-2" aria-label="Stack">
+                {STACK.map((t) => (
+                  <li key={t} className="text-[13px] text-white/70 px-3.5 py-1.5 rounded-full ring-1 ring-white/15">{t}</li>
+                ))}
+              </ul>
             </FadeIn>
           </div>
         </section>
 
-        {/* ── Next ── */}
-        <section id="next" className={`${pad} pb-20 md:pb-28`}>
+        {/* ── Testing ── */}
+        <section id="testing" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
-            <FadeIn>
+            <SectionHead
+              id="testing"
+              tag="Testing"
+              title="Tested by a lab, then by people"
+              body="The engine was stress-tested on synthetic wardrobes before launch. Then 10+ people used the live product with their own clothes and their own phones."
+            />
+            <div className="grid md:grid-cols-3 gap-4 md:gap-5">
+              <FadeIn className={card}>
+                <p className="text-white tabular-nums" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "2.4rem", letterSpacing: "-0.04em", lineHeight: 1 }}>228</p>
+                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">automated tests guarding the engine’s rules, ranking and edge cases.</p>
+              </FadeIn>
+              <FadeIn delay={0.06} className={card}>
+                <h3 className="text-white text-[17px]" style={{ fontWeight: 500 }}>Missing data was winning</h3>
+                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">
+                  Unanalysed pieces topped every ranking, because no data meant no tensions. Ordering tiers by evidence quality fixed it.
+                </p>
+              </FadeIn>
+              <FadeIn delay={0.12} className={card}>
+                <h3 className="text-white text-[17px]" style={{ fontWeight: 500 }}>Cold days had no coat</h3>
+                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">
+                  While outerwear was optional, cold looks skipped it. At 15°C and below it is now a required role.
+                </p>
+              </FadeIn>
+            </div>
+            <FadeIn className="mt-4 md:mt-5">
+              <div className={`${card} grid md:grid-cols-[220px_1fr] gap-4 md:gap-10`}>
+                <p className="case-tag text-white/45">On real phones</p>
+                <p className="text-white/75 text-[15px] md:text-[16px] leading-relaxed">
+                  Real use exposed what no lab could: Tidy closing the page on large photos and product links arriving empty. Tidy
+                  now uses less memory and falls back to a lighter mode on its own, and links bring in the photo, name, brand and
+                  category, with a screenshot route for shops that block it.
+                </p>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* ── Reflections ── */}
+        <section id="reflections" className={`${pad} pb-20 md:pb-28`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead id="reflections" tag="Reflections" title="What I’d tell the next team" />
+            <ol className="divide-y divide-white/10 border-y border-white/10">
+              {[
+                ["The design decision was the architecture decision.", "“Every look explains itself” is a UI promise only a rules engine can keep. Owning both sides made it one call instead of a long negotiation between two teams."],
+                ["Trust is provenance you can see.", "A small sparkle and the words “from the photo” did more for credibility than any accuracy claim could."],
+                ["Absence is a signal, not a neutral.", "The engine’s most instructive bug came from treating missing data as harmless. Designing for unknowns is part of designing for AI."],
+              ].map(([t, b], i) => (
+                <FadeIn key={t} delay={i * 0.05}>
+                  <li className="grid md:grid-cols-[64px_1fr_1.2fr] gap-3 md:gap-8 py-8">
+                    <span className="tabular-nums text-[13px] text-white/40" style={{ fontFamily: M1_FONT }}>{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="text-white text-[19px] md:text-[21px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>{t}</h3>
+                    <p className="text-white/60 text-[15px] leading-relaxed">{b}</p>
+                  </li>
+                </FadeIn>
+              ))}
+            </ol>
+
+            <FadeIn className="mt-16 md:mt-24">
               <div
                 className="relative overflow-hidden rounded-[28px] md:rounded-[36px] p-8 md:p-14 lg:p-16"
                 style={{ background: "radial-gradient(120% 120% at 50% 0%, #3a3f47 0%, #1b1c1f 60%, #141414 100%)" }}
               >
-                <span className="case-tag block mb-5 text-white/50">What’s next</span>
                 <p className="text-white max-w-[20ch]" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2rem, 4vw, 3.2rem)", lineHeight: 1.05, letterSpacing: "-0.03em" }}>
                   Your next outfit is already in there.
-                </p>
-                <p className="mt-6 text-white/65 text-[15px] md:text-[16px] leading-relaxed max-w-[56ch]">
-                  minus1 is live with sign-in, private photo storage, AI limits and full account deletion. The next step is
-                  inviting the first 10 to 20 testers and learning which outfits people actually wear.
                 </p>
                 <div className="flex flex-wrap gap-3 mt-9">{siteButton("Try minus1")}</div>
                 <Wordmark
@@ -728,10 +822,6 @@ export function Minus1CaseStudy() {
                 />
               </div>
             </FadeIn>
-            <p className="mt-8 text-white/45 text-[14px] leading-relaxed max-w-[64ch]">
-              App screens are captured from the live demo on minus1.style and from the working app. People in the “Minus the
-              noise” frames are from free stock clips.
-            </p>
           </div>
         </section>
       </div>

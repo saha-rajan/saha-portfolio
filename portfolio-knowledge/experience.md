@@ -41,8 +41,8 @@ Sources: Current Resume + Portfolio Case Studies
   * Designed a conceptual workplace emotional presence system.
 
 * **minus1** (12/2026)
-  * *Context*: Saha's own product, live at minus1.style. Designed, built and launched by Saha.
-  * A mobile-first wardrobe app that styles what you already own: snap clothes, pick the occasion and weather, get three outfits from your wardrobe with a reason each one works. Not yet opened to outside testers.
+  * *Context*: Saha's own product, live at minus1.style. Founder: product, brand, UX and engineering.
+  * A mobile-first wardrobe app that styles what you already own: AI reads the clothes, an eight-layer rules engine picks three outfits for the day with a reason for each. Tested by 10+ people on the live product.
 
 * **Relay**
   * *Context*: SVDS Design Competition 2026, made with Deepika Kakarla Prabhakar.
