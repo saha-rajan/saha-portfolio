@@ -17,10 +17,14 @@ import chemoVideo from '../../assets/optimized/card-chemobuddy.mp4';
 import chemoPoster from '../../assets/optimized/card-chemobuddy.jpg';
 import auraVideo from '../../assets/optimized/card-aura.mp4';
 import auraPoster from '../../assets/optimized/card-aura.jpg';
-import aisleVideo from '../../assets/optimized/card-aisle.mp4';
-import aislePoster from '../../assets/optimized/card-aisle.jpg';
+// Aisle is hidden while its design is reworked. To bring it back, restore these imports,
+// its entry in `projects`, and P("aisle") in the research and AI picks below.
+// import aisleVideo from '../../assets/optimized/card-aisle.mp4';
+// import aislePoster from '../../assets/optimized/card-aisle.jpg';
 import relayVideo from '../../assets/optimized/card-relay.mp4';
 import relayPoster from '../../assets/optimized/card-relay.jpg';
+import minus1Video from '../../assets/optimized/card-minus1.mp4';
+import minus1Poster from '../../assets/optimized/card-minus1.jpg';
 import asuTsmcVideo from '../../assets/optimized/card-asu-tsmc.mp4';
 import asuTsmcPoster from '../../assets/optimized/card-asu-tsmc.jpg';
 import talentVaultVideo from '../../assets/optimized/card-talentvault.mp4';
@@ -51,6 +55,14 @@ const projects: Project[] = [
     category: "UX Case Study",
     video: chemoVideo,
     poster: chemoPoster,
+    size: "col-span-1",
+  },
+  {
+    id: "minus1",
+    title: "minus1 - Style what you already own",
+    category: "Product Design · Live",
+    video: minus1Video,
+    poster: minus1Poster,
     size: "col-span-1",
   },
   {
@@ -87,14 +99,6 @@ const projects: Project[] = [
     poster: talentVaultPoster,
     size: "col-span-1",
   },
-  {
-    id: "aisle",
-    title: "Aisle",
-    category: "Product Design",
-    video: aisleVideo,
-    poster: aislePoster,
-    size: "col-span-1",
-  },
 ];
 
 // What each skill pill shows in the grid, in order: case studies by id, Studio pieces by their
@@ -108,19 +112,19 @@ const CHAKKU: Pick = { extra: "chakku" };
 const STUDIO_CLIPS = [6, 7, 8, 9]; // Boston, Somewhere Above Earth, Dinner Rush, The Seat Ahead
 const WORKS_BY_SKILL: Record<string, Pick[]> = {
   "UX": projects.map((p) => P(p.id)),
-  "0→1 products": [P("talentvault")],
+  "0→1 products": [P("minus1"), P("talentvault")],
   // mandala, turbofan, 3D character, Duolingo Halloween
   interaction: [S(12), S(22), S(1), S(21), P("relay"), P("aura")],
   // Duolingo Halloween, FFH logo, FFH key art, infographic, trifold, stickers, AI campaign, wayfinding
   graphics: [S(21), S(4), S(3), S(18), S(17), S(16), S(20), S(19)],
-  research: [P("chemobuddy"), P("aisle"), P("aura"), P("relay")],
+  research: [P("chemobuddy"), P("aura"), P("relay")],
   // TalentVault logo animation, FFH trailer, the video clips, turbofan, VR lobby, vibe-coded environment
   motion: [S(2), S(5), ...STUDIO_CLIPS.map(S), S(22), S(11), S(10)],
   "3D": [S(11), S(10), S(22), S(1)],
   // FFH trailer, FFH logo, Odu Raja
   "game design": [S(5), S(4), ODU_RAJA],
-  // Aisle, Chakku, FFH trailer, vibe-coded environment, turbofan
-  AI: [P("aisle"), CHAKKU, S(5), S(10), S(22)],
+  // Chakku, FFH trailer, vibe-coded environment, turbofan
+  AI: [P("minus1"), CHAKKU, S(5), S(10), S(22)],
 };
 
 type StudioWork = (typeof studioWorks)[number];

@@ -32,13 +32,13 @@ Sources: Current Resume + Portfolio Case Studies
   * Outcomes: 94% task completion, 65% lower information overwhelm, and 100% caregiver access.
   * Conducted user interviews and usability testing with patients and caregivers to identify treatment literacy challenges.
 
-* **AIsle**
-  * *Context*: Academic project, web-based prototype.
-  * Designed the "missing layer" for multi-agent AI workflows.
-
 * **Aura**
   * *Context*: AI-powered workplace experience designed and prototyped for Figma's 48-hour FigBuild Hackathon, using a radar-based interaction model.
   * Designed a conceptual workplace emotional presence system.
+
+* **minus1** (12/2026)
+  * *Context*: Saha's own product, live at minus1.style. Founder: product, brand, UX and engineering.
+  * A mobile-first wardrobe app that styles what you already own: AI reads the clothes, an eight-layer rules engine picks three outfits for the day with a reason for each. Tested by 10+ people on the live product.
 
 * **Relay**
   * *Context*: SVDS Design Competition 2026, made with Deepika Kakarla Prabhakar.
