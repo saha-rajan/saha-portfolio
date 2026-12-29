@@ -68,9 +68,9 @@ function Pill({ tone, children }: { tone: "ai" | "you" | "blank" | "good" | "war
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-3 bg-white rounded-xl px-3.5 py-2.5 ring-1 ring-black/5 min-h-[44px]">
-      <span className="text-[13px] text-[#5B6067]">{label}</span>
-      <span className="flex items-center gap-2 text-[14px]" style={{ fontWeight: 500 }}>{children}</span>
+    <div className="flex items-center justify-between gap-2 sm:gap-3 bg-white rounded-xl px-3 sm:px-3.5 py-2.5 ring-1 ring-black/5 min-h-[44px]">
+      <span className="text-[13px] text-[#5B6067] shrink-0">{label}</span>
+      <span className="flex flex-wrap items-center justify-end gap-2 text-[14px] min-w-0" style={{ fontWeight: 500 }}>{children}</span>
     </div>
   );
 }
@@ -92,8 +92,8 @@ function EvidenceVisual() {
   const edited = step >= 1;
   return (
     <Stage caption="A wrong colour from the photo, corrected by you. Your edit is never overwritten.">
-      <div className="grid grid-cols-[96px_1fr] gap-4 w-full items-center">
-        <Tile src={gCoat} className="h-[200px]" />
+      <div className="grid grid-cols-1 sm:grid-cols-[96px_minmax(0,1fr)] gap-3 sm:gap-4 w-full items-center">
+        <Tile src={gCoat} className="h-[112px] w-[96px] sm:w-auto sm:h-[200px]" />
         <div className="space-y-2">
           <Row label="Type">Overcoat <Pill tone="ai"><Sparkles size={11} />AI</Pill></Row>
           <Row label="Colour">
@@ -145,9 +145,9 @@ function OntologyVisual() {
   const it = ONTOLOGY_ITEMS[step];
   return (
     <Stage caption="Different garments, one shared vocabulary, so any two pieces can be compared.">
-      <div className="grid grid-cols-[96px_1fr] gap-4 w-full items-center">
+      <div className="grid grid-cols-1 sm:grid-cols-[96px_minmax(0,1fr)] gap-3 sm:gap-4 w-full items-center">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={it.name} {...swap}><Tile src={it.src} className="h-[180px]" /></motion.div>
+          <motion.div key={it.name} {...swap}><Tile src={it.src} className="h-[112px] w-[96px] sm:w-auto sm:h-[180px]" /></motion.div>
         </AnimatePresence>
         <div className="bg-white rounded-xl ring-1 ring-black/5 p-4 space-y-3.5">
           <p className="text-[14px]" style={{ fontWeight: 600 }}>{it.name}</p>
@@ -173,7 +173,7 @@ function PairVisual() {
   const step = useStep(PAIR_ROWS.length + 2, 900);
   return (
     <Stage caption="Two pieces, compared one dimension at a time. How sure it is gets its own label.">
-      <div className="grid grid-cols-[84px_1fr] gap-4 w-full items-center">
+      <div className="grid grid-cols-[64px_minmax(0,1fr)] sm:grid-cols-[84px_minmax(0,1fr)] gap-3 sm:gap-4 w-full items-center">
         <div className="space-y-2">
           <Tile src={gChambray} className="h-[96px]" />
           <Tile src={gTrousers} className="h-[96px]" />
@@ -206,7 +206,7 @@ function OutfitVisual() {
   const resolved = step >= 2;
   return (
     <Stage caption="Casual boots with a business shirt clash on their own. A coat that repeats the dark leather and wool makes it look intentional.">
-      <div className="grid grid-cols-[1fr_150px] gap-4 w-full items-center">
+      <div className="grid grid-cols-[minmax(0,1fr)_110px] sm:grid-cols-[minmax(0,1fr)_150px] gap-3 sm:gap-4 w-full items-center">
         <div className="grid grid-cols-2 gap-2">
           <Tile src={gShirt} className="h-[96px]" />
           <motion.div animate={{ opacity: withCoat ? 1 : 0.15, scale: withCoat ? 1 : 0.92 }} transition={{ duration: 0.4 }}>
@@ -346,7 +346,7 @@ function RankingVisual() {
   const decided = step > DECIDING_RUNG;
   return (
     <Stage caption="Two looks compared on a fixed ladder. Tied on hard conflicts and structure, look A wins on context, so the rest is never consulted.">
-      <div className="grid grid-cols-[1fr_120px] gap-4 w-full items-start">
+      <div className="grid grid-cols-[minmax(0,1fr)_96px] sm:grid-cols-[minmax(0,1fr)_120px] gap-3 sm:gap-4 w-full items-start">
         <ol className="space-y-1">
           {RUNGS.map((r, i) => {
             const passed = step > i;

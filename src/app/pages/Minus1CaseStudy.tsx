@@ -445,7 +445,7 @@ function EngineExplorer() {
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
   return (
-    <div className="grid md:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-4 md:gap-5 items-start">
+    <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-4 md:gap-5 items-start">
       <FadeIn>
         <div className="rounded-3xl bg-white/[0.03] ring-1 ring-white/10 p-2 md:p-3">
           {PHASES.map((ph) => (
@@ -468,7 +468,7 @@ function EngineExplorer() {
                         <span className="tabular-nums text-[12px] w-6 shrink-0" style={{ color: on ? "#fff" : "rgba(255,255,255,0.35)", fontFamily: M1_FONT }}>
                           {String(i + 1).padStart(2, "0")}
                         </span>
-                        <span className="flex-1">
+                        <span className="flex-1 min-w-0">
                           <span className="block text-[16px]" style={{ color: on ? "#fff" : "rgba(255,255,255,0.72)", fontWeight: 500 }}>
                             {l.name}
                           </span>
