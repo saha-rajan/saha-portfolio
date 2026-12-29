@@ -145,10 +145,9 @@ function OntologyVisual() {
   const it = ONTOLOGY_ITEMS[step];
   return (
     <Stage caption="Different garments, one shared vocabulary, so any two pieces can be compared.">
-      <div className="grid grid-cols-1 sm:grid-cols-[96px_minmax(0,1fr)] gap-3 sm:gap-4 w-full items-center">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={it.name} {...swap}><Tile src={it.src} className="h-[112px] w-[96px] sm:w-auto sm:h-[180px]" /></motion.div>
-        </AnimatePresence>
+      <AnimatePresence mode="wait" initial={false}>
+      <motion.div key={it.name} {...swap} className="grid grid-cols-1 sm:grid-cols-[96px_minmax(0,1fr)] gap-3 sm:gap-4 w-full items-center">
+        <Tile src={it.src} className="h-[112px] w-[96px] sm:w-auto sm:h-[180px]" />
         <div className="bg-white rounded-xl ring-1 ring-black/5 p-4 space-y-3.5">
           <p className="text-[14px]" style={{ fontWeight: 600 }}>{it.name}</p>
           <Scale key={`f${step}`} label="Formality" value={it.f[0]} of={10} text={it.ft[0]} delay={0} />
@@ -156,7 +155,8 @@ function OntologyVisual() {
           <Scale key={`w${step}`} label="Visual weight" value={it.f[2]} of={5} text={it.ft[2]} delay={0.6} />
           <div className="flex gap-1.5 pt-1">{it.tags.map((t) => <Pill key={t} tone="plain">{t}</Pill>)}</div>
         </div>
-      </div>
+      </motion.div>
+      </AnimatePresence>
     </Stage>
   );
 }

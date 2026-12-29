@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { motion, AnimatePresence, useReducedMotion, useScroll, useMotionValueEvent } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 import { ENGINE_VISUALS } from "../components/minus1/EngineVisuals";
@@ -128,7 +128,7 @@ function Shot({ src, alt, title, caption, index = 0 }: { src: Screen; alt: strin
     >
       <Phone src={src} alt={alt} />
       <figcaption className="mt-5 pr-2">
-        <span className="block text-white text-[15px] font-medium">{title}</span>
+        <span className="block text-white text-[16px] font-medium">{title}</span>
         <span className="block mt-1 text-white/55 text-[14px] leading-relaxed">{caption}</span>
       </figcaption>
     </motion.figure>
@@ -170,7 +170,7 @@ function AppCard({ src, alt, w, h, caption, className = "" }: { src: string; alt
           <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" className="block w-full h-auto" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16" style={{ background: `linear-gradient(to bottom, rgba(245,245,243,0), ${PAPER})` }} />
         </div>
-        <figcaption className="text-[14px] md:text-[15px] leading-relaxed text-[#4B4F55]" style={{ fontFamily: M1_FONT }}>
+        <figcaption className="text-[14px]  leading-relaxed text-[#4B4F55]" style={{ fontFamily: M1_FONT }}>
           {caption}
         </figcaption>
       </figure>
@@ -229,12 +229,12 @@ function WardrobeMath() {
     <FadeIn className="mt-12 md:mt-16">
       <div className="grid md:grid-cols-2 gap-4 md:gap-5" style={{ fontFamily: M1_FONT }}>
         <div className="rounded-3xl p-7 md:p-10 flex flex-col justify-center" style={{ backgroundColor: PAPER, color: INK }}>
-          <p className="text-center tabular-nums leading-none" style={{ fontWeight: 600, fontSize: "clamp(3.2rem, 7vw, 5.5rem)", letterSpacing: "-0.04em" }}>
+          <p className="text-center tabular-nums leading-none" style={{ fontWeight: 600, fontSize: "clamp(2.75rem, 5vw, 4rem)", letterSpacing: "-0.04em" }}>
             {w.outfits.toLocaleString("en-US")}
           </p>
-          <p className="text-center mt-2 text-[15px] text-[#5B6067]">possible outfits</p>
+          <p className="text-center mt-2 text-[16px] text-[#5B6067]">possible outfits</p>
           <label className="mt-9 block">
-            <span className="flex justify-between text-[15px]" style={{ fontWeight: 500 }}>
+            <span className="flex justify-between text-[16px]" style={{ fontWeight: 500 }}>
               <span>Pieces you own</span>
               <span className="tabular-nums">{pieces}</span>
             </span>
@@ -253,10 +253,10 @@ function WardrobeMath() {
           </p>
         </div>
         <div className="flex flex-col justify-center md:px-8">
-          <p className="text-white text-[22px] md:text-[26px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
+          <p className="text-white text-[20px] md:text-[22px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
             Too many to picture, so we pick from the same few.
           </p>
-          <p className="mt-4 text-white/60 text-[15px] leading-relaxed">
+          <p className="mt-4 text-white/60 text-[16px] leading-relaxed">
             Drag the slider. Even a small wardrobe holds hundreds of looks. minus1 narrows them to three for the day you’re having,
             and says why each one works.
           </p>
@@ -298,7 +298,7 @@ function Principles() {
           <article>
             <p
               className="relative inline-block"
-              style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2.1rem, 4vw, 3.4rem)", letterSpacing: "-0.04em", lineHeight: 1, color: "rgba(255,255,255,0.22)" }}
+              style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2rem, 3.4vw, 2.8rem)", letterSpacing: "-0.04em", lineHeight: 1, color: "rgba(255,255,255,0.22)" }}
             >
               {p.strike}
               <motion.span
@@ -311,10 +311,10 @@ function Principles() {
                 transition={{ duration: 0.6, delay: 0.3 + i * 0.12, ease: [0.65, 0, 0.35, 1] }}
               />
             </p>
-            <h3 className="mt-6 text-white text-[21px] md:text-[23px] leading-snug" style={{ fontWeight: 600, letterSpacing: "-0.02em" }}>
+            <h3 className="mt-6 text-white text-[20px] md:text-[22px] leading-snug" style={{ fontWeight: 600, letterSpacing: "-0.02em" }}>
               {p.title}
             </h3>
-            <p className="mt-3 text-white/60 text-[15px] leading-relaxed max-w-[48ch]">{p.body}</p>
+            <p className="mt-3 text-white/60 text-[16px] leading-relaxed max-w-[48ch]">{p.body}</p>
           </article>
         </FadeIn>
       ))}
@@ -356,17 +356,17 @@ function TidyToggle() {
               role="radio"
               aria-checked={tidy === o.v}
               onClick={() => setTidy(o.v)}
-              className="min-h-11 px-6 rounded-full text-[15px] transition-colors duration-200"
+              className="min-h-11 px-6 rounded-full text-[16px] transition-colors duration-200"
               style={{ backgroundColor: tidy === o.v ? "#E4E6E9" : "transparent", color: INK, fontWeight: 500 }}
             >
               {o.label}
             </button>
           ))}
         </div>
-        <h3 className="mt-8 text-white text-[24px] md:text-[28px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
+        <h3 className="mt-8 text-white text-[20px] md:text-[22px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
           Tidy runs on the phone, not in the cloud
         </h3>
-        <p className="mt-4 text-white/60 text-[15px] md:text-[16px] leading-relaxed max-w-[50ch]">
+        <p className="mt-4 text-white/60 text-[16px] leading-relaxed max-w-[50ch]">
           Clothes are judged on light surfaces, so every piece needs a clean cut-out. I kept background removal on the device:
           free at any scale, private by default. Generative cleanup was rejected because it can quietly redraw a logo, a texture
           or a colour. The original photo is always kept.
@@ -442,18 +442,57 @@ function LayerDetail({ index }: { index: number }) {
   return (
     <div style={{ fontFamily: M1_FONT }}>
       <Visual />
-      <h3 className="mt-6 text-[22px] md:text-[26px] leading-tight" style={{ fontWeight: 600, letterSpacing: "-0.03em" }}>
+      <h3 className="mt-6 text-[20px] md:text-[22px] leading-tight" style={{ fontWeight: 600, letterSpacing: "-0.03em" }}>
         {layer.plain}
       </h3>
-      <p className="mt-3 text-[14px] md:text-[15px] leading-relaxed text-[#4B4F55]">{layer.body}</p>
+      <p className="mt-3 text-[14px]  leading-relaxed text-[#4B4F55]">{layer.body}</p>
     </div>
   );
+}
+
+// On desktop the explorer pins while you scroll, stepping through layers 01 to 08 before the page moves on
+function useScrollMode() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const check = () => setOn(window.innerWidth >= 768 && window.innerHeight >= 720);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+  return on;
 }
 
 function EngineExplorer() {
   const [active, setActive] = useState(0);
   const reduce = useReducedMotion();
+  const scrollMode = useScrollMode();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: trackRef, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (!scrollMode) return;
+    setActive(Math.min(LAYERS.length - 1, Math.max(0, Math.floor(v * LAYERS.length))));
+  });
+  // Clicking a layer on desktop scrolls to its place in the track, so scroll and selection stay in step
+  const pick = (i: number) => {
+    const el = trackRef.current;
+    if (!scrollMode || !el) return setActive(i);
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const run = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + ((i + 0.5) / LAYERS.length) * run, behavior: reduce ? "auto" : "smooth" });
+  };
   return (
+    <div ref={trackRef} style={scrollMode ? { height: `${100 + LAYERS.length * 34}vh` } : undefined}>
+    <div className={scrollMode ? "sticky top-24" : ""}>
+    {scrollMode && (
+      <div className="flex items-center gap-3 mb-4 text-[13px] text-white/45" style={{ fontFamily: M1_FONT }} aria-hidden="true">
+        <span className="tabular-nums text-white">{String(active + 1).padStart(2, "0")}</span>
+        <span className="relative h-px flex-1 max-w-[200px] bg-white/15 overflow-hidden">
+          <motion.span className="absolute inset-y-0 left-0 bg-white" animate={{ width: `${((active + 1) / LAYERS.length) * 100}%` }} transition={{ duration: 0.3 }} />
+        </span>
+        <span className="tabular-nums">08</span>
+        <span className="ml-2">Keep scrolling to step through the engine</span>
+      </div>
+    )}
     <div className="grid grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] gap-4 md:gap-5 items-start">
       <FadeIn>
         <div className="rounded-3xl bg-white/[0.03] ring-1 ring-white/10 p-2 md:p-3">
@@ -468,10 +507,10 @@ function EngineExplorer() {
                     <li key={l.name}>
                       <button
                         type="button"
-                        onClick={() => setActive(i)}
+                        onClick={() => pick(i)}
                         onMouseEnter={() => setActive(i)}
                         aria-expanded={on}
-                        className="w-full text-left flex items-baseline gap-4 rounded-2xl px-4 md:px-5 py-3 transition-colors duration-200"
+                        className="w-full text-left flex items-baseline gap-4 rounded-2xl px-4 md:px-5 py-3 md:py-2.5 transition-colors duration-200"
                         style={{ backgroundColor: on ? "rgba(255,255,255,0.08)" : "transparent" }}
                       >
                         <span className="tabular-nums text-[12px] w-6 shrink-0" style={{ color: on ? "#fff" : "rgba(255,255,255,0.35)", fontFamily: M1_FONT }}>
@@ -509,7 +548,7 @@ function EngineExplorer() {
           ))}
         </div>
       </FadeIn>
-      <FadeIn delay={0.08} className="hidden md:block md:sticky md:top-24">
+      <FadeIn delay={0.08} className="hidden md:block">
         <div className="rounded-3xl p-6 lg:p-8" style={{ backgroundColor: PAPER, color: INK }}>
           <div className="flex items-center justify-between mb-4" style={{ fontFamily: M1_FONT }}>
             <span className="text-[13px] text-[#6B7077] tabular-nums">Layer {active + 1} of {LAYERS.length} · {LAYERS[active].name}</span>
@@ -528,6 +567,8 @@ function EngineExplorer() {
           </AnimatePresence>
         </div>
       </FadeIn>
+    </div>
+    </div>
     </div>
   );
 }
@@ -568,7 +609,7 @@ export function Minus1CaseStudy() {
       href={SITE}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full active:scale-[0.96] font-medium text-[15px] transition-transform duration-200 hover:-translate-y-0.5"
+      className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full active:scale-[0.96] font-medium text-[16px] transition-transform duration-200 hover:-translate-y-0.5"
       style={{ backgroundColor: "#FFFFFF", color: INK }}
     >
       {label}
@@ -606,7 +647,7 @@ export function Minus1CaseStudy() {
               <motion.h1
                 variants={heroChild}
                 className="font-display mb-7 text-white"
-                style={{ fontSize: "clamp(2.6rem, 5vw, 4.6rem)", lineHeight: 1.02 }}
+                style={{ fontSize: "clamp(2.5rem, 4.5vw, 3.5rem)", lineHeight: 1.05 }}
               >
                 Fewer “nothing to wear” mornings, without buying more
               </motion.h1>
@@ -675,11 +716,11 @@ export function Minus1CaseStudy() {
         {/* ── In short ── */}
         <section id="short" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
-            <SectionHead id="short" n="01" tag="Overview" title="The quick version" />
+            <SectionHead id="short" n="01" tag="In short" title="The quick version" />
             <div className="grid md:grid-cols-2 gap-x-16 gap-y-10">
               <FadeIn>
                 <p className="case-tag text-white/45 mb-3">The challenge</p>
-                <p className="text-white/90 text-[19px] md:text-[21px] leading-snug" style={{ letterSpacing: "-0.01em" }}>
+                <p className="text-white/85 text-[17px] md:text-[19px] leading-relaxed">
                   A wardrobe holds more outfits than anyone can picture at eight in the morning. So we wear the same few things,
                   decide we have nothing, and buy more. AI stylists give confident answers with no reasons, so people don’t
                   trust them with something this personal.
@@ -687,7 +728,7 @@ export function Minus1CaseStudy() {
               </FadeIn>
               <FadeIn delay={0.06}>
                 <p className="case-tag text-white/45 mb-3">What I did</p>
-                <p className="text-white/90 text-[19px] md:text-[21px] leading-snug" style={{ letterSpacing: "-0.01em" }}>
+                <p className="text-white/85 text-[17px] md:text-[19px] leading-relaxed">
                   Designed and shipped a mobile-first product where AI only describes garments and a deterministic engine
                   decides. The same wardrobe on the same day always gets the same answer, and every look says why it works.
                 </p>
@@ -696,14 +737,14 @@ export function Minus1CaseStudy() {
             <div className="grid md:grid-cols-2 gap-x-16 gap-y-10 mt-12 pt-10 border-t border-white/10">
               <FadeIn>
                 <p className="case-tag text-white/45 mb-3">My role</p>
-                <p className="text-white/65 text-[15px] leading-relaxed">
+                <p className="text-white/65 text-[16px] leading-relaxed">
                   <span className="text-white">Founder: product, brand, UX and engineering.</span> I owned the strategy, the
                   interface, the styling engine, the data model and the launch.
                 </p>
               </FadeIn>
               <FadeIn delay={0.06}>
                 <p className="case-tag text-white/45 mb-3">Constraints</p>
-                <ul className="space-y-2 text-white/65 text-[15px] leading-relaxed">
+                <ul className="space-y-2 text-white/65 text-[16px] leading-relaxed">
                   <li><span className="text-white">Solo.</span> Every feature had to earn its build cost.</li>
                   <li><span className="text-white">No made-up numbers.</span> No fake match scores or guessed details.</li>
                   <li><span className="text-white">Shipped live.</span> Real photos, real phones and real accounts from day one.</li>
@@ -713,7 +754,7 @@ export function Minus1CaseStudy() {
             <WardrobeMath />
             <FadeIn className="mt-12 md:mt-16">
               <blockquote className="border-l-2 border-white/30 pl-6 md:pl-8 max-w-[880px]">
-                <p className="text-white text-[20px] md:text-[26px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
+                <p className="text-white text-[20px] md:text-[22px] md:leading-snug leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
                   Picking an outfit is easy. Explaining why it works, and being right about it, is the hard part. Solving that
                   made the design decision and the architecture decision the same one.
                 </p>
@@ -809,8 +850,8 @@ export function Minus1CaseStudy() {
                       <span className="h-[5px] w-[5px] rounded-full bg-white" />
                     </span>
                     <p className="md:mt-7 tabular-nums text-[12px] text-white/40" style={{ fontFamily: M1_FONT }}>Step {String(i + 1).padStart(2, "0")}</p>
-                    <h3 className="mt-2 text-white text-[19px]" style={{ fontWeight: 500 }}>{s.k}</h3>
-                    <p className="mt-3 text-white/60 text-[15px] leading-relaxed">{s.v}</p>
+                    <h3 className="mt-2 text-white text-[18px]" style={{ fontWeight: 500 }}>{s.k}</h3>
+                    <p className="mt-3 text-white/60 text-[16px] leading-relaxed">{s.v}</p>
                   </li>
                 </FadeIn>
               ))}
@@ -841,8 +882,8 @@ export function Minus1CaseStudy() {
                   ["228", "automated tests guarding the engine’s rules, ranking and edge cases"],
                   ["10+", "people on the live product, with their own clothes and phones"],
                 ].map(([n, l]) => (
-                  <div key={n} className="flex-1">
-                    <p className="text-white tabular-nums" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(3rem, 6vw, 4.75rem)", letterSpacing: "-0.05em", lineHeight: 0.95 }}>{n}</p>
+                  <div key={n} className="flex-1 md:flex-none">
+                    <p className="text-white tabular-nums" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2rem, 3.4vw, 2.8rem)", letterSpacing: "-0.04em", lineHeight: 1 }}>{n}</p>
                     <p className="mt-3 text-white/55 text-[14px] leading-snug max-w-[26ch]">{l}</p>
                   </div>
                 ))}
@@ -860,8 +901,8 @@ export function Minus1CaseStudy() {
                     ["Shop links arrived empty", "Links now bring in the photo, name, brand and category, with a screenshot route for shops that block it."],
                   ].map(([k, v]) => (
                     <li key={k} className="grid md:grid-cols-2 gap-2 md:gap-10 py-5">
-                      <span className="text-white text-[17px]" style={{ fontWeight: 500 }}>{k}</span>
-                      <span className="text-white/60 text-[15px] leading-relaxed">{v}</span>
+                      <span className="text-white text-[18px]" style={{ fontWeight: 500 }}>{k}</span>
+                      <span className="text-white/60 text-[16px] leading-relaxed">{v}</span>
                     </li>
                   ))}
                 </ol>
@@ -883,8 +924,8 @@ export function Minus1CaseStudy() {
                 <FadeIn key={t} delay={i * 0.05}>
                   <li className="grid md:grid-cols-[64px_1fr_1.2fr] gap-3 md:gap-8 py-8">
                     <span className="tabular-nums text-[13px] text-white/40" style={{ fontFamily: M1_FONT }}>{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="text-white text-[19px] md:text-[21px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>{t}</h3>
-                    <p className="text-white/60 text-[15px] leading-relaxed">{b}</p>
+                    <h3 className="text-white text-[20px] md:text-[22px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>{t}</h3>
+                    <p className="text-white/60 text-[16px] leading-relaxed">{b}</p>
                   </li>
                 </FadeIn>
               ))}
@@ -895,7 +936,7 @@ export function Minus1CaseStudy() {
                 className="relative overflow-hidden rounded-[28px] md:rounded-[36px] p-8 md:p-14 lg:p-16"
                 style={{ background: "radial-gradient(120% 120% at 50% 0%, #3a3f47 0%, #1b1c1f 60%, #141414 100%)" }}
               >
-                <p className="text-white max-w-[20ch]" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2rem, 4vw, 3.2rem)", lineHeight: 1.05, letterSpacing: "-0.03em" }}>
+                <p className="text-white max-w-[20ch]" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2rem, 3.6vw, 2.75rem)", lineHeight: 1.05, letterSpacing: "-0.03em" }}>
                   Your next outfit is already in there.
                 </p>
                 <div className="flex flex-wrap gap-3 mt-9">{siteButton("Try minus1")}</div>
