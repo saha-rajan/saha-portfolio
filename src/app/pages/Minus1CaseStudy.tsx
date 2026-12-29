@@ -160,10 +160,10 @@ function SectionHead({ id, tag, title, body }: { id: string; tag: string; title:
 function AppCard({ src, alt, w, h, caption, className = "" }: { src: string; alt: string; w: number; h: number; caption: string; className?: string }) {
   return (
     <FadeIn className={className}>
-      <figure className="h-full rounded-3xl p-5 md:p-6 grid sm:grid-cols-[minmax(0,240px)_1fr] gap-5 md:gap-6 items-center bg-white">
-        <div className="relative rounded-2xl overflow-hidden bg-white ring-1 ring-black/10 max-h-[340px] w-full max-w-[240px] mx-auto">
+      <figure className="h-full rounded-3xl p-5 md:p-6 grid sm:grid-cols-[minmax(0,240px)_1fr] gap-5 md:gap-6 items-center" style={{ backgroundColor: PAPER }}>
+        <div className="relative rounded-2xl overflow-hidden bg-white ring-1 ring-black/5 max-h-[340px] w-full max-w-[240px] mx-auto">
           <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" className="block w-full h-auto" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16" style={{ background: "linear-gradient(to bottom, rgba(255,255,255,0), #FFFFFF)" }} />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16" style={{ background: `linear-gradient(to bottom, rgba(245,245,243,0), ${PAPER})` }} />
         </div>
         <figcaption className="text-[14px] md:text-[15px] leading-relaxed text-[#4B4F55]" style={{ fontFamily: M1_FONT }}>
           {caption}
