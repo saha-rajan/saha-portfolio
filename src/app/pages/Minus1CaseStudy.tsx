@@ -589,7 +589,7 @@ export function Minus1CaseStudy() {
                   <li
                     key={c}
                     className="text-[13px] px-3.5 py-1.5 rounded-full ring-1 ring-white/15"
-                    style={{ color: i === 0 ? INK : "rgba(255,255,255,0.75)", backgroundColor: i === 0 ? "#FFFFFF" : "rgba(255,255,255,0.04)", fontFamily: M1_FONT, fontWeight: i === 0 ? 600 : 400 }}
+                    style={{ color: i === 0 ? "#FFFFFF" : "rgba(255,255,255,0.75)", backgroundColor: "rgba(255,255,255,0.04)", fontFamily: M1_FONT, fontWeight: i === 0 ? 500 : 400 }}
                   >
                     {c}
                   </li>
