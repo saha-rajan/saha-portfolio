@@ -143,14 +143,19 @@ function ShotRow({ children }: { children: ReactNode }) {
   );
 }
 
-function SectionHead({ id, tag, title, body }: { id: string; tag: string; title: string; body?: string }) {
+function SectionHead({ id, n, tag, title, body, light = false }: { id: string; n: string; tag: string; title: string; body?: string; light?: boolean }) {
   return (
     <FadeIn className="mb-12 md:mb-16">
-      <span id={`${id}-label`} className="case-tag block mb-5" style={{ color: ACCENT }}>
-        {tag}
-      </span>
-      <h2 className="case-section-title">{title}</h2>
-      {body && <p className="case-body-lg text-white/60 mt-5 max-w-[760px]">{body}</p>}
+      <div className={`flex items-baseline gap-4 pt-5 mb-8 md:mb-10 border-t ${light ? "border-black/15" : "border-white/15"}`}>
+        <span className="tabular-nums text-[13px]" style={{ fontFamily: M1_FONT, fontWeight: 600, color: light ? INK : "#FFFFFF" }}>
+          {n}
+        </span>
+        <span id={`${id}-label`} className="case-tag" style={{ color: light ? "#5B6067" : ACCENT }}>
+          {tag}
+        </span>
+      </div>
+      <h2 className="case-section-title" style={light ? { color: INK } : undefined}>{title}</h2>
+      {body && <p className={`case-body-lg mt-5 max-w-[760px] ${light ? "text-black/60" : "text-white/60"}`}>{body}</p>}
     </FadeIn>
   );
 }
@@ -247,7 +252,7 @@ function WardrobeMath() {
             {w.tops} tops, {w.bottoms} bottoms, {w.shoes} pairs of shoes, {w.jackets} jackets
           </p>
         </div>
-        <div className="rounded-3xl p-7 md:p-10 flex flex-col justify-center bg-white/[0.04] ring-1 ring-white/10">
+        <div className="flex flex-col justify-center md:px-8">
           <p className="text-white text-[22px] md:text-[26px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
             Too many to picture, so we pick from the same few.
           </p>
@@ -287,25 +292,29 @@ const PRINCIPLES = [
 function Principles() {
   const reduce = useReducedMotion();
   return (
-    <div className="grid md:grid-cols-2 gap-4 md:gap-5">
+    <div className="grid md:grid-cols-2 gap-x-16 gap-y-14 md:gap-y-20">
       {PRINCIPLES.map((p, i) => (
         <FadeIn key={p.title} delay={i * 0.06}>
-          <article className="group h-full rounded-3xl p-7 md:p-9 bg-white/[0.04] ring-1 ring-white/10 transition-colors duration-300 hover:bg-white/[0.07]">
-            <p className="relative inline-block text-white/40 text-[15px]" style={{ fontFamily: M1_FONT }}>
+          <article>
+            <p
+              className="relative inline-block"
+              style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2.1rem, 4vw, 3.4rem)", letterSpacing: "-0.04em", lineHeight: 1, color: "rgba(20,20,20,0.2)" }}
+            >
               {p.strike}
               <motion.span
                 aria-hidden="true"
-                className="absolute left-[-4%] right-[-4%] top-1/2 h-[1.5px] bg-white/60 origin-left"
+                className="absolute left-[-3%] right-[-3%] top-[55%] h-[3px] origin-left"
+                style={{ backgroundColor: INK }}
                 initial={{ scaleX: reduce ? 1 : 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.6, delay: 0.3 + i * 0.12, ease: [0.65, 0, 0.35, 1] }}
               />
             </p>
-            <h3 className="mt-5 text-white text-[21px] md:text-[23px] leading-snug" style={{ fontWeight: 500, letterSpacing: "-0.02em" }}>
+            <h3 className="mt-6 text-[21px] md:text-[23px] leading-snug" style={{ color: INK, fontWeight: 600, letterSpacing: "-0.02em" }}>
               {p.title}
             </h3>
-            <p className="mt-3 text-white/60 text-[15px] leading-relaxed">{p.body}</p>
+            <p className="mt-3 text-[15px] leading-relaxed max-w-[48ch]" style={{ color: "#5B6067" }}>{p.body}</p>
           </article>
         </FadeIn>
       ))}
@@ -567,7 +576,6 @@ export function Minus1CaseStudy() {
     </a>
   );
 
-  const card = "rounded-3xl p-7 md:p-9 bg-white/[0.04] ring-1 ring-white/10";
 
   return (
     <div className="case-polish min-h-screen font-sans bg-black text-white selection:bg-white selection:text-black">
@@ -667,36 +675,38 @@ export function Minus1CaseStudy() {
         {/* ── In short ── */}
         <section id="short" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
-            <SectionHead id="short" tag="In short" title="The 30-second version" />
-            <div className="grid md:grid-cols-2 gap-4 md:gap-5">
-              <FadeIn className={card}>
-                <h3 className="text-white text-[18px]" style={{ fontWeight: 500 }}>The challenge</h3>
-                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">
+            <SectionHead id="short" n="01" tag="In short" title="The 30-second version" />
+            <div className="grid md:grid-cols-2 gap-x-16 gap-y-10">
+              <FadeIn>
+                <p className="case-tag text-white/45 mb-3">The challenge</p>
+                <p className="text-white/90 text-[19px] md:text-[21px] leading-snug" style={{ letterSpacing: "-0.01em" }}>
                   A wardrobe holds more outfits than anyone can picture at eight in the morning. So we wear the same few things,
-                  decide we have nothing, and buy more. AI stylists answer with confident chat and no reasons, which is exactly
-                  why people don’t trust them with something as personal as what they wear.
+                  decide we have nothing, and buy more. AI stylists answer with confident chat and no reasons, so nobody trusts
+                  them with something this personal.
                 </p>
               </FadeIn>
-              <FadeIn delay={0.06} className={card}>
-                <h3 className="text-white text-[18px]" style={{ fontWeight: 500 }}>What I did</h3>
-                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">
+              <FadeIn delay={0.06}>
+                <p className="case-tag text-white/45 mb-3">What I did</p>
+                <p className="text-white/90 text-[19px] md:text-[21px] leading-snug" style={{ letterSpacing: "-0.01em" }}>
                   Designed and shipped a mobile-first product where AI only describes garments and a deterministic engine
                   decides. Every recommendation is reproducible, every detail shows its source, and every look says why it works.
                 </p>
               </FadeIn>
-              <FadeIn delay={0.1} className={card}>
-                <h3 className="text-white text-[18px]" style={{ fontWeight: 500 }}>My role</h3>
-                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">
-                  Founder: product, brand, UX and engineering. I owned the strategy, the interface, the styling engine, the data
-                  model and the launch.
+            </div>
+            <div className="grid md:grid-cols-2 gap-x-16 gap-y-10 mt-12 pt-10 border-t border-white/10">
+              <FadeIn>
+                <p className="case-tag text-white/45 mb-3">My role</p>
+                <p className="text-white/65 text-[15px] leading-relaxed">
+                  <span className="text-white">Founder: product, brand, UX and engineering.</span> I owned the strategy, the
+                  interface, the styling engine, the data model and the launch.
                 </p>
               </FadeIn>
-              <FadeIn delay={0.14} className={card}>
-                <h3 className="text-white text-[18px]" style={{ fontWeight: 500 }}>Constraints</h3>
-                <ul className="mt-3 space-y-2 text-white/65 text-[15px] leading-relaxed">
-                  <li><span className="text-white/90">Solo.</span> Every feature had to earn its build cost.</li>
-                  <li><span className="text-white/90">Trust before cleverness.</span> No made-up scores or details.</li>
-                  <li><span className="text-white/90">Live, not a prototype.</span> Real photos, real phones, real accounts.</li>
+              <FadeIn delay={0.06}>
+                <p className="case-tag text-white/45 mb-3">Constraints</p>
+                <ul className="space-y-2 text-white/65 text-[15px] leading-relaxed">
+                  <li><span className="text-white">Solo.</span> Every feature had to earn its build cost.</li>
+                  <li><span className="text-white">Trust before cleverness.</span> No made-up scores or details.</li>
+                  <li><span className="text-white">Live, not a prototype.</span> Real photos, real phones, real accounts.</li>
                 </ul>
               </FadeIn>
             </div>
@@ -713,23 +723,28 @@ export function Minus1CaseStudy() {
         </section>
 
         {/* ── Decisions ── */}
-        <section id="decisions" className={`${pad} pb-20 md:pb-32`}>
+        <div style={{ backgroundColor: PAPER }}>
+        <section id="decisions" className={`${pad} pt-20 md:pt-32 pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
               id="decisions"
+              n="02"
               tag="Key decisions"
               title="Minus the noise"
               body="The name is the brief: remove everything that doesn’t help you get dressed. Four calls shaped the product."
+              light
             />
             <Principles />
           </div>
         </section>
+        </div>
 
         {/* ── Engine ── */}
-        <section id="engine" className={`${pad} pb-20 md:pb-32`}>
+        <section id="engine" className={`${pad} pt-20 md:pt-32 pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
               id="engine"
+              n="03"
               tag="The styling engine"
               title="Eight layers between a photo and an outfit"
               body="The core of minus1 is an engine I designed to argue like a good stylist: from evidence, in context, with reasons. It works in three phases: understand the clothes, judge how they go together, choose the best three. Hover or tap a layer to see it work."
@@ -743,6 +758,7 @@ export function Minus1CaseStudy() {
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
               id="product"
+              n="04"
               tag="The product"
               title="Snap, check, get dressed"
               body="Three steps on the surface. The engine’s rigour shows up as small, honest details: a sparkle on every AI guess, a word instead of a score, a reason under every look."
@@ -781,22 +797,28 @@ export function Minus1CaseStudy() {
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
               id="build"
+              n="05"
               tag="How I built it"
               title="Decisions first, then code, then the phone"
               body="Owning design and engineering meant one person could hold the whole argument, from a rule in the engine to the word on the card."
             />
-            <ol className="grid md:grid-cols-2 gap-4 md:gap-5">
+            <ol className="relative grid md:grid-cols-4 gap-10 md:gap-8">
+              <span aria-hidden="true" className="hidden md:block absolute left-0 right-0 top-[7px] h-px bg-white/15" />
+              <span aria-hidden="true" className="md:hidden absolute left-[7px] top-2 bottom-2 w-px bg-white/15" />
               {BUILD_STEPS.map((s, i) => (
-                <FadeIn key={s.k} delay={i * 0.06}>
-                  <li className={`${card} h-full list-none`}>
-                    <span className="tabular-nums text-[12px] text-white/40" style={{ fontFamily: M1_FONT }}>{String(i + 1).padStart(2, "0")}</span>
-                    <h3 className="mt-3 text-white text-[19px]" style={{ fontWeight: 500 }}>{s.k}</h3>
-                    <p className="mt-3 text-white/65 text-[15px] leading-relaxed">{s.v}</p>
+                <FadeIn key={s.k} delay={i * 0.08}>
+                  <li className="relative list-none pl-9 md:pl-0">
+                    <span aria-hidden="true" className="absolute left-0 top-[3px] md:relative md:top-0 flex h-[15px] w-[15px] items-center justify-center rounded-full bg-black ring-1 ring-white/40">
+                      <span className="h-[5px] w-[5px] rounded-full bg-white" />
+                    </span>
+                    <p className="md:mt-7 tabular-nums text-[12px] text-white/40" style={{ fontFamily: M1_FONT }}>Step {String(i + 1).padStart(2, "0")}</p>
+                    <h3 className="mt-2 text-white text-[19px]" style={{ fontWeight: 500 }}>{s.k}</h3>
+                    <p className="mt-3 text-white/60 text-[15px] leading-relaxed">{s.v}</p>
                   </li>
                 </FadeIn>
               ))}
             </ol>
-            <FadeIn className="mt-10">
+            <FadeIn className="mt-14 md:mt-16">
               <ul className="flex flex-wrap gap-2" aria-label="Stack">
                 {STACK.map((t) => (
                   <li key={t} className="text-[13px] text-white/70 px-3.5 py-1.5 rounded-full ring-1 ring-white/15">{t}</li>
@@ -811,45 +833,50 @@ export function Minus1CaseStudy() {
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
               id="testing"
+              n="06"
               tag="Testing"
               title="Tested by a lab, then by people"
               body="The engine was stress-tested on synthetic wardrobes before launch. Then 10+ people used the live product with their own clothes and their own phones."
             />
-            <div className="grid md:grid-cols-3 gap-4 md:gap-5">
-              <FadeIn className={card}>
-                <p className="text-white tabular-nums" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "2.4rem", letterSpacing: "-0.04em", lineHeight: 1 }}>228</p>
-                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">automated tests guarding the engine’s rules, ranking and edge cases.</p>
+            <div className="grid md:grid-cols-[minmax(0,300px)_1fr] gap-12 md:gap-20">
+              <FadeIn className="flex md:flex-col gap-10 md:gap-12">
+                {[
+                  ["228", "automated tests guarding the engine’s rules, ranking and edge cases"],
+                  ["10+", "people on the live product, with their own clothes and phones"],
+                ].map(([n, l]) => (
+                  <div key={n} className="flex-1">
+                    <p className="text-white tabular-nums" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(3rem, 6vw, 4.75rem)", letterSpacing: "-0.05em", lineHeight: 0.95 }}>{n}</p>
+                    <p className="mt-3 text-white/55 text-[14px] leading-snug max-w-[26ch]">{l}</p>
+                  </div>
+                ))}
               </FadeIn>
-              <FadeIn delay={0.06} className={card}>
-                <h3 className="text-white text-[17px]" style={{ fontWeight: 500 }}>Missing data was winning</h3>
-                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">
-                  Unanalysed pieces topped every ranking, because no data meant no tensions. Ordering tiers by evidence quality fixed it.
-                </p>
-              </FadeIn>
-              <FadeIn delay={0.12} className={card}>
-                <h3 className="text-white text-[17px]" style={{ fontWeight: 500 }}>Cold days had no coat</h3>
-                <p className="mt-3 text-white/65 text-[15px] leading-relaxed">
-                  While outerwear was optional, cold looks skipped it. At 15°C and below it is now a required role.
-                </p>
+              <FadeIn delay={0.08}>
+                <div className="hidden md:grid grid-cols-2 gap-10 pb-3 text-[13px] text-white/40" style={{ fontFamily: M1_FONT }}>
+                  <span>What broke</span>
+                  <span>The fix</span>
+                </div>
+                <ol className="divide-y divide-white/10 border-y border-white/10">
+                  {[
+                    ["Missing data was winning", "Unanalysed pieces topped every ranking, because no data meant no tensions. Tiers now rank by evidence quality first."],
+                    ["Cold days had no coat", "With outerwear optional, cold looks skipped it. At 15°C and below it is now a required role."],
+                    ["Tidy crashed on big photos", "It now uses less memory and falls back to a lighter mode on its own."],
+                    ["Shop links arrived empty", "Links now bring in the photo, name, brand and category, with a screenshot route for shops that block it."],
+                  ].map(([k, v]) => (
+                    <li key={k} className="grid md:grid-cols-2 gap-2 md:gap-10 py-5">
+                      <span className="text-white text-[17px]" style={{ fontWeight: 500 }}>{k}</span>
+                      <span className="text-white/60 text-[15px] leading-relaxed">{v}</span>
+                    </li>
+                  ))}
+                </ol>
               </FadeIn>
             </div>
-            <FadeIn className="mt-4 md:mt-5">
-              <div className={`${card} grid md:grid-cols-[220px_1fr] gap-4 md:gap-10`}>
-                <p className="case-tag text-white/45">On real phones</p>
-                <p className="text-white/75 text-[15px] md:text-[16px] leading-relaxed">
-                  Real use exposed what no lab could: Tidy closing the page on large photos and product links arriving empty. Tidy
-                  now uses less memory and falls back to a lighter mode on its own, and links bring in the photo, name, brand and
-                  category, with a screenshot route for shops that block it.
-                </p>
-              </div>
-            </FadeIn>
           </div>
         </section>
 
         {/* ── Reflections ── */}
         <section id="reflections" className={`${pad} pb-20 md:pb-28`}>
           <div className="max-w-[1190px] mx-auto">
-            <SectionHead id="reflections" tag="Reflections" title="What I’d tell the next team" />
+            <SectionHead id="reflections" n="07" tag="Reflections" title="What I’d tell the next team" />
             <ol className="divide-y divide-white/10 border-y border-white/10">
               {[
                 ["The design decision was the architecture decision.", "“Every look explains itself” is a UI promise only a rules engine can keep. Owning both sides made it one call instead of a long negotiation between two teams."],
