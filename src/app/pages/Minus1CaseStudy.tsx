@@ -615,7 +615,7 @@ export function Minus1CaseStudy() {
               variants={heroChild}
               initial="hidden"
               animate="visible"
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-8 mt-14 pt-8 border-t border-white/10"
+              className="grid grid-cols-2 md:grid-cols-3 lg:flex lg:justify-between gap-x-8 gap-y-8 mt-14 pt-8 border-t border-white/10"
             >
               {[
                 ["8", "layer decision engine"],
@@ -629,7 +629,7 @@ export function Minus1CaseStudy() {
                     <span className="block text-white tabular-nums" style={{ fontFamily: M1_FONT, fontWeight: 600, fontSize: "clamp(2rem, 3.4vw, 2.8rem)", letterSpacing: "-0.04em", lineHeight: 1 }}>
                       {n}
                     </span>
-                    <span className="block mt-2 text-white/55 text-[14px] leading-snug">{l}</span>
+                    <span className="block mt-2 text-white/55 text-[14px] leading-snug lg:whitespace-nowrap">{l}</span>
                   </dd>
                 </div>
               ))}
