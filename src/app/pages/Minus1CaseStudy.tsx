@@ -20,6 +20,7 @@ import scrWhySm from "../../assets/minus1/why-644.webp";
 import imgFromPhoto from "../../assets/minus1/from-the-photo.webp";
 import imgStyleProfile from "../../assets/minus1/style-profile.webp";
 import imgIpad from "../../assets/minus1/ipad-outfits.webp";
+import imgIpadWardrobe from "../../assets/minus1/ipad-wardrobe.webp";
 
 type Screen = { lg: string; sm: string };
 const scrAdd: Screen = { lg: scrAddLg, sm: scrAddSm };
@@ -816,6 +817,20 @@ export function Minus1CaseStudy() {
               title="Add a piece, set the day, see why"
               body="The engine stays out of sight. What you see is a sparkle on anything the AI guessed, a plain word where other apps show a score, and a reason under every look."
             />
+            <FadeIn className="mb-20 md:mb-28">
+              <figure>
+                <img
+                  src={imgIpadWardrobe}
+                  alt="minus1 on an iPad by the wardrobe, showing three brunch outfits, while someone picks a jacket in the background"
+                  width={1446}
+                  height={810}
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-full h-auto rounded-[24px] md:rounded-[32px]"
+                />
+                <figcaption className="mt-4 text-white/55 text-[14px]">Made for the moment you’re standing at the wardrobe.</figcaption>
+              </figure>
+            </FadeIn>
             <TidyToggle />
 
             <div className="mt-20 md:mt-28">
