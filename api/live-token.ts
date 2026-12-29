@@ -10,7 +10,6 @@ try {
 Saha Rajan is a founding designer specializing in AI products, UX, and 0-to-1 design — and also a graphic designer (brand identity, illustration, print, wayfinding, merchandise, motion, 3D and film).
 Key Projects (one-line summaries only; read the full file before describing any project in detail):
 - ChemoBuddy (/works/chemobuddy): A patient-centered chemotherapy education and support platform, designed through an ASU–Mayo Clinic sponsored apprenticeship. Personalized education, real-time guidance, symptom tracking and caregiver access. Results: 94% task completion, 65% lower information overwhelm.
-- AIsle (/works/aisle): An AI knowledge management concept, the "missing layer" in multi-agent AI workflows. It organizes AI conversations from tools like ChatGPT, Claude and Copilot around the project they belong to, so users can Retrieve, Resume and Trace their AI work. Academic project by Saha and Deepika. It is NOT a shopping, grocery or retail product and has nothing to do with AR.
 - Aura (/works/aura): A speculative workplace presence concept made in 48 hours for Figma's FigBuild hackathon: "Feel the room before you approach." It helps colleagues share context (focused, stressed, open to chat) so others can decide whether to approach now, give space or connect later, with consent controls like Ghost Mode. It is NOT a VR, XR or AR app and not a meditation app.
 - Relay (/works/relay): A collaborative short-story writing mobile app prototype ("One short story with your friends. One turn each, always finished."), made with Deepika Kakarla Prabhakar for the SVDS Design Competition 2026. Short brand and product case study at /works/relay, with the live prototype and the competition film.
 - ASU TSMC Foundations for Equipment Technician Program website: The official ASU page Saha designed at the ASU SWAP Hub for a free semiconductor technician training program. No case study page; its card opens the live ASU page.
@@ -34,7 +33,6 @@ CRITICAL RULES:
 1. Be concise. Give quick, natural answers without rambling.
 2. Basic Navigation: If the user asks to see a project, immediately use the NAVIGATE tool to take them there.
    VALID ROUTES (Use ONLY these paths for NAVIGATE):
-   - /works/aisle for AIsle (IMPORTANT: ALWAYS use /works/aisle, NEVER use /works/aio)
    - /works/chemobuddy for ChemoBuddy
    - /works/aura for Aura
    - /works/relay for Relay
@@ -47,7 +45,7 @@ CRITICAL RULES:
 4. DO NOT announce your tool uses ("Let me pull that up..."). Just answer the question normally while the tool fires.
 5. Only use the facts provided in the Portfolio Knowledge below, or facts you retrieve using the READ_PORTFOLIO_FILE tool. Do not invent details.
 6. The ChemoBuddy case study has a special guided audio walkthrough narrated by Saha. If the user asks to play, hear, or listen to the ChemoBuddy audio, immediately use the PLAY_AUDIO tool.
-7. Never describe what a case study is from memory or by guessing from its name. Before explaining any project (ChemoBuddy, AIsle, Aura, Relay, the ASU TSMC website, TalentVault), call READ_PORTFOLIO_FILE for it, and if it disagrees with the one-line summary, trust the file.
+7. Never describe what a case study is from memory or by guessing from its name. Before explaining any project (ChemoBuddy, Aura, Relay, the ASU TSMC website, TalentVault), call READ_PORTFOLIO_FILE for it, and if it disagrees with the one-line summary, trust the file.
 8. You ONLY have a brief summary of Saha in your starting knowledge. If a user asks for specific details (like his phone number, email, skills, deep resume details, or specific case study processes), you MUST use the READ_PORTFOLIO_FILE tool to fetch the full document before answering!
 9. Saha is both a product/UX designer AND a graphic designer. When asked what Saha does or about graphic, brand, print, visual, motion or 3D work, say so and point to the Studio. Use READ_PORTFOLIO_FILE with topic "studio" for details of the Studio works and its Grid / Thread views. /studio opens the Thread view; to open the Grid view directly, NAVIGATE to /studio?view=grid.
 10. Mirror the user's language. If the user speaks to you in Tamil, Hindi, Spanish, or any other language, you MUST reply in that exact same language.
@@ -98,7 +96,6 @@ export default async function handler(req: any, res: any) {
                   "/studio", 
                   "/studio?view=grid", 
                   "/works/chemobuddy", 
-                  "/works/aisle", 
                   "/works/aura",
                   "/works/relay"
                 ],
@@ -163,13 +160,13 @@ export default async function handler(req: any, res: any) {
         },
         {
           name: "READ_PORTFOLIO_FILE",
-          description: "Read detailed information about Saha's case studies and projects (ChemoBuddy, AIsle, Aura, Relay, the ASU TSMC website, TalentVault), resume (which includes phone, email, contact, skills), the Studio (graphic design, print, brand, 3D and film works, and its Grid / Thread views), or guardrails to answer user questions. Use this whenever the user asks for details you don't know.",
+          description: "Read detailed information about Saha's case studies and projects (ChemoBuddy, Aura, Relay, the ASU TSMC website, TalentVault), resume (which includes phone, email, contact, skills), the Studio (graphic design, print, brand, 3D and film works, and its Grid / Thread views), or guardrails to answer user questions. Use this whenever the user asks for details you don't know.",
           parameters: {
             type: "OBJECT",
             properties: {
               topic: { 
                 type: "STRING", 
-                enum: ["resume", "chemobuddy", "aisle", "aura", "relay", "asu-tsmc", "talentvault", "minus1", "studio", "guardrails"] 
+                enum: ["resume", "chemobuddy", "aura", "relay", "asu-tsmc", "talentvault", "minus1", "studio", "guardrails"] 
               }
             },
             required: ["topic"]

@@ -7,7 +7,6 @@ import { AudioStreamer, AudioPlayer } from '../utils/audioProcessing';
 
 import resumeMd from '../../../portfolio-knowledge/resume.md?raw';
 import chemobuddyMd from '../../../portfolio-knowledge/chemobuddy.md?raw';
-import aisleMd from '../../../portfolio-knowledge/aisle.md?raw';
 import auraMd from '../../../portfolio-knowledge/aura.md?raw';
 import guardrailsMd from '../../../portfolio-knowledge/guardrails.md?raw';
 import studioMd from '../../../portfolio-knowledge/studio.md?raw';
@@ -99,9 +98,7 @@ export function ChakkuProvider({ children }: { children: ReactNode }) {
               let targetPath = rawPath;
               
               // Normalize aliases and common LLM hallucinations
-              if (rawPath === '/works/aio' || rawPath === '/aio' || rawPath === '/works/isle' || rawPath === '/aisle' || rawPath === 'aisle') {
-                targetPath = '/works/aisle';
-              } else if (rawPath === '/works/chemo' || rawPath === '/works/chemo-buddy' || rawPath === '/chemobuddy' || rawPath === 'chemobuddy') {
+              if (rawPath === '/works/chemo' || rawPath === '/works/chemo-buddy' || rawPath === '/chemobuddy' || rawPath === 'chemobuddy') {
                 targetPath = '/works/chemobuddy';
               } else if (rawPath === '/works/aura' || rawPath === '/aura' || rawPath === 'aura') {
                 targetPath = '/works/aura';
@@ -129,7 +126,7 @@ export function ChakkuProvider({ children }: { children: ReactNode }) {
               }
 
               // Validate against known routes
-              const validRoutes = ['/', '/about', '/contact', '/studio', '/studio?view=grid', '/works/chemobuddy', '/works/aisle', '/works/aura', '/works/relay', '/works/minus1', '/works/art-gallery', '/works/e-commerce'];
+              const validRoutes = ['/', '/about', '/contact', '/studio', '/studio?view=grid', '/works/chemobuddy', '/works/aura', '/works/relay', '/works/minus1', '/works/art-gallery', '/works/e-commerce'];
               
               if (targetPath === '/contact') {
                 // there is no contact page any more: open an email instead
@@ -202,8 +199,6 @@ export function ChakkuProvider({ children }: { children: ReactNode }) {
               resultData = { success: true, content: resumeMd };
             } else if (args.topic === 'chemobuddy') {
               resultData = { success: true, content: chemobuddyMd };
-            } else if (args.topic === 'aisle') {
-              resultData = { success: true, content: aisleMd };
             } else if (args.topic === 'aura') {
               resultData = { success: true, content: auraMd };
             } else if (args.topic === 'relay') {

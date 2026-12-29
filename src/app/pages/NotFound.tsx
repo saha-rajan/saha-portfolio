@@ -42,10 +42,6 @@ export function NotFound() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-left">
-          <Link to="/works/aisle" className="p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors group">
-            <span className="block text-sm text-white/40 mb-1">Case Study</span>
-            <span className="font-medium group-hover:text-white transition-colors">AIsle</span>
-          </Link>
           <Link to="/works/chemobuddy" className="p-4 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition-colors group">
             <span className="block text-sm text-white/40 mb-1">Case Study</span>
             <span className="font-medium group-hover:text-white transition-colors">ChemoBuddy</span>

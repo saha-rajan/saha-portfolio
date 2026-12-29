@@ -10,7 +10,8 @@ import { ChemoBuddyCaseStudy } from "./pages/ChemoBuddyCaseStudy";
 import { AuraCaseStudy } from "./pages/AuraCaseStudy";
 import { About } from "./pages/About";
 import { StudioDetail } from "./pages/StudioDetail";
-import { AIsleCaseStudy } from "./pages/AIsleCaseStudy";
+// Aisle is hidden while its design is reworked; restore this import and its route to bring it back.
+// import { AIsleCaseStudy } from "./pages/AIsleCaseStudy";
 import { RelayCaseStudy } from "./pages/RelayCaseStudy";
 import { Minus1CaseStudy } from "./pages/Minus1CaseStudy";
 import Grid from "../imports/Grid";
@@ -56,7 +57,6 @@ function Layout() {
       "/studio": "Studio | Saha's Portfolio",
       "/works/chemobuddy": "Chemo Buddy Case Study | Saha's Portfolio",
       "/works/aura": "AURA Case Study | Saha's Portfolio",
-      "/works/aisle": "AIsle Case Study | Saha's Portfolio",
       "/works/relay": "Relay Case Study | Saha's Portfolio",
     };
     
@@ -139,8 +139,9 @@ const router = createBrowserRouter([
         element: <AuraCaseStudy />,
       },
       {
+        // Aisle is hidden for now: send visitors home
         path: "/works/aisle",
-        element: <AIsleCaseStudy />,
+        element: <Navigate to="/" replace />,
       },
       {
         path: "/works/relay",
@@ -161,7 +162,7 @@ const router = createBrowserRouter([
       // Aliases / Redirects
       {
         path: "/works/aio",
-        element: <Navigate to="/works/aisle" replace />,
+        element: <Navigate to="/" replace />,
       },
       {
         path: "/works/chemo-buddy",
