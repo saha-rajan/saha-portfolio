@@ -156,14 +156,16 @@ function SectionHead({ id, tag, title, body }: { id: string; tag: string; title:
 }
 
 // A flat screenshot from the working app on a light card
+// A cropped screen from the working app, kept to phone width so it reads as a detail, not a poster
 function AppCard({ src, alt, w, h, caption, className = "" }: { src: string; alt: string; w: number; h: number; caption: string; className?: string }) {
   return (
     <FadeIn className={className}>
-      <figure className="h-full rounded-3xl p-3 md:p-4 flex flex-col" style={{ backgroundColor: PAPER }}>
-        <div className="rounded-2xl overflow-hidden bg-white ring-1 ring-black/5">
+      <figure className="h-full rounded-3xl p-5 md:p-6 grid sm:grid-cols-[minmax(0,240px)_1fr] gap-5 md:gap-6 items-center" style={{ backgroundColor: PAPER }}>
+        <div className="relative rounded-2xl overflow-hidden bg-white ring-1 ring-black/5 max-h-[340px] w-full max-w-[240px] mx-auto">
           <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" className="block w-full h-auto" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16" style={{ background: `linear-gradient(to bottom, rgba(245,245,243,0), ${PAPER})` }} />
         </div>
-        <figcaption className="mt-4 px-2 pb-1 text-[14px] leading-relaxed text-[#4B4F55]" style={{ fontFamily: M1_FONT }}>
+        <figcaption className="text-[14px] md:text-[15px] leading-relaxed text-[#4B4F55]" style={{ fontFamily: M1_FONT }}>
           {caption}
         </figcaption>
       </figure>
@@ -747,7 +749,7 @@ export function Minus1CaseStudy() {
                 w={684}
                 h={990}
                 alt="minus1 Style profile card: formality smart casual, structure soft, material and texture marked suggested"
-                caption="The ontology, made visible. Material is only ever “suggested”, because a photo can’t prove it."
+                caption="The shared style vocabulary, made visible. Material is only ever “suggested”, because a photo can’t prove it."
               />
             </div>
           </div>
