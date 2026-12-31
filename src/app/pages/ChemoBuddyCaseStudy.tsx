@@ -16,126 +16,144 @@ import { ACCENT, ALERT, CountUp, DEEP, FadeIn, MINT, SectionHead, TEAL, pad, plu
 
 // Screens exported from the ChemoBuddy Figma file at 3x (1125 × 2436), WebP.
 // Each comes in two sizes: the 3x export, and a 750px copy for phones
-import dash0Lg from "../../assets/chemobuddy/cb-dash-0.webp";
-import dash0Sm from "../../assets/chemobuddy/cb-dash-0-750.webp";
-import dash10Lg from "../../assets/chemobuddy/cb-dash-10.webp";
-import dash10Sm from "../../assets/chemobuddy/cb-dash-10-750.webp";
-import dash50Lg from "../../assets/chemobuddy/cb-dash-50.webp";
-import dash50Sm from "../../assets/chemobuddy/cb-dash-50-750.webp";
-import dash100Lg from "../../assets/chemobuddy/cb-dash-100.webp";
-import dash100Sm from "../../assets/chemobuddy/cb-dash-100-750.webp";
-import me1Lg from "../../assets/chemobuddy/cb-me-1.webp";
-import me1Sm from "../../assets/chemobuddy/cb-me-1-750.webp";
-import me2Lg from "../../assets/chemobuddy/cb-me-2.webp";
-import me2Sm from "../../assets/chemobuddy/cb-me-2-750.webp";
-import me3Lg from "../../assets/chemobuddy/cb-me-3.webp";
-import me3Sm from "../../assets/chemobuddy/cb-me-3-750.webp";
-import me4Lg from "../../assets/chemobuddy/cb-me-4.webp";
-import me4Sm from "../../assets/chemobuddy/cb-me-4-750.webp";
-import ask1Lg from "../../assets/chemobuddy/cb-ask-1.webp";
-import ask1Sm from "../../assets/chemobuddy/cb-ask-1-750.webp";
-import ask2Lg from "../../assets/chemobuddy/cb-ask-2.webp";
-import ask2Sm from "../../assets/chemobuddy/cb-ask-2-750.webp";
-import ask3Lg from "../../assets/chemobuddy/cb-ask-3.webp";
-import ask3Sm from "../../assets/chemobuddy/cb-ask-3-750.webp";
-import ask4Lg from "../../assets/chemobuddy/cb-ask-4.webp";
-import ask4Sm from "../../assets/chemobuddy/cb-ask-4-750.webp";
-import lesson1Lg from "../../assets/chemobuddy/cb-lesson-1.webp";
-import lesson1Sm from "../../assets/chemobuddy/cb-lesson-1-750.webp";
-import lesson2Lg from "../../assets/chemobuddy/cb-lesson-2.webp";
-import lesson2Sm from "../../assets/chemobuddy/cb-lesson-2-750.webp";
-import lesson3Lg from "../../assets/chemobuddy/cb-lesson-3.webp";
-import lesson3Sm from "../../assets/chemobuddy/cb-lesson-3-750.webp";
-import lesson4Lg from "../../assets/chemobuddy/cb-lesson-4.webp";
-import lesson4Sm from "../../assets/chemobuddy/cb-lesson-4-750.webp";
-import lesson5Lg from "../../assets/chemobuddy/cb-lesson-5.webp";
-import lesson5Sm from "../../assets/chemobuddy/cb-lesson-5-750.webp";
-import lesson6Lg from "../../assets/chemobuddy/cb-lesson-6.webp";
-import lesson6Sm from "../../assets/chemobuddy/cb-lesson-6-750.webp";
-import lib1Lg from "../../assets/chemobuddy/cb-lib-1.webp";
-import lib1Sm from "../../assets/chemobuddy/cb-lib-1-750.webp";
-import lib2Lg from "../../assets/chemobuddy/cb-lib-2.webp";
-import lib2Sm from "../../assets/chemobuddy/cb-lib-2-750.webp";
-import lib3Lg from "../../assets/chemobuddy/cb-lib-3.webp";
-import lib3Sm from "../../assets/chemobuddy/cb-lib-3-750.webp";
-import sym1Lg from "../../assets/chemobuddy/cb-sym-1.webp";
-import sym1Sm from "../../assets/chemobuddy/cb-sym-1-750.webp";
-import sym2Lg from "../../assets/chemobuddy/cb-sym-2.webp";
-import sym2Sm from "../../assets/chemobuddy/cb-sym-2-750.webp";
-import sym3Lg from "../../assets/chemobuddy/cb-sym-3.webp";
-import sym3Sm from "../../assets/chemobuddy/cb-sym-3-750.webp";
-import sym4Lg from "../../assets/chemobuddy/cb-sym-4.webp";
-import sym4Sm from "../../assets/chemobuddy/cb-sym-4-750.webp";
-import sym5Lg from "../../assets/chemobuddy/cb-sym-5.webp";
-import sym5Sm from "../../assets/chemobuddy/cb-sym-5-750.webp";
-import sym6Lg from "../../assets/chemobuddy/cb-sym-6.webp";
-import sym6Sm from "../../assets/chemobuddy/cb-sym-6-750.webp";
-import sym7Lg from "../../assets/chemobuddy/cb-sym-7.webp";
-import sym7Sm from "../../assets/chemobuddy/cb-sym-7-750.webp";
-import setup1 from "../../assets/chemobuddy/cb-setup-1.webp";
-import setup2 from "../../assets/chemobuddy/cb-setup-2.webp";
-import setup3 from "../../assets/chemobuddy/cb-setup-3.webp";
-import flagLg from "../../assets/chemobuddy/cb-flag.webp";
-import flagSm from "../../assets/chemobuddy/cb-flag-750.webp";
-import flagErLg from "../../assets/chemobuddy/cb-flag-er.webp";
-import flagErSm from "../../assets/chemobuddy/cb-flag-er-750.webp";
 
 type Screen = { lg: string; sm: string };
+import s0106Lg from "../../assets/chemobuddy/s-0106.webp";
+import s0106Sm from "../../assets/chemobuddy/s-0106-750.webp";
+import s0107Lg from "../../assets/chemobuddy/s-0107.webp";
+import s0107Sm from "../../assets/chemobuddy/s-0107-750.webp";
+import s0109Lg from "../../assets/chemobuddy/s-0109.webp";
+import s0109Sm from "../../assets/chemobuddy/s-0109-750.webp";
+import s0203Lg from "../../assets/chemobuddy/s-0203.webp";
+import s0203Sm from "../../assets/chemobuddy/s-0203-750.webp";
+import s0204Lg from "../../assets/chemobuddy/s-0204.webp";
+import s0204Sm from "../../assets/chemobuddy/s-0204-750.webp";
+import s0206Lg from "../../assets/chemobuddy/s-0206.webp";
+import s0206Sm from "../../assets/chemobuddy/s-0206-750.webp";
+import s0207Lg from "../../assets/chemobuddy/s-0207.webp";
+import s0207Sm from "../../assets/chemobuddy/s-0207-750.webp";
+import s0208Lg from "../../assets/chemobuddy/s-0208.webp";
+import s0208Sm from "../../assets/chemobuddy/s-0208-750.webp";
+import s0209Lg from "../../assets/chemobuddy/s-0209.webp";
+import s0209Sm from "../../assets/chemobuddy/s-0209-750.webp";
+import s0210Lg from "../../assets/chemobuddy/s-0210.webp";
+import s0210Sm from "../../assets/chemobuddy/s-0210-750.webp";
+import s0301Lg from "../../assets/chemobuddy/s-0301.webp";
+import s0301Sm from "../../assets/chemobuddy/s-0301-750.webp";
+import s0302Lg from "../../assets/chemobuddy/s-0302.webp";
+import s0302Sm from "../../assets/chemobuddy/s-0302-750.webp";
+import s0303Lg from "../../assets/chemobuddy/s-0303.webp";
+import s0303Sm from "../../assets/chemobuddy/s-0303-750.webp";
+import s0304Lg from "../../assets/chemobuddy/s-0304.webp";
+import s0304Sm from "../../assets/chemobuddy/s-0304-750.webp";
+import s0305Lg from "../../assets/chemobuddy/s-0305.webp";
+import s0305Sm from "../../assets/chemobuddy/s-0305-750.webp";
+import s0307Lg from "../../assets/chemobuddy/s-0307.webp";
+import s0307Sm from "../../assets/chemobuddy/s-0307-750.webp";
+import s0401Lg from "../../assets/chemobuddy/s-0401.webp";
+import s0401Sm from "../../assets/chemobuddy/s-0401-750.webp";
+import s0403Lg from "../../assets/chemobuddy/s-0403.webp";
+import s0403Sm from "../../assets/chemobuddy/s-0403-750.webp";
+import s0404Lg from "../../assets/chemobuddy/s-0404.webp";
+import s0404Sm from "../../assets/chemobuddy/s-0404-750.webp";
+import s0405Lg from "../../assets/chemobuddy/s-0405.webp";
+import s0405Sm from "../../assets/chemobuddy/s-0405-750.webp";
+import s0406Lg from "../../assets/chemobuddy/s-0406.webp";
+import s0406Sm from "../../assets/chemobuddy/s-0406-750.webp";
+import s0501Lg from "../../assets/chemobuddy/s-0501.webp";
+import s0501Sm from "../../assets/chemobuddy/s-0501-750.webp";
+import s0502Lg from "../../assets/chemobuddy/s-0502.webp";
+import s0502Sm from "../../assets/chemobuddy/s-0502-750.webp";
+import s0503Lg from "../../assets/chemobuddy/s-0503.webp";
+import s0503Sm from "../../assets/chemobuddy/s-0503-750.webp";
+import s0504Lg from "../../assets/chemobuddy/s-0504.webp";
+import s0504Sm from "../../assets/chemobuddy/s-0504-750.webp";
+import s0505Lg from "../../assets/chemobuddy/s-0505.webp";
+import s0505Sm from "../../assets/chemobuddy/s-0505-750.webp";
+import s0506Lg from "../../assets/chemobuddy/s-0506.webp";
+import s0506Sm from "../../assets/chemobuddy/s-0506-750.webp";
+import s0507Lg from "../../assets/chemobuddy/s-0507.webp";
+import s0507Sm from "../../assets/chemobuddy/s-0507-750.webp";
+import s0508Lg from "../../assets/chemobuddy/s-0508.webp";
+import s0508Sm from "../../assets/chemobuddy/s-0508-750.webp";
+import s0602Lg from "../../assets/chemobuddy/s-0602.webp";
+import s0602Sm from "../../assets/chemobuddy/s-0602-750.webp";
+import s0603Lg from "../../assets/chemobuddy/s-0603.webp";
+import s0603Sm from "../../assets/chemobuddy/s-0603-750.webp";
+import s0604Lg from "../../assets/chemobuddy/s-0604.webp";
+import s0604Sm from "../../assets/chemobuddy/s-0604-750.webp";
+import s0605Lg from "../../assets/chemobuddy/s-0605.webp";
+import s0605Sm from "../../assets/chemobuddy/s-0605-750.webp";
+import s0606Lg from "../../assets/chemobuddy/s-0606.webp";
+import s0606Sm from "../../assets/chemobuddy/s-0606-750.webp";
+
 const scr = (lg: string, sm: string): Screen => ({ lg, sm });
 
 type Step = { label: string; note: string; src: Screen; alt: string };
 
 const DASH = [
-  { pct: 0, label: "Day one", src: scr(dash0Lg, dash0Sm), alt: "Home before the clinic syncs: treatment progress 0%, no appointments or medicines yet" },
-  { pct: 10, label: "Cycle one", src: scr(dash10Lg, dash10Sm), alt: "Home at 10% treatment progress with an oncology follow-up and Cabozantinib 60 mg once daily" },
-  { pct: 50, label: "Halfway", src: scr(dash50Lg, dash50Sm), alt: "Home at 50% treatment progress with the next appointment and next IV dose" },
-  { pct: 100, label: "Finished", src: scr(dash100Lg, dash100Sm), alt: "Home at 100%: treatment completed on 23 February 2026, with follow-up supplements" },
+  { pct: 0, label: "Day one", src: scr(s0203Lg, s0203Sm), alt: "Sarah's chemo journey right after syncing: 0% complete, six cycles remaining, the first appointment and medicine" },
+  { pct: 10, label: "Cycle one", src: scr(s0204Lg, s0204Sm), alt: "Home at 10%: one cycle done, the next oncology follow-up and Cabozantinib 60 mg with Mark as taken" },
+  { pct: 50, label: "Halfway", src: scr(s0209Lg, s0209Sm), alt: "Home at 50%: three cycles done, three remaining" },
+  { pct: 100, label: "Finished", src: scr(s0210Lg, s0210Sm), alt: "Home at 100%: treatment completed on 23 February 2026, with a routine check-up and post-treatment supplements" },
 ];
 
 const HOME_NOTES = [
   { title: "One ring, one answer", body: "“Where am I in treatment?” was the first question in every interview." },
+  { title: "Cycles, not dates", body: "Done and remaining, the way patients actually count." },
+  { title: "Only the next visit and today's medicine", body: "Pulled from the clinic, with Mark as taken right on the card." },
   { title: "Last synced 2h ago", body: "Added after testing, so people trust that the plan is current." },
-  { title: "Only the next visit and today's medicines", body: "Not a calendar. Pulled from the clinic, never typed in." },
-  { title: "Three tabs", body: "Home, Chat and Education. Large targets for tired or numb hands." },
 ];
 
-const ME: Step[] = [
-  { label: "A few quick questions", note: "Birthday, work and energy, one tap each", src: scr(me1Lg, me1Sm), alt: "The companion asking for a date of birth with a wheel picker" },
-  { label: "Your cancer", note: "Kidney, breast, lung, colon or other", src: scr(me2Lg, me2Sm), alt: "The companion asking which cancer is being treated, with Kidney chosen" },
-  { label: "Your treatment", note: "Or “Not sure yet”, which is fine too", src: scr(me3Lg, me3Sm), alt: "The companion asking about treatment type, with Chemotherapy chosen" },
-  { label: "Ready", note: "What it can help with, in plain words", src: scr(me4Lg, me4Sm), alt: "All set, Sarah: a list of what the companion can help with and a Start chatting button" },
+const HOME_MORE = [
+  { title: "Your next visit", caption: "Add it to the calendar, get directions, and a short list of what to bring.", src: scr(s0207Lg, s0207Sm), alt: "Oncology follow-up sheet with Add to Calendar, Directions and a before-your-visit checklist" },
+  { title: "Today's medicine", caption: "How to take it in one line, one button to log the dose, and a video on how it works.", src: scr(s0208Lg, s0208Sm), alt: "Daily medications sheet for Cabozantinib 60 mg with Mark today's dose as taken" },
+  { title: "Everything else, one scroll away", caption: "The care team, lessons and the symptom log, each a single card.", src: scr(s0206Lg, s0206Sm), alt: "The bottom of home: care team, Learn, How are you feeling today and Symptom log cards" },
+];
+
+const SETUP = [
+  { title: "Do you have a code?", caption: "One question, and a way out if you don't.", src: scr(s0106Lg, s0106Sm), alt: "Do you have a patient code? with Yes, I have a code and No, set up manually" },
+  { title: "Enter it", caption: "Five digits from the care team.", src: scr(s0107Lg, s0107Sm), alt: "Enter your patient code: five digit boxes and Verify" },
+  { title: "Is this you?", caption: "The clinic record, ready to check, not to type.", src: scr(s0109Lg, s0109Sm), alt: "Is this you? Name, age, gender and diagnosis from Mayo Clinic, with Confirm" },
+  { title: "Home, already filled in", caption: "Plan, visits and medicine arrive on their own.", src: scr(s0203Lg, s0203Sm), alt: "Sarah's chemo journey synced: 0% complete with the first appointment and medicine" },
 ];
 
 const ASK = [
-  { title: "Ask in your own words", caption: "“I was told I'll start Cabozantinib and Nivolumab soon. Can you tell me what they do?”", src: scr(ask1Lg, ask1Sm), alt: "Sarah asking the education assistant what her two new medicines do" },
-  { title: "An answer about your drugs", caption: "Grounded in the treatment plan, with a link to the matching lesson.", src: scr(ask2Lg, ask2Sm), alt: "The assistant explaining Cabozantinib and Nivolumab, with a video lesson link and Simplify the answer" },
-  { title: "Simplify the answer", caption: "One tap rewrites it in shorter, plainer words, and offers video, audio or an article.", src: scr(ask3Lg, ask3Sm), alt: "A simpler answer with Video, Audio and Article options" },
-  { title: "Straight into the lesson", caption: "A two-minute video by a clinician, saved for later with one tap.", src: scr(ask4Lg, ask4Sm), alt: "The video lesson What is Cabozantinib and Nivolumab by Dr. Emily Carter" },
+  { title: "Start with how you feel", caption: "Suggested questions for the things people actually ask at 2 a.m.", src: scr(s0401Lg, s0401Sm), alt: "Chat home: How are you feeling today? with suggestions like What's my current chemo schedule?" },
+  { title: "An answer about your drugs", caption: "Grounded in the treatment plan, with the matching lesson as video, audio or an article, and Simplify the answer.", src: scr(s0403Lg, s0403Sm), alt: "Buddy explaining Cabozantinib and Nivolumab with a video lesson card, Video, Audio, Article and Simplify the answer" },
+  { title: "Straight into the lesson", caption: "A one-minute video from a clinician, saved or downloaded with one tap.", src: scr(s0504Lg, s0504Sm), alt: "Lesson player: When Food Tastes Different, with Watch, Listen and Read tabs" },
 ];
 
 const LESSON: Step[] = [
-  { label: "Start a guided session", note: "Built from the plan the clinic shared", src: scr(lesson1Lg, lesson1Sm), alt: "Welcome to your guided chemotherapy education session, with a Start education button" },
-  { label: "See what it covers", note: "Your two drugs, side effects and support", src: scr(lesson2Lg, lesson2Sm), alt: "A short video series outline covering Cabozantinib, Nivolumab, side effects and support" },
-  { label: "Watch, then mark it done", note: "Short videos, one at a time", src: scr(lesson3Lg, lesson3Sm), alt: "A video in the chat with a Mark the video as done button" },
-  { label: "Three quick questions", note: "“Just to help you remember, not a test”", src: scr(lesson4Lg, lesson4Sm), alt: "Question 1: when should you take your Cabozantinib tablet" },
-  { label: "Feedback that teaches", note: "Each answer explains why", src: scr(lesson5Lg, lesson5Sm), alt: "Correct, with an explanation, then question 3 about what to report right away" },
-  { label: "Done, and what's next", note: "Offers the next topic: self-care and food", src: scr(lesson6Lg, lesson6Sm), alt: "Nice work, Sarah, with an offer to continue to self-care and nutrition" },
+  { label: "A guided session in chat", note: "Built from the plan the clinic shared", src: scr(s0406Lg, s0406Sm), alt: "Buddy starting a guided chemotherapy education session about Cabozantinib and Nivolumab" },
+  { label: "Or open the library", note: "Start here: your own drugs first", src: scr(s0501Lg, s0501Sm), alt: "Learn library with search, Watch, Listen and Read, and a Start here module" },
+  { label: "Watch", note: "One-minute videos", src: scr(s0504Lg, s0504Sm), alt: "A one-minute video lesson with Save, Download and Mark done" },
+  { label: "Listen", note: "Eyes closed, with a transcript", src: scr(s0505Lg, s0505Sm), alt: "The same lesson as audio with a waveform player and transcript" },
+  { label: "Read", note: "Bigger text when you need it", src: scr(s0506Lg, s0506Sm), alt: "The same lesson as an article with text size controls" },
+  { label: "Check what stuck", note: "Flashcards, not a test", src: scr(s0507Lg, s0507Sm), alt: "Flashcard: What type of medicine is Cabozantinib? with Still learning and I know this" },
 ];
 
 const LIBRARY = [
-  { title: "Video", caption: "Two-minute lessons for days with energy to watch.", src: scr(lib1Lg, lib1Sm), alt: "The education library on the Video tab, grouped into a first-cycle guide and emotional support" },
-  { title: "Audio", caption: "Listen lying down, eyes closed.", src: scr(lib2Lg, lib2Sm), alt: "The education library on the Audio tab, grouped by first cycle, emotional support, diet and red flags" },
-  { title: "Text", caption: "Two-minute reads for when sound isn't an option.", src: scr(lib3Lg, lib3Sm), alt: "The education library on the Text tab with two-minute reads" },
+  { title: "Grouped by what's on your mind", caption: "Emotional support and food sit next to the medical lessons.", src: scr(s0502Lg, s0502Sm), alt: "Learn rows: Emotional Support and Dietary Guidance" },
+  { title: "Red flags and caregivers too", caption: "When to call, and a corner for the people helping.", src: scr(s0503Lg, s0503Sm), alt: "Learn rows: Safety and Red Flags, and Caregiver's Corner" },
+  { title: "No dead ends", caption: "No results still offers a next step: try another word, or ask in chat.", src: scr(s0508Lg, s0508Sm), alt: "No results for chemo brain, with suggestions and Clear search" },
 ];
 
 const STEPS: Step[] = [
-  { label: "Say it in the chat", note: "“I have severe headache.”", src: scr(sym1Lg, sym1Sm), alt: "Sarah tells the chat she has a severe headache and is asked to show where" },
-  { label: "Body", note: "Tap the part of the body", src: scr(sym2Lg, sym2Sm), alt: "Record your symptom: a full body map split into head and neck, upper body and lower body" },
-  { label: "Area", note: "Turn the head to the right view", src: scr(sym3Lg, sym3Sm), alt: "Four views of the head, with the back view selected" },
-  { label: "Spot", note: "Point at the exact muscle", src: scr(sym4Lg, sym4Sm), alt: "A 3D head with the occipitofrontalis and occipitalis highlighted" },
-  { label: "Pain", note: "Rate each spot from 1 to 5", src: scr(sym5Lg, sym5Sm), alt: "Rate the pain level from 1 to 5 for each selected spot" },
-  { label: "Details", note: "Severity, timing, notes or a photo", src: scr(sym6Lg, sym6Sm), alt: "Record your symptom with a severity scale, start and end time, notes and photo upload" },
-  { label: "Saved for the care team", note: "Then advice, another symptom or the log", src: scr(sym7Lg, sym7Sm), alt: "Got it, your symptom is recorded, with Get advice, Add another symptom and View my symptom log" },
+  { label: "Say it in the chat", note: "“I have severe headache.”", src: scr(s0404Lg, s0404Sm), alt: "Sarah tells Buddy she has a severe headache and is asked to show where" },
+  { label: "Where does it hurt?", note: "Tap the 3D body", src: scr(s0301Lg, s0301Sm), alt: "Log a symptom: a 3D muscle body with Front, Back, Left and Right views" },
+  { label: "It zooms in", note: "Mark the exact spot", src: scr(s0302Lg, s0302Sm), alt: "The view zoomed into the face with a spot marked on the nose and eyes" },
+  { label: "Add another spot", note: "Every place that hurts", src: scr(s0303Lg, s0303Sm), alt: "A second spot marked on the right knee: Continue with 2 spots" },
+  { label: "How much?", note: "Rate each spot from 1 to 5", src: scr(s0304Lg, s0304Sm), alt: "How much does it hurt? Each spot rated 1 to 5 with words like Aching and Throbbing" },
+  { label: "Add the details", note: "All optional: timing, notes, photos", src: scr(s0305Lg, s0305Sm), alt: "Add the details: overall severity, when it started, notes and Save symptom" },
+  { label: "Your symptom log", note: "Mapped on the body, ready to share", src: scr(s0307Lg, s0307Sm), alt: "Symptom log with spots on the body, totals and Share" },
+];
+
+const CIRCLE = [
+  { title: "Lean on your people", caption: "Who can see the plan, and who is waiting to join.", src: scr(s0603Lg, s0603Sm), alt: "Caregivers: Michael Lee can see the plan, Emma Lee is pending" },
+  { title: "Invite in one step", caption: "A name, a relationship and a phone number. They get a private link.", src: scr(s0604Lg, s0604Sm), alt: "Invite caregiver: name, relationship chips and phone or email" },
+  { title: "You choose what they see", caption: "Alerts only for severe symptoms, chats stay private.", src: scr(s0602Lg, s0602Sm), alt: "Profile settings: care circle, Alert my caregivers toggle and health data sharing" },
+  { title: "Michael's view", caption: "How Sarah is today, today's dose and the next visit, with Nudge.", src: scr(s0606Lg, s0606Sm), alt: "Caregiver app for Michael: today, Caregiver's Corner lessons and Reach out" },
 ];
 
 const NAV_SECTIONS = [
@@ -147,6 +165,7 @@ const NAV_SECTIONS = [
   { id: "learn", label: "Learn" },
   { id: "symptoms", label: "Symptoms" },
   { id: "safety", label: "Safety" },
+  { id: "circle", label: "Care circle" },
   { id: "results", label: "Results" },
 ];
 
@@ -333,25 +352,25 @@ function HeroStage() {
         {/* Three phones on wide screens, one on phones */}
         <div className="relative h-[440px] sm:h-[540px] md:h-[620px] lg:h-[660px]">
           <StagePhone
-            src={scr(ask3Lg, ask3Sm)}
+            src={scr(s0403Lg, s0403Sm)}
             sizes="260px"
-            alt="A simpler answer about Cabozantinib and Nivolumab with Video, Audio and Article options"
+            alt="Buddy explaining Cabozantinib and Nivolumab with a video lesson and Simplify the answer"
             className="hidden md:block absolute w-[37%] left-[2%] top-[18%]"
             rotate={-7}
             fromX="45%"
             delay={0.35}
           />
           <StagePhone
-            src={scr(sym4Lg, sym4Sm)}
+            src={scr(s0302Lg, s0302Sm)}
             sizes="260px"
-            alt="The symptom tracker with a spot on the back of the head highlighted"
+            alt="The symptom tracker zoomed into the face with a spot marked"
             className="hidden md:block absolute w-[37%] right-[0%] top-[20%]"
             rotate={7}
             fromX="-45%"
             delay={0.45}
           />
           <StagePhone
-            src={scr(dash50Lg, dash50Sm)}
+            src={scr(s0209Lg, s0209Sm)}
             sizes="(min-width: 768px) 300px, 62vw"
             alt="ChemoBuddy home: your chemo journey at 50%, with appointments and daily medicines"
             eager
@@ -417,39 +436,6 @@ function ProgressDemo() {
         <Phone className="w-[70%] max-w-[300px]" sizes="(min-width: 768px) 300px, 62vw">
           <SwapScreens screens={DASH} index={index} sizes="(min-width: 768px) 300px, 62vw" />
         </Phone>
-      </div>
-    </div>
-  );
-}
-
-// Connecting to the clinic: three short cards, then a home screen that is already filled in
-function SetupFlow() {
-  const cards = [
-    { src: setup1, title: "Enter the code", alt: "Verify your patient code: five digit boxes and a Verify button" },
-    { src: setup2, title: "It connects", alt: "Your code is verified: fetching appointments, care team, medication list and treatment plan" },
-    { src: setup3, title: "Check your record", alt: "We found your treatment record at Mayo Clinic: name, age, diagnosis and regimen, with Confirm" },
-  ];
-  return (
-    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] px-6 py-10 md:px-14 md:py-14" style={plusTile}>
-      <div className="grid md:grid-cols-[1.25fr_0.75fr] gap-10 md:gap-12 items-center">
-        <ol className="grid gap-4 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3" aria-label="Connecting to the clinic">
-          {cards.map((c, i) => (
-            <FadeIn key={c.title} delay={i * 0.08}>
-              <li className="list-none">
-                <span className="block text-[13px] font-medium mb-2" style={{ color: TEAL }}>
-                  {i + 1} · {c.title}
-                </span>
-                <img src={c.src} alt={c.alt} width={1029} height={930} loading="lazy" decoding="async" className="block w-full h-auto rounded-2xl shadow-[0_16px_32px_-18px_rgba(22,63,74,0.45)]" />
-              </li>
-            </FadeIn>
-          ))}
-        </ol>
-        <div className="flex flex-col items-center">
-          <span className="block text-[13px] font-medium mb-2 self-center" style={{ color: TEAL }}>
-            4 · Home, already filled in
-          </span>
-          <Phone src={scr(dash10Lg, dash10Sm)} className="w-[62%] md:w-[80%] max-w-[260px]" sizes="(min-width: 768px) 260px, 60vw" alt="Home at 10% with the next oncology follow-up and today's Cabozantinib dose, synced from the clinic" />
-        </div>
       </div>
     </div>
   );
@@ -522,54 +508,6 @@ function ScrollFlow({ steps, label, flip = false }: { steps: Step[]; label: stri
               <span className="block text-white/55 text-[14px]">{cur.note}</span>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// A flow played back step by step: the list on one side, the phone on the other
-function FlowDemo({ steps, label, flip = false }: { steps: Step[]; label: string; flip?: boolean }) {
-  const { ref, index, pick } = useAutoStep(steps.length, 2400);
-  return (
-    <div ref={ref} className="grid md:grid-cols-[1fr_1fr] gap-10 md:gap-16 items-center">
-      <div className={flip ? "md:order-2" : ""}>
-        <ol className="space-y-1" aria-label={label}>
-          {steps.map((s, i) => {
-            const on = i === index;
-            const done = i < index;
-            return (
-              <li key={s.label}>
-                <button
-                  type="button"
-                  aria-current={on ? "step" : undefined}
-                  onClick={() => pick(i)}
-                  className="group/step w-full text-left flex items-center gap-4 min-h-14 py-2 px-3 -mx-3 rounded-2xl transition-colors duration-300 hover:bg-white/[0.04]"
-                >
-                  <span
-                    className="relative shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-medium tabular-nums transition-colors duration-300"
-                    style={{ backgroundColor: on ? TEAL : done ? "rgba(127,195,201,0.18)" : "rgba(255,255,255,0.06)", color: on ? "#fff" : done ? "#7FC3C9" : "rgba(255,255,255,0.5)" }}
-                  >
-                    {i + 1}
-                  </span>
-                  <span className="min-w-0">
-                    <span className={`block text-[16px] transition-colors duration-300 ${on ? "text-white" : "text-white/55 group-hover/step:text-white/80"}`}>{s.label}</span>
-                    <span className={`block text-[14px] leading-snug transition-colors duration-300 ${on ? "text-white/60" : "text-white/35"}`}>{s.note}</span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="mt-6 h-[3px] rounded-full bg-white/10 overflow-hidden max-w-[22rem]" aria-hidden="true">
-          <motion.div className="h-full rounded-full origin-left" style={{ backgroundColor: ACCENT }} animate={{ scaleX: (index + 1) / steps.length }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
-        </div>
-      </div>
-      <div className={`flex justify-center ${flip ? "md:order-1" : ""}`}>
-        <div className="relative w-[72%] max-w-[320px]">
-          <Phone className="relative" sizes="(min-width: 768px) 320px, 66vw">
-            <SwapScreens screens={steps} index={index} sizes="(min-width: 768px) 320px, 66vw" />
-          </Phone>
         </div>
       </div>
     </div>
@@ -735,28 +673,11 @@ export function ChemoBuddyCaseStudy() {
               title="A code from the clinic, not a form"
               body="The care team hands over a five-digit code. ChemoBuddy pulls in appointments, medicines and the treatment plan, so no one has to type a drug name."
             />
-            <FadeIn>
-              <SetupFlow />
-            </FadeIn>
-          </div>
-        </section>
-
-        {/* ── Getting to know you ── */}
-        <section aria-labelledby="me-title" className={`${pad} pb-20 md:pb-32`}>
-          <div className="max-w-[1190px] mx-auto">
-            <FadeIn className="mb-12 md:mb-16">
-              <span className="case-tag block mb-5" style={{ color: ACCENT }}>
-                Personalise
-              </span>
-              <h2 id="me-title" className="case-section-title">Getting to know you, one tap at a time</h2>
-              <p className="case-body-lg text-white/60 mt-5">
-                A short conversation instead of a settings page. Every answer is a button, and every question can be
-                skipped.
-              </p>
-            </FadeIn>
-            <FadeIn>
-              <FlowDemo steps={ME} label="Personalising the companion" flip />
-            </FadeIn>
+            <ShotRow>
+              {SETUP.map((a, i) => (
+                <Shot key={a.title} src={a.src} index={i} sizes="(min-width: 768px) 270px, 68vw" title={a.title} caption={a.caption} alt={a.alt} />
+              ))}
+            </ShotRow>
           </div>
         </section>
 
@@ -765,6 +686,13 @@ export function ChemoBuddyCaseStudy() {
           <FadeIn className="max-w-[1190px] mx-auto">
             <ProgressDemo />
           </FadeIn>
+          <div className="max-w-[1190px] mx-auto mt-14 md:mt-20">
+            <ShotRow cols={3}>
+              {HOME_MORE.map((a, i) => (
+                <Shot key={a.title} src={a.src} index={i} sizes="(min-width: 768px) 340px, 68vw" title={a.title} caption={a.caption} alt={a.alt} />
+              ))}
+            </ShotRow>
+          </div>
         </section>
 
         {/* ── Ask ── */}
@@ -775,9 +703,9 @@ export function ChemoBuddyCaseStudy() {
               title="A question about your own medicines"
               body="The chat knows the treatment plan, so the answer is about Cabozantinib and Nivolumab, not chemo in general. Too much? One tap makes it simpler."
             />
-            <ShotRow>
+            <ShotRow cols={3}>
               {ASK.map((a, i) => (
-                <Shot key={a.title} src={a.src} index={i} sizes="(min-width: 768px) 270px, 68vw" title={a.title} caption={a.caption} alt={a.alt} />
+                <Shot key={a.title} src={a.src} index={i} sizes="(min-width: 768px) 340px, 68vw" title={a.title} caption={a.caption} alt={a.alt} />
               ))}
             </ShotRow>
           </div>
@@ -788,15 +716,15 @@ export function ChemoBuddyCaseStudy() {
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
               tag="Learn"
-              title="A guided session before the first infusion"
-              body="Short videos about the exact regimen, then three gentle questions. Wrong answers explain, they don't mark you down."
+              title="Learn it the way you can today"
+              body="A guided session in chat, or the library. Every lesson comes as a one-minute video, audio or a short read, so people pick what their energy allows."
             />
             <ScrollFlow steps={LESSON} label="A guided education session" />
 
             <FadeIn className="mt-20 md:mt-28 mb-10 md:mb-12">
-              <p className="text-white text-[19px] md:text-[22px] font-medium">Or browse the library by format</p>
+              <p className="text-white text-[19px] md:text-[22px] font-medium">A library sorted by what's on your mind</p>
               <p className="mt-2 text-white/55 text-[15px] md:text-[16px] leading-relaxed max-w-[40rem]">
-                The same lessons as video, audio or text, grouped by cycle, so people pick what their energy allows that day.
+                Medical lessons sit next to emotional support, food and a corner for caregivers.
               </p>
             </FadeIn>
             <ShotRow cols={3}>
@@ -813,7 +741,7 @@ export function ChemoBuddyCaseStudy() {
             <SectionHead
               tag="Symptoms"
               title="Point to where it hurts"
-              body="It starts in the chat, in plain words. Then tap the body, turn the head, mark the spot and rate it. The care team sees exactly what you meant."
+              body="It starts in the chat, in plain words. Then tap a 3D body, mark every spot and rate it. The care team sees exactly what you meant."
             />
             <ScrollFlow steps={STEPS} label="Recording a symptom" flip />
           </div>
@@ -836,16 +764,32 @@ export function ChemoBuddyCaseStudy() {
                     When it's urgent, it says so
                   </p>
                   <p className="mt-5 text-[16px] leading-relaxed max-w-[27rem] opacity-80">
-                    Testers typed emergencies into a chat built for learning. Now a fever of 104°F gets a clear warning,
-                    a Call clinic button and the nearest ER, never a lesson.
+                    Testers typed emergencies into a chat built for learning. Now a fever of 104°F gets a clear warning
+                    with Call clinic and Nearest ER, never a lesson. A severe symptom also reaches the caregivers Sarah chose.
                   </p>
                 </div>
                 <div className="relative flex justify-center items-end gap-4 md:gap-8 -mb-24 md:mb-0">
-                  <Phone src={scr(flagLg, flagSm)} className="w-[46%] max-w-[260px] md:-translate-y-6" sizes="(min-width: 768px) 260px, 44vw" alt="The chat replying to a 104°F fever with an urgent warning, Call clinic and Nearest ER" />
-                  <Phone src={scr(flagErLg, flagErSm)} className="w-[46%] max-w-[260px] md:translate-y-6" sizes="(min-width: 768px) 260px, 44vw" alt="The chat listing the nearest emergency rooms with distances" />
+                  <Phone src={scr(s0405Lg, s0405Sm)} className="w-[46%] max-w-[260px] md:-translate-y-6" sizes="(min-width: 768px) 260px, 44vw" alt="The chat replying to a 104°F fever with an urgent warning, Call clinic and Nearest ER" />
+                  <Phone src={scr(s0605Lg, s0605Sm)} className="w-[46%] max-w-[260px] md:translate-y-6" sizes="(min-width: 768px) 260px, 44vw" alt="Michael's caregiver app showing Needs attention: Sarah logged hand tingling" />
                 </div>
               </div>
             </FadeIn>
+          </div>
+        </section>
+
+        {/* ── Care circle ── */}
+        <section id="circle" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead
+              tag="Care circle"
+              title="Family can help without taking over"
+              body="Sarah invites the people helping her. They get their own simple view of her day, and she decides what they can see."
+            />
+            <ShotRow>
+              {CIRCLE.map((a, i) => (
+                <Shot key={a.title} src={a.src} index={i} sizes="(min-width: 768px) 270px, 68vw" title={a.title} caption={a.caption} alt={a.alt} />
+              ))}
+            </ShotRow>
           </div>
         </section>
 
