@@ -305,7 +305,9 @@ function HeroLeap() {
     const hero = gameHero.current?.getBoundingClientRect();
     const icon = document.querySelector<HTMLElement>("[data-game-icon]");
     const ir = icon?.getBoundingClientRect();
-    const ai = [...document.querySelectorAll<HTMLElement>('ul[aria-label="Skills"] li')].find((li) => li.textContent?.trim() === "AI");
+    // Found by its data attribute: the pill's text also holds the screen-reader label "Show AI work",
+    // so matching on textContent never finds it.
+    const ai = document.querySelector<HTMLElement>('[data-skill="AI"]');
     const ar = ai?.getBoundingClientRect();
     // No header icon on small screens: skip the leap.
     if (!hero || !ir || ir.width === 0 || !ar) return;
