@@ -58,6 +58,10 @@ function Layout() {
       "/works/chemobuddy": "Chemo Buddy Case Study | Saha's Portfolio",
       "/works/aura": "AURA Case Study | Saha's Portfolio",
       "/works/relay": "Relay Case Study | Saha's Portfolio",
+      "/works/minus1": "minus1 Case Study | Saha's Portfolio",
+      // these two render the homepage
+      "/works/art-gallery": "Saha's Portfolio",
+      "/works/e-commerce": "Saha's Portfolio",
     };
     
     const newTitle = pathTitles[location.pathname] || "Page Not Found | Saha's Portfolio";
