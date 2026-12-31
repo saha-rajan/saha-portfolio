@@ -14,24 +14,65 @@ import { ACCENT, ALERT, CountUp, DEEP, FadeIn, MINT, SectionHead, TEAL, pad, plu
 
 // Screens exported from the ChemoBuddy Figma file at 3x (1125 × 2436), WebP.
 // Each comes in two sizes: the 3x export, and a 750px copy for phones
+import dash0Lg from "../../assets/chemobuddy/cb-dash-0.webp";
+import dash0Sm from "../../assets/chemobuddy/cb-dash-0-750.webp";
+import dash10Lg from "../../assets/chemobuddy/cb-dash-10.webp";
+import dash10Sm from "../../assets/chemobuddy/cb-dash-10-750.webp";
 import dash50Lg from "../../assets/chemobuddy/cb-dash-50.webp";
 import dash50Sm from "../../assets/chemobuddy/cb-dash-50-750.webp";
-import chatFormatLg from "../../assets/chemobuddy/cb-chat-format.webp";
-import chatFormatSm from "../../assets/chemobuddy/cb-chat-format-750.webp";
-import chatVideoLg from "../../assets/chemobuddy/cb-chat-video.webp";
-import chatVideoSm from "../../assets/chemobuddy/cb-chat-video-750.webp";
-import chatQuizLg from "../../assets/chemobuddy/cb-chat-quiz.webp";
-import chatQuizSm from "../../assets/chemobuddy/cb-chat-quiz-750.webp";
-import body1Lg from "../../assets/chemobuddy/cb-body-1.webp";
-import body1Sm from "../../assets/chemobuddy/cb-body-1-750.webp";
-import body2Lg from "../../assets/chemobuddy/cb-body-2.webp";
-import body2Sm from "../../assets/chemobuddy/cb-body-2-750.webp";
-import body3Lg from "../../assets/chemobuddy/cb-body-3.webp";
-import body3Sm from "../../assets/chemobuddy/cb-body-3-750.webp";
-import body4Lg from "../../assets/chemobuddy/cb-body-4.webp";
-import body4Sm from "../../assets/chemobuddy/cb-body-4-750.webp";
-import body5Lg from "../../assets/chemobuddy/cb-body-5.webp";
-import body5Sm from "../../assets/chemobuddy/cb-body-5-750.webp";
+import dash100Lg from "../../assets/chemobuddy/cb-dash-100.webp";
+import dash100Sm from "../../assets/chemobuddy/cb-dash-100-750.webp";
+import me1Lg from "../../assets/chemobuddy/cb-me-1.webp";
+import me1Sm from "../../assets/chemobuddy/cb-me-1-750.webp";
+import me2Lg from "../../assets/chemobuddy/cb-me-2.webp";
+import me2Sm from "../../assets/chemobuddy/cb-me-2-750.webp";
+import me3Lg from "../../assets/chemobuddy/cb-me-3.webp";
+import me3Sm from "../../assets/chemobuddy/cb-me-3-750.webp";
+import me4Lg from "../../assets/chemobuddy/cb-me-4.webp";
+import me4Sm from "../../assets/chemobuddy/cb-me-4-750.webp";
+import ask1Lg from "../../assets/chemobuddy/cb-ask-1.webp";
+import ask1Sm from "../../assets/chemobuddy/cb-ask-1-750.webp";
+import ask2Lg from "../../assets/chemobuddy/cb-ask-2.webp";
+import ask2Sm from "../../assets/chemobuddy/cb-ask-2-750.webp";
+import ask3Lg from "../../assets/chemobuddy/cb-ask-3.webp";
+import ask3Sm from "../../assets/chemobuddy/cb-ask-3-750.webp";
+import ask4Lg from "../../assets/chemobuddy/cb-ask-4.webp";
+import ask4Sm from "../../assets/chemobuddy/cb-ask-4-750.webp";
+import lesson1Lg from "../../assets/chemobuddy/cb-lesson-1.webp";
+import lesson1Sm from "../../assets/chemobuddy/cb-lesson-1-750.webp";
+import lesson2Lg from "../../assets/chemobuddy/cb-lesson-2.webp";
+import lesson2Sm from "../../assets/chemobuddy/cb-lesson-2-750.webp";
+import lesson3Lg from "../../assets/chemobuddy/cb-lesson-3.webp";
+import lesson3Sm from "../../assets/chemobuddy/cb-lesson-3-750.webp";
+import lesson4Lg from "../../assets/chemobuddy/cb-lesson-4.webp";
+import lesson4Sm from "../../assets/chemobuddy/cb-lesson-4-750.webp";
+import lesson5Lg from "../../assets/chemobuddy/cb-lesson-5.webp";
+import lesson5Sm from "../../assets/chemobuddy/cb-lesson-5-750.webp";
+import lesson6Lg from "../../assets/chemobuddy/cb-lesson-6.webp";
+import lesson6Sm from "../../assets/chemobuddy/cb-lesson-6-750.webp";
+import lib1Lg from "../../assets/chemobuddy/cb-lib-1.webp";
+import lib1Sm from "../../assets/chemobuddy/cb-lib-1-750.webp";
+import lib2Lg from "../../assets/chemobuddy/cb-lib-2.webp";
+import lib2Sm from "../../assets/chemobuddy/cb-lib-2-750.webp";
+import lib3Lg from "../../assets/chemobuddy/cb-lib-3.webp";
+import lib3Sm from "../../assets/chemobuddy/cb-lib-3-750.webp";
+import sym1Lg from "../../assets/chemobuddy/cb-sym-1.webp";
+import sym1Sm from "../../assets/chemobuddy/cb-sym-1-750.webp";
+import sym2Lg from "../../assets/chemobuddy/cb-sym-2.webp";
+import sym2Sm from "../../assets/chemobuddy/cb-sym-2-750.webp";
+import sym3Lg from "../../assets/chemobuddy/cb-sym-3.webp";
+import sym3Sm from "../../assets/chemobuddy/cb-sym-3-750.webp";
+import sym4Lg from "../../assets/chemobuddy/cb-sym-4.webp";
+import sym4Sm from "../../assets/chemobuddy/cb-sym-4-750.webp";
+import sym5Lg from "../../assets/chemobuddy/cb-sym-5.webp";
+import sym5Sm from "../../assets/chemobuddy/cb-sym-5-750.webp";
+import sym6Lg from "../../assets/chemobuddy/cb-sym-6.webp";
+import sym6Sm from "../../assets/chemobuddy/cb-sym-6-750.webp";
+import sym7Lg from "../../assets/chemobuddy/cb-sym-7.webp";
+import sym7Sm from "../../assets/chemobuddy/cb-sym-7-750.webp";
+import setup1 from "../../assets/chemobuddy/cb-setup-1.webp";
+import setup2 from "../../assets/chemobuddy/cb-setup-2.webp";
+import setup3 from "../../assets/chemobuddy/cb-setup-3.webp";
 import flagLg from "../../assets/chemobuddy/cb-flag.webp";
 import flagSm from "../../assets/chemobuddy/cb-flag-750.webp";
 import flagErLg from "../../assets/chemobuddy/cb-flag-er.webp";
@@ -40,19 +81,68 @@ import flagErSm from "../../assets/chemobuddy/cb-flag-er-750.webp";
 type Screen = { lg: string; sm: string };
 const scr = (lg: string, sm: string): Screen => ({ lg, sm });
 
-const STEPS = [
-  { label: "Body", note: "Tap the part of the body", src: scr(body1Lg, body1Sm), alt: "Record your symptom: a full body map split into head and neck, upper body and lower body" },
-  { label: "Area", note: "Turn the head to the right view", src: scr(body2Lg, body2Sm), alt: "Four views of the head to choose where the pain is" },
-  { label: "Spot", note: "Point at the exact muscle", src: scr(body3Lg, body3Sm), alt: "A 3D head with the occipitofrontalis highlighted" },
-  { label: "Pain", note: "Rate each spot from 1 to 5", src: scr(body4Lg, body4Sm), alt: "Rate the pain level from 1 to 5 for each selected spot" },
-  { label: "Save", note: "Add timing, notes or a photo", src: scr(body5Lg, body5Sm), alt: "Record your symptom with a severity scale, start and end time, notes and photo upload" },
+type Step = { label: string; note: string; src: Screen; alt: string };
+
+const DASH = [
+  { pct: 0, label: "Day one", src: scr(dash0Lg, dash0Sm), alt: "Home before the clinic syncs: treatment progress 0%, no appointments or medicines yet" },
+  { pct: 10, label: "Cycle one", src: scr(dash10Lg, dash10Sm), alt: "Home at 10% treatment progress with an oncology follow-up and Cabozantinib 60 mg once daily" },
+  { pct: 50, label: "Halfway", src: scr(dash50Lg, dash50Sm), alt: "Home at 50% treatment progress with the next appointment and next IV dose" },
+  { pct: 100, label: "Finished", src: scr(dash100Lg, dash100Sm), alt: "Home at 100%: treatment completed on 23 February 2026, with follow-up supplements" },
+];
+
+const HOME_NOTES = [
+  { title: "One ring, one answer", body: "“Where am I in treatment?” was the first question in every interview." },
+  { title: "Last synced 2h ago", body: "Added after testing, so people trust that the plan is current." },
+  { title: "Only the next visit and today's medicines", body: "Not a calendar. Pulled from the clinic, never typed in." },
+  { title: "Three tabs", body: "Home, Chat and Education. Large targets for tired or numb hands." },
+];
+
+const ME: Step[] = [
+  { label: "A few quick questions", note: "Birthday, work and energy, one tap each", src: scr(me1Lg, me1Sm), alt: "The companion asking for a date of birth with a wheel picker" },
+  { label: "Your cancer", note: "Kidney, breast, lung, colon or other", src: scr(me2Lg, me2Sm), alt: "The companion asking which cancer is being treated, with Kidney chosen" },
+  { label: "Your treatment", note: "Or “Not sure yet”, which is fine too", src: scr(me3Lg, me3Sm), alt: "The companion asking about treatment type, with Chemotherapy chosen" },
+  { label: "Ready", note: "What it can help with, in plain words", src: scr(me4Lg, me4Sm), alt: "All set, Sarah: a list of what the companion can help with and a Start chatting button" },
+];
+
+const ASK = [
+  { title: "Ask in your own words", caption: "“I was told I'll start Cabozantinib and Nivolumab soon. Can you tell me what they do?”", src: scr(ask1Lg, ask1Sm), alt: "Sarah asking the education assistant what her two new medicines do" },
+  { title: "An answer about your drugs", caption: "Grounded in the treatment plan, with a link to the matching lesson.", src: scr(ask2Lg, ask2Sm), alt: "The assistant explaining Cabozantinib and Nivolumab, with a video lesson link and Simplify the answer" },
+  { title: "Simplify the answer", caption: "One tap rewrites it in shorter, plainer words, and offers video, audio or an article.", src: scr(ask3Lg, ask3Sm), alt: "A simpler answer with Video, Audio and Article options" },
+  { title: "Straight into the lesson", caption: "A two-minute video by a clinician, saved for later with one tap.", src: scr(ask4Lg, ask4Sm), alt: "The video lesson What is Cabozantinib and Nivolumab by Dr. Emily Carter" },
+];
+
+const LESSON: Step[] = [
+  { label: "Start a guided session", note: "Built from the plan the clinic shared", src: scr(lesson1Lg, lesson1Sm), alt: "Welcome to your guided chemotherapy education session, with a Start education button" },
+  { label: "See what it covers", note: "Your two drugs, side effects and support", src: scr(lesson2Lg, lesson2Sm), alt: "A short video series outline covering Cabozantinib, Nivolumab, side effects and support" },
+  { label: "Watch, then mark it done", note: "Short videos, one at a time", src: scr(lesson3Lg, lesson3Sm), alt: "A video in the chat with a Mark the video as done button" },
+  { label: "Three quick questions", note: "“Just to help you remember, not a test”", src: scr(lesson4Lg, lesson4Sm), alt: "Question 1: when should you take your Cabozantinib tablet" },
+  { label: "Feedback that teaches", note: "Each answer explains why", src: scr(lesson5Lg, lesson5Sm), alt: "Correct, with an explanation, then question 3 about what to report right away" },
+  { label: "Done, and what's next", note: "Offers the next topic: self-care and food", src: scr(lesson6Lg, lesson6Sm), alt: "Nice work, Sarah, with an offer to continue to self-care and nutrition" },
+];
+
+const LIBRARY = [
+  { title: "Video", caption: "Two-minute lessons for days with energy to watch.", src: scr(lib1Lg, lib1Sm), alt: "The education library on the Video tab, grouped into a first-cycle guide and emotional support" },
+  { title: "Audio", caption: "Listen lying down, eyes closed.", src: scr(lib2Lg, lib2Sm), alt: "The education library on the Audio tab, grouped by first cycle, emotional support, diet and red flags" },
+  { title: "Text", caption: "Two-minute reads for when sound isn't an option.", src: scr(lib3Lg, lib3Sm), alt: "The education library on the Text tab with two-minute reads" },
+];
+
+const STEPS: Step[] = [
+  { label: "Say it in the chat", note: "“I have severe headache.”", src: scr(sym1Lg, sym1Sm), alt: "Sarah tells the chat she has a severe headache and is asked to show where" },
+  { label: "Body", note: "Tap the part of the body", src: scr(sym2Lg, sym2Sm), alt: "Record your symptom: a full body map split into head and neck, upper body and lower body" },
+  { label: "Area", note: "Turn the head to the right view", src: scr(sym3Lg, sym3Sm), alt: "Four views of the head, with the back view selected" },
+  { label: "Spot", note: "Point at the exact muscle", src: scr(sym4Lg, sym4Sm), alt: "A 3D head with the occipitofrontalis and occipitalis highlighted" },
+  { label: "Pain", note: "Rate each spot from 1 to 5", src: scr(sym5Lg, sym5Sm), alt: "Rate the pain level from 1 to 5 for each selected spot" },
+  { label: "Details", note: "Severity, timing, notes or a photo", src: scr(sym6Lg, sym6Sm), alt: "Record your symptom with a severity scale, start and end time, notes and photo upload" },
+  { label: "Saved for the care team", note: "Then advice, another symptom or the log", src: scr(sym7Lg, sym7Sm), alt: "Got it, your symptom is recorded, with Get advice, Add another symptom and View my symptom log" },
 ];
 
 const NAV_SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "problem", label: "Problem" },
+  { id: "setup", label: "Setup" },
   { id: "home", label: "Home" },
-  { id: "learn", label: "Learning" },
+  { id: "ask", label: "Ask" },
+  { id: "learn", label: "Learn" },
   { id: "symptoms", label: "Symptoms" },
   { id: "safety", label: "Safety" },
   { id: "results", label: "Results" },
@@ -241,16 +331,16 @@ function HeroStage() {
         {/* Three phones on wide screens, one on phones */}
         <div className="relative h-[440px] sm:h-[540px] md:h-[620px] lg:h-[660px]">
           <StagePhone
-            src={scr(chatFormatLg, chatFormatSm)}
+            src={scr(ask3Lg, ask3Sm)}
             sizes="260px"
-            alt="The chat asking which learning format works best: video, audio, flashcards or a text guide"
+            alt="A simpler answer about Cabozantinib and Nivolumab with Video, Audio and Article options"
             className="hidden md:block absolute w-[37%] left-[2%] top-[18%]"
             rotate={-7}
             fromX="45%"
             delay={0.35}
           />
           <StagePhone
-            src={scr(body3Lg, body3Sm)}
+            src={scr(sym4Lg, sym4Sm)}
             sizes="260px"
             alt="The symptom tracker with a spot on the back of the head highlighted"
             className="hidden md:block absolute w-[37%] right-[0%] top-[20%]"
@@ -274,79 +364,103 @@ function HeroStage() {
   );
 }
 
-// What the home screen is made of, and why: numbered pins on the screen, with the reasoning beside it
-const HOME_NOTES = [
-  { x: 50, y: 31.7, title: "One ring, one answer", body: "“Where am I in treatment?” was the first question in every interview. The ring answers it before anything else." },
-  { x: 82, y: 22.3, title: "Last synced 2h ago", body: "Added after testing. People trusted the plan more once they could see it was current." },
-  { x: 26, y: 56, title: "Only the next visit", body: "Not a calendar. The next appointment, its time and the floor to go to." },
-  { x: 74, y: 56, title: "Today's medicines", body: "Dose and next IV date come from the clinic, so nothing has to be typed in." },
-  { x: 34, y: 95.4, title: "Three tabs", body: "Home, Chat and Education. Large targets for hands that are tired or numb." },
-];
-
-function HomeAnatomy() {
-  const [active, setActive] = useState<number | null>(null);
+// The home screen at four points in treatment; the ring fills as you go
+function ProgressDemo() {
+  const { ref, index, pick } = useAutoStep(DASH.length, 2600);
   return (
-    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] grid md:grid-cols-[0.95fr_1.05fr] items-center gap-10 md:gap-12 px-6 py-10 md:px-14 md:py-14" style={plusTile}>
-      <div className="flex justify-center md:order-2">
-        <div className="relative w-[74%] max-w-[330px]">
-          <Phone src={scr(dash50Lg, dash50Sm)} sizes="(min-width: 768px) 330px, 70vw" alt="ChemoBuddy home: treatment progress 50%, last synced 2 hours ago, the next appointment and today's medicines" />
-          {/* Pins sit inside the screen area of the frame */}
-          <div className="absolute inset-[2.2%]" aria-hidden="true">
-            {HOME_NOTES.map((n, i) => (
-              <span
-                key={n.title}
-                className="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-5 h-5 md:w-7 md:h-7 rounded-full text-[10px] md:text-[12px] font-semibold tabular-nums text-white ring-2 md:ring-[3px] ring-white/90 shadow-[0_4px_12px_rgba(22,63,74,0.35)] transition-transform duration-300 motion-reduce:transition-none"
-                style={{ left: `${n.x}%`, top: `${n.y}%`, backgroundColor: active === i ? ALERT : TEAL, transform: `translate(-50%, -50%) scale(${active === i ? 1.18 : 1})` }}
-              >
-                {i + 1}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div style={{ color: DEEP }} className="md:order-1">
+    <div ref={ref} className="relative overflow-hidden rounded-[28px] md:rounded-[36px] grid md:grid-cols-[1fr_1fr] items-center gap-10 md:gap-6 px-7 pt-10 md:px-14 md:py-14" style={plusTile}>
+      <div style={{ color: DEEP }}>
         <span className="block text-[14px] mb-3 font-medium" style={{ color: TEAL }}>
-          Home
+          Home, from day one to the last cycle
         </span>
         <p className="font-display leading-[1.05]" style={{ fontSize: "clamp(2rem, 3.6vw, 3rem)" }}>
-          Five things, nothing more
+          Where am I in treatment?
         </p>
-        <p className="mt-4 text-[16px] leading-relaxed max-w-[28rem] opacity-80">
-          Every element earned its place in testing. Everything else moved a tap away.
-        </p>
-        <ol className="mt-8 space-y-1">
-          {HOME_NOTES.map((n, i) => (
-            <li key={n.title}>
-              <div
-                onMouseEnter={() => setActive(i)}
-                onMouseLeave={() => setActive(null)}
-                onClick={() => setActive(i)}
-                className="flex gap-4 rounded-2xl px-3 py-3 -mx-3 transition-colors duration-200 hover:bg-white/60"
-              >
-                <span className="shrink-0 mt-0.5 w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-semibold tabular-nums text-white" style={{ backgroundColor: TEAL }} aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span>
-                  <span className="block text-[16px] font-medium">{n.title}</span>
-                  <span className="block mt-0.5 text-[14px] leading-relaxed opacity-75">{n.body}</span>
-                </span>
-              </div>
+        <ul className="mt-6 space-y-3 max-w-[27rem]">
+          {HOME_NOTES.map((n) => (
+            <li key={n.title} className="flex gap-3">
+              <span className="mt-[9px] w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: TEAL }} aria-hidden="true" />
+              <span className="text-[15px] leading-relaxed">
+                <span className="font-medium">{n.title}.</span> <span className="opacity-75">{n.body}</span>
+              </span>
             </li>
           ))}
-        </ol>
+        </ul>
+        <div role="radiogroup" aria-label="Treatment progress" className="mt-8 flex flex-wrap gap-2">
+          {DASH.map((d, i) => {
+            const on = i === index;
+            return (
+              <button
+                key={d.pct}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => pick(i)}
+                className="relative min-h-11 px-4 rounded-full text-[14px] font-medium transition-colors duration-300 active:scale-[0.96]"
+                style={{ color: on ? "#fff" : DEEP }}
+              >
+                {on && (
+                  <motion.span layoutId="cb-progress-pill" className="absolute inset-0 rounded-full" style={{ backgroundColor: TEAL }} transition={{ type: "spring", stiffness: 400, damping: 32 }} />
+                )}
+                {!on && <span className="absolute inset-0 rounded-full ring-1 ring-inset" style={{ ["--tw-ring-color" as string]: "rgba(22,63,74,0.2)" }} />}
+                <span className="relative tabular-nums">
+                  {d.pct}% <span className="opacity-70 font-normal">· {d.label}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <div className="relative flex justify-center -mb-28 md:mb-0">
+        <Phone className="w-[70%] max-w-[300px]" sizes="(min-width: 768px) 300px, 62vw">
+          <SwapScreens screens={DASH} index={index} sizes="(min-width: 768px) 300px, 62vw" />
+        </Phone>
       </div>
     </div>
   );
 }
 
-// Five taps from "it hurts" to a saved symptom, played back step by step
-function SymptomDemo() {
-  const { ref, index, pick } = useAutoStep(STEPS.length, 2400);
+// Connecting to the clinic: three short cards, then a home screen that is already filled in
+function SetupFlow() {
+  const cards = [
+    { src: setup1, title: "Enter the code", alt: "Verify your patient code: five digit boxes and a Verify button" },
+    { src: setup2, title: "It connects", alt: "Your code is verified: fetching appointments, care team, medication list and treatment plan" },
+    { src: setup3, title: "Check your record", alt: "We found your treatment record at Mayo Clinic: name, age, diagnosis and regimen, with Confirm" },
+  ];
+  return (
+    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] px-6 py-10 md:px-14 md:py-14" style={plusTile}>
+      <div className="grid md:grid-cols-[1.25fr_0.75fr] gap-10 md:gap-12 items-center">
+        <ol className="grid gap-4 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3" aria-label="Connecting to the clinic">
+          {cards.map((c, i) => (
+            <FadeIn key={c.title} delay={i * 0.08}>
+              <li className="list-none">
+                <span className="block text-[13px] font-medium mb-2" style={{ color: TEAL }}>
+                  {i + 1} · {c.title}
+                </span>
+                <img src={c.src} alt={c.alt} width={1029} height={930} loading="lazy" decoding="async" className="block w-full h-auto rounded-2xl shadow-[0_16px_32px_-18px_rgba(22,63,74,0.45)]" />
+              </li>
+            </FadeIn>
+          ))}
+        </ol>
+        <div className="flex flex-col items-center">
+          <span className="block text-[13px] font-medium mb-2 self-center" style={{ color: TEAL }}>
+            4 · Home, already filled in
+          </span>
+          <Phone src={scr(dash10Lg, dash10Sm)} className="w-[62%] md:w-[80%] max-w-[260px]" sizes="(min-width: 768px) 260px, 60vw" alt="Home at 10% with the next oncology follow-up and today's Cabozantinib dose, synced from the clinic" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// A flow played back step by step: the list on one side, the phone on the other
+function FlowDemo({ steps, label, flip = false }: { steps: Step[]; label: string; flip?: boolean }) {
+  const { ref, index, pick } = useAutoStep(steps.length, 2400);
   return (
     <div ref={ref} className="grid md:grid-cols-[1fr_1fr] gap-10 md:gap-16 items-center">
-      <div>
-        <ol className="space-y-1" aria-label="Recording a symptom">
-          {STEPS.map((s, i) => {
+      <div className={flip ? "md:order-2" : ""}>
+        <ol className="space-y-1" aria-label={label}>
+          {steps.map((s, i) => {
             const on = i === index;
             const done = i < index;
             return (
@@ -361,8 +475,7 @@ function SymptomDemo() {
                     className="relative shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-medium tabular-nums transition-colors duration-300"
                     style={{ backgroundColor: on ? TEAL : done ? "rgba(127,195,201,0.18)" : "rgba(255,255,255,0.06)", color: on ? "#fff" : done ? "#7FC3C9" : "rgba(255,255,255,0.5)" }}
                   >
-                    
-                    <span className="relative">{i + 1}</span>
+                    {i + 1}
                   </span>
                   <span className="min-w-0">
                     <span className={`block text-[16px] transition-colors duration-300 ${on ? "text-white" : "text-white/55 group-hover/step:text-white/80"}`}>{s.label}</span>
@@ -374,13 +487,13 @@ function SymptomDemo() {
           })}
         </ol>
         <div className="mt-6 h-[3px] rounded-full bg-white/10 overflow-hidden max-w-[22rem]" aria-hidden="true">
-          <motion.div className="h-full rounded-full origin-left" style={{ backgroundColor: "#7FC3C9" }} animate={{ scaleX: (index + 1) / STEPS.length }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
+          <motion.div className="h-full rounded-full origin-left" style={{ backgroundColor: ACCENT }} animate={{ scaleX: (index + 1) / steps.length }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
         </div>
       </div>
-      <div className="flex justify-center">
+      <div className={`flex justify-center ${flip ? "md:order-1" : ""}`}>
         <div className="relative w-[72%] max-w-[320px]">
           <Phone className="relative" sizes="(min-width: 768px) 320px, 66vw">
-            <SwapScreens screens={STEPS} index={index} sizes="(min-width: 768px) 320px, 66vw" />
+            <SwapScreens screens={steps} index={index} sizes="(min-width: 768px) 320px, 66vw" />
           </Phone>
         </div>
       </div>
@@ -539,25 +652,84 @@ export function ChemoBuddyCaseStudy() {
           </div>
         </section>
 
+        {/* ── Setup ── */}
+        <section id="setup" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead
+              tag="Setup"
+              title="A code from the clinic, not a form"
+              body="The care team hands over a five-digit code. ChemoBuddy pulls in appointments, medicines and the treatment plan, so no one has to type a drug name."
+            />
+            <FadeIn>
+              <SetupFlow />
+            </FadeIn>
+          </div>
+        </section>
+
+        {/* ── Getting to know you ── */}
+        <section aria-labelledby="me-title" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <FadeIn className="mb-12 md:mb-16">
+              <span className="case-tag block mb-5" style={{ color: ACCENT }}>
+                Personalise
+              </span>
+              <h2 id="me-title" className="case-section-title">Getting to know you, one tap at a time</h2>
+              <p className="case-body-lg text-white/60 mt-5">
+                A short conversation instead of a settings page. Every answer is a button, and every question can be
+                skipped.
+              </p>
+            </FadeIn>
+            <FadeIn>
+              <FlowDemo steps={ME} label="Personalising the companion" flip />
+            </FadeIn>
+          </div>
+        </section>
+
         {/* ── Home ── */}
         <section id="home" className={`${pad} pb-20 md:pb-32`}>
           <FadeIn className="max-w-[1190px] mx-auto">
-            <HomeAnatomy />
+            <ProgressDemo />
           </FadeIn>
         </section>
 
-        {/* ── Learning ── */}
+        {/* ── Ask ── */}
+        <section id="ask" className={`${pad} pb-20 md:pb-32`}>
+          <div className="max-w-[1190px] mx-auto">
+            <SectionHead
+              tag="Ask"
+              title="A question about your own medicines"
+              body="The chat knows the treatment plan, so the answer is about Cabozantinib and Nivolumab, not chemo in general. Too much? One tap makes it simpler."
+            />
+            <ShotRow>
+              {ASK.map((a, i) => (
+                <Shot key={a.title} src={a.src} index={i} sizes="(min-width: 768px) 270px, 68vw" title={a.title} caption={a.caption} alt={a.alt} />
+              ))}
+            </ShotRow>
+          </div>
+        </section>
+
+        {/* ── Learn ── */}
         <section id="learn" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
-              tag="Learning"
-              title="Answers about your drugs, in the way you can take them in"
-              body="Fatigue makes long reading impossible. So the chat asks how you want to learn, teaches in two minutes, then checks it landed."
+              tag="Learn"
+              title="A guided session before the first infusion"
+              body="Short videos about the exact regimen, then three gentle questions. Wrong answers explain, they don't mark you down."
             />
+            <FadeIn>
+              <FlowDemo steps={LESSON} label="A guided education session" />
+            </FadeIn>
+
+            <FadeIn className="mt-20 md:mt-28 mb-10 md:mb-12">
+              <p className="text-white text-[19px] md:text-[22px] font-medium">Or browse the library by format</p>
+              <p className="mt-2 text-white/55 text-[15px] md:text-[16px] leading-relaxed max-w-[40rem]">
+                The same lessons as video, audio or text, grouped by cycle, so people pick what their energy allows that day.
+              </p>
+            </FadeIn>
             <ShotRow cols={3}>
-              <Shot src={scr(chatFormatLg, chatFormatSm)} index={0} sizes="(min-width: 768px) 340px, 68vw" title="1 · You choose the format" caption="Video, audio, flashcards or a short text guide. Some days listening is all there is energy for." alt="The chat asking which learning format works best, with video session chosen" />
-              <Shot src={scr(chatVideoLg, chatVideoSm)} index={1} sizes="(min-width: 768px) 340px, 68vw" title="2 · About your own medicines" caption="The chat knows the treatment plan, so the lesson is Cabozantinib and Nivolumab, not chemo in general." alt="A video lesson: what is Cabozantinib and Nivolumab, by Dr. Emily Carter" />
-              <Shot src={scr(chatQuizLg, chatQuizSm)} index={2} sizes="(min-width: 768px) 340px, 68vw" title="3 · A two-question check" caption="Confirms the key fact stuck, and tells the care team what still needs explaining." alt="A quiz in the chat: how is Nivolumab given, with the correct answer chosen" />
+              {LIBRARY.map((l, i) => (
+                <Shot key={l.title} src={l.src} index={i} sizes="(min-width: 768px) 340px, 68vw" title={l.title} caption={l.caption} alt={l.alt} />
+              ))}
             </ShotRow>
           </div>
         </section>
@@ -568,10 +740,10 @@ export function ChemoBuddyCaseStudy() {
             <SectionHead
               tag="Symptoms"
               title="Point to where it hurts"
-              body="No medical words needed. Tap the body, turn the head, mark the spot and rate it. The care team sees exactly what you meant."
+              body="It starts in the chat, in plain words. Then tap the body, turn the head, mark the spot and rate it. The care team sees exactly what you meant."
             />
             <FadeIn>
-              <SymptomDemo />
+              <FlowDemo steps={STEPS} label="Recording a symptom" flip />
             </FadeIn>
           </div>
         </section>
