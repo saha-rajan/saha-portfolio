@@ -94,10 +94,10 @@ const SCENARIOS = [
 const TASKS = ["Finish onboarding and sync", "Ask about side effects", "Log a symptom", "Find a lesson on fatigue"];
 
 const ITERATIONS = [
-  { title: "A calmer chat", heard: "“The chat feels crowded.”", change: "More space and alternating message colours give the conversation a rhythm.", before: itChatBefore, after: itChatAfter, w: 416, h: 826 },
-  { title: "Sync you can see", heard: "“I'm not sure my data synced.”", change: "A clear “Last synced 2h ago” line under the journey ring.", before: itSyncBefore, after: itSyncAfter, w: 534, h: 1080 },
-  { title: "Help in a crisis", heard: "“I need an instant warning for a fever.”", change: "Emergency phrases trigger a warning with Call ER and directions.", before: itErBefore, after: itErAfter, w: 534, h: 1072 },
-  { title: "Listen, don't read", heard: "“I'd rather listen than read.”", change: "Every answer offers video, audio, flashcards or a text guide.", before: itLearnBefore, after: itLearnAfter, w: 530, h: 1063 },
+  { title: "A calmer chat", heard: "“The chat feels crowded.”", change: "More space and alternating message colours give the conversation a rhythm.", before: itChatBefore, after: itChatAfter, w: 562, h: 1218 },
+  { title: "Sync you can see", heard: "“I'm not sure my data synced.”", change: "A clear “Last synced 2h ago” line under the journey ring.", before: itSyncBefore, after: itSyncAfter, w: 562, h: 1218 },
+  { title: "Help in a crisis", heard: "“I need an instant warning for a fever.”", change: "Emergency phrases get an urgent warning with Call clinic and Nearest ER, before anything else.", before: itErBefore, after: itErAfter, w: 562, h: 1218 },
+  { title: "Listen, don't read", heard: "“I'd rather listen than read.”", change: "Every answer links its lesson as video, audio or an article, and can be simplified.", before: itLearnBefore, after: itLearnAfter, w: 562, h: 1218 },
 ];
 
 const LEARNINGS = [
@@ -302,7 +302,7 @@ function Wall() {
 function Compare({ before, after, w, h, title }: { before: string; after: string; w: number; h: number; title: string }) {
   const [pos, setPos] = useState(50);
   return (
-    <div className="relative mx-auto select-none" style={{ maxWidth: Math.round(w / 2) }}>
+    <div className="relative mx-auto select-none overflow-hidden ring-1 ring-white/10" style={{ maxWidth: 300, borderRadius: "10.6% / 4.9%" }}>
       <img src={after} alt={`${title}, after testing`} width={w} height={h} loading="lazy" decoding="async" className="block w-full h-auto" draggable={false} />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
         <img src={before} alt={`${title}, before testing`} width={w} height={h} loading="lazy" decoding="async" className="block w-full h-auto" draggable={false} />
@@ -315,8 +315,8 @@ function Compare({ before, after, w, h, title }: { before: string; after: string
           </svg>
         </div>
       </div>
-      <span className="pointer-events-none absolute top-3 left-0 rounded-full bg-black/70 px-2.5 py-1 text-[12px] text-white/80">Before</span>
-      <span className="pointer-events-none absolute top-3 right-0 rounded-full px-2.5 py-1 text-[12px] text-[#0E2A31]" style={{ backgroundColor: ACCENT }}>
+      <span className="pointer-events-none absolute top-[7%] left-3 rounded-full bg-black/70 px-2.5 py-1 text-[12px] text-white/80">Before</span>
+      <span className="pointer-events-none absolute top-[7%] right-3 rounded-full px-2.5 py-1 text-[12px] text-[#0E2A31]" style={{ backgroundColor: ACCENT }}>
         After
       </span>
       <input
