@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useMotionValueEvent } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Volume2, VolumeX } from "lucide-react";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 import { ENGINE_VISUALS } from "../components/minus1/EngineVisuals";
 
@@ -19,7 +19,8 @@ import scrWhySm from "../../assets/minus1/why-644.webp";
 // Screens from the working app
 import imgFromPhoto from "../../assets/minus1/from-the-photo.webp";
 import imgStyleProfile from "../../assets/minus1/style-profile.webp";
-import imgIpad from "../../assets/minus1/ipad-outfits.webp";
+import launchFilm from "../../assets/minus1/launch-film.mp4";
+import launchPoster from "../../assets/minus1/launch-film-poster.jpg";
 import imgIpadWardrobe from "../../assets/minus1/ipad-wardrobe.webp";
 
 type Screen = { lg: string; sm: string };
@@ -184,56 +185,52 @@ function AppCard({ src, alt, w, h, caption, className = "" }: { src: string; alt
 
 // Hero: three phones fanned out on minus1's dark gradient
 function HeroStage() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
   const reduce = useReducedMotion();
-  const phones = [
-    { src: scrTidy, alt: "minus1 Add a piece screen with Tidy selected and the coat on a clean background", cls: "hidden md:block absolute w-[21%] left-[2%] top-[30%] z-20", rotate: -6, from: "40%", delay: 0.35 },
-    { src: scrWhy, alt: "A minus1 outfit with Why it works open: slightly mixed formality, gray keeps the bottom easy to match", cls: "hidden md:block absolute w-[21%] right-[2%] top-[30%] z-20", rotate: 6, from: "-40%", delay: 0.45 },
-    { src: scrBrunch, alt: "minus1 Outfits screen for brunch in cool weather, showing Accent brunch, a strong match", cls: "md:hidden absolute w-[64%] sm:w-[48%] left-1/2 -translate-x-1/2 top-[4%] z-10", rotate: 0, from: "0%", delay: 0.15, eager: true },
-  ];
+  // Play only while the banner is on screen, and never by itself when the visitor asked for less motion
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || reduce) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }, { threshold: 0.25 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [reduce]);
+  const toggleSound = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = !v.muted;
+    setMuted(v.muted);
+    if (!v.muted) v.play().catch(() => {});
+  };
   return (
-    <div
-      className="relative overflow-hidden rounded-[28px] md:rounded-[36px] h-[560px] sm:h-[680px] md:h-[540px] lg:h-[640px] xl:h-[760px]"
-      style={{ background: "radial-gradient(120% 90% at 50% 0%, #3a3f47 0%, #1b1c1f 55%, #141414 100%)" }}
-    >
-      <Wordmark
-        ghost
-        className="pointer-events-none select-none absolute z-0 left-1/2 -translate-x-1/2 -bottom-[0.18em] leading-none text-white/[0.06] whitespace-nowrap"
-        style={{ fontSize: "clamp(7rem, 22vw, 19rem)" }}
+    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] bg-[#141414] aspect-video shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
+      <video
+        ref={ref}
+        src={launchFilm}
+        poster={launchPoster}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        controls={reduce ?? false}
+        aria-label="minus1 launch film"
+        className="absolute inset-0 w-full h-full object-cover"
       />
-      {/* iPad, landscape: the Outfits screen laid out for a wider canvas */}
-      <div className="hidden md:block absolute z-10 w-[68%] left-1/2 -translate-x-1/2 top-[9%]">
-        <motion.div
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.95 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ type: "spring", stiffness: 80, damping: 16, delay: 0.1 }}
-          className="relative bg-[#1c1d20] p-[1.6%] shadow-[0_0_0_1px_rgba(255,255,255,0.12),0_40px_80px_-24px_rgba(0,0,0,0.7)]"
-          style={{ borderRadius: "3.4% / 4.8%" }}
+      {!reduce && (
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-label={muted ? "Turn sound on" : "Turn sound off"}
+          className="absolute right-4 bottom-4 md:right-6 md:bottom-6 inline-flex items-center gap-2 rounded-full bg-black/55 backdrop-blur px-3.5 py-2 text-[13px] text-white ring-1 ring-white/20 hover:bg-black/70 transition-colors"
         >
-          <img
-            src={imgIpad}
-            alt="minus1 on iPad: the Outfits screen for brunch in cool weather, with three looks side by side, each a strong match"
-            width={1400}
-            height={1001}
-            loading="lazy"
-            decoding="async"
-            className="block w-full h-auto"
-            style={{ borderRadius: "2% / 2.8%" }}
-          />
-        </motion.div>
-      </div>
-      {phones.map((p) => (
-        <div key={p.alt} className={p.cls}>
-          <motion.div
-            initial={reduce ? { opacity: 0 } : { opacity: 0, x: p.from, rotate: 0, scale: 0.92 }}
-            whileInView={{ opacity: 1, x: 0, rotate: p.rotate, scale: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ type: "spring", stiffness: 90, damping: 15, delay: p.delay }}
-          >
-            <Phone src={p.src} alt={p.alt} eager={p.eager} sizes="(min-width: 768px) 280px, 64vw" />
-          </motion.div>
-        </div>
-      ))}
+          {muted ? <VolumeX className="w-4 h-4" aria-hidden /> : <Volume2 className="w-4 h-4" aria-hidden />}
+          {muted ? "Sound on" : "Sound off"}
+        </button>
+      )}
     </div>
   );
 }
