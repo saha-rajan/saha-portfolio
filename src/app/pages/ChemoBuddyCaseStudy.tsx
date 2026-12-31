@@ -8,30 +8,14 @@ import {
   useInView,
   useReducedMotion,
 } from "motion/react";
-import { Heart, MoonStar, BookX, CircleHelp, Trophy, CircleCheck, TrendingDown } from "lucide-react";
+import { MoonStar, BookX, CircleHelp, Trophy, CircleCheck, TrendingDown } from "lucide-react";
 import { CaseStudyNav } from "../components/CaseStudyNav";
 import { ACCENT, ALERT, CountUp, DEEP, FadeIn, MINT, SectionHead, TEAL, pad, plusTile } from "../components/chemobuddy/kit";
 
 // Screens exported from the ChemoBuddy Figma file at 3x (1125 × 2436), WebP.
 // Each comes in two sizes: the 3x export, and a 750px copy for phones
-import dash0Lg from "../../assets/chemobuddy/cb-dash-0.webp";
-import dash0Sm from "../../assets/chemobuddy/cb-dash-0-750.webp";
-import dash10Lg from "../../assets/chemobuddy/cb-dash-10.webp";
-import dash10Sm from "../../assets/chemobuddy/cb-dash-10-750.webp";
 import dash50Lg from "../../assets/chemobuddy/cb-dash-50.webp";
 import dash50Sm from "../../assets/chemobuddy/cb-dash-50-750.webp";
-import dash100Lg from "../../assets/chemobuddy/cb-dash-100.webp";
-import dash100Sm from "../../assets/chemobuddy/cb-dash-100-750.webp";
-import welcome1Lg from "../../assets/chemobuddy/cb-welcome-1.webp";
-import welcome1Sm from "../../assets/chemobuddy/cb-welcome-1-750.webp";
-import welcome2Lg from "../../assets/chemobuddy/cb-welcome-2.webp";
-import welcome2Sm from "../../assets/chemobuddy/cb-welcome-2-750.webp";
-import welcome3Lg from "../../assets/chemobuddy/cb-welcome-3.webp";
-import welcome3Sm from "../../assets/chemobuddy/cb-welcome-3-750.webp";
-import welcome4Lg from "../../assets/chemobuddy/cb-welcome-4.webp";
-import welcome4Sm from "../../assets/chemobuddy/cb-welcome-4-750.webp";
-import chatHomeLg from "../../assets/chemobuddy/cb-chat-home.webp";
-import chatHomeSm from "../../assets/chemobuddy/cb-chat-home-750.webp";
 import chatFormatLg from "../../assets/chemobuddy/cb-chat-format.webp";
 import chatFormatSm from "../../assets/chemobuddy/cb-chat-format-750.webp";
 import chatVideoLg from "../../assets/chemobuddy/cb-chat-video.webp";
@@ -53,25 +37,8 @@ import flagSm from "../../assets/chemobuddy/cb-flag-750.webp";
 import flagErLg from "../../assets/chemobuddy/cb-flag-er.webp";
 import flagErSm from "../../assets/chemobuddy/cb-flag-er-750.webp";
 
-// Lesson cards from the education library, cut out of the Figma frames at 3x
-import cardHydrate from "../../assets/chemobuddy/card-hydrate.webp";
-import cardNausea from "../../assets/chemobuddy/card-nausea.webp";
-import cardFatigue from "../../assets/chemobuddy/card-fatigue.webp";
-import cardBurnout from "../../assets/chemobuddy/card-burnout.webp";
-import cardGivingUp from "../../assets/chemobuddy/card-giving-up.webp";
-import cardAnxiety from "../../assets/chemobuddy/card-anxiety.webp";
-import cardAvoid from "../../assets/chemobuddy/card-avoid.webp";
-import cardFood from "../../assets/chemobuddy/card-food.webp";
-
 type Screen = { lg: string; sm: string };
 const scr = (lg: string, sm: string): Screen => ({ lg, sm });
-
-const DASH = [
-  { pct: 0, label: "Day one", src: scr(dash0Lg, dash0Sm), alt: "Home before the clinic syncs: treatment progress 0%, no appointments or medicines yet" },
-  { pct: 10, label: "Cycle one", src: scr(dash10Lg, dash10Sm), alt: "Home at 10% treatment progress with an oncology follow-up and Cabozantinib 60 mg once daily" },
-  { pct: 50, label: "Halfway", src: scr(dash50Lg, dash50Sm), alt: "Home at 50% treatment progress with the next appointment and next IV dose" },
-  { pct: 100, label: "Finished", src: scr(dash100Lg, dash100Sm), alt: "Home at 100%: treatment completed on 23 February 2026" },
-];
 
 const STEPS = [
   { label: "Body", note: "Tap the part of the body", src: scr(body1Lg, body1Sm), alt: "Record your symptom: a full body map split into head and neck, upper body and lower body" },
@@ -81,22 +48,11 @@ const STEPS = [
   { label: "Save", note: "Add timing, notes or a photo", src: scr(body5Lg, body5Sm), alt: "Record your symptom with a severity scale, start and end time, notes and photo upload" },
 ];
 
-const CARDS = [
-  { id: "hydrate", src: cardHydrate, alt: "Staying hydrated during chemo, 2 minute video" },
-  { id: "burnout", src: cardBurnout, alt: "Coping with chemo burnout, 2 minute video" },
-  { id: "avoid", src: cardAvoid, alt: "What to avoid in the first week, 2 minute video" },
-  { id: "nausea", src: cardNausea, alt: "Managing nausea after chemo, 2 minute video" },
-  { id: "anxiety", src: cardAnxiety, alt: "Managing anxiety and worry, 2 minute video" },
-  { id: "food", src: cardFood, alt: "Handling early nausea with food choices, 2 minute video" },
-  { id: "fatigue", src: cardFatigue, alt: "Coping with chemo fatigue, 2 minute video" },
-  { id: "giving-up", src: cardGivingUp, alt: "When you feel like giving up, 2 minute video" },
-];
-
 const NAV_SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "problem", label: "Problem" },
   { id: "home", label: "Home" },
-  { id: "companion", label: "Companion" },
+  { id: "learn", label: "Learning" },
   { id: "symptoms", label: "Symptoms" },
   { id: "safety", label: "Safety" },
   { id: "results", label: "Results" },
@@ -285,9 +241,9 @@ function HeroStage() {
         {/* Three phones on wide screens, one on phones */}
         <div className="relative h-[440px] sm:h-[540px] md:h-[620px] lg:h-[660px]">
           <StagePhone
-            src={scr(chatVideoLg, chatVideoSm)}
+            src={scr(chatFormatLg, chatFormatSm)}
             sizes="260px"
-            alt="A short video lesson about Cabozantinib and Nivolumab"
+            alt="The chat asking which learning format works best: video, audio, flashcards or a text guide"
             className="hidden md:block absolute w-[37%] left-[2%] top-[18%]"
             rotate={-7}
             fromX="45%"
@@ -318,55 +274,66 @@ function HeroStage() {
   );
 }
 
-// The home screen at four points in treatment; the ring fills as you go
-function ProgressDemo() {
-  const { ref, index, pick } = useAutoStep(DASH.length, 2600);
+// What the home screen is made of, and why: numbered pins on the screen, with the reasoning beside it
+const HOME_NOTES = [
+  { x: 50, y: 31.7, title: "One ring, one answer", body: "“Where am I in treatment?” was the first question in every interview. The ring answers it before anything else." },
+  { x: 82, y: 22.3, title: "Last synced 2h ago", body: "Added after testing. People trusted the plan more once they could see it was current." },
+  { x: 26, y: 56, title: "Only the next visit", body: "Not a calendar. The next appointment, its time and the floor to go to." },
+  { x: 74, y: 56, title: "Today's medicines", body: "Dose and next IV date come from the clinic, so nothing has to be typed in." },
+  { x: 34, y: 95.4, title: "Three tabs", body: "Home, Chat and Education. Large targets for hands that are tired or numb." },
+];
+
+function HomeAnatomy() {
+  const [active, setActive] = useState<number | null>(null);
   return (
-    <div ref={ref} className="relative overflow-hidden rounded-[28px] md:rounded-[36px] grid md:grid-cols-[1fr_1fr] items-center gap-10 md:gap-6 px-7 pt-10 md:px-14 md:py-14" style={plusTile}>
-      <div style={{ color: DEEP }}>
+    <div className="relative overflow-hidden rounded-[28px] md:rounded-[36px] grid md:grid-cols-[0.95fr_1.05fr] items-center gap-10 md:gap-12 px-6 py-10 md:px-14 md:py-14" style={plusTile}>
+      <div className="flex justify-center md:order-2">
+        <div className="relative w-[74%] max-w-[330px]">
+          <Phone src={scr(dash50Lg, dash50Sm)} sizes="(min-width: 768px) 330px, 70vw" alt="ChemoBuddy home: treatment progress 50%, last synced 2 hours ago, the next appointment and today's medicines" />
+          {/* Pins sit inside the screen area of the frame */}
+          <div className="absolute inset-[2.2%]" aria-hidden="true">
+            {HOME_NOTES.map((n, i) => (
+              <span
+                key={n.title}
+                className="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-5 h-5 md:w-7 md:h-7 rounded-full text-[10px] md:text-[12px] font-semibold tabular-nums text-white ring-2 md:ring-[3px] ring-white/90 shadow-[0_4px_12px_rgba(22,63,74,0.35)] transition-transform duration-300 motion-reduce:transition-none"
+                style={{ left: `${n.x}%`, top: `${n.y}%`, backgroundColor: active === i ? ALERT : TEAL, transform: `translate(-50%, -50%) scale(${active === i ? 1.18 : 1})` }}
+              >
+                {i + 1}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div style={{ color: DEEP }} className="md:order-1">
         <span className="block text-[14px] mb-3 font-medium" style={{ color: TEAL }}>
           Home
         </span>
-        <p className="font-display leading-[1.05]" style={{ fontSize: "clamp(2rem, 3.8vw, 3.1rem)" }}>
-          Where am I in treatment?
+        <p className="font-display leading-[1.05]" style={{ fontSize: "clamp(2rem, 3.6vw, 3rem)" }}>
+          Five things, nothing more
         </p>
-        <p className="mt-5 text-[16px] leading-relaxed max-w-[26rem] opacity-80">
-          One ring answers it. Appointments and medicines sync from the clinic, so nothing has to be typed in.
+        <p className="mt-4 text-[16px] leading-relaxed max-w-[28rem] opacity-80">
+          Every element earned its place in testing. Everything else moved a tap away.
         </p>
-        <div role="radiogroup" aria-label="Treatment progress" className="mt-8 flex flex-wrap gap-2">
-          {DASH.map((d, i) => {
-            const on = i === index;
-            return (
-              <button
-                key={d.pct}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => pick(i)}
-                className="relative min-h-11 px-4 rounded-full text-[14px] font-medium transition-colors duration-300 active:scale-[0.96]"
-                style={{ color: on ? "#fff" : DEEP }}
+        <ol className="mt-8 space-y-1">
+          {HOME_NOTES.map((n, i) => (
+            <li key={n.title}>
+              <div
+                onMouseEnter={() => setActive(i)}
+                onMouseLeave={() => setActive(null)}
+                onClick={() => setActive(i)}
+                className="flex gap-4 rounded-2xl px-3 py-3 -mx-3 transition-colors duration-200 hover:bg-white/60"
               >
-                {on && (
-                  <motion.span
-                    layoutId="cb-progress-pill"
-                    className="absolute inset-0 rounded-full"
-                    style={{ backgroundColor: TEAL }}
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  />
-                )}
-                {!on && <span className="absolute inset-0 rounded-full ring-1 ring-inset" style={{ ["--tw-ring-color" as string]: "rgba(22,63,74,0.2)" }} />}
-                <span className="relative tabular-nums">
-                  {d.pct}% <span className="opacity-70 font-normal">· {d.label}</span>
+                <span className="shrink-0 mt-0.5 w-6 h-6 rounded-full flex items-center justify-center text-[12px] font-semibold tabular-nums text-white" style={{ backgroundColor: TEAL }} aria-hidden="true">
+                  {i + 1}
                 </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-      <div className="relative flex justify-center -mb-28 md:mb-0">
-        <Phone className="w-[70%] max-w-[300px]" sizes="(min-width: 768px) 300px, 62vw">
-          <SwapScreens screens={DASH} index={index} sizes="(min-width: 768px) 300px, 62vw" />
-        </Phone>
+                <span>
+                  <span className="block text-[16px] font-medium">{n.title}</span>
+                  <span className="block mt-0.5 text-[14px] leading-relaxed opacity-75">{n.body}</span>
+                </span>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
   );
@@ -421,67 +388,14 @@ function SymptomDemo() {
   );
 }
 
-// The lesson library drifts past; hover pauses it and the hearts can be tapped
-function LessonCard({ id, src, alt, liked, onLike, hidden }: { id: string; src: string; alt: string; liked: boolean; onLike: (id: string) => void; hidden?: boolean }) {
-  const reduce = useReducedMotion();
-  return (
-    <li className="relative shrink-0 w-[190px] md:w-[230px] transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] hover:-translate-y-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0" aria-hidden={hidden}>
-      <img src={src} alt={hidden ? "" : alt} width={497} height={932} loading="lazy" decoding="async" draggable={false} className="block w-full h-auto select-none" />
-      <motion.button
-        type="button"
-        tabIndex={hidden ? -1 : 0}
-        aria-pressed={liked}
-        aria-label={liked ? `Remove ${alt} from saved` : `Save ${alt}`}
-        onClick={() => onLike(id)}
-        whileTap={reduce ? undefined : { scale: 0.8 }}
-        className="absolute flex items-center justify-center w-11 h-11 -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ left: "86%", top: "53.6%" }}
-      >
-        <motion.span
-          animate={liked && !reduce ? { scale: [1, 1.45, 1] } : { scale: 1 }}
-          transition={{ duration: 0.4 }}
-          className="flex"
-        >
-          <Heart size={24} strokeWidth={2} className="drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]" style={{ color: liked ? ALERT : "#fff", fill: liked ? ALERT : "transparent" }} />
-        </motion.span>
-      </motion.button>
-    </li>
-  );
-}
-
-function Library() {
-  const reduce = useReducedMotion();
-  const [liked, setLiked] = useState<Record<string, boolean>>({ burnout: true });
-  const toggle = (id: string) => setLiked((l) => ({ ...l, [id]: !l[id] }));
-  const count = Object.values(liked).filter(Boolean).length;
-  return (
-    <div>
-      <div className={`relative ${reduce ? "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "overflow-hidden"} -mx-6 md:mx-0 md:rounded-[28px] py-8 md:py-10`} style={plusTile}>
-        <ul className={`flex gap-4 md:gap-5 w-max px-6 md:px-8 ${reduce ? "" : "cb-marquee hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]"}`} aria-label="Lessons in the library">
-          {CARDS.map((c) => (
-            <LessonCard key={c.id} {...c} liked={!!liked[c.id]} onLike={toggle} />
-          ))}
-          {!reduce && CARDS.map((c) => <LessonCard key={`${c.id}-2`} {...c} liked={!!liked[c.id]} onLike={toggle} hidden />)}
-        </ul>
-      </div>
-      <p className="mt-4 text-white/45 text-[14px]" aria-live="polite">
-        <Heart size={13} className="inline -mt-0.5 mr-1.5" style={{ color: ALERT, fill: ALERT }} aria-hidden="true" />
-        {count} saved for later. Tap a heart to save one.
-      </p>
-    </div>
-  );
-}
-
 // Keyframes for the idle loops; all of them stop for people who ask for less motion
 const CB_CSS = `
 @media (prefers-reduced-motion: no-preference) {
   .cb-float { animation: cb-float 6s ease-in-out infinite; }
-  .cb-marquee { animation: cb-marquee 48s linear infinite; }
   .cb-alert { animation: cb-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite; }
 }
 @keyframes cb-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes cb-ping { 0% { transform: scale(1); opacity: 0.55; } 80%, 100% { transform: scale(1.9); opacity: 0; } }
-@keyframes cb-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 `;
 
 export function ChemoBuddyCaseStudy() {
@@ -625,48 +539,25 @@ export function ChemoBuddyCaseStudy() {
           </div>
         </section>
 
-        {/* ── Welcome ── */}
-        <section aria-labelledby="welcome-title" className={`${pad} pb-20 md:pb-32`}>
-          <div className="max-w-[1190px] mx-auto">
-            <FadeIn className="mb-12 md:mb-16">
-              <span className="case-tag block mb-5" style={{ color: "#7FC3C9" }}>
-                First open
-              </span>
-              <h2 id="welcome-title" className="case-section-title">A welcome, not a form</h2>
-              <p className="case-body-lg text-white/60 mt-5">
-                Four warm slides, then a five-digit code from the care team pulls in the treatment plan. No typing in
-                drug names.
-              </p>
-            </FadeIn>
-            <ShotRow>
-              <Shot src={scr(welcome1Lg, welcome1Sm)} index={0} sizes="(min-width: 768px) 270px, 68vw" title="A companion" caption="Guidance through the whole journey." alt="Welcome to your companion, with a patient and her doctor" />
-              <Shot src={scr(welcome2Lg, welcome2Sm)} index={1} sizes="(min-width: 768px) 270px, 68vw" title="A dashboard" caption="Everything in the care plan in one place." alt="Your journey dashboard, with pharmacists in the background" />
-              <Shot src={scr(welcome3Lg, welcome3Sm)} index={2} sizes="(min-width: 768px) 270px, 68vw" title="The care team" caption="Doctors and nurses, a message away." alt="Connect with your care team, with a smiling doctor" />
-              <Shot src={scr(welcome4Lg, welcome4Sm)} index={3} sizes="(min-width: 768px) 270px, 68vw" title="Any doubt" caption="A chat that is there day and night." alt="Have doubts? Let's chat, with a hand holding a phone" />
-            </ShotRow>
-          </div>
-        </section>
-
         {/* ── Home ── */}
         <section id="home" className={`${pad} pb-20 md:pb-32`}>
           <FadeIn className="max-w-[1190px] mx-auto">
-            <ProgressDemo />
+            <HomeAnatomy />
           </FadeIn>
         </section>
 
-        {/* ── Companion ── */}
-        <section id="companion" className={`${pad} pb-20 md:pb-32`}>
+        {/* ── Learning ── */}
+        <section id="learn" className={`${pad} pb-20 md:pb-32`}>
           <div className="max-w-[1190px] mx-auto">
             <SectionHead
-              tag="Companion"
-              title="Ask anything, learn it your way"
-              body="The chat knows the treatment plan, so answers are about your drugs, not drugs in general. Each lesson comes as video, audio or text."
+              tag="Learning"
+              title="Answers about your drugs, in the way you can take them in"
+              body="Fatigue makes long reading impossible. So the chat asks how you want to learn, teaches in two minutes, then checks it landed."
             />
-            <ShotRow>
-              <Shot src={scr(chatHomeLg, chatHomeSm)} index={0} sizes="(min-width: 768px) 270px, 68vw" title="Pick up where you left off" caption="Past chats, by date and topic." alt="Hello Sarah, welcome to ChemoBuddy, with past chats and Start new chat" />
-              <Shot src={scr(chatFormatLg, chatFormatSm)} index={1} sizes="(min-width: 768px) 270px, 68vw" title="Choose a format" caption="Video, audio, flashcards or a text guide." alt="The chat asking which learning format works best, with video session chosen" />
-              <Shot src={scr(chatVideoLg, chatVideoSm)} index={2} sizes="(min-width: 768px) 270px, 68vw" title="Two-minute lessons" caption="Short videos about your own medicines." alt="A video lesson: what is Cabozantinib and Nivolumab, by Dr. Emily Carter" />
-              <Shot src={scr(chatQuizLg, chatQuizSm)} index={3} sizes="(min-width: 768px) 270px, 68vw" title="A quick check" caption="Two questions to make it stick." alt="A quiz in the chat: how is Nivolumab given, with the correct answer chosen" />
+            <ShotRow cols={3}>
+              <Shot src={scr(chatFormatLg, chatFormatSm)} index={0} sizes="(min-width: 768px) 340px, 68vw" title="1 · You choose the format" caption="Video, audio, flashcards or a short text guide. Some days listening is all there is energy for." alt="The chat asking which learning format works best, with video session chosen" />
+              <Shot src={scr(chatVideoLg, chatVideoSm)} index={1} sizes="(min-width: 768px) 340px, 68vw" title="2 · About your own medicines" caption="The chat knows the treatment plan, so the lesson is Cabozantinib and Nivolumab, not chemo in general." alt="A video lesson: what is Cabozantinib and Nivolumab, by Dr. Emily Carter" />
+              <Shot src={scr(chatQuizLg, chatQuizSm)} index={2} sizes="(min-width: 768px) 340px, 68vw" title="3 · A two-question check" caption="Confirms the key fact stuck, and tells the care team what still needs explaining." alt="A quiz in the chat: how is Nivolumab given, with the correct answer chosen" />
             </ShotRow>
           </div>
         </section>
@@ -711,25 +602,6 @@ export function ChemoBuddyCaseStudy() {
                   <Phone src={scr(flagErLg, flagErSm)} className="w-[46%] max-w-[260px] md:translate-y-6" sizes="(min-width: 768px) 260px, 44vw" alt="The chat listing the nearest emergency rooms with distances" />
                 </div>
               </div>
-            </FadeIn>
-          </div>
-        </section>
-
-        {/* ── Library ── */}
-        <section aria-labelledby="library-title" className={`${pad} pb-20 md:pb-32`}>
-          <div className="max-w-[1190px] mx-auto">
-            <FadeIn className="mb-12 md:mb-16">
-              <span className="case-tag block mb-5" style={{ color: "#7FC3C9" }}>
-                Library
-              </span>
-              <h2 id="library-title" className="case-section-title">Small lessons for hard days</h2>
-              <p className="case-body-lg text-white/60 mt-5">
-                Hydration, food, fatigue and feelings, each in two minutes. One illustrated character carries every
-                lesson, so it feels like a friend, not a textbook.
-              </p>
-            </FadeIn>
-            <FadeIn>
-              <Library />
             </FadeIn>
           </div>
         </section>
