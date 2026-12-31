@@ -6,7 +6,9 @@ import {
   AnimatePresence,
   motion,
   useInView,
+  useMotionValueEvent,
   useReducedMotion,
+  useScroll,
 } from "motion/react";
 import { MoonStar, BookX, CircleHelp, Trophy, CircleCheck, TrendingDown } from "lucide-react";
 import { CaseStudyNav } from "../components/CaseStudyNav";
@@ -453,6 +455,79 @@ function SetupFlow() {
   );
 }
 
+// A flow tied to scroll: the phone stays pinned while each scroll step swaps the screen
+function ScrollFlow({ steps, label, flip = false }: { steps: Step[]; label: string; flip?: boolean }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [index, setIndex] = useState(0);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (p) => {
+    setIndex(Math.min(steps.length - 1, Math.max(0, Math.floor(p * steps.length))));
+  });
+  // Clicking a step scrolls to its slice, so scroll stays the single source of truth
+  const go = (i: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const run = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (run * (i + 0.5)) / steps.length, behavior: "smooth" });
+  };
+  const cur = steps[index];
+  return (
+    <div ref={ref} className="relative" style={{ height: `${steps.length * 55 + 45}vh` }}>
+      <div className="sticky top-0 h-[100svh] flex items-center pt-16 md:pt-14">
+        <div className="w-full grid md:grid-cols-[1fr_1fr] gap-6 md:gap-16 items-center">
+          <div className={`hidden md:block ${flip ? "md:order-2" : ""}`}>
+            <ol className="space-y-1" aria-label={label}>
+              {steps.map((s, i) => {
+                const on = i === index;
+                const done = i < index;
+                return (
+                  <li key={s.label}>
+                    <button
+                      type="button"
+                      aria-current={on ? "step" : undefined}
+                      onClick={() => go(i)}
+                      className="group/step w-full text-left flex items-center gap-4 min-h-14 py-2 px-3 -mx-3 rounded-2xl transition-colors duration-300 hover:bg-white/[0.04]"
+                    >
+                      <span
+                        className="relative shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-[13px] font-medium tabular-nums transition-colors duration-300"
+                        style={{ backgroundColor: on ? TEAL : done ? "rgba(127,195,201,0.18)" : "rgba(255,255,255,0.06)", color: on ? "#fff" : done ? "#7FC3C9" : "rgba(255,255,255,0.5)" }}
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className={`block text-[16px] transition-colors duration-300 ${on ? "text-white" : "text-white/55 group-hover/step:text-white/80"}`}>{s.label}</span>
+                        <span className={`block text-[14px] leading-snug transition-colors duration-300 ${on ? "text-white/60" : "text-white/35"}`}>{s.note}</span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            <div className="mt-6 h-[3px] rounded-full bg-white/10 overflow-hidden max-w-[22rem]" aria-hidden="true">
+              <motion.div className="h-full rounded-full origin-left" style={{ backgroundColor: ACCENT, scaleX: scrollYProgress }} />
+            </div>
+          </div>
+          <div className={`flex flex-col items-center ${flip ? "md:order-1" : ""}`}>
+            <div className="relative w-[54%] max-w-[300px] md:w-[72%] md:max-w-[320px]">
+              <Phone className="relative" sizes="(min-width: 768px) 320px, 60vw">
+                <SwapScreens screens={steps} index={index} sizes="(min-width: 768px) 320px, 60vw" />
+              </Phone>
+            </div>
+            <div className="md:hidden mt-6 text-center min-h-[3.5rem]" aria-live="polite">
+              <span className="block text-[13px] font-medium tabular-nums" style={{ color: ACCENT }}>
+                {index + 1} / {steps.length}
+              </span>
+              <span className="block text-white text-[16px] mt-1">{cur.label}</span>
+              <span className="block text-white/55 text-[14px]">{cur.note}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // A flow played back step by step: the list on one side, the phone on the other
 function FlowDemo({ steps, label, flip = false }: { steps: Step[]; label: string; flip?: boolean }) {
   const { ref, index, pick } = useAutoStep(steps.length, 2400);
@@ -716,9 +791,7 @@ export function ChemoBuddyCaseStudy() {
               title="A guided session before the first infusion"
               body="Short videos about the exact regimen, then three gentle questions. Wrong answers explain, they don't mark you down."
             />
-            <FadeIn>
-              <FlowDemo steps={LESSON} label="A guided education session" />
-            </FadeIn>
+            <ScrollFlow steps={LESSON} label="A guided education session" />
 
             <FadeIn className="mt-20 md:mt-28 mb-10 md:mb-12">
               <p className="text-white text-[19px] md:text-[22px] font-medium">Or browse the library by format</p>
@@ -742,9 +815,7 @@ export function ChemoBuddyCaseStudy() {
               title="Point to where it hurts"
               body="It starts in the chat, in plain words. Then tap the body, turn the head, mark the spot and rate it. The care team sees exactly what you meant."
             />
-            <FadeIn>
-              <FlowDemo steps={STEPS} label="Recording a symptom" flip />
-            </FadeIn>
+            <ScrollFlow steps={STEPS} label="Recording a symptom" flip />
           </div>
         </section>
 
